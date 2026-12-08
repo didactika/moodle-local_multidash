@@ -116,7 +116,7 @@ final class exchange_test extends \advanced_testcase {
 
         $blocks = self::blocks($copy);
         $this->assertSame(['calendar_month', 'html'], array_column($blocks, 'blockname'));
-        $config = unserialize(base64_decode($blocks[1]->configdata));
+        $config = unserialize_object(base64_decode($blocks[1]->configdata));
         $this->assertSame('Example notes', $config->title);
 
         $audience = (new assignment_store())->get($copy->id);

@@ -49,8 +49,8 @@
                 </a>
             {{/choices}}
             {{#remember}}
-                <a class="dropdown-item d-flex align-items-center gap-2" href="{{url}}" role="menuitemcheckbox" aria-checked="{{#on}}true{{/on}}{{^on}}false{{/on}}" data-action="remember">
-                    <span class="form-check form-switch mb-0 pe-none" aria-hidden="true"><input class="form-check-input" type="checkbox" tabindex="-1"{{#on}} checked{{/on}}></span>
+                <a class="dropdown-item d-flex align-items-center gap-2" href="{{url}}" role="switch" aria-checked="{{#on}}true{{/on}}{{^on}}false{{/on}}" data-action="remember">
+                    <span class="lmd-switch" aria-hidden="true"></span>
                     {{#str}}switcher_remember, local_multidash{{/str}}
                 </a>
             {{/remember}}

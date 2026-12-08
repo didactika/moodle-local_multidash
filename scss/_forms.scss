@@ -351,3 +351,14 @@
 :is(.lmd, .path-local-multidash .modal) .form-autocomplete-selection > [role="option"][data-active-selection="true"] { box-shadow: 0 0 0 2px var(--lmd-primary); }
 
 /* stylelint-enable declaration-no-important, csstree/validator, max-line-length */
+
+// The switch drawn inside a menu item that is a link, where a form control may not go: the same shape as the switch of a form.
+:is(.lmd, .path-local-multidash .modal) .lmd-switch {
+  display: inline-block; flex: none; width: 2.5rem; height: 1.375rem; border: 1px solid var(--lmd-line); border-radius: 2rem;
+  background-color: var(--lmd-surface); background-image: radial-gradient(circle closest-side, var(--lmd-line) 0 62%, transparent 66%);
+  background-position: left center; background-repeat: no-repeat; background-size: 1.375rem 1.375rem;
+}
+:is(.lmd, .path-local-multidash .modal) [aria-checked="true"] > .lmd-switch {
+  border-color: var(--lmd-primary); background-color: var(--lmd-primary);
+  background-image: radial-gradient(circle closest-side, #fff 0 62%, transparent 66%); background-position: right center;
+}

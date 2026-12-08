@@ -169,11 +169,7 @@ class exporter {
         if ($configdata === '') {
             return null;
         }
-        $config = unserialize(base64_decode($configdata), ['allowed_classes' => ['stdClass']]);
-        if (!is_object($config) && !is_array($config)) {
-            return null;
-        }
-        $data = json_decode(json_encode($config), true);
-        return is_array($data) ? $data : null;
+        $data = json_decode(json_encode(unserialize_object(base64_decode($configdata))), true);
+        return is_array($data) && $data ? $data : null;
     }
 }
