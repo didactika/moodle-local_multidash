@@ -33,12 +33,14 @@ use local_multidash\dashboard\block_pages;
 use local_multidash\dashboard\store;
 use local_multidash\hook_callbacks;
 use local_multidash\output\view_page;
+use local_multidash\preferences;
 
 require_once(__DIR__ . '/../../config.php');
 
 $id = optional_param('id', 0, PARAM_INT);
 $choose = optional_param('choose', 0, PARAM_BOOL);
 $edit = optional_param('edit', null, PARAM_BOOL);
+$remember = optional_param('remember', null, PARAM_BOOL);
 
 require_login(null, false);
 if (isguestuser()) {
@@ -48,6 +50,17 @@ require_capability('local/multidash:view', context_system::instance());
 
 $resolver = new resolver();
 $home = new moodle_url('/local/multidash/view.php');
+
+if ($remember !== null && preferences::site_remembers()) {
+    require_sesskey();
+    set_user_preference(preferences::REMEMBER, (int) $remember);
+    $current = $resolver->current((int) $USER->id);
+    if ($current !== null) {
+        // The dashboard in use now is the one remembered, or no longer is.
+        $resolver->choose((int) $USER->id, $current);
+    }
+    redirect(new moodle_url($home, $id ? ['id' => $id] : []));
+}
 
 if ($id) {
     $dashboard = (new store())->find($id);
@@ -131,4 +144,11 @@ echo $OUTPUT->render_from_template(
     'local_multidash/view/page',
     $view->export_for_template($OUTPUT)
 );
+if (preferences::collapsible() && !$view->editing()) {
+    echo html_writer::react_component('@moodle/lms/local_multidash/FoldSections', [
+        'id' => $dashboard->id,
+        'preference' => preferences::COLLAPSED,
+        'folded' => (object) preferences::read_collapsed((string) get_user_preferences(preferences::COLLAPSED, '')),
+    ]);
+}
 echo $OUTPUT->footer();

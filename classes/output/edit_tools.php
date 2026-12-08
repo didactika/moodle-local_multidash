@@ -50,10 +50,11 @@ class edit_tools {
             );
         }
         $options['width'] = array_map(static fn(string $value): array => ['value' => $value,
-            'label' => get_string('layout_width_' . $value, 'local_multidash')], layout::WIDTHS);
+            'label' => get_string('layout_width_' . $value, 'local_multidash')], [...layout::WIDTHS, 'custom']);
 
         return [
             'id' => $dashboard->id,
+            'name' => $dashboard->name,
             'sections' => array_map(static fn(section $section): array => $section->to_array(), $layout->sections),
             'spares' => array_map(static fn(section $section): string => $section->id, $spares),
             'presets' => layout::presets(),
@@ -62,6 +63,8 @@ class edit_tools {
                 'columns' => section::MAX_COLUMNS,
                 'width' => section::MIN_WIDTH,
                 'grid' => section::GRID,
+                'minpercent' => layout::MIN_PERCENT,
+                'maxpercent' => layout::MAX_PERCENT,
             ],
             'design' => [
                 'showtitle' => $dashboard->showtitle,

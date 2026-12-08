@@ -140,7 +140,6 @@ class list_result {
                 'canassign' => new external_value(PARAM_BOOL, 'Whether the person may choose who can see it'),
                 'viewurl' => new external_value(PARAM_URL, 'Where it is shown'),
                 'editurl' => new external_value(PARAM_URL, 'Where it is changed, empty when the person may not'),
-                'audienceurl' => new external_value(PARAM_URL, 'Where who can see it is chosen, for a dashboard of the site'),
             ]), 'The dashboards of the list, in their order'),
         ]);
     }

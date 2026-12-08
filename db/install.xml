@@ -20,8 +20,8 @@
         <FIELD NAME="showdescription" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Whether the page shows the description under its title."/>
         <FIELD NAME="surface" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="theme" SEQUENCE="false"/>
         <FIELD NAME="density" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="comfortable" SEQUENCE="false"/>
-        <FIELD NAME="accent" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="primary" SEQUENCE="false"/>
-        <FIELD NAME="width" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="full" SEQUENCE="false"/>
+        <FIELD NAME="accent" TYPE="char" LENGTH="80" NOTNULL="true" DEFAULT="primary" SEQUENCE="false" COMMENT="A colour of Bootstrap by its name, or var: and the custom property of a colour of the theme."/>
+        <FIELD NAME="width" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="full" SEQUENCE="false" COMMENT="full, limited, or the share of the page the dashboard takes, in percent."/>
         <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>

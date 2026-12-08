@@ -32,8 +32,14 @@ final class layout {
     /** @var int The most sections a dashboard can have. */
     public const MAX_SECTIONS = 12;
 
-    /** @var string[] How wide the page can be; the first one is the one of a new dashboard. */
+    /** @var string[] How wide the page can be besides a share of it; the first one is the one of a new dashboard. */
     public const WIDTHS = ['full', 'limited'];
+
+    /** @var int The narrowest share of the page a dashboard can take, in percent. */
+    public const MIN_PERCENT = 40;
+
+    /** @var int The widest share of the page a dashboard can take, in percent, short of the whole page. */
+    public const MAX_PERCENT = 95;
 
     /** @var string[] The splits offered for a section, as widths on the grid of 12; any other split is made by dragging. */
     public const PRESETS = ['12', '6-6', '8-4', '4-8', '4-4-4', '3-6-3', '3-3-3-3'];
@@ -46,14 +52,14 @@ final class layout {
      *
      * @param section[] $sections Its sections, from top to bottom; at least one.
      * @param bool $drawer Whether the page has the block drawer of the theme.
-     * @param string $width How wide the page is: one of WIDTHS.
+     * @param string $width How wide the page is: one of WIDTHS, or the share of the page it takes, in percent.
      */
     public function __construct(
         /** @var section[] Its sections, from top to bottom. */
         public readonly array $sections,
         /** @var bool Whether the page has the block drawer of the theme. */
         public readonly bool $drawer = true,
-        /** @var string How wide the page is: full or limited. */
+        /** @var string How wide the page is: full, limited or the share of the page it takes, in percent. */
         public readonly string $width = 'full',
     ) {
         if (!$sections) {
@@ -80,7 +86,7 @@ final class layout {
     public static function from_data(\stdClass|array $data): self {
         $data = (array) $data;
         $sections = self::parse_sections($data['sections'] ?? null);
-        $width = in_array($data['width'] ?? null, self::WIDTHS, true) ? $data['width'] : self::WIDTHS[0];
+        $width = self::clean_width((string) ($data['width'] ?? ''));
         $drawer = array_key_exists('drawer', $data) ? !empty($data['drawer']) : true;
         return new self($sections ?: self::default()->sections, $drawer, $width);
     }
@@ -144,7 +150,34 @@ final class layout {
      * @return self
      */
     public function with_page(bool $drawer, string $width): self {
-        return new self($this->sections, $drawer, in_array($width, self::WIDTHS, true) ? $width : self::WIDTHS[0]);
+        return new self($this->sections, $drawer, self::clean_width($width));
+    }
+
+    /**
+     * A width that exists: one of WIDTHS or a share of the page between MIN_PERCENT and MAX_PERCENT, in steps of 5; otherwise
+     * the width of a new dashboard.
+     *
+     * @param string $width The width asked for.
+     * @return string
+     */
+    public static function clean_width(string $width): string {
+        if (in_array($width, self::WIDTHS, true)) {
+            return $width;
+        }
+        if (preg_match('/^\d{2,3}$/', $width)) {
+            $percent = (int) $width;
+            return (string) min(self::MAX_PERCENT, max(self::MIN_PERCENT, (int) (round($percent / 5) * 5)));
+        }
+        return self::WIDTHS[0];
+    }
+
+    /**
+     * The share of the page the dashboard takes, when it was chosen by hand.
+     *
+     * @return int|null In percent, or null for a width that is not a share.
+     */
+    public function percent(): ?int {
+        return in_array($this->width, self::WIDTHS, true) ? null : (int) $this->width;
     }
 
     /**

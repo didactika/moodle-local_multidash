@@ -45,14 +45,14 @@ export const setEnabled = (id: number, enabled: boolean): Promise<DashboardRow[]
     rows('local_multidash_set_enabled', {id, enabled});
 
 /**
- * Move a dashboard one place in its list.
+ * Move a dashboard in its list.
  *
  * @param id Id of the dashboard.
- * @param direction -1 to move it up, 1 to move it down.
+ * @param places How many places: negative to move it up, positive to move it down.
  * @returns The rows of its list.
  */
-export const moveDashboard = (id: number, direction: -1 | 1): Promise<DashboardRow[]> =>
-    rows('local_multidash_move_dashboard', {id, direction});
+export const moveDashboard = (id: number, places: number): Promise<DashboardRow[]> =>
+    rows('local_multidash_move_dashboard', {id, direction: places});
 
 /**
  * Copy a dashboard, with its blocks.

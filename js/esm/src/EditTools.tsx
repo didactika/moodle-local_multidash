@@ -2,7 +2,8 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * The tools of edit mode of a dashboard. The design icon on the line of the title opens the Design panel. In the page, every
+ * The tools of edit mode of a dashboard. The icons on the line of the title open the Design panel and the dialogs of the name
+ * and description and of who can see it; while nobody can, the way out asks first. In the page, every
  * section gets its tools over it, a handle between each two of its columns and, under it, the place to add a new section;
  * they are drawn into the places the server left for them, so the blocks Moodle drew stay as they are.
  *
@@ -23,18 +24,18 @@ import DesignPanel from './components/edit/DesignPanel';
 import InsertSection from './components/edit/InsertSection';
 import ResizeHandle from './components/edit/ResizeHandle';
 import SectionTools from './components/edit/SectionTools';
+import {startDrag} from './engine/dragsort';
 import {arrange, blockCount, columnElement, moveBlocks, sectionElement} from './engine/sections';
+import {showModalForm} from './engine/modalform';
 import {installSelectMenus} from './engine/selectmenu';
 import {createText} from './engine/text';
 import {addToast} from './engine/toast';
+import {variableOf} from './lib/themecolours';
 import {saveDesign, saveSections} from './services/api';
 import type {Design, EditToolsProps, Section} from './types';
 
 /** Where the page keeps, across its reload, the message of what was saved. */
 const SAVED_KEY = 'local_multidash_saved';
-
-/** How close to the top or the bottom of the window a dragged section scrolls the page, in pixels. */
-const SCROLL_EDGE = 72;
 
 /**
  * Show the design on the dashboard, before it is kept: what the page draws itself, and not what the theme draws.
@@ -44,40 +45,20 @@ const SCROLL_EDGE = 72;
 const drawDesign = (design: Design): void => {
     const root = document.querySelector<HTMLElement>('[data-region="local_multidash-dashboard"]');
     if (root) {
+        const variable = variableOf(design.accent);
+        const custom = /^\d+$/.test(design.width);
         root.dataset.surface = design.surface;
         root.dataset.density = design.density;
-        root.dataset.accent = design.accent;
+        root.dataset.accent = variable ? 'variable' : design.accent;
+        root.dataset.width = custom ? 'custom' : design.width;
+        root.style.setProperty('--lmd-accent', variable ? `var(${variable})` : '');
+        root.style.setProperty('--lmd-width', custom ? `${design.width}%` : '');
         const description = root.querySelector<HTMLElement>('[data-region="local_multidash-description"]');
         if (description) {
             description.hidden = !design.showdescription;
         }
     }
     document.body.classList.toggle('limitedwidth', design.width === 'limited');
-};
-
-/**
- * Where a section being dragged goes: past every section whose middle the pointer passed.
- *
- * @param sections The sections, in order.
- * @param from The place of the dragged section.
- * @param y Where the pointer is, from the top of the window.
- * @returns Its new place.
- */
-const dropPlace = (sections: Section[], from: number, y: number): number => {
-    let to = from;
-    sections.forEach((section, index) => {
-        const box = index === from ? null : sectionElement(section.id)?.getBoundingClientRect();
-        if (!box) {
-            return;
-        }
-        const middle = box.top + box.height / 2;
-        if (index < from && y < middle) {
-            to = Math.min(to, index);
-        } else if (index > from && y > middle) {
-            to = Math.max(to, index);
-        }
-    });
-    return to;
 };
 
 /**
@@ -95,10 +76,20 @@ const moved = (sections: Section[], from: number, to: number): Section[] => {
     return next;
 };
 
+/**
+ * Draw the page again, and say once it is drawn that what changed was kept.
+ *
+ * @param message What to say.
+ */
+const reloadSaying = (message: string): void => {
+    window.sessionStorage.setItem(SAVED_KEY, message);
+    window.location.reload();
+};
+
 /** Whether two lists of sections are in the same order. */
 const sameOrder = (a: Section[], b: Section[]): boolean => a.length === b.length && a.every((section, at) => section.id === b[at].id);
 
-const EditTools = ({id, sections: initial, spares: initialSpares, presets, limits, design: initialDesign, options, strings}:
+const EditTools = ({id, name, sections: initial, spares: initialSpares, presets, limits, design: initialDesign, options, strings}:
     EditToolsProps) => {
     const text = useMemo(() => createText(strings), [strings]);
     const [sections, setSections] = useState(initial);
@@ -119,10 +110,43 @@ const EditTools = ({id, sections: initial, spares: initialSpares, presets, limit
             window.sessionStorage.removeItem(SAVED_KEY);
             void addToast(message, {type: 'success'});
         }
-        // The design icon is drawn by the server on the line of the title.
+        // The icons are drawn by the server on the line of the title.
         const open = (event: MouseEvent): void => {
-            if (event.target instanceof Element && event.target.closest('[data-action="local_multidash-design"]')) {
+            const button = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-action^="local_multidash-"]') : null;
+            const action = button?.dataset.action;
+            if (action === 'local_multidash-design') {
                 setDesigning(true);
+            } else if (action === 'local_multidash-details') {
+                void showModalForm<{name: string; description: string}>({
+                    formClass: 'local_multidash\\form\\details_form',
+                    args: {id},
+                    title: text('action_details'),
+                    returnFocus: button,
+                }, (saved) => {
+                    const description = document.querySelector<HTMLElement>('[data-region="local_multidash-description"]');
+                    if (saved.name !== name || !description) {
+                        reloadSaying(text('toast_saved'));
+                        return;
+                    }
+                    description.innerHTML = saved.description;
+                    void addToast(text('toast_saved'), {type: 'success'});
+                });
+            } else if (action === 'local_multidash-audience') {
+                const leave = button?.dataset.leave;
+                void showModalForm<{nobody: boolean}>({
+                    formClass: 'local_multidash\\form\\audience_form',
+                    args: {id},
+                    title: text('action_audience'),
+                    returnFocus: button,
+                }, (saved) => {
+                    if (leave && !saved.nobody) {
+                        window.location.href = leave;
+                    } else if (saved.nobody !== Boolean(document.querySelector('[data-region="local_multidash-nobody"]'))) {
+                        reloadSaying(text('toast_saved'));
+                    } else {
+                        void addToast(text('toast_saved'), {type: 'success'});
+                    }
+                });
             }
         };
         document.addEventListener('click', open);
@@ -131,16 +155,6 @@ const EditTools = ({id, sections: initial, spares: initialSpares, presets, limit
 
     useLayoutEffect(() => arrange(sections, spares, limits.columns, text), [sections, spares, limits.columns, text]);
     useEffect(() => drawDesign(design), [design]);
-
-    useEffect(() => {
-        document.querySelectorAll<HTMLElement>('[data-region="local_multidash-section"][data-dragging]')
-            .forEach((node) => delete node.dataset.dragging);
-        const node = dragging ? sectionElement(dragging) : null;
-        if (node) {
-            node.dataset.dragging = '1';
-        }
-        document.body.classList.toggle('local-multidash-dragging', dragging !== null);
-    }, [dragging]);
 
     /**
      * Keep the sections, already shown on the page. When they cannot be kept, the page goes back to them as they were or, when
@@ -188,8 +202,7 @@ const EditTools = ({id, sections: initial, spares: initialSpares, presets, limit
         try {
             const kept = await saveDesign(id, design);
             if (kept.drawer !== savedDesign.drawer || kept.showtitle !== savedDesign.showtitle) {
-                window.sessionStorage.setItem(SAVED_KEY, text('toast_saved'));
-                window.location.reload();
+                reloadSaying(text('toast_saved'));
                 return;
             }
             setSavedDesign(kept);
@@ -250,8 +263,8 @@ const EditTools = ({id, sections: initial, spares: initialSpares, presets, limit
     };
 
     /**
-     * Start dragging a section by its handle: it follows the pointer from section to section, the page scrolls near the edges
-     * of the window, and the new order is kept when it is let go.
+     * Start dragging a section by its handle. While it is dragged every section shows only its bar, so all of them fit the
+     * window, and the new order is kept when it is let go.
      *
      * @param sectionId The section.
      * @param event The pointer pressing the handle.
@@ -261,50 +274,39 @@ const EditTools = ({id, sections: initial, spares: initialSpares, presets, limit
             return;
         }
         event.preventDefault();
-        const before = current.current.sections;
-        setDragging(sectionId);
-        let frame = 0;
-        let y = event.clientY;
-        const scroll = (): void => {
-            const step = y < SCROLL_EDGE ? -12 : y > window.innerHeight - SCROLL_EDGE ? 12 : 0;
-            if (step !== 0) {
-                window.scrollBy(0, step);
-                follow();
-            }
-            frame = step === 0 ? 0 : window.requestAnimationFrame(scroll);
-        };
-        const follow = (): void => {
-            const list = current.current.sections;
-            const from = list.findIndex((section) => section.id === sectionId);
-            const to = dropPlace(list, from, y);
-            if (to !== from) {
-                const next = moved(list, from, to);
+        const root = document.querySelector<HTMLElement>('[data-region="local_multidash-dashboard"]');
+        startDrag({
+            id: sectionId,
+            ids: () => current.current.sections.map((section) => section.id),
+            element: sectionElement,
+            settle: false,
+            onStart: () => {
+                setDragging(sectionId);
+                root?.setAttribute('data-sorting', '1');
+                document.body.classList.add('local-multidash-dragging');
+            },
+            onMove: (ids) => {
+                const next = ids.map((id) => current.current.sections.find((section) => section.id === id) as Section);
                 current.current = {...current.current, sections: next};
+                arrange(next, current.current.spares, limits.columns, text);
                 setSections(next);
-            }
-        };
-        const move = (pointer: PointerEvent): void => {
-            y = pointer.clientY;
-            follow();
-            if (frame === 0) {
-                frame = window.requestAnimationFrame(scroll);
-            }
-        };
-        const stop = (): void => {
-            window.removeEventListener('pointermove', move);
-            window.removeEventListener('pointerup', stop);
-            window.removeEventListener('pointercancel', stop);
-            window.cancelAnimationFrame(frame);
-            setDragging(null);
-            const after = current.current.sections;
-            if (!sameOrder(after, before)) {
-                void keep(after, {before});
-            }
-            sectionElement(sectionId)?.querySelector<HTMLElement>('[data-region="local_multidash-section-handle"]')?.focus();
-        };
-        window.addEventListener('pointermove', move);
-        window.addEventListener('pointerup', stop);
-        window.addEventListener('pointercancel', stop);
+            },
+            onEnd: () => {
+                setDragging(null);
+                root?.removeAttribute('data-sorting');
+                document.body.classList.remove('local-multidash-dragging');
+                const node = sectionElement(sectionId);
+                node?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+                node?.querySelector<HTMLElement>('[data-region="local_multidash-section-handle"]')?.focus({preventScroll: true});
+            },
+            onDrop: (before, after) => {
+                if (before.join() !== after.join()) {
+                    const order = (ids: string[]): Section[] => ids.map((id) =>
+                        current.current.sections.find((section) => section.id === id) as Section);
+                    void keep(order(after), {before: order(before)});
+                }
+            },
+        }, event);
     };
 
     const portals = sections.map((section, index) => {
@@ -356,6 +358,7 @@ const EditTools = ({id, sections: initial, spares: initialSpares, presets, limit
             saved={savedDesign}
             design={design}
             options={options}
+            percent={[limits.minpercent, limits.maxpercent]}
             busy={busy}
             text={text}
             onChange={setDesign}

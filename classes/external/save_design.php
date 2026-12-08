@@ -44,11 +44,11 @@ class save_design extends external_api {
             'id' => new external_value(PARAM_INT, 'Id of the dashboard'),
             'showtitle' => new external_value(PARAM_BOOL, 'Whether the page shows the name as its title'),
             'showdescription' => new external_value(PARAM_BOOL, 'Whether the page shows the description'),
-            'width' => new external_value(PARAM_ALPHA, 'How wide the page is: full or limited'),
+            'width' => new external_value(PARAM_ALPHANUM, 'How wide the page is: full, limited or a share of it in percent'),
             'drawer' => new external_value(PARAM_BOOL, 'Whether the page has the block drawer'),
             'surface' => new external_value(PARAM_ALPHA, 'How the blocks are framed'),
             'density' => new external_value(PARAM_ALPHA, 'How close the blocks sit'),
-            'accent' => new external_value(PARAM_ALPHA, 'The colour of the theme that marks the dashboard'),
+            'accent' => new external_value(PARAM_TEXT, 'The colour that marks the dashboard: a name or var:--property'),
         ]);
     }
 
@@ -109,11 +109,11 @@ class save_design extends external_api {
         return new external_single_structure([
             'showtitle' => new external_value(PARAM_BOOL, 'Whether the page shows the name as its title'),
             'showdescription' => new external_value(PARAM_BOOL, 'Whether the page shows the description'),
-            'width' => new external_value(PARAM_ALPHA, 'How wide the page is'),
+            'width' => new external_value(PARAM_ALPHANUM, 'How wide the page is'),
             'drawer' => new external_value(PARAM_BOOL, 'Whether the page has the block drawer'),
             'surface' => new external_value(PARAM_ALPHA, 'How the blocks are framed'),
             'density' => new external_value(PARAM_ALPHA, 'How close the blocks sit'),
-            'accent' => new external_value(PARAM_ALPHA, 'The colour that marks the dashboard'),
+            'accent' => new external_value(PARAM_TEXT, 'The colour that marks the dashboard'),
         ]);
     }
 }

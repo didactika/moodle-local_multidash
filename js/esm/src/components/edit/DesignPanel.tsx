@@ -6,15 +6,20 @@
  * tile, a switch or a colour, and the dashboard shows it at once. Cancel puts the dashboard back as it was; Save keeps it. The
  * title and the block drawer are drawn by the theme, so they change once the design is saved.
  *
+ * The width can be a share of the page chosen with a slider, and the colour any colour the theme of the site declares, found
+ * by name in a list under the colours of Bootstrap.
+ *
  * @module     local_multidash/components/edit/DesignPanel
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-import {useEffect, useId, useRef} from 'react';
+import {useEffect, useId, useMemo, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {Icon} from '../common/ui';
+import {tooltip} from '../../engine/tooltip';
+import {VARIABLE_PREFIX, colourLabel, searchColours, themeColours, variableOf} from '../../lib/themecolours';
 import type {Design, Option, Text} from '../../types';
 
 /**
@@ -77,9 +82,44 @@ function Tiles({options, value, drawing, columns = 2, onChange}: {
                 onClick={() => onChange(option.value)}
             >
                 {drawing(option.value)}
-                <span className="small">{option.label}</span>
+                <span className="small text-wrap text-break lh-sm">{option.label}</span>
             </button>
         </div>)}
+    </div>;
+}
+
+/**
+ * Every colour the theme declares, to find one by its name and choose it.
+ *
+ * @param props The colour chosen, what to do with a choice and the texts.
+ * @returns The list.
+ */
+function ThemeColours({accent, onChange, text}: {accent: string; onChange: (accent: string) => void; text: Text}) {
+    const [query, setQuery] = useState('');
+    const colours = useMemo(() => themeColours(), []);
+    const found = useMemo(() => searchColours(colours, query), [colours, query]);
+    const chosen = variableOf(accent);
+    const id = useId();
+
+    return <div className="d-flex flex-column gap-2" data-region="local_multidash-theme-colours">
+        <label className="small fw-semibold mb-0" htmlFor={id}>{text('design_colour_theme')}</label>
+        <input id={id} type="search" className="form-control form-control-sm" value={query} placeholder={text('design_colour_search')}
+            onChange={(event) => setQuery(event.target.value)} />
+        {found.length === 0
+            ? <p className="small text-muted mb-0" role="status">{text('design_colour_none')}</p>
+            : <div className="d-flex flex-wrap gap-2" data-region="local_multidash-theme-swatches">
+                {found.map((colour) => <button
+                    key={colour.name}
+                    type="button"
+                    className="btn btn-icon btn-sm"
+                    style={{backgroundColor: `var(${colour.name})`}}
+                    aria-pressed={colour.name === chosen}
+                    aria-label={colourLabel(colour.name)}
+                    ref={tooltip}
+                    data-region="local_multidash-swatch"
+                    onClick={() => onChange(VARIABLE_PREFIX + colour.name)}
+                />)}
+            </div>}
     </div>;
 }
 
@@ -90,10 +130,12 @@ function Tiles({options, value, drawing, columns = 2, onChange}: {
  * do on each change, on cancel and on save, and the texts.
  * @returns The panel.
  */
-export default function DesignPanel({saved, design, options, busy, onChange, onCancel, onSave, text}: {
+export default function DesignPanel({saved, design, options, percent, busy, onChange, onCancel, onSave, text}: {
     saved: Design;
     design: Design;
     options: Record<'width' | 'surface' | 'density' | 'accent', Option[]>;
+    /** The narrowest and the widest share of the page a dashboard can take, in percent. */
+    percent: [number, number];
     busy: boolean;
     onChange: (design: Design) => void;
     onCancel: () => void;
@@ -104,6 +146,11 @@ export default function DesignPanel({saved, design, options, busy, onChange, onC
     const root = useRef<HTMLDivElement>(null);
     const set = <K extends keyof Design>(key: K, value: Design[K]): void => onChange({...design, [key]: value});
     const changed = (Object.keys(design) as (keyof Design)[]).some((key) => design[key] !== saved[key]);
+    const share = /^\d+$/.test(design.width) ? Number(design.width) : null;
+    const lastShare = useRef(share ?? 80);
+    const shareId = useId();
+    // The panel opens under the navigation bar of the theme, as the drawers of Moodle do.
+    const [top] = useState(() => Math.max(0, document.querySelector('.navbar.fixed-top')?.getBoundingClientRect().bottom ?? 0));
 
     useEffect(() => {
         const previous = document.activeElement as HTMLElement | null;
@@ -113,6 +160,7 @@ export default function DesignPanel({saved, design, options, busy, onChange, onC
 
     return createPortal(<div className="lmd">
         <div ref={root} className="offcanvas offcanvas-end show" tabIndex={-1} role="dialog" aria-labelledby={titleId}
+            style={{top, height: `calc(100% - ${top}px)`}}
             data-region="local_multidash-design" onKeyDown={(event) => event.key === 'Escape' && onCancel()}>
             <div className="offcanvas-header border-bottom gap-3">
                 <span className="icon-box text-info"><Icon name="i/marker" text={text} /></span>
@@ -128,9 +176,18 @@ export default function DesignPanel({saved, design, options, busy, onChange, onC
                         hint={text('design_showdescription_help')} onChange={(value) => set('showdescription', value)} />
                 </Group>
                 <Group title={text('design_page')}>
-                    <Tiles options={options.width} value={design.width} onChange={(value) => set('width', value)}
+                    <Tiles options={options.width} value={share === null ? design.width : 'custom'} columns={3}
+                        onChange={(value) => set('width', value === 'custom' ? String(lastShare.current) : value)}
                         drawing={(value) => <span className="d-flex justify-content-center" data-region="local_multidash-sample"
                             data-width={value} aria-hidden="true"><span /></span>} />
+                    {share !== null && <div data-region="local_multidash-share">
+                        <label className="form-label small mb-1" htmlFor={shareId}>{text('design_width_share', share)}</label>
+                        <input id={shareId} type="range" className="form-range" min={percent[0]} max={percent[1]} step={5} value={share}
+                            onChange={(event) => {
+                                lastShare.current = Number(event.target.value);
+                                set('width', event.target.value);
+                            }} />
+                    </div>}
                     <Switch checked={design.drawer} label={text('design_drawer')} hint={text('design_drawer_help')}
                         note={design.drawer !== saved.drawer ? text('design_onsave') : undefined}
                         onChange={(value) => set('drawer', value)} />
@@ -152,7 +209,7 @@ export default function DesignPanel({saved, design, options, busy, onChange, onC
                             type="button"
                             className={`btn btn-icon text-bg-${option.value}`}
                             aria-pressed={option.value === design.accent}
-                            title={option.label}
+                            ref={tooltip}
                             aria-label={option.label}
                             data-region="local_multidash-swatch"
                             onClick={() => set('accent', option.value)}
@@ -160,6 +217,7 @@ export default function DesignPanel({saved, design, options, busy, onChange, onC
                             {option.value === design.accent && <Icon name="t/check" text={text} />}
                         </button>)}
                     </div>
+                    <ThemeColours accent={design.accent} onChange={(value) => set('accent', value)} text={text} />
                 </Group>
             </div>
             <div className="d-flex justify-content-end gap-2 border-top p-3">

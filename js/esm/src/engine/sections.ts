@@ -122,7 +122,7 @@ export const arrange = (sections: Section[], spares: string[], columns: number, 
     }
     for (const node of nodes) {
         const top = node ? before.get(node) : undefined;
-        if (!node || top === undefined || top === 0) {
+        if (!node || node.dataset.dragging || top === undefined || top === 0) {
             continue;
         }
         const delta = top - node.getBoundingClientRect().top;

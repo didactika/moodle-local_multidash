@@ -79,6 +79,7 @@ final class resolver_test extends \advanced_testcase {
      */
     public function test_current_follows_the_choice(): void {
         $this->resetAfterTest();
+        set_config('remembercurrent', 1, 'local_multidash');
         $this->getDataGenerator()->get_plugin_generator('local_multidash')->remove_standard();
         $generator = $this->getDataGenerator();
         /** @var \local_multidash_generator $dashboards */
@@ -97,6 +98,63 @@ final class resolver_test extends \advanced_testcase {
         dashboard\manager::instance()->delete($second);
         $this->assertSame($first->id, (new resolver())->current((int) $person->id)->id);
         $this->assertNull(get_user_preferences(resolver::PREFERENCE, null, $person->id));
+    }
+
+    /**
+     * The choice is remembered for the next session only while the site and the person allow it; otherwise it lasts as long
+     * as the session.
+     */
+    public function test_choice_is_remembered_only_when_allowed(): void {
+        $this->resetAfterTest();
+        $this->getDataGenerator()->get_plugin_generator('local_multidash')->remove_standard();
+        $generator = $this->getDataGenerator();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $generator->get_plugin_generator('local_multidash');
+        $person = $generator->create_user();
+        $this->setUser($person);
+        $first = $dashboards->create_dashboard(['everyone' => true]);
+        $second = $dashboards->create_dashboard(['everyone' => true]);
+        $resolver = new resolver();
+
+        set_config('remembercurrent', 1, 'local_multidash');
+        set_user_preference(preferences::REMEMBER, 0);
+        $resolver->choose((int) $person->id, $second);
+        $this->assertSame($second->id, $resolver->current((int) $person->id)->id);
+        $this->assertNull(get_user_preferences(resolver::PREFERENCE));
+
+        // A new session starts with the first dashboard again.
+        unset($GLOBALS['SESSION']->local_multidash_current);
+        $this->assertSame($first->id, $resolver->current((int) $person->id)->id);
+
+        set_user_preference(preferences::REMEMBER, 1);
+        $resolver->choose((int) $person->id, $second);
+        unset($GLOBALS['SESSION']->local_multidash_current);
+        $this->assertSame($second->id, $resolver->current((int) $person->id)->id);
+
+        // When the site stops remembering, what was kept is ignored.
+        set_config('remembercurrent', 0, 'local_multidash');
+        $this->assertSame($first->id, $resolver->current((int) $person->id)->id);
+        $this->assertArrayNotHasKey(preferences::REMEMBER, preferences::definitions());
+    }
+
+    /**
+     * Folded sections count only while the site lets sections be folded, and the preference keeps only what it can hold.
+     */
+    public function test_folded_sections_follow_the_setting(): void {
+        $this->resetAfterTest();
+        $person = $this->getDataGenerator()->create_user();
+        set_user_preference(preferences::COLLAPSED, '{"7":["ab12c","x"],"8":"bad","9":["<b>"]}', $person->id);
+
+        set_config('collapsiblesections', 0, 'local_multidash');
+        $this->assertSame([], preferences::collapsed(7, (int) $person->id));
+        $this->assertArrayNotHasKey(preferences::COLLAPSED, preferences::definitions());
+
+        set_config('collapsiblesections', 1, 'local_multidash');
+        $this->assertSame(['ab12c', 'x'], preferences::collapsed(7, (int) $person->id));
+        $this->assertSame([], preferences::collapsed(9, (int) $person->id));
+        $this->assertArrayHasKey(preferences::COLLAPSED, preferences::definitions());
+        $this->assertSame('{"7":["ab12c","x"]}', preferences::clean_collapsed('{"7":["ab12c","x"],"8":"bad"}'));
+        $this->assertNull(preferences::clean_collapsed('[]'));
     }
 
     /**

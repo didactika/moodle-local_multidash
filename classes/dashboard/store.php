@@ -182,23 +182,28 @@ class store {
     }
 
     /**
-     * Move a dashboard one place up or down among the ones of the site or of its owner.
+     * Move a dashboard up or down among the ones of the site or of its owner, by as many places as asked, never past the
+     * first or the last.
      *
      * @param int $id Id of the dashboard.
-     * @param int $direction A negative number to move it up, a positive one to move it down.
+     * @param int $places How many places: negative to move it up, positive to move it down.
      */
-    public function move(int $id, int $direction): void {
+    public function move(int $id, int $places): void {
         global $DB;
 
         $dashboard = $this->get($id);
         $siblings = array_values($dashboard->is_site() ? $this->site_dashboards() : $this->owned_by($dashboard->ownerid));
         $ids = array_map(static fn(dashboard $sibling): int => $sibling->id, $siblings);
         $from = array_search($id, $ids, true);
-        $to = $from + ($direction < 0 ? -1 : 1);
-        if ($from === false || $to < 0 || $to >= count($ids)) {
+        if ($from === false) {
             return;
         }
-        [$ids[$from], $ids[$to]] = [$ids[$to], $ids[$from]];
+        $to = max(0, min(count($ids) - 1, $from + $places));
+        if ($to === $from) {
+            return;
+        }
+        array_splice($ids, $from, 1);
+        array_splice($ids, $to, 0, [$id]);
         // Every place is written again, so dashboards that shared a place after an import or a copy are told apart too.
         $transaction = $DB->start_delegated_transaction();
         foreach ($ids as $place => $siblingid) {

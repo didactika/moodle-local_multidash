@@ -24,23 +24,26 @@
     Context variables required for this template:
     * id - the id of the dashboard
     * surface, density, accent - the design of the dashboard
+    * width - how wide the dashboard is: full, limited or a share of the page in percent
+    * style - the custom properties of a colour of the theme or a width chosen by hand, or nothing
     * editing - whether the dashboard is being edited
     * editbar - what edit mode adds (tools, nobody)
-    * sections - the sections, each with spare, id, number, label and columns (see local_multidash/view/region)
+    * sections - the sections, each with spare, id, number, label, foldable, folded and columns (see
+      local_multidash/view/region)
     * description, descriptionhidden - the description, formatted, and whether it is hidden (drawn only in edit mode)
     * empty, canedit, editurl - what is shown when the dashboard has no blocks
 
     Example context (json):
     {
-        "id": 1, "surface": "theme", "density": "comfortable", "accent": "primary", "editing": false, "editbar": null,
-        "sections": [{"spare": false, "id": "main", "number": 1, "label": "Section 1",
+        "id": 1, "surface": "theme", "density": "comfortable", "accent": "primary", "width": "full", "style": "", "editing": false, "editbar": null,
+        "sections": [{"spare": false, "id": "main", "number": 1, "label": "Section 1", "foldable": false, "folded": false,
             "columns": [{"region": "md-main-1", "width": 8, "hidden": false, "label": "Section 1, column 1", "addblock": "", "blocks": "<p>Blocks</p>"},
                 {"region": "md-main-2", "width": 4, "hidden": false, "label": "Section 1, column 2", "addblock": "", "blocks": "<p>Blocks</p>"}]}],
         "description": "<p>Your courses and what is due.</p>", "descriptionhidden": false,
         "empty": false, "canedit": false, "editurl": "#"
     }
 }}
-<div data-region="local_multidash-dashboard" data-id="{{id}}" data-surface="{{surface}}" data-density="{{density}}" data-accent="{{accent}}"{{#editing}} data-editing="1"{{/editing}}>
+<div data-region="local_multidash-dashboard" data-id="{{id}}" data-surface="{{surface}}" data-density="{{density}}" data-accent="{{accent}}" data-width="{{width}}"{{#style}} style="{{style}}"{{/style}}{{#editing}} data-editing="1"{{/editing}}>
     {{#editbar}}
         <div class="lmd" data-region="local_multidash-edittools">{{{tools}}}</div>
         {{#nobody}}
@@ -56,9 +59,14 @@
 
     <div data-region="local_multidash-sections">
     {{#sections}}
-        <section class="mb-3" data-region="local_multidash-section" data-section="{{id}}" aria-label="{{label}}"{{#spare}} hidden{{/spare}}>
+        <section data-region="local_multidash-section" data-section="{{id}}" aria-label="{{label}}"{{#spare}} hidden{{/spare}}>
             {{#editing}}<div class="lmd" data-region="local_multidash-section-tools" data-section="{{id}}"></div>{{/editing}}
-            <div class="row" data-region="local_multidash-section-row">
+            {{#foldable}}
+                <div class="lmd" data-region="local_multidash-section-head">
+                    <button type="button" class="btn btn-link btn-sm" data-action="local_multidash-fold" aria-controls="local_multidash-row-{{id}}" aria-expanded="{{#folded}}false{{/folded}}{{^folded}}true{{/folded}}">{{#pix}}t/expanded, core{{/pix}} {{label}}</button>
+                </div>
+            {{/foldable}}
+            <div class="row" id="local_multidash-row-{{id}}" data-region="local_multidash-section-row"{{#folded}} hidden{{/folded}}>
                 {{#columns}}{{> local_multidash/view/region }}{{/columns}}
             </div>
             {{#editing}}<div class="lmd" data-region="local_multidash-insert" data-after="{{id}}"></div>{{/editing}}

@@ -231,8 +231,15 @@
 :is(.lmd, .path-local-multidash .modal) .btn-icon:not(:disabled):not(.disabled):hover { transform: scale(1.08); }
 :is(.lmd, .path-local-multidash .modal) .btn.btn-link.btn-icon:hover { background-color: color-mix(in srgb, var(--lmd-primary) 12%, transparent); color: var(--lmd-primary-ink); }
 :is(.lmd, .path-local-multidash .modal) .btn.btn-link.btn-icon:is(:active, .active, [aria-expanded="true"], [data-dragging]):not(:disabled):not(.disabled) { background-color: var(--lmd-primary-soft-2); color: var(--lmd-primary-ink); }
-:is(.lmd, .path-local-multidash .modal) .btn.btn-link.btn-icon.text-danger:hover { background-color: color-mix(in srgb, var(--lmd-danger) 12%, transparent); color: var(--lmd-danger) !important; }
-:is(.lmd, .path-local-multidash .modal) .btn.btn-link.btn-icon.text-danger:is(:active, [aria-expanded="true"]):not(:disabled):not(.disabled) { background-color: color-mix(in srgb, var(--lmd-danger) 20%, transparent); }
+:is(.lmd, .path-local-multidash .modal) .btn-link.btn-icon[class*="text-"] { background-color: var(--lmd-c-soft); color: var(--lmd-c) !important; }
+:is(.lmd, .path-local-multidash .modal) .btn-link.btn-icon[class*="text-"]:hover { background-color: var(--lmd-c-soft-2); color: var(--lmd-c-strong) !important; }
+:is(.lmd, .path-local-multidash .modal) .btn-link.btn-icon[class*="text-"]:is(:active, .active, [aria-expanded="true"]):not(:disabled) { background-color: var(--lmd-c-line); }
+:is(.lmd, .path-local-multidash .modal) .btn-link.btn-icon[class*="text-"]:is(:disabled, .disabled) { background-color: var(--lmd-surface-3); color: var(--lmd-muted) !important; }
+:is(.lmd, .path-local-multidash .modal) .btn.btn-primary.btn-icon:hover { border-color: var(--lmd-c-strong); background-color: var(--lmd-c-strong); color: #fff; }
+:is(.lmd, .path-local-multidash .modal) .btn.btn-primary.btn-icon:active { background-color: var(--lmd-c-deep); color: #fff; }
+:is(.lmd, .path-local-multidash .modal) div[role="search"] .form-control { padding-right: 2.75rem; }
+:is(.lmd, .path-local-multidash .modal) div[role="search"] .form-control::-webkit-search-cancel-button { display: none; appearance: none; }
+:is(.lmd, .path-local-multidash .modal) div[role="search"] > [data-action="clear-search"] { position: absolute; top: 0; right: .375rem; bottom: 0; margin: auto 0; }
 @media (prefers-reduced-motion: reduce) {
   :is(.lmd, .path-local-multidash .modal) .btn-icon:not(:disabled):not(.disabled):hover { transform: none; }
 }

@@ -20,7 +20,7 @@ const rows = /* @__PURE__ */ __name(async (methodname, args) => {
 }, "rows");
 const getDashboards = /* @__PURE__ */ __name((scope) => rows("local_multidash_get_dashboards", { scope }), "getDashboards");
 const setEnabled = /* @__PURE__ */ __name((id, enabled) => rows("local_multidash_set_enabled", { id, enabled }), "setEnabled");
-const moveDashboard = /* @__PURE__ */ __name((id, direction) => rows("local_multidash_move_dashboard", { id, direction }), "moveDashboard");
+const moveDashboard = /* @__PURE__ */ __name((id, places) => rows("local_multidash_move_dashboard", { id, direction: places }), "moveDashboard");
 const duplicateDashboard = /* @__PURE__ */ __name((id) => rows("local_multidash_duplicate_dashboard", { id }), "duplicateDashboard");
 const deleteDashboard = /* @__PURE__ */ __name((id, scope) => rows("local_multidash_delete_dashboard", { id, scope }), "deleteDashboard");
 const saveSections = /* @__PURE__ */ __name(async (id, sections) => {

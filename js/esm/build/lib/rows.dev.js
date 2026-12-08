@@ -31,8 +31,7 @@ const toRows = /* @__PURE__ */ __name((rows) => rows.map((row) => ({
   canToggle: row.cantoggle,
   canDuplicate: row.canduplicate,
   viewUrl: row.viewurl,
-  editUrl: row.editurl,
-  audienceUrl: row.audienceurl
+  editUrl: row.editurl
 })), "toRows");
 export {
   toRows

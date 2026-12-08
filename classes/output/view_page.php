@@ -22,13 +22,15 @@ use local_multidash\audience\resolver;
 use local_multidash\dashboard\dashboard;
 use local_multidash\dashboard\layout;
 use local_multidash\dashboard\section;
+use local_multidash\dashboard\style;
+use local_multidash\preferences;
 
 /**
  * A dashboard on the screen.
  *
  * While nobody edits it, it is only the dashboard: a discreet menu to change to another dashboard and its sections, each a row
  * of the grid of Bootstrap split into columns that hold blocks. In edit mode, for whoever may change it, a row of icons on the
- * line of the title holds everything that changes it (the design, the details, who can see it, a preview and the way out),
+ * line of the title holds everything that changes it (the design, the details, who can see it and the way out),
  * every section gets the tools that split, move or remove it, and every column Moodle's "Add a block".
  *
  * In edit mode every section is drawn with all the columns it could have, the ones it does not use hidden, and hidden spare
@@ -60,8 +62,23 @@ class view_page implements \renderable, \templatable {
     ) {
     }
 
+    /** @var string[]|null The sections the person folded, read once. */
+    private ?array $folded = null;
+
     /** @var section[]|null The hidden sections edit mode keeps ready to be added, made once. */
     private ?array $spares = null;
+
+    /**
+     * The sections of the dashboard the person folded; none while the site does not let sections be folded.
+     *
+     * @return string[] Ids of the sections.
+     */
+    private function folded(): array {
+        global $USER;
+
+        $this->folded ??= preferences::collapsed($this->dashboard->id, (int) $USER->id);
+        return $this->folded;
+    }
 
     /**
      * Whether the dashboard is being edited by whoever may change it.
@@ -142,7 +159,9 @@ class view_page implements \renderable, \templatable {
             'id' => $dashboard->id,
             'surface' => $dashboard->surface,
             'density' => $dashboard->density,
-            'accent' => $dashboard->accent,
+            'accent' => style::variable($dashboard->accent) === null ? $dashboard->accent : 'variable',
+            'width' => $dashboard->layout->percent() === null ? $dashboard->layout->width : 'custom',
+            'style' => self::style($dashboard),
             'editing' => $editing,
             'description' => $description,
             'descriptionhidden' => !$dashboard->showdescription,
@@ -154,6 +173,26 @@ class view_page implements \renderable, \templatable {
                 'sesskey' => sesskey()]))->out(false),
             'preview' => !$this->usable,
         ];
+    }
+
+    /**
+     * The custom properties of the root of the dashboard for a colour of the theme kept by its property and for a width
+     * chosen by hand. The name of the property is checked when it is kept, so it is safe in the attribute.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @return string The declarations, or an empty text.
+     */
+    public static function style(dashboard $dashboard): string {
+        $style = [];
+        $variable = style::variable($dashboard->accent);
+        if ($variable !== null) {
+            $style[] = '--lmd-accent: var(' . $variable . ')';
+        }
+        $percent = $dashboard->layout->percent();
+        if ($percent !== null) {
+            $style[] = '--lmd-width: ' . $percent . '%';
+        }
+        return implode('; ', $style);
     }
 
     /**
@@ -170,7 +209,7 @@ class view_page implements \renderable, \templatable {
 
     /**
      * The icons of edit mode, drawn for the header of the page, on the line of the title: the design, the details, who can
-     * see it, a preview and the way out. Each one says what it does in a tooltip of Moodle.
+     * see it and the way out. Each one says what it does in a tooltip of Moodle.
      *
      * @param \renderer_base $output Renderer.
      * @return string HTML, or an empty text out of edit mode.
@@ -216,6 +255,8 @@ class view_page implements \renderable, \templatable {
             'id' => $section->id,
             'number' => $index + 1,
             'label' => get_string('section_label', 'local_multidash', $index + 1),
+            'foldable' => !$editing && preferences::collapsible(),
+            'folded' => !$editing && in_array($section->id, $this->folded(), true),
             'columns' => $columns,
         ];
     }
@@ -250,16 +291,14 @@ class view_page implements \renderable, \templatable {
      */
     private function actions(): array {
         $id = $this->dashboard->id;
-        $canassign = $this->dashboard->is_site() && access::can_assign();
         $nobody = $this->nobody();
-        $leave = new \moodle_url('/local/multidash/view.php', ['id' => $id, 'edit' => 0, 'sesskey' => sesskey()]);
-        $audience = new \moodle_url('/local/multidash/audience.php', ['id' => $id]);
 
         return [
-            'detailsurl' => (new \moodle_url('/local/multidash/edit.php', ['id' => $id]))->out(false),
-            'audienceurl' => $canassign ? $audience->out(false) : '',
-            'previewurl' => $leave->out(false),
-            'doneurl' => ($nobody ? $audience : $leave)->out(false),
+            'id' => $id,
+            'canassign' => $this->dashboard->is_site() && !$this->dashboard->is_standard() && access::can_assign(),
+            'nobody' => $nobody,
+            'leaveurl' => (new \moodle_url('/local/multidash/view.php', ['id' => $id, 'edit' => 0, 'sesskey' => sesskey()]))
+                ->out(false),
             'donelabel' => get_string($nobody ? 'action_done_audience' : 'action_done', 'local_multidash'),
         ];
     }
@@ -310,8 +349,18 @@ class view_page implements \renderable, \templatable {
             $links[] = ['label' => get_string('report_title', 'local_multidash'), 'icon' => 'i/report',
                 'url' => (new \moodle_url('/local/multidash/report.php'))->out(false)];
         }
+        $remember = null;
+        if ($choices && preferences::site_remembers()) {
+            $remembers = preferences::remembers((int) $USER->id);
+            $remember = [
+                'on' => $remembers,
+                'url' => (new \moodle_url('/local/multidash/view.php', ['id' => $this->dashboard->id,
+                    'remember' => (int) !$remembers, 'sesskey' => sesskey()]))->out(false),
+            ];
+        }
         $hasmenu = !$editing && ($choices || $links);
         return [
+            'remember' => $remember,
             'choices' => $choices,
             'haschoices' => (bool) $choices,
             'current' => $this->dashboard->display_name(),

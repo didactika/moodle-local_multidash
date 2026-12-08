@@ -24,11 +24,11 @@ global $CFG;
 require_once($CFG->libdir . '/formslib.php');
 
 /**
- * The details of a dashboard: its name, what it is for and, for a dashboard of the site, whether people can use it. A new
- * dashboard starts with the blocks of the standard dashboard of Moodle; the layout, the appearance and the blocks are chosen
- * on the dashboard itself, in edit mode, and who can see a dashboard of the site on a page of its own.
+ * A new dashboard: its name, what it is for and, for a dashboard of the site, whether people can use it. It starts with the
+ * blocks of the standard dashboard of Moodle; the layout, the appearance and the blocks are chosen on the dashboard itself, in
+ * edit mode, where its name and description are changed too, and who can see a dashboard of the site, in dialogs.
  *
- * It is given, as custom data: scope (one of the scopes of {@see access}) and creating (whether the dashboard is new).
+ * It is given, as custom data: scope (one of the scopes of {@see access}).
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -42,13 +42,34 @@ class dashboard_form extends \moodleform {
     protected function definition(): void {
         $mform = $this->_form;
         $site = $this->_customdata['scope'] === access::SCOPE_SITE;
-        $creating = !empty($this->_customdata['creating']);
 
         $mform->addElement('hidden', 'id');
         $mform->setType('id', PARAM_INT);
         $mform->addElement('hidden', 'scope');
         $mform->setType('scope', PARAM_ALPHA);
 
+        self::add_details($mform);
+
+        if ($site) {
+            $mform->addElement(
+                'advcheckbox',
+                'enabled',
+                get_string('field_enabled', 'local_multidash'),
+                get_string('field_enabled_label', 'local_multidash')
+            );
+            $mform->setDefault('enabled', 1);
+            $mform->addHelpButton('enabled', 'field_enabled', 'local_multidash');
+        }
+
+        $this->add_action_buttons(true, get_string('action_create', 'local_multidash'));
+    }
+
+    /**
+     * Add the fields every form of the details of a dashboard has: its name and its description.
+     *
+     * @param \MoodleQuickForm $mform The form.
+     */
+    public static function add_details(\MoodleQuickForm $mform): void {
         $mform->addElement('text', 'name', get_string('field_name', 'local_multidash'), ['maxlength' => 255, 'size' => 50]);
         $mform->setType('name', PARAM_TEXT);
         $mform->addRule('name', get_string('required'), 'required', null, 'client');
@@ -63,24 +84,10 @@ class dashboard_form extends \moodleform {
         );
         $mform->setType('description_editor', PARAM_CLEANHTML);
         $mform->addHelpButton('description_editor', 'field_description', 'local_multidash');
-
-        if ($site) {
-            $mform->addElement(
-                'advcheckbox',
-                'enabled',
-                get_string('field_enabled', 'local_multidash'),
-                get_string('field_enabled_label', 'local_multidash')
-            );
-            $mform->setDefault('enabled', 1);
-            $mform->addHelpButton('enabled', 'field_enabled', 'local_multidash');
-        }
-
-        $this->add_action_buttons(true, get_string($creating ? 'action_create' : 'savechanges', $creating ? 'local_multidash'
-            : 'moodle'));
     }
 
     /**
-     * The options of the editor of the description: text only, no files.
+     * The options of the editor of the description: no files, in the context of the site.
      *
      * @return array
      */

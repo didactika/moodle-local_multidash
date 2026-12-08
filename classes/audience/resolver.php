@@ -20,6 +20,7 @@ use local_multidash\access;
 use local_multidash\audience\type\registry;
 use local_multidash\dashboard\dashboard;
 use local_multidash\dashboard\store;
+use local_multidash\preferences;
 
 /**
  * Which dashboards a person can use, and which one they are using.
@@ -35,7 +36,10 @@ use local_multidash\dashboard\store;
  */
 class resolver {
     /** @var string The user preference that keeps the dashboard a person chose. */
-    public const PREFERENCE = 'local_multidash_current';
+    public const PREFERENCE = preferences::CURRENT;
+
+    /** @var string Where the session keeps the dashboard a person chose, when it is not remembered. */
+    private const SESSION_KEY = 'local_multidash_current';
 
     /** @var array[] The dashboards each person can use, kept while the request lasts. */
     private array $available = [];
@@ -120,7 +124,7 @@ class resolver {
             return null;
         }
         if (access::can_switch($userid)) {
-            $chosen = (int) get_user_preferences(self::PREFERENCE, 0, $userid);
+            $chosen = $this->chosen($userid);
             if (isset($available[$chosen])) {
                 return $available[$chosen];
             }
@@ -138,7 +142,32 @@ class resolver {
         if (!$this->is_available($dashboard, $userid)) {
             throw new \moodle_exception('error_notavailable', 'local_multidash');
         }
-        set_user_preference(self::PREFERENCE, $dashboard->id, $userid);
+        global $SESSION, $USER;
+
+        if ((int) $USER->id === $userid) {
+            $SESSION->{self::SESSION_KEY} = $dashboard->id;
+        }
+        if (preferences::remembers($userid)) {
+            set_user_preference(self::PREFERENCE, $dashboard->id, $userid);
+        } else {
+            unset_user_preference(self::PREFERENCE, $userid);
+        }
+    }
+
+    /**
+     * The dashboard a person chose: the one of this session or, when the site and the person remember it, the one they chose
+     * last time.
+     *
+     * @param int $userid Id of the person.
+     * @return int Id of the dashboard, 0 when they chose none.
+     */
+    private function chosen(int $userid): int {
+        global $SESSION, $USER;
+
+        if ((int) $USER->id === $userid && !empty($SESSION->{self::SESSION_KEY})) {
+            return (int) $SESSION->{self::SESSION_KEY};
+        }
+        return preferences::remembers($userid) ? (int) get_user_preferences(self::PREFERENCE, 0, $userid) : 0;
     }
 
     /**

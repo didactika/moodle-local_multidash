@@ -24,17 +24,11 @@
  */
 
 /**
- * The user preferences of the plugin: the dashboard a person chose.
+ * The user preferences of the plugin: the dashboard a person chose, whether it is remembered and the sections they folded,
+ * the last two only while the site has those features on.
  *
  * @return array[] The preferences, by name.
  */
 function local_multidash_user_preferences(): array {
-    return [
-        \local_multidash\audience\resolver::PREFERENCE => [
-            'type' => PARAM_INT,
-            'null' => NULL_NOT_ALLOWED,
-            'default' => 0,
-            'permissioncallback' => [\core_user::class, 'is_current_user'],
-        ],
-    ];
+    return \local_multidash\preferences::definitions();
 }

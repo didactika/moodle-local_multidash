@@ -59,7 +59,8 @@ Feature: Several dashboards for each person
     When I navigate to "Appearance > Multiple dashboards > Site dashboards" in site administration
     Then I should see "Study" in the "[data-region='dashboards']" "css_element"
     And I should see "Scholarship holders" in the "[data-region='dashboards']" "css_element"
-    When I click on "Move down: Study" "button"
+    When I set the focus on "Drag to change the order: Study" "button"
+    And I press the down key
     Then "Scholarships" "link" should appear before "Study" "link"
     When I click on "More actions: Study" "button"
     And I click on "Disable" "button" in the "Study" "table_row"
@@ -79,10 +80,22 @@ Feature: Several dashboards for each person
     Then I should see "Campus" in the "page-header" "region"
     And "Design" "button" should exist in the "page-header" "region"
     And I should see "Nobody can see this dashboard yet"
-    When I click on "Next: who can see it" "link"
-    And I set the field "Who" to "Everyone"
-    And I press "Add"
-    Then I should see "Everyone" in the "Who can see this dashboard" "table"
+    When I click on "Next: who can see it" "button"
+    And I set the field "Everyone" to "1"
+    And I click on "Save changes" "button" in the "Who can see it" "dialogue"
+    Then I should not see "Nobody can see this dashboard yet"
+    And I navigate to "Appearance > Multiple dashboards > Site dashboards" in site administration
+    And I should see "Everyone" in the "Campus" "table_row"
+
+  @javascript
+  Scenario: The name and the description are changed in a dialog on the dashboard
+    Given I log in as "admin"
+    And I navigate to "Appearance > Multiple dashboards > Site dashboards" in site administration
+    And I click on "Edit: Study" "link"
+    When I click on "Name and description" "button" in the "page-header" "region"
+    And I set the field "Name" to "Study plan"
+    And I click on "Save changes" "button" in the "Name and description" "dialogue"
+    Then I should see "Study plan" in the "page-header" "region"
 
   @javascript
   Scenario: The sections are split and added on the dashboard without leaving it

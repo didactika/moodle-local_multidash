@@ -5,7 +5,8 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * The tools of edit mode of a dashboard. The design icon on the line of the title opens the Design panel. In the page, every
+ * The tools of edit mode of a dashboard. The icons on the line of the title open the Design panel and the dialogs of the name
+ * and description and of who can see it; while nobody can, the way out asks first. In the page, every
  * section gets its tools over it, a handle between each two of its columns and, under it, the place to add a new section;
  * they are drawn into the places the server left for them, so the blocks Moodle drew stay as they are.
  *
@@ -25,19 +26,26 @@ import DesignPanel from "./components/edit/DesignPanel";
 import InsertSection from "./components/edit/InsertSection";
 import ResizeHandle from "./components/edit/ResizeHandle";
 import SectionTools from "./components/edit/SectionTools";
+import { startDrag } from "./engine/dragsort";
 import { arrange, blockCount, columnElement, moveBlocks, sectionElement } from "./engine/sections";
+import { showModalForm } from "./engine/modalform";
 import { installSelectMenus } from "./engine/selectmenu";
 import { createText } from "./engine/text";
 import { addToast } from "./engine/toast";
+import { variableOf } from "./lib/themecolours";
 import { saveDesign, saveSections } from "./services/api";
 const SAVED_KEY = "local_multidash_saved";
-const SCROLL_EDGE = 72;
 const drawDesign = /* @__PURE__ */ __name((design) => {
   const root = document.querySelector('[data-region="local_multidash-dashboard"]');
   if (root) {
+    const variable = variableOf(design.accent);
+    const custom = /^\d+$/.test(design.width);
     root.dataset.surface = design.surface;
     root.dataset.density = design.density;
-    root.dataset.accent = design.accent;
+    root.dataset.accent = variable ? "variable" : design.accent;
+    root.dataset.width = custom ? "custom" : design.width;
+    root.style.setProperty("--lmd-accent", variable ? `var(${variable})` : "");
+    root.style.setProperty("--lmd-width", custom ? `${design.width}%` : "");
     const description = root.querySelector('[data-region="local_multidash-description"]');
     if (description) {
       description.hidden = !design.showdescription;
@@ -45,30 +53,18 @@ const drawDesign = /* @__PURE__ */ __name((design) => {
   }
   document.body.classList.toggle("limitedwidth", design.width === "limited");
 }, "drawDesign");
-const dropPlace = /* @__PURE__ */ __name((sections, from, y) => {
-  let to = from;
-  sections.forEach((section, index) => {
-    const box = index === from ? null : sectionElement(section.id)?.getBoundingClientRect();
-    if (!box) {
-      return;
-    }
-    const middle = box.top + box.height / 2;
-    if (index < from && y < middle) {
-      to = Math.min(to, index);
-    } else if (index > from && y > middle) {
-      to = Math.max(to, index);
-    }
-  });
-  return to;
-}, "dropPlace");
 const moved = /* @__PURE__ */ __name((sections, from, to) => {
   const next = [...sections];
   const [section] = next.splice(from, 1);
   next.splice(to, 0, section);
   return next;
 }, "moved");
+const reloadSaying = /* @__PURE__ */ __name((message) => {
+  window.sessionStorage.setItem(SAVED_KEY, message);
+  window.location.reload();
+}, "reloadSaying");
 const sameOrder = /* @__PURE__ */ __name((a, b) => a.length === b.length && a.every((section, at) => section.id === b[at].id), "sameOrder");
-const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initialSpares, presets, limits, design: initialDesign, options, strings }) => {
+const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares: initialSpares, presets, limits, design: initialDesign, options, strings }) => {
   const text = useMemo(() => createText(strings), [strings]);
   const [sections, setSections] = useState(initial);
   const [spares, setSpares] = useState(initialSpares);
@@ -88,8 +84,41 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
       void addToast(message, { type: "success" });
     }
     const open = /* @__PURE__ */ __name((event) => {
-      if (event.target instanceof Element && event.target.closest('[data-action="local_multidash-design"]')) {
+      const button = event.target instanceof Element ? event.target.closest('[data-action^="local_multidash-"]') : null;
+      const action = button?.dataset.action;
+      if (action === "local_multidash-design") {
         setDesigning(true);
+      } else if (action === "local_multidash-details") {
+        void showModalForm({
+          formClass: "local_multidash\\form\\details_form",
+          args: { id },
+          title: text("action_details"),
+          returnFocus: button
+        }, (saved) => {
+          const description = document.querySelector('[data-region="local_multidash-description"]');
+          if (saved.name !== name || !description) {
+            reloadSaying(text("toast_saved"));
+            return;
+          }
+          description.innerHTML = saved.description;
+          void addToast(text("toast_saved"), { type: "success" });
+        });
+      } else if (action === "local_multidash-audience") {
+        const leave = button?.dataset.leave;
+        void showModalForm({
+          formClass: "local_multidash\\form\\audience_form",
+          args: { id },
+          title: text("action_audience"),
+          returnFocus: button
+        }, (saved) => {
+          if (leave && !saved.nobody) {
+            window.location.href = leave;
+          } else if (saved.nobody !== Boolean(document.querySelector('[data-region="local_multidash-nobody"]'))) {
+            reloadSaying(text("toast_saved"));
+          } else {
+            void addToast(text("toast_saved"), { type: "success" });
+          }
+        });
       }
     }, "open");
     document.addEventListener("click", open);
@@ -97,14 +126,6 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
   }, []);
   useLayoutEffect(() => arrange(sections, spares, limits.columns, text), [sections, spares, limits.columns, text]);
   useEffect(() => drawDesign(design), [design]);
-  useEffect(() => {
-    document.querySelectorAll('[data-region="local_multidash-section"][data-dragging]').forEach((node2) => delete node2.dataset.dragging);
-    const node = dragging ? sectionElement(dragging) : null;
-    if (node) {
-      node.dataset.dragging = "1";
-    }
-    document.body.classList.toggle("local-multidash-dragging", dragging !== null);
-  }, [dragging]);
   const keep = /* @__PURE__ */ __name(async (next, change = {}) => {
     const before = change.before ?? current.current.sections;
     const sparesBefore = current.current.spares;
@@ -140,8 +161,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
     try {
       const kept = await saveDesign(id, design);
       if (kept.drawer !== savedDesign.drawer || kept.showtitle !== savedDesign.showtitle) {
-        window.sessionStorage.setItem(SAVED_KEY, text("toast_saved"));
-        window.location.reload();
+        reloadSaying(text("toast_saved"));
         return;
       }
       setSavedDesign(kept);
@@ -185,50 +205,38 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
       return;
     }
     event.preventDefault();
-    const before = current.current.sections;
-    setDragging(sectionId);
-    let frame = 0;
-    let y = event.clientY;
-    const scroll = /* @__PURE__ */ __name(() => {
-      const step = y < SCROLL_EDGE ? -12 : y > window.innerHeight - SCROLL_EDGE ? 12 : 0;
-      if (step !== 0) {
-        window.scrollBy(0, step);
-        follow();
-      }
-      frame = step === 0 ? 0 : window.requestAnimationFrame(scroll);
-    }, "scroll");
-    const follow = /* @__PURE__ */ __name(() => {
-      const list = current.current.sections;
-      const from = list.findIndex((section) => section.id === sectionId);
-      const to = dropPlace(list, from, y);
-      if (to !== from) {
-        const next = moved(list, from, to);
+    const root = document.querySelector('[data-region="local_multidash-dashboard"]');
+    startDrag({
+      id: sectionId,
+      ids: /* @__PURE__ */ __name(() => current.current.sections.map((section) => section.id), "ids"),
+      element: sectionElement,
+      settle: false,
+      onStart: /* @__PURE__ */ __name(() => {
+        setDragging(sectionId);
+        root?.setAttribute("data-sorting", "1");
+        document.body.classList.add("local-multidash-dragging");
+      }, "onStart"),
+      onMove: /* @__PURE__ */ __name((ids) => {
+        const next = ids.map((id2) => current.current.sections.find((section) => section.id === id2));
         current.current = { ...current.current, sections: next };
+        arrange(next, current.current.spares, limits.columns, text);
         setSections(next);
-      }
-    }, "follow");
-    const move = /* @__PURE__ */ __name((pointer) => {
-      y = pointer.clientY;
-      follow();
-      if (frame === 0) {
-        frame = window.requestAnimationFrame(scroll);
-      }
-    }, "move");
-    const stop = /* @__PURE__ */ __name(() => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", stop);
-      window.removeEventListener("pointercancel", stop);
-      window.cancelAnimationFrame(frame);
-      setDragging(null);
-      const after = current.current.sections;
-      if (!sameOrder(after, before)) {
-        void keep(after, { before });
-      }
-      sectionElement(sectionId)?.querySelector('[data-region="local_multidash-section-handle"]')?.focus();
-    }, "stop");
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", stop);
-    window.addEventListener("pointercancel", stop);
+      }, "onMove"),
+      onEnd: /* @__PURE__ */ __name(() => {
+        setDragging(null);
+        root?.removeAttribute("data-sorting");
+        document.body.classList.remove("local-multidash-dragging");
+        const node = sectionElement(sectionId);
+        node?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        node?.querySelector('[data-region="local_multidash-section-handle"]')?.focus({ preventScroll: true });
+      }, "onEnd"),
+      onDrop: /* @__PURE__ */ __name((before, after) => {
+        if (before.join() !== after.join()) {
+          const order = /* @__PURE__ */ __name((ids) => ids.map((id2) => current.current.sections.find((section) => section.id === id2)), "order");
+          void keep(order(after), { before: order(before) });
+        }
+      }, "onDrop")
+    }, event);
   }, "drag");
   const portals = sections.map((section, index) => {
     const tools = document.querySelector(`[data-region="local_multidash-section-tools"][data-section="${section.id}"]`);
@@ -251,7 +259,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
         false,
         {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 315,
+          lineNumber: 317,
           columnNumber: 44
         }
       ), element, `${section.id}-${column}`);
@@ -276,7 +284,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
         false,
         {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 327,
+          lineNumber: 329,
           columnNumber: 35
         }
       ), tools, `tools-${section.id}`),
@@ -293,7 +301,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
         false,
         {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 340,
+          lineNumber: 342,
           columnNumber: 35
         }
       ), below, `insert-${section.id}`),
@@ -309,6 +317,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
         saved: savedDesign,
         design,
         options,
+        percent: [limits.minpercent, limits.maxpercent],
         busy,
         text,
         onChange: setDesign,
@@ -322,7 +331,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
       false,
       {
         fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-        lineNumber: 355,
+        lineNumber: 357,
         columnNumber: 23
       }
     ),
@@ -337,7 +346,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
         footer: /* @__PURE__ */ jsxDEV(Fragment, { children: [
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: () => setRemoving(null), children: text("core_cancel") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-            lineNumber: 375,
+            lineNumber: 378,
             columnNumber: 17
           }),
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-danger", disabled: busy, onClick: () => {
@@ -345,17 +354,17 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
             remove(removing);
           }, children: text("action_section_remove_confirm") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-            lineNumber: 376,
+            lineNumber: 379,
             columnNumber: 17
           })
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 374,
+          lineNumber: 377,
           columnNumber: 21
         }),
         children: /* @__PURE__ */ jsxDEV("p", { className: "mb-0", children: text(removing === 0 ? "remove_section_below" : "remove_section_above") }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 382,
+          lineNumber: 385,
           columnNumber: 13
         })
       },
@@ -363,13 +372,13 @@ const EditTools = /* @__PURE__ */ __name(({ id, sections: initial, spares: initi
       false,
       {
         fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-        lineNumber: 368,
+        lineNumber: 371,
         columnNumber: 42
       }
     )
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-    lineNumber: 353,
+    lineNumber: 355,
     columnNumber: 12
   });
 }, "EditTools");

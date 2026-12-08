@@ -13,17 +13,20 @@
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-import {useMemo, useState} from 'react';
+import {useMemo, useRef, useState} from 'react';
+import type {PointerEvent as ReactPointerEvent} from 'react';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import DashboardTable from './components/dashboards/DashboardTable';
 import {Dialog, Empty, Icon, Pager, SearchBox, TableBox} from './components/common/ui';
 import {createText} from './engine/text';
+import {startDrag} from './engine/dragsort';
+import {showModalForm} from './engine/modalform';
 import {addToast} from './engine/toast';
 import {tooltip} from './engine/tooltip';
 import {useListState} from './hooks/useListState';
 import {FILTERS, matches, paginate} from './lib/listing';
 import {toRows} from './lib/rows';
-import {deleteDashboard, duplicateDashboard, moveDashboard, setEnabled} from './services/api';
+import {deleteDashboard, duplicateDashboard, getDashboards, moveDashboard, setEnabled} from './services/api';
 import type {DashboardRow, DashboardsProps} from './types';
 
 /** The icon and the colour of the tile of each filter. */
@@ -50,6 +53,9 @@ const Dashboards = (props: DashboardsProps) => {
     const [rows, setRows] = useState<DashboardRow[]>(() => toRows(props.rows));
     const [busy, setBusy] = useState(false);
     const [removing, setRemoving] = useState<DashboardRow | null>(null);
+    const [order, setOrder] = useState<number[] | null>(null);
+    const [dragging, setDragging] = useState<number | null>(null);
+    const dragOrder = useRef<number[]>([]);
     const filters = FILTERS[scope];
 
     const found = useMemo(
@@ -60,6 +66,8 @@ const Dashboards = (props: DashboardsProps) => {
         [rows, list.state.query, list.state.status]
     );
     const page = paginate(found, list.state.page, list.state.perpage);
+    // While a dashboard is dragged, and until the server answers, the rows of the page are in the order it was left in.
+    const shown = order ? order.map((id) => page.rows.find((row) => row.id === id)).filter((row) => row !== undefined) : page.rows;
     const narrowed = list.state.query !== '' || list.state.status !== '';
 
     /**
@@ -82,11 +90,51 @@ const Dashboards = (props: DashboardsProps) => {
         }
     };
 
+    /**
+     * Start dragging a dashboard by its handle; where it is let go is kept, as so many places up or down.
+     *
+     * @param row The dashboard.
+     * @param event The pointer pressing the handle.
+     */
+    const drag = (row: DashboardRow, event: ReactPointerEvent<HTMLButtonElement>): void => {
+        if (busy || event.button !== 0) {
+            return;
+        }
+        event.preventDefault();
+        dragOrder.current = page.rows.map((item) => item.id);
+        startDrag({
+            id: String(row.id),
+            ids: () => dragOrder.current.map(String),
+            element: (id) => document.querySelector<HTMLElement>(`[data-region="dashboards"] tr[data-id="${id}"]`),
+            onStart: () => setDragging(row.id),
+            onMove: (ids) => {
+                dragOrder.current = ids.map(Number);
+                setOrder(dragOrder.current);
+            },
+            onEnd: () => setDragging(null),
+            onDrop: (before, after) => {
+                const places = after.indexOf(String(row.id)) - before.indexOf(String(row.id));
+                if (places === 0) {
+                    setOrder(null);
+                    return;
+                }
+                void run(moveDashboard(row.id, places)).finally(() => setOrder(null));
+            },
+        }, event);
+    };
+
     const actions = {
         toggle: (row: DashboardRow) => run(setEnabled(row.id, !row.enabled), text(row.enabled ? 'toast_disabled' : 'toast_enabled')),
-        move: (row: DashboardRow, direction: -1 | 1) => run(moveDashboard(row.id, direction)),
+        move: (row: DashboardRow, places: number) => run(moveDashboard(row.id, places)),
+        drag: (row: DashboardRow, event: ReactPointerEvent<HTMLButtonElement>) => drag(row, event),
         duplicate: (row: DashboardRow) => run(duplicateDashboard(row.id), text('toast_duplicated')),
         remove: (row: DashboardRow) => setRemoving(row),
+        audience: (row: DashboardRow, button: HTMLElement) => void showModalForm({
+            formClass: 'local_multidash\\form\\audience_form',
+            args: {id: row.id},
+            title: text('audience_title', row.name),
+            returnFocus: button,
+        }, () => void run(getDashboards(scope), text('toast_saved'))),
     };
 
     /**
@@ -126,15 +174,15 @@ const Dashboards = (props: DashboardsProps) => {
                 {['', ...filters].map((filter) => {
                     const pressed = list.state.status === filter;
                     const tile = TILES[filter];
-                    return <div key={filter || 'all'} className="col-12 col-sm">
+                    return <div key={filter || 'all'} className="col">
                         <button type="button" className={`card w-100 h-100 text-start${pressed ? ' active' : ''}`} aria-pressed={pressed}
                             data-filter={filter || 'all'} onClick={() => list.set({status: filter})}>
                             <span className="card-body d-flex align-items-center gap-3">
-                                <span className={`icon-box text-${tile.tone}`}><Icon name={tile.icon} text={text} /></span>
+                                <span className={`icon-box d-none d-md-inline-flex text-${tile.tone}`}><Icon name={tile.icon} text={text} /></span>
                                 <span className="d-flex flex-column">
                                     <span className="h4 fw-bold mb-0" data-region="tile-count">{count(filter)}</span>
                                     <span className="fw-semibold">{filter ? text(`filter_${filter}`) : text('core_all')}</span>
-                                    <span className="small text-muted">{text(`tile_hint_${filter || 'all'}`)}</span>
+                                    <span className="small text-muted d-none d-lg-block">{text(`tile_hint_${filter || 'all'}`)}</span>
                                 </span>
                             </span>
                         </button>
@@ -149,7 +197,7 @@ const Dashboards = (props: DashboardsProps) => {
                             text={text} />
                     </div>
                     <div className="table-toolbar-end">
-                        <button type="button" className="btn btn-link btn-icon" data-action="clearfilters" disabled={!narrowed}
+                        <button type="button" className={`btn btn-link btn-icon${narrowed ? ' text-primary' : ''}`} data-action="clearfilters" disabled={!narrowed}
                             ref={tooltip} aria-label={text('filters_reset')} onClick={list.reset}>
                             <Icon name="i/reload" text={text} />
                         </button>
@@ -163,11 +211,10 @@ const Dashboards = (props: DashboardsProps) => {
                     text={text}
                 />}>
                     <DashboardTable
-                        rows={page.rows}
+                        rows={shown}
                         scope={scope}
-                        first={rows[0]?.id ?? 0}
-                        last={rows[rows.length - 1]?.id ?? 0}
                         sortable={!narrowed && scope !== 'all'}
+                        dragging={dragging}
                         busy={busy}
                         actions={actions}
                         caption={text(`list_caption_${scope}`)}

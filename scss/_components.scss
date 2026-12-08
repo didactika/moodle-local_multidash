@@ -115,7 +115,13 @@ html[data-version="v41"] :is(.lmd, .path-local-multidash .modal) .activityiconco
   :is(.lmd, .path-local-multidash .modal) [data-region="tiles"] .card:hover { transform: none; }
 }
 
-:is(.lmd, .path-local-multidash .modal) [data-region="row-name"] { min-width: 0; max-width: 18rem; }
+:is(.lmd, .path-local-multidash .modal) [data-region="row-name"] { min-width: 0; max-width: min(18rem, 40vw); }
 :is(.lmd, .path-local-multidash .modal) [data-region="avatar"] { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background-color: var(--lmd-primary-soft-2); color: var(--lmd-primary-ink); font-size: .75rem; font-weight: 700; }
+
+:is(.lmd, .path-local-multidash .modal) .table :is(th, td).table-handle { width: 1%; padding-inline: .5rem; text-align: center; }
+:is(.lmd, .path-local-multidash .modal) [data-region="row-handle"] { cursor: grab; touch-action: none; }
+:is(.lmd, .path-local-multidash .modal) .table tr[data-dragging] { position: relative; z-index: 3; box-shadow: var(--lmd-shadow-md); }
+:is(.lmd, .path-local-multidash .modal) .table tr[data-dragging] > * { background-color: var(--lmd-surface); }
+:is(.lmd, .path-local-multidash .modal) .table tr[data-dragging] [data-region="row-handle"] { cursor: grabbing; }
 
 /* stylelint-enable declaration-no-important, csstree/validator, max-line-length */

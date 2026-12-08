@@ -52,7 +52,6 @@ export interface DashboardRow {
     canDuplicate: boolean;
     viewUrl: string;
     editUrl: string;
-    audienceUrl: string;
 }
 
 /** A row as the server writes it. */
@@ -77,7 +76,6 @@ export interface ServerRow {
     canduplicate: boolean;
     viewurl: string;
     editurl: string;
-    audienceurl: string;
 }
 
 /** What the server gives the list of dashboards. */
@@ -123,6 +121,7 @@ export interface Section {
 export interface Design {
     showtitle: boolean;
     showdescription: boolean;
+    /** How wide the dashboard is: full, limited or the share of the page it takes, in percent. */
     width: string;
     drawer: boolean;
     surface: string;
@@ -139,13 +138,15 @@ export interface Option {
 /** What the server gives the tools of edit mode. */
 export interface EditToolsProps {
     id: number;
+    /** The name of the dashboard, as it was written. */
+    name: string;
     sections: Section[];
     /** The ids of the hidden sections the page keeps ready to be added. */
     spares: string[];
     /** The splits offered for a section, as lists of widths. */
     presets: number[][];
     /** The most sections and columns, the least width of a column and the parts of the grid. */
-    limits: {sections: number; columns: number; width: number; grid: number};
+    limits: {sections: number; columns: number; width: number; grid: number; minpercent: number; maxpercent: number};
     design: Design;
     /** The values of each property of the design. */
     options: Record<'width' | 'surface' | 'density' | 'accent', Option[]>;

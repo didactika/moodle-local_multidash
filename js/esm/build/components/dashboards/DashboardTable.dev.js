@@ -5,7 +5,8 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * The table of the dashboards of a list: the name with what it is for, whose it is in the list of every dashboard, its layout,
+ * The table of the dashboards of a list: in the lists that have an order, a handle to drag each dashboard to its place; the
+ * name with what it is for, whose it is in the list of every dashboard, its layout,
  * its blocks, who sees it and its status, and at the end the icon buttons of the row, each in the colour of what it does (edit
  * in the primary colour, preview in blue, who sees it in green, delete in red), with a menu for the rest. An action the row
  * cannot take leaves its place empty, so the buttons of every row line up.
@@ -19,22 +20,22 @@ import { useRef } from "react";
 import { Icon, Menu, useStableColumns } from "../common/ui";
 import Audience from "./Audience";
 import { tooltip } from "../../engine/tooltip";
-const Gap = /* @__PURE__ */ __name(() => /* @__PURE__ */ jsxDEV("span", { className: "btn btn-icon btn-sm invisible", "aria-hidden": "true" }, void 0, false, {
+const Gap = /* @__PURE__ */ __name(({ className = "" }) => /* @__PURE__ */ jsxDEV("span", { className: `btn btn-icon btn-sm invisible${className ? ` ${className}` : ""}`, "aria-hidden": "true" }, void 0, false, {
   fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-  lineNumber: 30,
-  columnNumber: 19
+  lineNumber: 35,
+  columnNumber: 5
 }), "Gap");
-const RowLink = /* @__PURE__ */ __name(({ url, icon, tone, label, name, text }) => url ? /* @__PURE__ */ jsxDEV(
+const RowLink = /* @__PURE__ */ __name(({ url, icon, tone, label, name, text, className = "" }) => url ? /* @__PURE__ */ jsxDEV(
   "a",
   {
-    className: `btn btn-link btn-icon btn-sm text-${tone}`,
+    className: `btn btn-link btn-icon btn-sm text-${tone}${className ? ` ${className}` : ""}`,
     href: url,
     ref: tooltip,
     "aria-label": `${label}: ${name}`,
     "data-action": icon,
     children: /* @__PURE__ */ jsxDEV(Icon, { name: icon, text }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-      lineNumber: 47,
+      lineNumber: 54,
       columnNumber: 28
     })
   },
@@ -42,12 +43,12 @@ const RowLink = /* @__PURE__ */ __name(({ url, icon, tone, label, name, text }) 
   false,
   {
     fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-    lineNumber: 46,
+    lineNumber: 53,
     columnNumber: 7
   }
-) : /* @__PURE__ */ jsxDEV(Gap, {}, void 0, false, {
+) : /* @__PURE__ */ jsxDEV(Gap, { className }, void 0, false, {
   fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-  lineNumber: 48,
+  lineNumber: 55,
   columnNumber: 7
 }), "RowLink");
 const RowButton = /* @__PURE__ */ __name(({ shown, icon, tone = "", label, name, busy, onClick, text }) => shown ? /* @__PURE__ */ jsxDEV(
@@ -58,26 +59,26 @@ const RowButton = /* @__PURE__ */ __name(({ shown, icon, tone = "", label, name,
     disabled: busy,
     ref: tooltip,
     "aria-label": `${label}: ${name}`,
-    onClick,
+    onClick: (event) => onClick(event.currentTarget),
     children: /* @__PURE__ */ jsxDEV(Icon, { name: icon, text }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-      lineNumber: 67,
-      columnNumber: 27
+      lineNumber: 74,
+      columnNumber: 59
     })
   },
   void 0,
   false,
   {
     fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-    lineNumber: 66,
+    lineNumber: 73,
     columnNumber: 7
   }
 ) : /* @__PURE__ */ jsxDEV(Gap, {}, void 0, false, {
   fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-  lineNumber: 68,
+  lineNumber: 75,
   columnNumber: 7
 }), "RowButton");
-const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sortable, busy, actions, caption, text }) => {
+const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, sortable, dragging, busy, actions, caption, text }) => {
   const table = useRef(null);
   useStableColumns(table, rows.length > 0);
   const all = scope === "all";
@@ -85,165 +86,196 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sorta
   return /* @__PURE__ */ jsxDEV("table", { ref: table, className: "table table-hover", children: [
     /* @__PURE__ */ jsxDEV("caption", { className: "visually-hidden", children: caption }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-      lineNumber: 96,
+      lineNumber: 102,
       columnNumber: 9
     }),
     /* @__PURE__ */ jsxDEV("thead", { children: /* @__PURE__ */ jsxDEV("tr", { children: [
+      !all && /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "table-handle", children: /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: text("col_order") }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 105,
+        columnNumber: 67
+      }) }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 105,
+        columnNumber: 26
+      }),
       /* @__PURE__ */ jsxDEV("th", { scope: "col", children: text("core_name") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 99,
+        lineNumber: 106,
         columnNumber: 17
       }),
       all && /* @__PURE__ */ jsxDEV("th", { scope: "col", children: text("col_owner") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 100,
+        lineNumber: 107,
         columnNumber: 25
       }),
       /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "d-none d-xl-table-cell", children: text("col_layout") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 101,
+        lineNumber: 108,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "d-none d-xl-table-cell text-end", children: text("col_blocks") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 102,
+        lineNumber: 109,
         columnNumber: 17
       }),
-      !own && /* @__PURE__ */ jsxDEV("th", { scope: "col", children: text("col_audience") }, void 0, false, {
+      !own && /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "d-none d-md-table-cell", children: text("col_audience") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 103,
+        lineNumber: 110,
         columnNumber: 26
       }),
-      !own && /* @__PURE__ */ jsxDEV("th", { scope: "col", children: text("core_status") }, void 0, false, {
+      !own && /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "d-none d-sm-table-cell", children: text("core_status") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 104,
+        lineNumber: 111,
         columnNumber: 26
       }),
       all && /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "d-none d-xl-table-cell", children: text("col_modified") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 105,
+        lineNumber: 112,
         columnNumber: 25
       }),
       /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "table-actions", children: /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: text("core_actions") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 106,
+        lineNumber: 113,
         columnNumber: 59
       }) }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 106,
+        lineNumber: 113,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-      lineNumber: 98,
+      lineNumber: 104,
       columnNumber: 13
     }) }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-      lineNumber: 97,
+      lineNumber: 103,
       columnNumber: 9
     }),
-    /* @__PURE__ */ jsxDEV("tbody", { children: rows.map((row) => /* @__PURE__ */ jsxDEV("tr", { "data-id": row.id, children: [
-      /* @__PURE__ */ jsxDEV("th", { scope: "row", className: "text-start", children: /* @__PURE__ */ jsxDEV("span", { className: "d-flex align-items-center gap-3", children: [
-        /* @__PURE__ */ jsxDEV("span", { className: `icon-box p-1 text-${row.site ? "info" : "success"}`, children: /* @__PURE__ */ jsxDEV(Icon, { name: row.site ? "i/dashboard" : "i/user", text }, void 0, false, {
-          fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-          lineNumber: 114,
-          columnNumber: 29
-        }) }, void 0, false, {
-          fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-          lineNumber: 113,
-          columnNumber: 25
-        }),
-        /* @__PURE__ */ jsxDEV("span", { className: "d-flex flex-column align-items-start", "data-region": "row-name", children: [
-          /* @__PURE__ */ jsxDEV("span", { className: "d-flex align-items-center gap-2 mw-100", children: [
-            /* @__PURE__ */ jsxDEV("a", { href: row.viewUrl, className: "fw-bold text-truncate", children: row.name }, void 0, false, {
-              fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-              lineNumber: 118,
-              columnNumber: 33
-            }),
-            row.standard && /* @__PURE__ */ jsxDEV("span", { className: "badge badge-soft rounded-pill text-bg-info", children: text("badge_standard") }, void 0, false, {
-              fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-              lineNumber: 119,
-              columnNumber: 50
-            })
-          ] }, void 0, true, {
+    /* @__PURE__ */ jsxDEV("tbody", { children: rows.map((row, index) => /* @__PURE__ */ jsxDEV("tr", { "data-id": row.id, "data-dragging": dragging === row.id ? "1" : void 0, children: [
+      !all && /* @__PURE__ */ jsxDEV("td", { className: "table-handle", children: /* @__PURE__ */ jsxDEV(
+        "button",
+        {
+          type: "button",
+          className: "btn btn-link btn-icon btn-sm",
+          "data-region": "row-handle",
+          ref: tooltip,
+          "aria-label": text("action_drag", row.name),
+          disabled: busy || !sortable || rows.length < 2,
+          onPointerDown: (event) => actions.drag(row, event),
+          onKeyDown: (event) => {
+            const places = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0;
+            if (places !== 0) {
+              event.preventDefault();
+              if (index + places >= 0 && index + places < rows.length) {
+                actions.move(row, places);
+              }
+            }
+          },
+          children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/dragdrop", text }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-            lineNumber: 117,
+            lineNumber: 131,
+            columnNumber: 25
+          })
+        },
+        void 0,
+        false,
+        {
+          fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+          lineNumber: 119,
+          columnNumber: 21
+        }
+      ) }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 118,
+        columnNumber: 26
+      }),
+      /* @__PURE__ */ jsxDEV("th", { scope: "row", className: "text-start", children: /* @__PURE__ */ jsxDEV("span", { className: "d-flex flex-column align-items-start", "data-region": "row-name", children: [
+        /* @__PURE__ */ jsxDEV("span", { className: "d-flex align-items-center gap-2 mw-100", children: [
+          /* @__PURE__ */ jsxDEV("a", { href: row.viewUrl, className: "fw-bold text-truncate", children: row.name }, void 0, false, {
+            fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+            lineNumber: 137,
             columnNumber: 29
           }),
-          row.description !== "" && /* @__PURE__ */ jsxDEV("span", { className: "small text-muted fw-normal text-truncate mw-100", children: row.description }, void 0, false, {
+          row.standard && /* @__PURE__ */ jsxDEV("span", { className: "badge badge-soft rounded-pill text-bg-info", children: text("badge_standard") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-            lineNumber: 121,
-            columnNumber: 56
+            lineNumber: 138,
+            columnNumber: 46
           })
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-          lineNumber: 116,
-          columnNumber: 25
-        })
-      ] }, void 0, true, {
-        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 112,
-        columnNumber: 21
-      }) }, void 0, false, {
-        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 111,
-        columnNumber: 17
-      }),
-      all && /* @__PURE__ */ jsxDEV("td", { children: row.site ? /* @__PURE__ */ jsxDEV("span", { className: "badge badge-soft rounded-pill text-bg-primary", children: text("owner_site") }, void 0, false, {
-        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 126,
-        columnNumber: 23
-      }) : /* @__PURE__ */ jsxDEV("span", { className: "d-inline-flex align-items-center gap-2 text-nowrap", children: [
-        /* @__PURE__ */ jsxDEV("span", { "data-region": "avatar", "aria-hidden": "true", children: row.owner.trim().charAt(0).toUpperCase() }, void 0, false, {
-          fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-          lineNumber: 128,
+          lineNumber: 136,
           columnNumber: 25
         }),
-        row.owner
+        row.description !== "" && /* @__PURE__ */ jsxDEV("span", { className: "small text-muted fw-normal text-truncate mw-100", children: row.description }, void 0, false, {
+          fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+          lineNumber: 140,
+          columnNumber: 52
+        })
       ] }, void 0, true, {
-        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 127,
-        columnNumber: 23
-      }) }, void 0, false, {
-        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 125,
-        columnNumber: 25
-      }),
-      /* @__PURE__ */ jsxDEV("td", { className: "d-none d-xl-table-cell small", children: row.layoutLabel }, void 0, false, {
-        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 130,
-        columnNumber: 17
-      }),
-      /* @__PURE__ */ jsxDEV("td", { className: "d-none d-xl-table-cell text-end", children: row.blocks }, void 0, false, {
-        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 131,
-        columnNumber: 17
-      }),
-      !own && /* @__PURE__ */ jsxDEV("td", { children: row.site ? /* @__PURE__ */ jsxDEV(Audience, { row, text }, void 0, false, {
-        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 132,
-        columnNumber: 42
-      }) : /* @__PURE__ */ jsxDEV("span", { className: "small text-muted", children: text("audience_owner_only") }, void 0, false, {
-        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 132,
-        columnNumber: 79
-      }) }, void 0, false, {
-        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 132,
-        columnNumber: 26
-      }),
-      !own && /* @__PURE__ */ jsxDEV("td", { children: /* @__PURE__ */ jsxDEV("span", { className: `badge badge-soft rounded-pill text-bg-${row.enabled ? "success" : "secondary"}`, children: text(row.enabled ? "status_enabled" : "status_disabled") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
         lineNumber: 135,
         columnNumber: 21
       }) }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
         lineNumber: 134,
+        columnNumber: 17
+      }),
+      all && /* @__PURE__ */ jsxDEV("td", { children: row.site ? /* @__PURE__ */ jsxDEV("span", { className: "badge badge-soft rounded-pill text-bg-primary", children: text("owner_site") }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 144,
+        columnNumber: 23
+      }) : /* @__PURE__ */ jsxDEV("span", { className: "d-inline-flex align-items-center gap-2 text-nowrap", children: [
+        /* @__PURE__ */ jsxDEV("span", { "data-region": "avatar", "aria-hidden": "true", children: row.owner.trim().charAt(0).toUpperCase() }, void 0, false, {
+          fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+          lineNumber: 146,
+          columnNumber: 25
+        }),
+        row.owner
+      ] }, void 0, true, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 145,
+        columnNumber: 23
+      }) }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 143,
+        columnNumber: 25
+      }),
+      /* @__PURE__ */ jsxDEV("td", { className: "d-none d-xl-table-cell small", children: row.layoutLabel }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 148,
+        columnNumber: 17
+      }),
+      /* @__PURE__ */ jsxDEV("td", { className: "d-none d-xl-table-cell text-end", children: row.blocks }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 149,
+        columnNumber: 17
+      }),
+      !own && /* @__PURE__ */ jsxDEV("td", { className: "d-none d-md-table-cell", children: row.site ? /* @__PURE__ */ jsxDEV(Audience, { row, text }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 150,
+        columnNumber: 77
+      }) : /* @__PURE__ */ jsxDEV("span", { className: "small text-muted", children: text("audience_owner_only") }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 150,
+        columnNumber: 114
+      }) }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 150,
+        columnNumber: 26
+      }),
+      !own && /* @__PURE__ */ jsxDEV("td", { className: "d-none d-sm-table-cell", children: /* @__PURE__ */ jsxDEV("span", { className: `badge badge-soft rounded-pill text-bg-${row.enabled ? "success" : "secondary"}`, children: text(row.enabled ? "status_enabled" : "status_disabled") }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 153,
+        columnNumber: 21
+      }) }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
+        lineNumber: 152,
         columnNumber: 26
       }),
       all && /* @__PURE__ */ jsxDEV("td", { className: "d-none d-xl-table-cell text-nowrap", children: row.modified }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 139,
+        lineNumber: 157,
         columnNumber: 25
       }),
       /* @__PURE__ */ jsxDEV("td", { className: "table-actions", children: [
@@ -261,7 +293,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sorta
           false,
           {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-            lineNumber: 141,
+            lineNumber: 159,
             columnNumber: 21
           }
         ),
@@ -273,69 +305,34 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sorta
             tone: "info",
             label: text("action_preview"),
             name: row.name,
+            className: "d-none d-sm-inline-flex",
             text
           },
           void 0,
           false,
           {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-            lineNumber: 143,
+            lineNumber: 161,
             columnNumber: 21
           }
         ),
         !own && /* @__PURE__ */ jsxDEV(
-          RowLink,
+          RowButton,
           {
-            url: row.site && row.canAssign ? row.audienceUrl : "",
+            shown: row.site && row.canAssign,
             icon: "i/users",
             tone: "success",
             label: text("action_audience"),
             name: row.name,
-            text
-          },
-          void 0,
-          false,
-          {
-            fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-            lineNumber: 145,
-            columnNumber: 30
-          }
-        ),
-        !all && /* @__PURE__ */ jsxDEV(
-          RowButton,
-          {
-            shown: sortable && row.id !== first,
-            icon: "t/up",
-            label: text("action_moveup"),
-            name: row.name,
             busy,
-            onClick: () => actions.move(row, -1),
+            onClick: (button) => actions.audience(row, button),
             text
           },
           void 0,
           false,
           {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-            lineNumber: 147,
-            columnNumber: 30
-          }
-        ),
-        !all && /* @__PURE__ */ jsxDEV(
-          RowButton,
-          {
-            shown: sortable && row.id !== last,
-            icon: "t/down",
-            label: text("action_movedown"),
-            name: row.name,
-            busy,
-            onClick: () => actions.move(row, 1),
-            text
-          },
-          void 0,
-          false,
-          {
-            fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-            lineNumber: 149,
+            lineNumber: 164,
             columnNumber: 30
           }
         ),
@@ -355,7 +352,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sorta
           false,
           {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-            lineNumber: 152,
+            lineNumber: 167,
             columnNumber: 27
           }
         ) : /* @__PURE__ */ jsxDEV(
@@ -363,7 +360,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sorta
           {
             button: /* @__PURE__ */ jsxDEV(Icon, { name: "i/moremenu", text }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-              lineNumber: 154,
+              lineNumber: 169,
               columnNumber: 41
             }),
             label: `${text("row_more")}: ${row.name}`,
@@ -383,7 +380,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sorta
                   children: [
                     /* @__PURE__ */ jsxDEV(Icon, { name: row.enabled ? "t/hide" : "t/show", text }, void 0, false, {
                       fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-                      lineNumber: 162,
+                      lineNumber: 177,
                       columnNumber: 37
                     }),
                     " ",
@@ -394,7 +391,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sorta
                 true,
                 {
                   fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-                  lineNumber: 157,
+                  lineNumber: 172,
                   columnNumber: 51
                 }
               ),
@@ -404,20 +401,20 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sorta
               }, children: [
                 /* @__PURE__ */ jsxDEV(Icon, { name: "t/copy", text }, void 0, false, {
                   fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-                  lineNumber: 169,
+                  lineNumber: 184,
                   columnNumber: 37
                 }),
                 " ",
                 text("action_duplicate")
               ] }, void 0, true, {
                 fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-                lineNumber: 165,
+                lineNumber: 180,
                 columnNumber: 54
               }),
               row.canDelete && /* @__PURE__ */ jsxDEV(Fragment, { children: [
                 /* @__PURE__ */ jsxDEV("hr", { className: "dropdown-divider" }, void 0, false, {
                   fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-                  lineNumber: 172,
+                  lineNumber: 187,
                   columnNumber: 37
                 }),
                 /* @__PURE__ */ jsxDEV("button", { type: "button", className: "dropdown-item text-danger", disabled: busy, onClick: () => {
@@ -426,24 +423,24 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sorta
                 }, children: [
                   /* @__PURE__ */ jsxDEV(Icon, { name: "t/delete", text }, void 0, false, {
                     fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-                    lineNumber: 177,
+                    lineNumber: 192,
                     columnNumber: 41
                   }),
                   " ",
                   text("action_delete")
                 ] }, void 0, true, {
                   fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-                  lineNumber: 173,
+                  lineNumber: 188,
                   columnNumber: 37
                 })
               ] }, void 0, true, {
                 fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-                lineNumber: 171,
+                lineNumber: 186,
                 columnNumber: 51
               })
             ] }, void 0, true, {
               fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-              lineNumber: 156,
+              lineNumber: 171,
               columnNumber: 41
             })
           },
@@ -451,27 +448,27 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, first, last, sorta
           false,
           {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-            lineNumber: 154,
+            lineNumber: 169,
             columnNumber: 27
           }
         )
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-        lineNumber: 140,
+        lineNumber: 158,
         columnNumber: 17
       })
     ] }, row.id, true, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-      lineNumber: 110,
-      columnNumber: 32
+      lineNumber: 117,
+      columnNumber: 39
     })) }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-      lineNumber: 109,
+      lineNumber: 116,
       columnNumber: 9
     })
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
-    lineNumber: 95,
+    lineNumber: 101,
     columnNumber: 12
   });
 }, "DashboardTable");

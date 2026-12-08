@@ -29,6 +29,7 @@ use local_multidash\audience\type\user;
 use local_multidash\dashboard\dashboard;
 use local_multidash\dashboard\manager;
 use local_multidash\dashboard\store;
+use local_multidash\preferences;
 
 /**
  * What the plugin keeps about people: the dashboards a person made (in their own context), who is given a dashboard of
@@ -65,6 +66,8 @@ class provider implements
             'timecreated' => 'privacy:metadata:assign:timecreated',
         ], 'privacy:metadata:assign');
         $collection->add_user_preference(resolver::PREFERENCE, 'privacy:metadata:preference:current');
+        $collection->add_user_preference(preferences::REMEMBER, 'privacy:metadata:preference:remember');
+        $collection->add_user_preference(preferences::COLLAPSED, 'privacy:metadata:preference:collapsed');
         return $collection;
     }
 
@@ -178,14 +181,16 @@ class provider implements
      * @param int $userid Id of the person.
      */
     public static function export_user_preferences(int $userid): void {
-        $chosen = get_user_preferences(resolver::PREFERENCE, null, $userid);
-        if ($chosen !== null) {
-            writer::export_user_preference(
-                'local_multidash',
-                resolver::PREFERENCE,
-                $chosen,
-                get_string('privacy:metadata:preference:current', 'local_multidash')
-            );
+        $described = [
+            resolver::PREFERENCE => 'privacy:metadata:preference:current',
+            preferences::REMEMBER => 'privacy:metadata:preference:remember',
+            preferences::COLLAPSED => 'privacy:metadata:preference:collapsed',
+        ];
+        foreach ($described as $name => $description) {
+            $value = get_user_preferences($name, null, $userid);
+            if ($value !== null) {
+                writer::export_user_preference('local_multidash', $name, $value, get_string($description, 'local_multidash'));
+            }
         }
     }
 

@@ -70,7 +70,7 @@ export default function SectionTools({section, index, count, presets, busy, drag
     const custom = !presets.some((preset) => sameSplit(preset, section.widths));
     const still = count === 1;
 
-    return <div className="d-flex flex-wrap align-items-center gap-2 mb-2" data-region="local_multidash-section-bar">
+    return <div className="d-flex flex-wrap align-items-center gap-2" data-region="local_multidash-section-bar">
         <button
             type="button"
             className="btn btn-link btn-icon btn-sm"

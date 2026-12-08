@@ -18,7 +18,8 @@ namespace local_multidash\dashboard;
 
 /**
  * The appearance of a dashboard, besides its layout: how its blocks are framed, how close they sit and the colour
- * that marks it. Every colour is one of the theme, so a dashboard follows the theme of the site.
+ * that marks it. Every colour is one of the theme, so a dashboard follows the theme of the site: one of the colours of
+ * Bootstrap by its name, or any colour the theme declares as a custom property, kept as var: and the name of the property.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -33,6 +34,9 @@ class style {
         'accent' => ['primary', 'secondary', 'success', 'info', 'warning', 'danger'],
     ];
 
+    /** @var string What a colour of the theme kept by the name of its custom property starts with. */
+    public const VARIABLE_PREFIX = 'var:';
+
     /**
      * The value of a property that exists: the one asked for, or the one of a new dashboard.
      *
@@ -42,7 +46,21 @@ class style {
      */
     public static function clean(string $property, ?string $value): string {
         $values = self::PROPERTIES[$property];
+        if ($property === 'accent' && $value !== null && self::variable($value) !== null) {
+            return $value;
+        }
         return $value !== null && in_array($value, $values, true) ? $value : $values[0];
+    }
+
+    /**
+     * The custom property a colour of the theme is kept by.
+     *
+     * @param string $value The colour kept, such as var:--bs-teal.
+     * @return string|null The name of the property, such as --bs-teal, or null when the colour is one of Bootstrap by its name.
+     */
+    public static function variable(string $value): ?string {
+        $name = substr($value, strlen(self::VARIABLE_PREFIX));
+        return str_starts_with($value, self::VARIABLE_PREFIX) && preg_match('/^--[A-Za-z0-9_-]{1,64}$/', $name) ? $name : null;
     }
 
     /**

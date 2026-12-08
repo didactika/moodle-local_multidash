@@ -16,26 +16,42 @@
 
 namespace local_multidash\form;
 
+use local_multidash\audience\assignment_store;
+use local_multidash\audience\audience;
+use local_multidash\audience\type\everyone;
 use local_multidash\audience\type\registry;
-
-defined('MOODLE_INTERNAL') || die();
-
-global $CFG;
-require_once($CFG->libdir . '/formslib.php');
+use local_multidash\dashboard\dashboard;
+use local_multidash\dashboard\manager;
+use local_multidash\dashboard\store;
 
 /**
- * Add who can see a dashboard of the site: first the kind of audience (everyone, a role, a cohort, people by name or a kind
- * another plugin adds), then the field where that kind chooses its targets. Each kind draws its own field, so a new kind needs
- * nothing here.
+ * Who can see a dashboard of the site, chosen in a dialog: everyone, or the roles, cohorts, people and any other kind of
+ * audience the site has, each kind in a field of its own that holds what the dashboard has now. Saving it replaces the
+ * audience of the dashboard.
+ *
+ * It is given, as arguments: id (the dashboard).
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class audience_form extends \moodleform {
-    /** @var string What the field of the targets of a kind is called, before the name of the kind. */
+class audience_form extends \core_form\dynamic_form {
+    /** @var string What the field of the targets of each kind is called, before the name of the kind. */
     public const TARGETS = 'targets_';
+
+    /** @var dashboard|null The dashboard, read once. */
+    private ?dashboard $dashboard = null;
+
+    /**
+     * The dashboard the form changes.
+     *
+     * @return dashboard
+     */
+    private function dashboard(): dashboard {
+        $this->dashboard ??= (new store())->get($this->optional_param('id', 0, PARAM_INT));
+        return $this->dashboard;
+    }
 
     /**
      * The fields of the form.
@@ -44,42 +60,92 @@ class audience_form extends \moodleform {
         $mform = $this->_form;
         $mform->addElement('hidden', 'id');
         $mform->setType('id', PARAM_INT);
+        $mform->addElement('static', 'hint', '', \html_writer::span(
+            get_string('audience_hint', 'local_multidash'),
+            'text-muted'
+        ));
 
-        $types = registry::types();
-        $options = ['' => get_string('audience_choose_type', 'local_multidash')];
-        foreach ($types as $name => $type) {
-            $options[$name] = $type->label();
-        }
-        $mform->addElement('select', 'type', get_string('audience_type', 'local_multidash'), $options);
-        $mform->setType('type', PARAM_ALPHANUMEXT);
-        $mform->addHelpButton('type', 'audience_type', 'local_multidash');
-
-        foreach ($types as $name => $type) {
-            $field = self::TARGETS . $name;
-            if ($type->has_targets()) {
-                $type->add_picker($mform, $field);
-                $mform->hideIf($field, 'type', 'neq', $name);
+        foreach (registry::types() as $name => $type) {
+            if (!$type->has_targets()) {
+                $mform->addElement(
+                    'advcheckbox',
+                    $name === everyone::NAME ? 'everyone' : self::TARGETS . $name,
+                    '',
+                    $type->label()
+                );
+                continue;
             }
+            $field = self::TARGETS . $name;
+            $type->add_picker($mform, $field);
+            $mform->hideIf($field, 'everyone', 'checked');
         }
-
-        $this->add_action_buttons(false, get_string('audience_add', 'local_multidash'));
     }
 
     /**
-     * Check that a kind was chosen and, when it has targets, that some were.
+     * The context of the dashboards of the site.
      *
-     * @param array $data What was sent.
-     * @param array $files The files sent.
-     * @return string[] Error by field.
+     * @return \context
      */
-    public function validation($data, $files): array {
-        $errors = parent::validation($data, $files);
-        $type = registry::get((string) ($data['type'] ?? ''));
-        if ($type === null) {
-            $errors['type'] = get_string('audience_choose_type', 'local_multidash');
-        } else if ($type->has_targets() && empty($data[self::TARGETS . $type->name()])) {
-            $errors[self::TARGETS . $type->name()] = get_string('audience_pick_required', 'local_multidash');
+    protected function get_context_for_dynamic_submission(): \context {
+        return \context_system::instance();
+    }
+
+    /**
+     * Only whoever may say who sees the dashboards of the site uses the form, and only on one of them other than Moodle's.
+     */
+    protected function check_access_for_dynamic_submission(): void {
+        require_capability('local/multidash:assign', $this->get_context_for_dynamic_submission());
+        $dashboard = $this->dashboard();
+        if (!$dashboard->is_site() || $dashboard->is_standard()) {
+            throw new \moodle_exception('error_notsite', 'local_multidash');
         }
-        return $errors;
+    }
+
+    /**
+     * Replace who can see the dashboard.
+     *
+     * @return array Whether nobody can see it now.
+     */
+    public function process_dynamic_submission(): array {
+        $data = (array) $this->get_data();
+        $rules = [];
+        if (!empty($data['everyone'])) {
+            $rules[everyone::NAME] = [0];
+        } else {
+            foreach (registry::types() as $name => $type) {
+                $value = $data[self::TARGETS . $name] ?? null;
+                if ($type->has_targets()) {
+                    $rules[$name] = array_map('intval', (array) $value);
+                } else if (!empty($value)) {
+                    $rules[$name] = [0];
+                }
+            }
+        }
+        $audience = new audience($rules);
+        manager::instance()->assign($this->dashboard(), $audience);
+        return ['nobody' => $audience->is_empty(), 'count' => $audience->count()];
+    }
+
+    /**
+     * Fill the form with who can see the dashboard now.
+     */
+    public function set_data_for_dynamic_submission(): void {
+        $audience = (new assignment_store())->get($this->dashboard()->id);
+        $data = ['id' => $this->dashboard()->id, 'everyone' => (int) $audience->everyone()];
+        foreach (registry::types() as $name => $type) {
+            if ($name !== everyone::NAME) {
+                $data[self::TARGETS . $name] = $type->has_targets() ? $audience->ids($name) : (int) (bool) $audience->ids($name);
+            }
+        }
+        $this->set_data($data);
+    }
+
+    /**
+     * The list of the dashboards of the site.
+     *
+     * @return \moodle_url
+     */
+    protected function get_page_url_for_dynamic_submission(): \moodle_url {
+        return new \moodle_url('/local/multidash/manage.php');
     }
 }

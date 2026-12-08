@@ -1,16 +1,4 @@
 {
-  "Dashboards": {
-    "eject": "risky",
-    "wrap": "risky"
-  },
-  "EditTools": {
-    "eject": "risky",
-    "wrap": "risky"
-  },
-  "SelectMenus": {
-    "eject": "risky",
-    "wrap": "risky"
-  },
   "components/common/ErrorBoundary": {
     "eject": "risky",
     "wrap": "risky"
@@ -40,6 +28,22 @@
     "wrap": "risky"
   },
   "components/edit/SectionTools": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "Dashboards": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "EditTools": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "FoldSections": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "SelectMenus": {
     "eject": "risky",
     "wrap": "risky"
   }

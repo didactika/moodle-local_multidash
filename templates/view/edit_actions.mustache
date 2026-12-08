@@ -17,25 +17,31 @@
 {{!
     @template local_multidash/view/edit_actions
 
-    The icons of edit mode, on the line of the title: the design of the dashboard (opened by the tools of edit mode), its
-    name and description, who can see it, a preview and the way out. Each one says what it does in a tooltip of Moodle.
+    The icons of edit mode, on the line of the title: the design of the dashboard, its name and description, who can see it
+    and the way out. The first three open dialogs, run by the tools of edit mode; each icon says what it does in a tooltip
+    of Moodle. While nobody can see the dashboard, the way out asks first who can.
 
     Context variables required for this template:
-    * detailsurl - the page of the name and description
-    * audienceurl - the page of who can see it, when the person may choose
-    * previewurl - the dashboard without edit mode
-    * doneurl, donelabel - the way out of edit mode and what it says
+    * id - the dashboard
+    * canassign - whether the person may choose who can see it
+    * nobody - whether nobody can see it yet
+    * leaveurl - the way out of edit mode
+    * donelabel - what the way out says
 
     Example context (json):
-    {"detailsurl": "#", "audienceurl": "#", "previewurl": "#", "doneurl": "#", "donelabel": "Done"}
+    {"id": 1, "canassign": true, "nobody": false, "leaveurl": "#", "donelabel": "Done"}
 }}
-<div class="lmd d-flex align-items-center gap-1" data-region="local_multidash-edit-actions">
-    <button type="button" class="btn btn-link btn-icon" data-action="local_multidash-design" data-bs-toggle="tooltip" title="{{#str}}action_design, local_multidash{{/str}}" aria-label="{{#str}}action_design, local_multidash{{/str}}">{{#pix}}i/marker, core{{/pix}}</button>
-    <a class="btn btn-link btn-icon" href="{{detailsurl}}" data-action="details" data-bs-toggle="tooltip" title="{{#str}}action_details, local_multidash{{/str}}" aria-label="{{#str}}action_details, local_multidash{{/str}}">{{#pix}}i/settings, core{{/pix}}</a>
-    {{#audienceurl}}
-        <a class="btn btn-link btn-icon" href="{{audienceurl}}" data-action="audience" data-bs-toggle="tooltip" title="{{#str}}action_audience, local_multidash{{/str}}" aria-label="{{#str}}action_audience, local_multidash{{/str}}">{{#pix}}i/users, core{{/pix}}</a>
-    {{/audienceurl}}
-    <a class="btn btn-link btn-icon" href="{{previewurl}}" data-action="preview" data-bs-toggle="tooltip" title="{{#str}}action_preview, local_multidash{{/str}}" aria-label="{{#str}}action_preview, local_multidash{{/str}}">{{#pix}}t/preview, core{{/pix}}</a>
+<div class="lmd d-flex align-items-center gap-1" data-region="local_multidash-edit-actions" data-id="{{id}}">
+    <button type="button" class="btn btn-link btn-icon text-info" data-action="local_multidash-design" data-bs-toggle="tooltip" title="{{#str}}action_design, local_multidash{{/str}}" aria-label="{{#str}}action_design, local_multidash{{/str}}">{{#pix}}i/marker, core{{/pix}}</button>
+    <button type="button" class="btn btn-link btn-icon text-primary" data-action="local_multidash-details" data-bs-toggle="tooltip" title="{{#str}}action_details, local_multidash{{/str}}" aria-label="{{#str}}action_details, local_multidash{{/str}}">{{#pix}}i/settings, core{{/pix}}</button>
+    {{#canassign}}
+        <button type="button" class="btn btn-link btn-icon text-success" data-action="local_multidash-audience" data-bs-toggle="tooltip" title="{{#str}}action_audience, local_multidash{{/str}}" aria-label="{{#str}}action_audience, local_multidash{{/str}}">{{#pix}}i/users, core{{/pix}}</button>
+    {{/canassign}}
     <span class="vr mx-1" aria-hidden="true"></span>
-    <a class="btn btn-primary btn-icon" href="{{doneurl}}" data-action="done" data-bs-toggle="tooltip" title="{{donelabel}}" aria-label="{{donelabel}}">{{#pix}}t/check, core{{/pix}}</a>
+    {{#nobody}}
+        <button type="button" class="btn btn-primary btn-icon" data-action="local_multidash-audience" data-leave="{{leaveurl}}" data-bs-toggle="tooltip" title="{{donelabel}}" aria-label="{{donelabel}}">{{#pix}}t/check, core{{/pix}}</button>
+    {{/nobody}}
+    {{^nobody}}
+        <a class="btn btn-primary btn-icon" href="{{leaveurl}}" data-action="done" data-bs-toggle="tooltip" title="{{donelabel}}" aria-label="{{donelabel}}">{{#pix}}t/check, core{{/pix}}</a>
+    {{/nobody}}
 </div>

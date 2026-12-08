@@ -46,6 +46,38 @@ class manage_page implements react_component_renderable, \renderable {
     ) {
     }
 
+    /** @var array[]|null The rows of the list, read once. */
+    private ?array $rows = null;
+
+    /**
+     * The rows of the list, read once for the component and its placeholder.
+     *
+     * @return array[]
+     */
+    private function rows(): array {
+        global $USER;
+
+        $this->rows ??= (new dashboard_list())->rows($this->scope, (int) $USER->id);
+        return $this->rows;
+    }
+
+    /**
+     * What the placeholder of the list draws while the component loads, so it has the shape of the list: how many tiles
+     * of filters, how many rows on the first page and which columns.
+     *
+     * @return array tiles, rows, handle (whether the rows have a handle to drag them), audience (whether the list says who
+     * sees each dashboard), create (whether the head has the button that makes one).
+     */
+    public function skeleton(): array {
+        return [
+            'tiles' => [access::SCOPE_SITE => 3, access::SCOPE_OWN => 0, access::SCOPE_ALL => 3][$this->scope] ?? 0,
+            'rows' => min(count($this->rows()), self::PERPAGE_OPTIONS[0]),
+            'handle' => $this->scope !== access::SCOPE_ALL,
+            'audience' => $this->scope !== access::SCOPE_OWN,
+            'create' => $this->scope !== access::SCOPE_ALL,
+        ];
+    }
+
     /**
      * The React component that draws the list.
      *
@@ -64,7 +96,6 @@ class manage_page implements react_component_renderable, \renderable {
      */
     #[\Override]
     public function get_react_component_props(\renderer_base $renderer): \stdClass {
-        global $USER;
         unset($renderer);
 
         $urls = [];
@@ -77,7 +108,7 @@ class manage_page implements react_component_renderable, \renderable {
         return (object) [
             'scope' => $this->scope,
             'strings' => page_text::strings(),
-            'rows' => (new dashboard_list())->rows($this->scope, (int) $USER->id),
+            'rows' => $this->rows(),
             'urls' => (object) $urls,
             'perPageOptions' => self::PERPAGE_OPTIONS,
         ];

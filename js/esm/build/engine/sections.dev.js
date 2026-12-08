@@ -76,7 +76,7 @@ const arrange = /* @__PURE__ */ __name((sections, spares, columns, text) => {
   }
   for (const node of nodes) {
     const top = node ? before.get(node) : void 0;
-    if (!node || top === void 0 || top === 0) {
+    if (!node || node.dataset.dragging || top === void 0 || top === 0) {
       continue;
     }
     const delta = top - node.getBoundingClientRect().top;

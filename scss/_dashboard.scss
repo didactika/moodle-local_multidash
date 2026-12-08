@@ -11,6 +11,27 @@
 [data-region="local_multidash-dashboard"] {
     --lmd-accent: var(--bs-primary, var(--primary));
 
+    & [data-region="local_multidash-section"] {
+        margin-bottom: 1rem;
+    }
+
+    & [data-region="local_multidash-section-bar"] {
+        margin-bottom: 0.5rem;
+    }
+
+    // A width chosen by hand is a share of the page, the dashboard in the middle of it; a narrow window uses all of it.
+    @media (min-width: 768px) {
+        &[data-width="custom"] {
+            max-width: var(--lmd-width, 100%);
+            margin-right: auto;
+            margin-left: auto;
+        }
+    }
+
+    & [data-region="local_multidash-section-head"] {
+        margin-bottom: 0.25rem;
+    }
+
     @each $accent in secondary, success, info, warning, danger {
         &[data-accent="#{$accent}"] {
             --lmd-accent: var(--bs-#{$accent}, var(--#{$accent}));
@@ -54,8 +75,7 @@
         position: relative;
         min-height: 8rem;
         margin-bottom: 1rem;
-        padding-top: 0.75rem;
-        padding-bottom: 0.75rem;
+        padding: 0.75rem 1.25rem;
         outline: 1px dashed var(--bs-border-color, var(--gray-400));
         outline-offset: -1px;
         border-radius: var(--bs-border-radius-lg, 0.5rem);
@@ -72,9 +92,27 @@
 
     // The section being dragged rises over the others, framed in the primary colour.
     &[data-editing] [data-region="local_multidash-section"][data-dragging] {
-        z-index: 3;
+        z-index: 5;
         border-color: var(--bs-primary, var(--primary));
-        box-shadow: var(--bs-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+        background-color: var(--bs-body-bg, var(--white));
+        box-shadow: var(--bs-box-shadow-lg, 0 1rem 3rem rgba(0, 0, 0, 0.175));
+        cursor: grabbing;
+    }
+
+    // While a section is dragged, every section shows only its bar, so all of them fit the window.
+    &[data-sorting] [data-region="local_multidash-section-row"],
+    &[data-sorting] [data-region="local_multidash-insert"] {
+        display: none;
+    }
+
+    &[data-sorting] [data-region="local_multidash-section"] {
+        margin-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    &[data-sorting] [data-region="local_multidash-section-bar"] {
+        margin-bottom: 0;
     }
 }
 
@@ -107,7 +145,8 @@ body.local-multidash-dragging {
     position: absolute;
     z-index: 2;
     top: 0;
-    right: calc(var(--bs-gutter-x, 1.5rem) * -0.5 - 0.5rem);
+    // The edge between two columns of the grid is the middle of the gap between them.
+    right: -0.5rem;
     bottom: 0;
     display: flex;
     width: 1rem;
@@ -192,6 +231,11 @@ body.local-multidash-dragging {
         flex: 0 0 60%;
     }
 
+    &[data-width="custom"] > span {
+        flex: 0 0 80%;
+        border-style: dashed;
+    }
+
     &[data-surface="elevated"] > span {
         border-color: transparent;
         box-shadow: var(--bs-box-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));
@@ -220,6 +264,16 @@ body.local-multidash-dragging {
 }
 
 // The colours of the Design panel: rounded squares in the colour, with a ring around the one chosen.
+[data-region="local_multidash-swatch"] {
+    border: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.175));
+}
+
+[data-region="local_multidash-theme-swatches"] {
+    max-height: 9.5rem;
+    padding: 0.25rem;
+    overflow-y: auto;
+}
+
 [data-region="local_multidash-swatch"][aria-pressed="true"] {
     box-shadow: 0 0 0 2px var(--bs-body-bg, var(--white)), 0 0 0 4px var(--bs-emphasis-color, var(--dark));
 }
@@ -228,4 +282,29 @@ body.local-multidash-dragging {
 [data-region="local_multidash-design"] {
     display: flex;
     flex-direction: column;
+}
+
+// A section that can be folded has a line over it with its name; the arrow turns while it is folded.
+[data-action="local_multidash-fold"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-left: 0;
+    color: var(--bs-secondary-color, var(--gray-600));
+    font-weight: 600;
+    text-decoration: none;
+
+    & .icon {
+        margin: 0;
+        transition: transform 0.15s ease-in-out;
+    }
+
+    &[aria-expanded="false"] .icon {
+        transform: rotate(-90deg);
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: var(--bs-emphasis-color, var(--dark));
+    }
 }

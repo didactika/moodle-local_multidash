@@ -145,13 +145,13 @@ class manager {
     }
 
     /**
-     * Move a dashboard one place up or down.
+     * Move a dashboard up or down by as many places as asked.
      *
      * @param dashboard $dashboard The dashboard.
-     * @param int $direction A negative number to move it up, a positive one to move it down.
+     * @param int $places How many places: negative to move it up, positive to move it down.
      */
-    public function move(dashboard $dashboard, int $direction): void {
-        $this->store->move($dashboard->id, $direction);
+    public function move(dashboard $dashboard, int $places): void {
+        $this->store->move($dashboard->id, $places);
         $this->resolver->reset();
     }
 

@@ -119,8 +119,6 @@ class dashboard_list {
             'viewurl' => ($standard ? $dashboard::standard_url()
                 : new \moodle_url('/local/multidash/view.php', ['id' => $dashboard->id]))->out(false),
             'editurl' => $editurl ? $editurl->out(false) : '',
-            'audienceurl' => $site && !$standard
-                ? (new \moodle_url('/local/multidash/audience.php', ['id' => $dashboard->id]))->out(false) : '',
         ];
     }
 

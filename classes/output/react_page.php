@@ -44,9 +44,68 @@ class react_page {
         global $OUTPUT;
 
         $html = $OUTPUT->render($page);
-        $placeholder = self::placeholder(in_array($shape, self::SHAPES, true) ? $shape : 'text');
+        $shape = in_array($shape, self::SHAPES, true) ? $shape : 'text';
+        $placeholder = $shape === 'list' && $page instanceof manage_page ? self::list_placeholder($page->skeleton())
+            : self::placeholder($shape);
         // The element is empty, so the placeholder goes right before its closing tag.
         return preg_replace('~</div>\s*$~', $placeholder . '</div>', $html, 1);
+    }
+
+    /**
+     * The placeholder of a list of dashboards, drawn with the classes the list itself uses, so the page keeps its shape when
+     * the list replaces it: the head with its icon and its button, the tiles of the filters, the search and the table with
+     * its columns and as many rows as the first page will have.
+     *
+     * @param array $skeleton What the list will show, from {@see manage_page::skeleton()}.
+     * @return string The HTML.
+     */
+    private static function list_placeholder(array $skeleton): string {
+        // Every bar shrinks with its box, as the text it stands for wraps.
+        $bar = static fn(string $width, string $class = '', string $height = '') => '<span class="placeholder mw-100 ' . $class
+            . '" style="width:' . $width . ($height !== '' ? ';height:' . $height : '') . '"></span>';
+        $box = static fn(string $size, string $class = '') => $bar($size, 'd-inline-block flex-shrink-0 ' . $class, $size);
+
+        $head = '<header data-region="page-header" class="d-flex flex-column gap-3 pb-3 border-bottom">'
+            . '<div class="d-flex flex-wrap align-items-center justify-content-between gap-3">'
+            . '<div class="d-flex align-items-center gap-3 flex-grow-1 overflow-hidden">' . $box('3.25rem', 'rounded-3')
+            . '<span class="d-flex flex-column flex-grow-1 gap-2">' . $bar('24rem', 'd-block') . $bar('15rem', 'd-block')
+            . '</span></div>'
+            . ($skeleton['create'] ? $bar('9.5rem', 'd-inline-block rounded-2', '2.375rem') : '') . '</div></header>';
+
+        $tiles = '';
+        if ($skeleton['tiles'] > 0) {
+            $tile = '<div class="col" style="min-width:0"><div class="card h-100">'
+                . '<div class="card-body d-flex align-items-center gap-3 overflow-hidden">'
+                . $box('2.5rem', 'rounded-3 d-none d-md-inline-block')
+                . '<span class="d-flex flex-column flex-grow-1 gap-2">' . $bar('2rem', 'd-block placeholder-lg')
+                . $bar('5rem', 'd-block') . $bar('9rem', 'd-none d-lg-block placeholder-sm') . '</span></div></div></div>';
+            $tiles = '<div class="row g-3" data-region="tiles">' . str_repeat($tile, $skeleton['tiles']) . '</div>';
+        }
+
+        $toolbar = '<div class="table-toolbar"><div class="table-toolbar-start">'
+            . $bar('18rem', 'd-inline-block rounded-pill mw-100', '2.375rem') . '</div><div class="table-toolbar-end">'
+            . $box('2.375rem', 'rounded-3') . '</div></div>';
+
+        $cell = static fn(string $content, string $class = '') => '<td class="' . $class . '">' . $content . '</td>';
+        $row = '<tr>'
+            . ($skeleton['handle'] ? $cell($box('1rem'), 'table-handle') : '')
+            . '<th scope="row" class="text-start"><span class="d-flex flex-column">' . $bar('min(9rem, 30vw)')
+            . $bar('min(14rem, 45vw)') . '</span></th>'
+            . ($skeleton['audience'] ? $cell($bar('6rem', 'rounded-pill'), 'd-none d-md-table-cell')
+                . $cell($bar('4.5rem', 'rounded-pill'), 'd-none d-sm-table-cell') : '')
+            . $cell('<span></span><span class="placeholder"></span><span class="placeholder"></span><span class="placeholder">'
+                . '</span>', 'table-actions')
+            . '</tr>';
+        $table = $skeleton['rows'] > 0
+            ? '<div data-region="tablewrap" class="table-responsive"><table class="table"><tbody>'
+                . str_repeat($row, $skeleton['rows']) . '</tbody></table></div>'
+            : '<div class="d-flex flex-column align-items-center gap-2 p-5">' . $box('3.5rem', 'rounded-3')
+                . $bar('12rem', 'd-block') . '</div>';
+
+        return '<div class="lmd d-grid gap-3 placeholder-glow" style="grid-template-columns:minmax(0, 1fr)" aria-hidden="true">'
+            . $head . $tiles
+            . '<div class="card">' . $toolbar . $table . '</div></div>'
+            . '<span class="visually-hidden" role="status">' . get_string('loading', 'local_multidash') . '</span>';
     }
 
     /**

@@ -60,7 +60,7 @@ function SectionTools({ section, index, count, presets, busy, dragging, onSplit,
   const name = text("section_label", index + 1);
   const custom = !presets.some((preset) => sameSplit(preset, section.widths));
   const still = count === 1;
-  return /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-2 mb-2", "data-region": "local_multidash-section-bar", children: [
+  return /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-2", "data-region": "local_multidash-section-bar", children: [
     /* @__PURE__ */ jsxDEV(
       "button",
       {

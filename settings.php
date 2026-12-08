@@ -52,6 +52,18 @@ if ($hassiteconfig) {
             get_string('setting_replacedashboard_desc', 'local_multidash'),
             1
         ));
+        $settings->add(new admin_setting_configcheckbox(
+            'local_multidash/remembercurrent',
+            get_string('setting_remembercurrent', 'local_multidash'),
+            get_string('setting_remembercurrent_desc', 'local_multidash'),
+            1
+        ));
+        $settings->add(new admin_setting_configcheckbox(
+            'local_multidash/collapsiblesections',
+            get_string('setting_collapsiblesections', 'local_multidash'),
+            get_string('setting_collapsiblesections_desc', 'local_multidash'),
+            0
+        ));
     }
 
     $ADMIN->add('local_multidash_category', $settings);
