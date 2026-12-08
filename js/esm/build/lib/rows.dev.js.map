@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "sources": ["../../src/lib/rows.ts"],
+  "sourceRoot": "../../../../../../sources/public/local/multidash/js/esm/build",
+  "sourcesContent": ["/**\n * This file is part of Moodle - https://moodle.org/\n * Moodle is free software under the GNU General Public License, version 3 or later.\n *\n * The rows of a list, read from the way the server writes them.\n *\n * @module     local_multidash/lib/rows\n * @copyright  2026 Didactika.org\n * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>\n * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later\n */\nimport type {DashboardRow, ServerRow} from '../types';\n\n/**\n * Read the rows the server sent, in the properties of the page or in the answer of a web service.\n *\n * @param rows The rows as the server writes them.\n * @returns The rows.\n */\nexport const toRows = (rows: ServerRow[]): DashboardRow[] => rows.map((row) => ({\n    id: row.id,\n    name: row.name,\n    description: row.description,\n    layout: row.layout,\n    layoutLabel: row.layoutlabel,\n    enabled: row.enabled,\n    blocks: row.blocks,\n    everyone: row.everyone,\n    audience: row.audience,\n    audienceMore: row.audiencemore,\n    viewUrl: row.viewurl,\n    editUrl: row.editurl,\n}));\n"],
+  "mappings": ";;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAmBO,MAAM,SAAS,wBAAC,SAAsC,KAAK,IAAI,CAAC,SAAS;AAAA,EAC5E,IAAI,IAAI;AAAA,EACR,MAAM,IAAI;AAAA,EACV,aAAa,IAAI;AAAA,EACjB,QAAQ,IAAI;AAAA,EACZ,aAAa,IAAI;AAAA,EACjB,SAAS,IAAI;AAAA,EACb,QAAQ,IAAI;AAAA,EACZ,UAAU,IAAI;AAAA,EACd,UAAU,IAAI;AAAA,EACd,cAAc,IAAI;AAAA,EAClB,SAAS,IAAI;AAAA,EACb,SAAS,IAAI;AACjB,EAAE,GAboB;",
+  "names": []
+}

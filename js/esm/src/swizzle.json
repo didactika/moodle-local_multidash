@@ -1,0 +1,18 @@
+{
+  "components/common/ErrorBoundary": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/dashboards/Audience": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/dashboards/DashboardTable": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "Dashboards": {
+    "eject": "risky",
+    "wrap": "risky"
+  }
+}

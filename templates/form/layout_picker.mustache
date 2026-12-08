@@ -1,0 +1,58 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/form/layout_picker
+
+    The arrangements of a dashboard as a group of radio buttons, each drawn as a card with a small picture of its rows and
+    columns.
+
+    Context variables required for this template:
+    * name - name of the field
+    * id - id of the field
+    * legend - what the group is, for screen readers
+    * frozen - whether the form cannot be changed
+    * choices - the arrangements (key, label, checked, rows with their columns and weights)
+
+    Example context (json):
+    {
+        "name": "layout",
+        "id": "id_layout",
+        "legend": "Arrangement",
+        "frozen": false,
+        "choices": [
+            {"key": "single", "label": "One column", "checked": false, "rows": [{"columns": [{"weight": 1}]}]},
+            {"key": "mainside", "label": "Wide and narrow", "checked": true,
+                "rows": [{"columns": [{"weight": 2}, {"weight": 1}]}]}
+        ]
+    }
+}}
+<fieldset class="lmd lmd-layouts" data-region="local_multidash-layouts">
+    <legend class="visually-hidden">{{legend}}</legend>
+    {{#choices}}
+        <label class="lmd-layout" for="{{id}}_{{key}}">
+            <input class="form-check-input" type="radio" name="{{name}}" id="{{id}}_{{key}}" value="{{key}}"{{#checked}} checked{{/checked}}{{#frozen}} disabled{{/frozen}}>
+            <span class="lmd-layout-picture" aria-hidden="true">
+                {{#rows}}
+                    <span class="lmd-layout-row">
+                        {{#columns}}<span class="lmd-layout-cell lmd-col-{{weight}}"></span>{{/columns}}
+                    </span>
+                {{/rows}}
+            </span>
+            <span class="lmd-layout-name">{{label}}</span>
+        </label>
+    {{/choices}}
+</fieldset>

@@ -1,0 +1,144 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// The page of a dashboard. Its header is made of the pieces of the design system (.lmd); the board under it is the grid of
+// the plugin: rows that wrap, and in each row the columns of the arrangement, each one a block region that Moodle fills.
+// The looks of a dashboard are classes on the board that set a few variables, and every colour comes from the theme.
+// The frame of a block is reached as the card Bootstrap draws, two levels under its column, so nothing inside a block and
+// nothing outside the board is touched.
+// @copyright 2026 Didactika.org
+// @author Hector Arrechea <hectorlazaroarrechea@gmail.com>
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+.lmd-view {
+    --lmd-gap: 1.5rem;
+    --lmd-accent: var(--bs-primary, var(--primary, #0f6cbf));
+    --lmd-line: var(--bs-border-color, #dee2e6);
+    --lmd-surface: var(--bs-body-bg, #fff);
+    --lmd-ink: var(--bs-body-color, #1d2125);
+    // The blocks of Moodle keep 1rem under each one, so the gaps of the board add only what is missing.
+    --lmd-block-gap: 1rem;
+
+    display: grid;
+    gap: calc(var(--lmd-gap) - var(--lmd-block-gap));
+    min-width: 0;
+
+    &.lmd-density-compact {
+        --lmd-gap: 1rem;
+    }
+
+    &.lmd-accent-secondary {
+        --lmd-accent: var(--bs-secondary, var(--secondary, #6a737b));
+    }
+
+    &.lmd-accent-success {
+        --lmd-accent: var(--bs-success, var(--success, #357a32));
+    }
+
+    &.lmd-accent-info {
+        --lmd-accent: var(--bs-info, var(--info, #008196));
+    }
+
+    &.lmd-accent-warning {
+        --lmd-accent: var(--bs-warning, var(--warning, #f0ad4e));
+    }
+
+    &.lmd-accent-danger {
+        --lmd-accent: var(--bs-danger, var(--danger, #ca3120));
+    }
+
+    // The header: one row with the texts at its start and the tools at its end.
+    & .lmd-head {
+        margin-bottom: var(--lmd-block-gap);
+
+        & .icon-box {
+            --dd-c: var(--lmd-accent);
+        }
+    }
+
+    // The greeting stands on a band of a soft tint of the colour of the dashboard.
+    & .lmd-head-banner {
+        padding: 1.25rem 1.5rem;
+        border: 1px solid color-mix(in srgb, var(--lmd-accent) 22%, var(--lmd-surface));
+        border-radius: 0.75rem;
+        background-color: color-mix(in srgb, var(--lmd-accent) 8%, var(--lmd-surface));
+    }
+
+    & .lmd-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--lmd-gap) - var(--lmd-block-gap)) var(--lmd-gap);
+        min-width: 0;
+    }
+
+    // A column takes a share of its row by its weight and goes under the others when the row is too narrow for it.
+    & .lmd-col {
+        flex: 1 1 14rem;
+        min-width: 0;
+    }
+
+    & .lmd-col-2 {
+        flex: 2 1 24rem;
+    }
+
+    // The blocks of a column, one under the other.
+    & .lmd-col > * {
+        min-width: 0;
+    }
+
+    & .lmd-col > [data-blockregion] {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--lmd-gap) - var(--lmd-block-gap));
+    }
+
+    // While the blocks are edited every column is drawn, with its name, so an empty one can receive a block.
+    &.lmd-editing .lmd-col {
+        min-height: 9rem;
+        padding: 0.75rem;
+        border: 1px dashed color-mix(in srgb, var(--lmd-ink) 30%, var(--lmd-surface));
+        border-radius: 0.625rem;
+    }
+
+    & .lmd-col-label {
+        margin-bottom: 0.5rem;
+        color: var(--bs-secondary-color, #6a737b);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    // How the blocks are framed.
+    &.lmd-surface-outlined .lmd-col > [data-blockregion] > .card {
+        border: 1px solid var(--lmd-line);
+        border-radius: 0.625rem;
+        box-shadow: none;
+    }
+
+    &.lmd-surface-elevated .lmd-col > [data-blockregion] > .card {
+        border-color: transparent;
+        border-radius: 0.75rem;
+        box-shadow: 0 1px 2px rgb(15 23 42 / 6%), 0 6px 16px -4px rgb(15 23 42 / 14%);
+    }
+
+    &.lmd-surface-flat .lmd-col > [data-blockregion] > .card {
+        border-color: transparent;
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    &.lmd-surface-accent .lmd-col > [data-blockregion] > .card {
+        border: 1px solid var(--lmd-line);
+        border-top: 3px solid var(--lmd-accent);
+        border-radius: 0.625rem;
+        box-shadow: none;
+    }
+}
+
+// The icon of a header or of an empty state sits in the middle of its tile.
+.lmd .icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

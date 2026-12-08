@@ -1,0 +1,33 @@
+var __defProp = Object.defineProperty;
+var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+/**
+ * This file is part of Moodle - https://moodle.org/
+ * Moodle is free software under the GNU General Public License, version 3 or later.
+ *
+ * Every web service call of the pages of the plugin, in one place. Each change answers with the rows of the list it was made in,
+ * so the list is drawn again with what the server has.
+ *
+ * @module     local_multidash/services/api
+ * @copyright  2026 Didactika.org
+ * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+import { fetchOne } from "@moodle/lms/core/ajax";
+import { toRows } from "../lib/rows";
+const rows = /* @__PURE__ */ __name(async (methodname, args) => {
+  const result = await fetchOne({ methodname, args });
+  return toRows(result.rows);
+}, "rows");
+const getDashboards = /* @__PURE__ */ __name((scope) => rows("local_multidash_get_dashboards", { scope }), "getDashboards");
+const setEnabled = /* @__PURE__ */ __name((id, enabled) => rows("local_multidash_set_enabled", { id, enabled }), "setEnabled");
+const moveDashboard = /* @__PURE__ */ __name((id, direction) => rows("local_multidash_move_dashboard", { id, direction }), "moveDashboard");
+const duplicateDashboard = /* @__PURE__ */ __name((id) => rows("local_multidash_duplicate_dashboard", { id }), "duplicateDashboard");
+const deleteDashboard = /* @__PURE__ */ __name((id) => rows("local_multidash_delete_dashboard", { id }), "deleteDashboard");
+export {
+  deleteDashboard,
+  duplicateDashboard,
+  getDashboards,
+  moveDashboard,
+  setEnabled
+};
+//# sourceMappingURL=api.dev.js.map

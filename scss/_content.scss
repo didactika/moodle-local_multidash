@@ -1,0 +1,24 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// What the pages of the plugin add around their lists.
+// @copyright 2026 Didactika.org
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+.lmd {
+    // A list and its chips: the chips stand 1rem above the card.
+    & [data-region="list"] {
+        display: grid;
+        gap: 1rem;
+        min-width: 0;
+    }
+
+    // The tools of a list, in one row that wraps.
+    & [data-region="filters"] {
+        gap: 0.75rem;
+
+        & .form-control {
+            border-color: var(--dd-line);
+        }
+    }
+}
