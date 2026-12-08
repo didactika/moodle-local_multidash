@@ -25,7 +25,6 @@
 
 use local_multidash\access;
 use local_multidash\output\manage_page;
-use local_multidash\output\react_page;
 
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
@@ -36,7 +35,5 @@ admin_externalpage_setup('local_multidash_manage');
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('manage_title', 'local_multidash'));
-$PAGE->requires->js_call_amd('local_multidash/list/index', 'init', ['[data-region="dashboards"]']);
-$list = new manage_page(access::SCOPE_SITE);
-echo $OUTPUT->render_from_template('local_multidash/list/page', $list->export_for_template($OUTPUT));
+echo (new manage_page(access::SCOPE_SITE))->render();
 echo $OUTPUT->footer();

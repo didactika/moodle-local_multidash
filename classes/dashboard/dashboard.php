@@ -41,13 +41,15 @@ final class dashboard {
      * @param int|null $ownerid The person it belongs to, or null for a dashboard of the site.
      * @param bool $enabled Whether people can use it.
      * @param int $sortorder Place among the dashboards of the site or of its owner.
-     * @param string $layout Name of its arrangement.
-     * @param string $header How its header is drawn.
-     * @param string $surface How its blocks are drawn.
+     * @param layout $layout How it is laid out.
+     * @param string $surface How its blocks are framed.
      * @param string $density How close its blocks sit.
      * @param string $accent The theme colour that marks it.
-     * @param string $width How wide it is.
      * @param int $timemodified When it was last changed.
+     * @param int $descriptionformat The format the description was written in, one of the FORMAT constants of Moodle.
+     * @param bool $showtitle Whether the page shows the name as its title.
+     * @param bool $showdescription Whether the page shows the description under its title.
+     * @param bool $standard Whether it stands for the dashboard of Moodle itself.
      */
     public function __construct(
         /** @var int Id. */
@@ -62,20 +64,24 @@ final class dashboard {
         public readonly bool $enabled,
         /** @var int Place among the dashboards of the site or of its owner. */
         public readonly int $sortorder,
-        /** @var string Name of its arrangement. */
-        public readonly string $layout,
-        /** @var string How its header is drawn. */
-        public readonly string $header,
-        /** @var string How its blocks are drawn. */
+        /** @var layout How it is laid out. */
+        public readonly layout $layout,
+        /** @var string How its blocks are framed. */
         public readonly string $surface,
         /** @var string How close its blocks sit. */
         public readonly string $density,
         /** @var string The theme colour that marks it. */
         public readonly string $accent,
-        /** @var string How wide it is. */
-        public readonly string $width,
         /** @var int When it was last changed. */
         public readonly int $timemodified,
+        /** @var int The format the description was written in. */
+        public readonly int $descriptionformat = FORMAT_HTML,
+        /** @var bool Whether the page shows the name as its title. */
+        public readonly bool $showtitle = true,
+        /** @var bool Whether the page shows the description under its title. */
+        public readonly bool $showdescription = true,
+        /** @var bool Whether it stands for the dashboard of Moodle itself, which Moodle draws and edits. */
+        public readonly bool $standard = false,
     ) {
     }
 
@@ -93,14 +99,35 @@ final class dashboard {
             $record->ownerid === null ? null : (int) $record->ownerid,
             (bool) $record->enabled,
             (int) $record->sortorder,
-            layout::clean($record->layout),
-            style::clean('header', $record->header),
+            layout::from_data($record),
             style::clean('surface', $record->surface),
             style::clean('density', $record->density),
             style::clean('accent', $record->accent),
-            style::clean('width', $record->width),
             (int) $record->timemodified,
+            (int) ($record->descriptionformat ?? FORMAT_HTML),
+            (bool) ($record->showtitle ?? true),
+            (bool) ($record->showdescription ?? true),
+            !empty($record->standard),
         );
+    }
+
+    /**
+     * Whether it stands for the dashboard of Moodle itself: people who choose it go to the dashboard of Moodle, which is
+     * changed with the editing of Moodle; here it is only enabled, disabled or moved, and it is never removed.
+     *
+     * @return bool
+     */
+    public function is_standard(): bool {
+        return $this->standard;
+    }
+
+    /**
+     * The address of the dashboard of Moodle itself, which the plugin does not take people away from.
+     *
+     * @return \moodle_url
+     */
+    public static function standard_url(): \moodle_url {
+        return new \moodle_url('/my/index.php', [\local_multidash\hook_callbacks::STANDARD_PARAM => 1]);
     }
 
     /**
@@ -136,15 +163,21 @@ final class dashboard {
      * @return string
      */
     public function display_name(): string {
+        if ($this->standard) {
+            return get_string('standard_name', 'local_multidash');
+        }
         return format_string($this->name, true, ['context' => \context_system::instance()]);
     }
 
     /**
-     * The description, ready to be shown.
+     * The description, ready to be shown, with the filters and the format of the site.
      *
      * @return string
      */
     public function display_description(): string {
-        return format_string($this->description, true, ['context' => \context_system::instance()]);
+        if ($this->standard) {
+            return get_string('standard_description', 'local_multidash');
+        }
+        return format_text($this->description, $this->descriptionformat, ['context' => \context_system::instance()]);
     }
 }

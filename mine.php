@@ -25,7 +25,6 @@
 
 use local_multidash\access;
 use local_multidash\output\manage_page;
-use local_multidash\output\react_page;
 
 require_once(__DIR__ . '/../../config.php');
 
@@ -42,7 +41,5 @@ $PAGE->set_heading(get_string('mine_title', 'local_multidash'));
 $PAGE->set_primary_active_tab('myhome');
 
 echo $OUTPUT->header();
-$PAGE->requires->js_call_amd('local_multidash/list/index', 'init', ['[data-region="dashboards"]']);
-$list = new manage_page(access::SCOPE_OWN);
-echo $OUTPUT->render_from_template('local_multidash/list/page', $list->export_for_template($OUTPUT));
+echo (new manage_page(access::SCOPE_OWN))->render();
 echo $OUTPUT->footer();

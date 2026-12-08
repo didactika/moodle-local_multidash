@@ -1,0 +1,60 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/edit/section_tools
+
+    The tools of one section in edit mode, drawn over it: the handle that moves it (dragged, or with the arrow keys while it
+    has the focus), its name, the menu with the splits it can take and the button that removes it. Any other split is made by
+    dragging the handles between its columns.
+
+    Example context (json):
+    {
+        "id": "main",
+        "name": "Section 1",
+        "draglabel": "Move Section 1",
+        "handledisabled": false,
+        "dragging": false,
+        "splitlabel": "Columns of Section 1",
+        "splitdisabled": false,
+        "widths": [8, 4],
+        "splittext": "Columns",
+        "splittitle": "Split the section",
+        "pressable": true,
+        "presets": [{"key": "8-4", "widths": [8, 4], "label": "Two thirds and one third", "active": true}],
+        "splithint": "Drag the handle between two columns to give them other widths.",
+        "removelabel": "Remove Section 1",
+        "removedisabled": false
+    }
+}}
+<div class="d-flex flex-wrap align-items-center gap-2" data-region="local_multidash-section-bar">
+    <button type="button" class="btn btn-link btn-icon btn-sm" data-region="local_multidash-section-handle" data-focus="handle"{{#dragging}} data-dragging="1"{{/dragging}} data-toggle="tooltip" data-bs-toggle="tooltip" title="{{draglabel}}" aria-label="{{draglabel}}"{{#handledisabled}} disabled{{/handledisabled}}>{{#pix}}i/dragdrop, core{{/pix}}</button>
+    <span class="fw-semibold small text-muted">{{name}}</span>
+    <div class="d-flex align-items-center gap-1 ms-auto ml-auto">
+        <div class="dropdown d-inline-flex" data-menu="split">
+            <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" data-menu-toggle data-focus="split" aria-label="{{splitlabel}}" aria-haspopup="true" aria-expanded="false"{{#splitdisabled}} disabled{{/splitdisabled}}>
+                {{> local_multidash/edit/columns }}
+                <span>{{splittext}}</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end dropdown-menu-right" role="group" aria-label="{{splitlabel}}">
+                <h6 class="dropdown-header">{{splittitle}}</h6>
+                {{> local_multidash/edit/split_items }}
+                <p class="small text-muted px-3 pt-2 mb-0" data-region="local_multidash-split-hint">{{splithint}}</p>
+            </div>
+        </div>
+        <button type="button" class="btn btn-link btn-icon btn-sm text-danger" data-action="section-remove" data-focus="remove" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{removelabel}}" aria-label="{{removelabel}}"{{#removedisabled}} disabled{{/removedisabled}}>{{#pix}}t/delete, core{{/pix}}</button>
+    </div>
+</div>

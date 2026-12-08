@@ -1,0 +1,111 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * The box a table lives in: it keeps one height whatever the table holds, the room the window leaves it, and its columns keep the
+ * width they had, so a filter or another page never moves them.
+ *
+ * @module     local_multidash/common/table
+ * @copyright  2026 Didactika.org
+ * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/** The least height of the box of a table, in pixels (18rem), however short the window is. */
+const TABLE_MIN = 288;
+
+/** The room left under the box of a table, in pixels, for the margin of the page. */
+const TABLE_ROOM = 24;
+
+/**
+ * Give the box of a table what is left of the window from where it starts, less what comes under it in its card (the pager), so
+ * on a computer the filters, the table and the pager fit the window without scrolling the page. It is measured again when the
+ * window changes size or what is above it moves it.
+ *
+ * @param {HTMLElement} box The box of the table.
+ */
+export const fitHeight = (box) => {
+    const fit = () => {
+        // While the empty state takes the place of the rows, the box keeps the height measured while they were shown.
+        if (!box.isConnected || box.querySelector('[data-region="empty"]')) {
+            return;
+        }
+        const rect = box.getBoundingClientRect();
+        const top = rect.top + window.scrollY;
+        const frame = box.closest('.card');
+        const card = frame?.getBoundingClientRect();
+        // The line of the card stays under the empty state, so it is not part of what the empty state takes the place of.
+        const line = frame ? parseFloat(getComputedStyle(frame).borderBottomWidth) || 0 : 0;
+        const below = card ? Math.max(0, card.bottom - rect.bottom - line) : 0;
+        const height = Math.max(TABLE_MIN, window.innerHeight - top - below - TABLE_ROOM);
+        // On the card, so the empty state that may take the place of the table and of its pager has the same height.
+        const holder = frame ?? box;
+        holder.style.setProperty('--dd-table-h', height + 'px');
+        holder.style.setProperty('--dd-foot-n', String(below));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(document.body);
+    const card = box.closest('.card');
+    if (card) {
+        observer.observe(card);
+    }
+    window.addEventListener('resize', fit);
+};
+
+/**
+ * Keep the columns of a table still: once it has rows the width the browser gives each column is kept, and measured again only
+ * when the box of the table changes width.
+ *
+ * @param {HTMLElement} box The box of the table.
+ * @returns {function()} What to call when the table is drawn again.
+ */
+export const stableColumns = (box) => {
+    let width = box.clientWidth;
+    let widths = null;
+    const measure = () => {
+        const table = box.querySelector('table');
+        const heads = Array.from(table?.tHead?.rows[0]?.cells ?? []);
+        if (!table || !table.tBodies[0]?.rows.length) {
+            return;
+        }
+        table.style.tableLayout = '';
+        heads.forEach((head) => {
+            head.style.width = '';
+        });
+        widths = heads.map((head) => head.getBoundingClientRect().width);
+        apply();
+    };
+    const apply = () => {
+        const table = box.querySelector('table');
+        const heads = Array.from(table?.tHead?.rows[0]?.cells ?? []);
+        if (!table || !widths || widths.length !== heads.length) {
+            measure();
+            return;
+        }
+        heads.forEach((head, index) => {
+            head.style.width = `${widths[index]}px`;
+        });
+        table.style.tableLayout = 'fixed';
+    };
+    new ResizeObserver(() => {
+        if (Math.abs(box.clientWidth - width) > 1) {
+            width = box.clientWidth;
+            widths = null;
+            measure();
+        }
+    }).observe(box);
+    return apply;
+};

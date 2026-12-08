@@ -1,0 +1,152 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/list/table
+
+    The table of the dashboards of a page of a list: in the lists that have an order, a handle to drag each dashboard to its
+    place; the name with what it is for, whose it is in the list of every dashboard, its layout, its blocks, who sees it and its
+    status, and at the end the icon buttons of the row, each in the colour of what it does, with a menu for the rest. An action
+    the row cannot take leaves its place empty, so the buttons of every row line up.
+
+    Example context (json):
+    {
+        "isall": false,
+        "isown": false,
+        "caption": "Dashboards of the site",
+        "labels": {"order": "Order", "name": "Name", "owner": "Owner", "layout": "Layout", "blocks": "Blocks",
+            "audience": "Who sees it", "status": "Status", "modified": "Modified", "actions": "Actions"},
+        "rows": [{
+            "id": 1, "name": "Study", "description": "For students", "viewurl": "https://example.org/local/multidash/view.php?id=1",
+            "standard": false, "standardlabel": "Moodle", "site": true, "initial": "", "owner": "", "ownersite": "Site",
+            "layoutlabel": "2 sections", "blocks": 3, "everyone": true, "alllabel": "Everyone", "nobody": false,
+            "badges": [], "more": 0, "owneronly": "Only its owner", "statustone": "success", "statuslabel": "Enabled",
+            "modified": "8/12/26", "draglabel": "Drag to change the order: Study", "handledisabled": false,
+            "editurl": "https://example.org/local/multidash/view.php?id=1&edit=1", "editlabel": "Edit: Study",
+            "previewlabel": "Preview: Study", "canaudience": true, "audiencelabel": "Who sees it: Study",
+            "candelete": true, "deletelabel": "Delete: Study", "menulabel": "More actions: Study", "cantoggle": true,
+            "toggleicon": "t/hide", "toggletone": "secondary", "togglelabel": "Disable", "canduplicate": true,
+            "duplicatelabel": "Duplicate", "rowexporturl": "https://example.org/local/multidash/export.php?id=1",
+            "exportlabel": "Export", "menudeletelabel": "Delete"
+        }]
+    }
+}}
+<table class="table table-hover">
+    <caption class="visually-hidden sr-only">{{caption}}</caption>
+    <thead>
+        <tr>
+            {{^isall}}<th scope="col" class="table-handle"><span class="visually-hidden sr-only">{{labels.order}}</span></th>{{/isall}}
+            <th scope="col">{{labels.name}}</th>
+            {{#isall}}<th scope="col">{{labels.owner}}</th>{{/isall}}
+            <th scope="col" class="d-none d-xl-table-cell">{{labels.layout}}</th>
+            <th scope="col" class="d-none d-xl-table-cell text-end text-right">{{labels.blocks}}</th>
+            {{^isown}}
+                <th scope="col" class="d-none d-md-table-cell">{{labels.audience}}</th>
+                <th scope="col" class="d-none d-sm-table-cell">{{labels.status}}</th>
+            {{/isown}}
+            {{#isall}}<th scope="col" class="d-none d-xl-table-cell">{{labels.modified}}</th>{{/isall}}
+            <th scope="col" class="table-actions"><span class="visually-hidden sr-only">{{labels.actions}}</span></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#rows}}
+            <tr data-id="{{id}}">
+                {{^isall}}
+                    <td class="table-handle">
+                        <button type="button" class="btn btn-link btn-icon btn-sm" data-region="row-handle" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{draglabel}}" aria-label="{{draglabel}}"{{#handledisabled}} disabled{{/handledisabled}}>{{#pix}}i/dragdrop, core{{/pix}}</button>
+                    </td>
+                {{/isall}}
+                <th scope="row" class="text-start text-left">
+                    <span class="d-flex flex-column align-items-start" data-region="row-name">
+                        <span class="d-flex align-items-center gap-2 mw-100">
+                            <a href="{{viewurl}}" class="fw-bold text-truncate">{{name}}</a>
+                            {{#standard}}<span class="badge badge-soft rounded-pill text-bg-info">{{standardlabel}}</span>{{/standard}}
+                        </span>
+                        {{#description}}<span class="small text-muted fw-normal text-truncate mw-100">{{description}}</span>{{/description}}
+                    </span>
+                </th>
+                {{#isall}}
+                    <td>
+                        {{#site}}<span class="badge badge-soft rounded-pill text-bg-primary">{{ownersite}}</span>{{/site}}
+                        {{^site}}<span class="d-inline-flex align-items-center gap-2 text-nowrap"><span data-region="avatar" aria-hidden="true">{{initial}}</span>{{owner}}</span>{{/site}}
+                    </td>
+                {{/isall}}
+                <td class="d-none d-xl-table-cell small">{{layoutlabel}}</td>
+                <td class="d-none d-xl-table-cell text-end text-right">{{blocks}}</td>
+                {{^isown}}
+                    <td class="d-none d-md-table-cell">
+                        {{#site}}
+                            {{#everyone}}<span class="badge badge-soft rounded-pill text-bg-primary">{{#pix}}i/users, core{{/pix}} {{alllabel}}</span>{{/everyone}}
+                            {{^everyone}}
+                                {{#nobody}}<span class="small text-muted">{{nobodylabel}}</span>{{/nobody}}
+                                {{^nobody}}
+                                    <span class="d-flex flex-wrap gap-1">
+                                        {{#badges}}<span class="badge badge-soft rounded-pill text-bg-{{tone}}" title="{{typelabel}}">{{#pix}}{{icon}}, core{{/pix}} {{label}}</span>{{/badges}}
+                                        {{#hasmore}}<span class="badge badge-soft rounded-pill text-bg-secondary" title="{{moretitle}}">{{morelabel}}</span>{{/hasmore}}
+                                    </span>
+                                {{/nobody}}
+                            {{/everyone}}
+                        {{/site}}
+                        {{^site}}<span class="small text-muted">{{owneronly}}</span>{{/site}}
+                    </td>
+                    <td class="d-none d-sm-table-cell">
+                        <span class="badge badge-soft rounded-pill text-bg-{{statustone}}">{{statuslabel}}</span>
+                    </td>
+                {{/isown}}
+                {{#isall}}<td class="d-none d-xl-table-cell text-nowrap">{{modified}}</td>{{/isall}}
+                <td class="table-actions">
+                    {{#editurl}}
+                        <a class="btn btn-link btn-icon btn-sm text-primary" href="{{editurl}}" data-action="t/edit" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{editlabel}}" aria-label="{{editlabel}}">{{#pix}}t/edit, core{{/pix}}</a>
+                    {{/editurl}}
+                    {{^editurl}}<span class="btn btn-icon btn-sm invisible" aria-hidden="true"></span>{{/editurl}}
+                    <a class="btn btn-link btn-icon btn-sm text-info d-none d-sm-inline-flex" href="{{viewurl}}" data-action="t/preview" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{previewlabel}}" aria-label="{{previewlabel}}">{{#pix}}t/preview, core{{/pix}}</a>
+                    {{^isown}}
+                        {{#canaudience}}
+                            <button type="button" class="btn btn-link btn-icon btn-sm text-success" data-action="audience" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{audiencelabel}}" aria-label="{{audiencelabel}}">{{#pix}}i/users, core{{/pix}}</button>
+                        {{/canaudience}}
+                        {{^canaudience}}<span class="btn btn-icon btn-sm invisible" aria-hidden="true"></span>{{/canaudience}}
+                    {{/isown}}
+                    {{#isall}}
+                        {{#candelete}}
+                            <button type="button" class="btn btn-link btn-icon btn-sm text-danger" data-action="delete" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{deletelabel}}" aria-label="{{deletelabel}}">{{#pix}}t/delete, core{{/pix}}</button>
+                        {{/candelete}}
+                        {{^candelete}}<span class="btn btn-icon btn-sm invisible" aria-hidden="true"></span>{{/candelete}}
+                    {{/isall}}
+                    {{^isall}}
+                        <span class="dropdown d-inline-flex" data-menu="row">
+                            <button type="button" class="btn btn-link btn-icon btn-sm text-secondary" data-menu-toggle data-toggle="tooltip" data-bs-toggle="tooltip" title="{{menulabel}}" aria-label="{{menulabel}}" aria-haspopup="true" aria-expanded="false">{{#pix}}i/moremenu, core{{/pix}}</button>
+                            <span class="dropdown-menu dropdown-menu-end" role="group" aria-label="{{menulabel}}">
+                                {{#cantoggle}}
+                                    <button type="button" class="dropdown-item" data-action="toggle"><span class="icon-box p-1 text-{{toggletone}}">{{#pix}}{{toggleicon}}, core{{/pix}}</span> {{togglelabel}}</button>
+                                {{/cantoggle}}
+                                {{#canduplicate}}
+                                    <button type="button" class="dropdown-item" data-action="duplicate"><span class="icon-box p-1 text-info">{{#pix}}t/copy, core{{/pix}}</span> {{duplicatelabel}}</button>
+                                {{/canduplicate}}
+                                {{#rowexporturl}}
+                                    <a class="dropdown-item" href="{{rowexporturl}}" data-action="export-row"><span class="icon-box p-1 text-primary">{{#pix}}t/download, core{{/pix}}</span> {{exportlabel}}</a>
+                                {{/rowexporturl}}
+                                {{#candelete}}
+                                    <span class="dropdown-divider d-block" role="separator"></span>
+                                    <button type="button" class="dropdown-item text-danger" data-action="delete"><span class="icon-box p-1 text-danger">{{#pix}}t/delete, core{{/pix}}</span> {{menudeletelabel}}</button>
+                                {{/candelete}}
+                            </span>
+                        </span>
+                    {{/isall}}
+                </td>
+            </tr>
+        {{/rows}}
+    </tbody>
+</table>

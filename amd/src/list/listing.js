@@ -14,8 +14,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * What a person asked of a list (a search, a status, a page) and the rows that answer it. Everything is filtered and paged in
- * the browser, since a site has a handful of dashboards.
+ * What a list asks for: its search, its filter, the size of its page and the page, read from the address and written back to
+ * it; and the rows that answer to it, a page at a time.
  *
  * @module     local_multidash/list/listing
  * @copyright  2026 Didactika.org
@@ -23,49 +23,52 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-/** @type {number[]} The sizes a page of a list may have, 0 being every row at once. */
-export const PAGE_SIZES = [12, 24, 48, 96, 0];
+/** The filters of each list: by status in the list of the site, by owner in the list of every dashboard. */
+export const FILTERS = {site: ['enabled', 'disabled'], own: [], all: ['site', 'own']};
 
-/** @type {string[]} The statuses a list can be narrowed to. */
-export const STATUSES = ['enabled', 'disabled'];
+/** Every filter a list can have. */
+const STATUSES = ['enabled', 'disabled', 'site', 'own'];
 
 /**
+ * What a list asks for.
+ *
  * @typedef {Object} ListState
  * @property {string} query The search.
- * @property {string} status enabled, disabled, or an empty text for both.
+ * @property {string} status The filter, or an empty text for every row.
  * @property {number} perpage Rows on a page, 0 for all of them.
  * @property {number} page The page, counted from 0.
  */
 
 /**
- * Read what was asked from the query of an address.
+ * Read what the list asks for from the address of the page.
  *
  * @param {string} search The query of the address.
- * @param {number} perpage Size of the page when the address does not say.
+ * @param {number} perpage The size of page when the address says none.
+ * @param {number[]} options The sizes of page that can be chosen.
  * @returns {ListState}
  */
-export const parseState = (search, perpage) => {
+export const parseState = (search, perpage, options) => {
     const params = new URLSearchParams(search);
     const asked = Number(params.get('perpage'));
     const page = Number(params.get('page'));
-    const status = params.get('status') || '';
+    const status = params.get('status') ?? '';
     return {
-        query: params.get('q') || '',
+        query: params.get('q') ?? '',
         status: STATUSES.includes(status) ? status : '',
-        perpage: params.has('perpage') && PAGE_SIZES.includes(asked) ? asked : perpage,
+        perpage: params.has('perpage') && options.includes(asked) ? asked : perpage,
         page: Number.isInteger(page) && page > 0 ? page : 0,
     };
 };
 
 /**
- * The query of an address that says what was asked, keeping the other parameters of the address.
+ * The query of the address for what the list asks for, keeping the parameters that are not of the list.
  *
- * @param {ListState} state What was asked.
- * @param {number} perpage Size of the page when nothing is asked.
- * @param {string} search The query the address has now.
- * @returns {string} The query, with the question mark when there is any.
+ * @param {ListState} state What the list asks for.
+ * @param {number} perpage The size of page the address leaves out.
+ * @param {string} [search] The query of the address now.
+ * @returns {string}
  */
-export const stateQuery = (state, perpage, search) => {
+export const stateQuery = (state, perpage, search = '') => {
     const params = new URLSearchParams(search);
     const put = (name, value) => (value ? params.set(name, value) : params.delete(name));
     put('q', state.query);
@@ -77,56 +80,45 @@ export const stateQuery = (state, perpage, search) => {
 };
 
 /**
- * Whether the person narrowed the list.
+ * The filters a row answers to: its status and whether it belongs to the site or to a person.
  *
- * @param {ListState} state What was asked.
- * @returns {boolean}
+ * @param {Object} row The row.
+ * @returns {string[]}
  */
-export const narrowed = (state) => state.query !== '' || state.status !== '';
+const tagsOf = (row) => [row.enabled ? 'enabled' : 'disabled', row.site ? 'site' : 'own'];
 
 /**
- * Whether a row is what was asked for.
+ * Whether a row answers to the search and the filter.
  *
- * @param {Object} row A row as the server sends it.
- * @param {ListState} state What was asked.
+ * @param {Object} row The row.
+ * @param {ListState} state What the list asks for.
  * @returns {boolean}
  */
 export const matches = (row, state) => {
-    if (state.status && state.status !== (row.enabled ? 'enabled' : 'disabled')) {
+    if (state.status && !tagsOf(row).includes(state.status)) {
         return false;
     }
     const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) {
+    if (words.length === 0) {
         return true;
     }
-    const texts = [row.name, row.description, row.layoutlabel, ...(row.audience || []).map((item) => item.label)];
-    const haystack = texts.join(' ').toLowerCase();
+    const haystack = [row.name, row.description, row.owner, row.layoutlabel, ...row.audience.map((item) => item.label)]
+        .join(' ').toLowerCase();
     return words.every((word) => haystack.includes(word));
 };
 
 /**
- * The rows of one page, and the page itself, which is the last one that exists when a later one was asked for.
+ * One page of rows.
  *
- * @param {Array} rows All the rows.
- * @param {number} page The page, counted from 0.
+ * @param {Array} rows The rows.
+ * @param {number} page The page asked for, counted from 0.
  * @param {number} perpage Rows on a page, 0 for all of them.
- * @returns {{rows: Array, page: number, last: number, total: number, size: number}}
+ * @returns {{rows: Array, page: number, pages: number, total: number}}
  */
 export const paginate = (rows, page, perpage) => {
+    // A size of 0 is every row at once.
     const size = perpage > 0 ? perpage : Math.max(1, rows.length);
     const pages = Math.max(1, Math.ceil(rows.length / size));
     const at = Math.min(Math.max(0, page), pages - 1);
-    return {rows: rows.slice(at * size, (at + 1) * size), page: at, last: pages - 1, total: rows.length, size};
+    return {rows: rows.slice(at * size, (at + 1) * size), page: at, pages, total: rows.length};
 };
-
-/**
- * The sizes a pager offers for a list, the ones smaller than it and all of it, and the one it shows.
- *
- * @param {number} perpage Rows per page, 0 for all of them.
- * @param {number} total How many rows there are.
- * @returns {{sizes: number[], shown: number}}
- */
-export const fitPageSizes = (perpage, total) => ({
-    sizes: PAGE_SIZES.filter((size) => size === 0 || size < total),
-    shown: perpage > 0 && perpage < total ? perpage : 0,
-});

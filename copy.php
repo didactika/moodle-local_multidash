@@ -43,7 +43,7 @@ $PAGE->set_url(new moodle_url('/local/multidash/copy.php', ['id' => $id]));
 
 $dashboard = (new store())->get($id);
 $resolver = new resolver();
-if (!$resolver->is_available($dashboard, (int) $USER->id) && !access::can_edit($dashboard)) {
+if ($dashboard->is_standard() || (!$resolver->is_available($dashboard, (int) $USER->id) && !access::can_edit($dashboard))) {
     throw new moodle_exception('error_notavailable', 'local_multidash', new moodle_url('/local/multidash/view.php'));
 }
 

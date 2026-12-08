@@ -18,7 +18,8 @@
  * A dashboard: the one the person is using or, with an id, one they can use or change.
  *
  * The page is a page of blocks of Moodle with the page type of its dashboard, so the blocks made for it can be added, and
- * with one block region for each column of the arrangement of the dashboard.
+ * with one block region for each part of its layout. Whoever may preview a dashboard they are not given sees it with a
+ * notice; whoever may change it changes it in edit mode.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -29,16 +30,17 @@
 use local_multidash\access;
 use local_multidash\audience\resolver;
 use local_multidash\dashboard\block_pages;
-use local_multidash\dashboard\layout;
 use local_multidash\dashboard\store;
 use local_multidash\hook_callbacks;
 use local_multidash\output\view_page;
+use local_multidash\preferences;
 
 require_once(__DIR__ . '/../../config.php');
 
 $id = optional_param('id', 0, PARAM_INT);
 $choose = optional_param('choose', 0, PARAM_BOOL);
 $edit = optional_param('edit', null, PARAM_BOOL);
+$remember = optional_param('remember', null, PARAM_BOOL);
 
 require_login(null, false);
 if (isguestuser()) {
@@ -49,10 +51,21 @@ require_capability('local/multidash:view', context_system::instance());
 $resolver = new resolver();
 $home = new moodle_url('/local/multidash/view.php');
 
+if ($remember !== null && preferences::site_remembers()) {
+    require_sesskey();
+    set_user_preference(preferences::REMEMBER, (int) $remember);
+    $current = $resolver->current((int) $USER->id);
+    if ($current !== null) {
+        // The dashboard in use now is the one remembered, or no longer is.
+        $resolver->choose((int) $USER->id, $current);
+    }
+    redirect(new moodle_url($home, $id ? ['id' => $id] : []));
+}
+
 if ($id) {
     $dashboard = (new store())->find($id);
     $usable = $dashboard !== null && $resolver->is_available($dashboard, (int) $USER->id);
-    if ($dashboard === null || (!$usable && !access::can_edit($dashboard))) {
+    if ($dashboard === null || (!$usable && !access::can_preview($dashboard))) {
         throw new moodle_exception('error_notavailable', 'local_multidash', $home);
     }
     if ($choose) {
@@ -68,27 +81,40 @@ if ($id) {
     }
     $usable = true;
 }
+if ($dashboard->is_standard()) {
+    // The dashboard of Moodle is Moodle's own page, drawn and edited by Moodle.
+    redirect($dashboard::standard_url());
+}
 
 $url = new moodle_url('/local/multidash/view.php', $id ? ['id' => $dashboard->id] : []);
 $PAGE->set_context($dashboard->context());
 $PAGE->set_url($url);
-$PAGE->set_pagelayout('mydashboard');
+// The layout of the dashboard of Moodle has the block drawer; the base layout has no block region of the theme.
+$PAGE->set_pagelayout($dashboard->layout->drawer ? 'mydashboard' : 'base');
 $PAGE->set_pagetype(block_pages::PAGETYPE);
 $PAGE->set_subpage($dashboard->subpage());
 $PAGE->set_blocks_editing_capability(access::editing_capability($dashboard));
 $PAGE->set_title($dashboard->display_name());
-$PAGE->set_heading($dashboard->display_name());
+$PAGE->set_heading($dashboard->showtitle ? $dashboard->display_name() : '');
 $PAGE->set_primary_active_tab('myhome');
-if ($dashboard->width === 'limited') {
+// The page type is the one of the blocks of dashboards, so the class of the pages of the plugin, which its dialogs are styled by,
+// is added by hand.
+$PAGE->add_body_class('path-local-multidash');
+if ($dashboard->layout->width === 'limited') {
     $PAGE->add_body_class('limitedwidth');
 }
-foreach (layout::regions($dashboard->layout) as $region) {
+$widthclass = view_page::width_class($dashboard);
+if ($widthclass !== null) {
+    $PAGE->add_body_class($widthclass);
+}
+$view = new view_page($dashboard, $resolver, $usable);
+foreach ($view->regions() as $region) {
     $PAGE->blocks->add_region($region);
 }
-// The theme names its own default region when it starts; the first column takes its place, so a block whose region is
-// not in this arrangement is shown there and not in the drawer.
+// The theme names its own default region when it starts; the first column takes its place, so new blocks go there and a
+// block whose region the page does not have, such as the drawer when it is off, is shown there.
 $PAGE->initialise_theme_and_output();
-$PAGE->blocks->set_default_region(layout::MAIN);
+$PAGE->blocks->set_default_region($dashboard->layout->first_region());
 
 if (access::can_edit($dashboard) && $PAGE->user_allowed_editing()) {
     if ($edit !== null && confirm_sesskey()) {
@@ -104,14 +130,43 @@ if (access::can_edit($dashboard) && $PAGE->user_allowed_editing()) {
     }
 }
 
+// The menu to change to another dashboard, or in edit mode the icons that change it, go in the header of the page, on the
+// line of the title.
+foreach ([$view->menu_html($OUTPUT), $view->actions_html($OUTPUT)] as $action) {
+    if ($action !== '') {
+        $PAGE->add_header_action($action);
+    }
+}
+
+// A theme with a block drawer draws it, in edit mode, only to hold its own "Add a block" button. Without the drawer each
+// section has that button, so the theme's one is not offered while the header is drawn and the drawer stays away, as it
+// does out of edit mode. The blocks of the first column are made first, while the theme still places the button itself, so
+// Moodle does not add its older "Add a block" block there.
+$hidedrawer = !$dashboard->layout->drawer && $PAGE->user_is_editing() && isset($PAGE->theme->addblockposition);
+$addblockposition = $hidedrawer ? $PAGE->theme->addblockposition : null;
+if ($hidedrawer) {
+    $PAGE->blocks->load_blocks();
+    $PAGE->blocks->ensure_content_created($PAGE->blocks->get_default_region(), $OUTPUT);
+    unset($PAGE->theme->addblockposition);
+}
 echo $OUTPUT->header();
+if ($hidedrawer) {
+    $PAGE->theme->addblockposition = $addblockposition;
+}
 // Written on the page and not queued in the session, so the actions on the blocks, which come back here through a
 // redirect, do not show it twice.
-if (!$usable) {
+if (!$usable && !$PAGE->user_is_editing()) {
     echo $OUTPUT->notification(get_string('preview_notice', 'local_multidash'), \core\output\notification::NOTIFY_INFO);
 }
 echo $OUTPUT->render_from_template(
     'local_multidash/view/page',
-    (new view_page($dashboard, $resolver))->export_for_template($OUTPUT)
+    $view->export_for_template($OUTPUT)
 );
+if (preferences::collapsible() && !$view->editing()) {
+    $PAGE->requires->js_call_amd('local_multidash/view/fold', 'init', [
+        $dashboard->id,
+        preferences::COLLAPSED,
+        (object) preferences::read_collapsed((string) get_user_preferences(preferences::COLLAPSED, '')),
+    ]);
+}
 echo $OUTPUT->footer();

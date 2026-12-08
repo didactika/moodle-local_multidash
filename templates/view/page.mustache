@@ -17,123 +17,72 @@
 {{!
     @template local_multidash/view/page
 
-    A dashboard: its header, with the menu to change to another dashboard, and its rows of columns of blocks.
+    A dashboard: its sections, each a row of the grid of Bootstrap split into columns of blocks. In edit mode: the tools of
+    each section (drawn in their places by the tools of edit mode), "Add a block" in every column, every column a section could
+    have and the spare sections, hidden until the tools show them, and a notice when nobody can see the dashboard yet.
 
     Context variables required for this template:
-    * layout, header, surface, density, accent - the arrangement and the looks of the dashboard
-    * banner, plain - which header is drawn
-    * greeting, description - the texts of the header
-    * editing - whether the person is editing the blocks
-    * rows - the rows, each with its columns (region, weight, label, addblock, blocks)
-    * empty - whether the dashboard has no blocks to show
-    * canedit, editblocksurl, settingsurl, copyurl - what the person can do with the dashboard
-    * hasmenu, choices, links, divider - the menu of the header
+    * id - the id of the dashboard
+    * surface, density, accent - the design of the dashboard
+    * width - how wide the dashboard is: full, limited or a share of the page in percent
+    * style - the custom property of a colour of the theme, or nothing
+    * editing - whether the dashboard is being edited
+    * editbar - what edit mode adds (tools, nobody)
+    * sections - the sections, each with spare, id, number, label, foldable, folded and columns (see
+      local_multidash/view/region)
+    * description, descriptionhidden - the description, formatted, and whether it is hidden (drawn only in edit mode)
+    * empty, canedit, editurl - what is shown when the dashboard has no blocks
 
     Example context (json):
     {
-        "layout": "mainside",
-        "header": "banner",
-        "banner": true,
-        "plain": false,
-        "surface": "outlined",
-        "density": "comfortable",
-        "accent": "primary",
-        "greeting": "Hi, Ana Example!",
-        "description": "What needs you today.",
-        "editing": false,
-        "rows": [
-            {"columns": [
-                {"region": "md-a", "weight": 2, "label": "First column", "addblock": "", "blocks": "<p>Blocks</p>"},
-                {"region": "md-b", "weight": 1, "label": "Second column", "addblock": "", "blocks": "<p>Blocks</p>"}
-            ]}
-        ],
-        "empty": false,
-        "canedit": true,
-        "editblocksurl": "#",
-        "settingsurl": "#",
-        "copyurl": "",
-        "hasmenu": true,
-        "haschoices": true,
-        "choices": [
-            {"name": "Study", "current": true, "own": false, "url": "#"},
-            {"name": "Teaching", "current": false, "own": false, "url": "#"}
-        ],
-        "divider": true,
-        "haslinks": true,
-        "links": [{"label": "My dashboards", "url": "#"}]
+        "id": 1, "surface": "theme", "density": "comfortable", "accent": "primary", "width": "full", "style": "", "editing": false, "editbar": null,
+        "sections": [{"spare": false, "id": "main", "number": 1, "label": "Section 1", "foldable": false, "folded": false,
+            "columns": [{"region": "md-main-a", "width": 8, "hidden": false, "label": "Section 1, column 1", "addblock": "", "blocks": "<p>Blocks</p>"},
+                {"region": "md-main-b", "width": 4, "hidden": false, "label": "Section 1, column 2", "addblock": "", "blocks": "<p>Blocks</p>"}]}],
+        "description": "<p>Your courses and what is due.</p>", "descriptionhidden": false,
+        "empty": false, "canedit": false, "editurl": "#"
     }
 }}
-<div class="lmd-view lmd-density-{{density}} lmd-surface-{{surface}} lmd-accent-{{accent}}{{#editing}} lmd-editing{{/editing}}" data-region="local_multidash-dashboard" data-layout="{{layout}}">
-    <div class="lmd lmd-head lmd-head-{{header}}" data-region="page-header">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-3">
-                {{#banner}}
-                    <span class="icon-box">{{#pix}}i/dashboard, core{{/pix}}</span>
-                    <div>
-                        <p class="h4 fw-bold mb-0">{{greeting}}</p>
-                        {{#description}}<p class="text-muted mb-0">{{{description}}}</p>{{/description}}
-                    </div>
-                {{/banner}}
-                {{#plain}}
-                    {{#description}}<p class="text-muted mb-0">{{{description}}}</p>{{/description}}
-                {{/plain}}
+<div data-region="local_multidash-dashboard" data-id="{{id}}" data-surface="{{surface}}" data-density="{{density}}" data-accent="{{accent}}" data-width="{{width}}"{{#style}} style="{{style}}"{{/style}}{{#editing}} data-editing="1"{{/editing}}>
+    {{#editbar}}
+        <div class="lmd" data-region="local_multidash-edittools">{{{tools}}}</div>
+        {{#nobody}}
+            <div class="lmd alert alert-info d-flex align-items-center gap-2 py-2" role="status" data-region="local_multidash-nobody">
+                {{#pix}}i/users, core{{/pix}} {{#str}}editbar_nobody, local_multidash{{/str}}
             </div>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-                {{#copyurl}}
-                    <a class="btn btn-outline-secondary" href="{{copyurl}}" data-action="copy">
-                        {{#pix}}t/copy, core{{/pix}} {{#str}}action_copytomine, local_multidash{{/str}}
-                    </a>
-                {{/copyurl}}
-                {{#settingsurl}}
-                    <a class="btn btn-outline-secondary" href="{{settingsurl}}" data-action="settings">
-                        {{#pix}}t/edit, core{{/pix}} {{#str}}action_settings, local_multidash{{/str}}
-                    </a>
-                {{/settingsurl}}
-                {{#hasmenu}}
-                    <div class="dropdown">
-                        <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-toggle="dropdown" aria-expanded="false" data-action="switch">
-                            {{#pix}}i/dashboard, core{{/pix}} {{#str}}switcher, local_multidash{{/str}}
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right" data-region="local_multidash-switcher">
-                            {{#haschoices}}
-                                <h6 class="dropdown-header">{{#str}}switcher_choose, local_multidash{{/str}}</h6>
-                            {{/haschoices}}
-                            {{#choices}}
-                                <a class="dropdown-item{{#current}} active{{/current}}" href="{{url}}"{{#current}} aria-current="true"{{/current}}>
-                                    {{{name}}}{{#own}} <span class="badge rounded-pill text-bg-secondary ms-1">{{#str}}badge_own, local_multidash{{/str}}</span>{{/own}}
-                                </a>
-                            {{/choices}}
-                            {{#divider}}<div class="dropdown-divider"></div>{{/divider}}
-                            {{#links}}
-                                <a class="dropdown-item" href="{{url}}">{{label}}</a>
-                            {{/links}}
-                        </div>
-                    </div>
-                {{/hasmenu}}
-            </div>
-        </div>
-    </div>
+        {{/nobody}}
+    {{/editbar}}
 
-    {{#rows}}
-        <div class="lmd-row" data-region="local_multidash-row">
-            {{#columns}}
-                <div class="lmd-col lmd-col-{{weight}}" data-region="local_multidash-column" data-name="{{region}}">
-                    {{#editing}}<p class="lmd-col-label">{{label}}</p>{{/editing}}
-                    {{{addblock}}}
-                    {{{blocks}}}
+    {{#description}}
+        <div class="text-muted mb-4" data-region="local_multidash-description"{{#descriptionhidden}} hidden{{/descriptionhidden}}>{{{description}}}</div>
+    {{/description}}
+
+    <div data-region="local_multidash-sections">
+    {{#sections}}
+        <section data-region="local_multidash-section" data-section="{{id}}" aria-label="{{label}}"{{#spare}} hidden{{/spare}}>
+            {{#editing}}<div class="lmd" data-region="local_multidash-section-tools" data-section="{{id}}"></div>{{/editing}}
+            {{#foldable}}
+                <div class="lmd" data-region="local_multidash-section-head">
+                    <button type="button" class="btn btn-link btn-sm" data-action="local_multidash-fold" aria-controls="local_multidash-row-{{id}}" aria-expanded="{{#folded}}false{{/folded}}{{^folded}}true{{/folded}}">{{#pix}}t/expanded, core{{/pix}} {{label}}</button>
                 </div>
-            {{/columns}}
-        </div>
-    {{/rows}}
+            {{/foldable}}
+            <div class="row" id="local_multidash-row-{{id}}" data-region="local_multidash-section-row"{{#folded}} hidden{{/folded}}>
+                {{#columns}}{{> local_multidash/view/region }}{{/columns}}
+            </div>
+            {{#editing}}<div class="lmd" data-region="local_multidash-insert" data-after="{{id}}"></div>{{/editing}}
+        </section>
+    {{/sections}}
+    </div>
 
     {{#empty}}
         <div class="lmd">
             <div class="card">
-                <div class="d-flex flex-column align-items-center gap-2 px-4 py-5 text-center" data-region="empty" role="status">
-                    <span class="icon-box">{{#pix}}i/dashboard, core{{/pix}}</span>
+                <div data-region="empty" class="d-flex flex-column align-items-center text-center gap-2 p-5" role="status">
+                    <span class="icon-box p-3">{{#pix}}i/dashboard, core{{/pix}}</span>
+                    <h3 class="h6 fw-bold mb-0">{{#str}}view_empty_title, local_multidash{{/str}}</h3>
                     <p class="text-muted mb-0">{{#str}}view_empty, local_multidash{{/str}}</p>
                     {{#canedit}}
-                        <a class="btn btn-outline-secondary btn-sm" href="{{editblocksurl}}">{{#str}}view_empty_action, local_multidash{{/str}}</a>
+                        <a class="btn btn-primary mt-2" href="{{editurl}}">{{#pix}}t/edit, core{{/pix}} {{#str}}action_edit_dashboard, local_multidash{{/str}}</a>
                     {{/canedit}}
                 </div>
             </div>

@@ -31,6 +31,9 @@ class store {
     /** @var string The table of the dashboards. */
     public const TABLE = 'local_multidash_dash';
 
+    /** @var int[] The formats a description can be written in. */
+    private const FORMATS = [FORMAT_MOODLE, FORMAT_HTML, FORMAT_PLAIN, FORMAT_MARKDOWN];
+
     /**
      * A dashboard that exists.
      *
@@ -81,9 +84,23 @@ class store {
     }
 
     /**
+     * Every dashboard: the ones of the site in their order, then the ones of each person, newest first.
+     *
+     * @return dashboard[] By id.
+     */
+    public function all(): array {
+        global $DB;
+
+        return $this->from_records($DB->get_records_sql(
+            'SELECT * FROM {' . self::TABLE . '} ORDER BY CASE WHEN ownerid IS NULL THEN 0 ELSE 1 END, sortorder ASC, id DESC'
+        ));
+    }
+
+    /**
      * Add a dashboard at the end of the ones of the site or of its owner.
      *
-     * @param \stdClass $data Name, description, enabled and the looks; what is missing takes the value of a new dashboard.
+     * @param \stdClass $data Name, description, enabled, the layout and the appearance; what is missing takes the value of
+     *     a new dashboard.
      * @param int|null $ownerid The person it belongs to, or null for a dashboard of the site.
      * @return dashboard The new dashboard.
      */
@@ -102,6 +119,43 @@ class store {
     }
 
     /**
+     * The dashboard that stands for the dashboard of Moodle itself, when there is one.
+     *
+     * @return dashboard|null
+     */
+    public function standard(): ?dashboard {
+        global $DB;
+
+        $record = $DB->get_record(self::TABLE, ['standard' => 1], '*', IGNORE_MULTIPLE);
+        return $record ? dashboard::from_record($record) : null;
+    }
+
+    /**
+     * The dashboard that stands for the dashboard of Moodle itself, made when it is missing: enabled, for everyone and first
+     * among the dashboards of the site.
+     *
+     * @return dashboard
+     */
+    public function ensure_standard(): dashboard {
+        global $DB;
+
+        $record = $DB->get_record(self::TABLE, ['standard' => 1], '*', IGNORE_MULTIPLE);
+        if ($record) {
+            return dashboard::from_record($record);
+        }
+        $record = $this->clean((object) ['name' => 'Moodle']);
+        $record->standard = 1;
+        $record->ownerid = null;
+        $record->enabled = 1;
+        $record->sortorder = 0;
+        $record->usermodified = 0;
+        $record->timecreated = time();
+        $record->timemodified = $record->timecreated;
+        $record->id = $DB->insert_record(self::TABLE, $record);
+        return $this->get($record->id);
+    }
+
+    /**
      * Change the name, the description, whether it is enabled or the looks of a dashboard.
      *
      * @param int $id Id of the dashboard.
@@ -112,6 +166,10 @@ class store {
         global $DB, $USER;
 
         $current = $DB->get_record(self::TABLE, ['id' => $id], '*', MUST_EXIST);
+        if (!empty($current->standard)) {
+            // The dashboard of Moodle is changed in Moodle; here it is only enabled or disabled.
+            $data = (object) array_intersect_key((array) $data, ['enabled' => true]);
+        }
         $record = $this->clean((object) (array_merge((array) $current, (array) $data)));
         $record->id = $id;
         if (isset($data->enabled)) {
@@ -124,23 +182,28 @@ class store {
     }
 
     /**
-     * Move a dashboard one place up or down among the ones of the site or of its owner.
+     * Move a dashboard up or down among the ones of the site or of its owner, by as many places as asked, never past the
+     * first or the last.
      *
      * @param int $id Id of the dashboard.
-     * @param int $direction A negative number to move it up, a positive one to move it down.
+     * @param int $places How many places: negative to move it up, positive to move it down.
      */
-    public function move(int $id, int $direction): void {
+    public function move(int $id, int $places): void {
         global $DB;
 
         $dashboard = $this->get($id);
         $siblings = array_values($dashboard->is_site() ? $this->site_dashboards() : $this->owned_by($dashboard->ownerid));
         $ids = array_map(static fn(dashboard $sibling): int => $sibling->id, $siblings);
         $from = array_search($id, $ids, true);
-        $to = $from + ($direction < 0 ? -1 : 1);
-        if ($from === false || $to < 0 || $to >= count($ids)) {
+        if ($from === false) {
             return;
         }
-        [$ids[$from], $ids[$to]] = [$ids[$to], $ids[$from]];
+        $to = max(0, min(count($ids) - 1, $from + $places));
+        if ($to === $from) {
+            return;
+        }
+        array_splice($ids, $from, 1);
+        array_splice($ids, $to, 0, [$id]);
         // Every place is written again, so dashboards that shared a place after an import or a copy are told apart too.
         $transaction = $DB->start_delegated_transaction();
         foreach ($ids as $place => $siblingid) {
@@ -157,7 +220,7 @@ class store {
     public function delete(int $id): void {
         global $DB;
 
-        $DB->delete_records(self::TABLE, ['id' => $id]);
+        $DB->delete_records(self::TABLE, ['id' => $id, 'standard' => 0]);
     }
 
     /**
@@ -167,11 +230,14 @@ class store {
      * @return \stdClass The fields to store.
      */
     private function clean(\stdClass $data): \stdClass {
-        $record = (object) [
+        $record = (object) ([
             'name' => \core_text::substr(trim((string) ($data->name ?? '')), 0, 255),
             'description' => trim((string) ($data->description ?? '')),
-            'layout' => layout::clean($data->layout ?? null),
-        ];
+            'descriptionformat' => in_array((int) ($data->descriptionformat ?? FORMAT_HTML), self::FORMATS, true)
+                ? (int) $data->descriptionformat : FORMAT_HTML,
+            'showtitle' => (int) (bool) ($data->showtitle ?? true),
+            'showdescription' => (int) (bool) ($data->showdescription ?? true),
+        ] + layout::from_data($data)->to_record());
         foreach (array_keys(style::PROPERTIES) as $property) {
             $record->$property = style::clean($property, $data->$property ?? null);
         }

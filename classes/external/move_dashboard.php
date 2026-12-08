@@ -24,7 +24,7 @@ use local_multidash\access;
 use local_multidash\dashboard\manager;
 
 /**
- * Web service: move a dashboard one place up or down in its list.
+ * Web service: move a dashboard up or down in its list by as many places as asked.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -40,7 +40,7 @@ class move_dashboard extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'id' => new external_value(PARAM_INT, 'Id of the dashboard'),
-            'direction' => new external_value(PARAM_INT, 'A negative number to move it up, a positive one to move it down'),
+            'direction' => new external_value(PARAM_INT, 'How many places: negative to move it up, positive to move it down'),
         ]);
     }
 
@@ -48,7 +48,7 @@ class move_dashboard extends external_api {
      * Move the dashboard.
      *
      * @param int $id Id of the dashboard.
-     * @param int $direction A negative number to move it up, a positive one to move it down.
+     * @param int $direction How many places: negative to move it up, positive to move it down.
      * @return array The rows of its list.
      */
     public static function execute(int $id, int $direction): array {
@@ -56,7 +56,7 @@ class move_dashboard extends external_api {
             self::execute_parameters(),
             ['id' => $id, 'direction' => $direction]
         );
-        $dashboard = list_result::editable($id);
+        $dashboard = list_result::orderable($id);
         manager::instance()->move($dashboard, $direction);
 
         return list_result::for_scope(access::scope_of($dashboard));

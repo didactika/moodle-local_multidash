@@ -31,9 +31,6 @@ class block_pages {
     /** @var string The page type of the dashboard of Moodle, which the blocks made for it ask for. */
     public const PAGETYPE = 'my-index';
 
-    /** @var string[] The regions of the drawers of the dashboard of Moodle, which themes name side-pre or side-post. */
-    private const STANDARD_SIDES = ['side-pre', 'side-post'];
-
     /**
      * Copy the blocks of a dashboard to another one.
      *
@@ -64,10 +61,114 @@ class block_pages {
         if (!$page) {
             return 0;
         }
-        // The content goes to the first column and the drawer to the second, or to the first when the arrangement has one.
-        $side = in_array(layout::SECOND, layout::regions($to->layout), true) ? layout::SECOND : layout::MAIN;
-        $regions = ['content' => layout::MAIN] + array_fill_keys(self::STANDARD_SIDES, $side);
+        // The content goes to the first column and the blocks of the drawer stay in the drawer.
+        $regions = ['content' => $to->layout->first_region()];
         return $this->copy_page(\context_system::instance(), (string) $page->id, $to->context(), $to->subpage(), $regions);
+    }
+
+    /**
+     * Put a welcome text at the top of the first column of a dashboard: a Text block of Moodle, which is written with the
+     * editor of the site and can be moved to any column like any other block.
+     *
+     * @param dashboard $to The dashboard.
+     * @return bool Whether the block was added; it is not when the Text block is not installed or is disabled.
+     */
+    public function add_welcome(dashboard $to): bool {
+        global $DB;
+
+        if (!$DB->record_exists('block', ['name' => 'html', 'visible' => 1])) {
+            return false;
+        }
+        $config = (object) [
+            'title' => get_string('welcome_title', 'local_multidash'),
+            'text' => get_string('welcome_text', 'local_multidash'),
+            'format' => FORMAT_HTML,
+        ];
+        $now = time();
+        $id = $DB->insert_record('block_instances', (object) [
+            'blockname' => 'html',
+            'parentcontextid' => $to->context()->id,
+            'showinsubcontexts' => 0,
+            'requiredbytheme' => 0,
+            'pagetypepattern' => self::PAGETYPE,
+            'subpagepattern' => $to->subpage(),
+            'defaultregion' => $to->layout->first_region(),
+            'defaultweight' => -10,
+            'configdata' => base64_encode(serialize($config)),
+            'timecreated' => $now,
+            'timemodified' => $now,
+        ]);
+        \context_block::instance($id);
+        return true;
+    }
+
+    /**
+     * Add a block to a dashboard with its settings, as Moodle adds one: the block sets itself up once it is there.
+     *
+     * @param dashboard $to The dashboard.
+     * @param string $name The name of the block, which must be installed.
+     * @param string $region The region it goes in.
+     * @param int $weight Its place in the region.
+     * @param bool $visible Whether it is shown.
+     * @param array|null $config Its settings, as data of JSON, or null for none.
+     * @return int The id of the block.
+     */
+    public function add(dashboard $to, string $name, string $region, int $weight, bool $visible, ?array $config): int {
+        global $CFG, $DB;
+        require_once($CFG->libdir . '/blocklib.php');
+
+        $now = time();
+        $instance = (object) [
+            'blockname' => $name,
+            'parentcontextid' => $to->context()->id,
+            'showinsubcontexts' => 0,
+            'requiredbytheme' => 0,
+            'pagetypepattern' => self::PAGETYPE,
+            'subpagepattern' => $to->subpage(),
+            'defaultregion' => $region,
+            'defaultweight' => $weight,
+            // The settings are turned back into the objects and lists the block kept.
+            'configdata' => $config === null ? '' : base64_encode(serialize(json_decode(json_encode($config)))),
+            'timecreated' => $now,
+            'timemodified' => $now,
+        ];
+        $instance->id = $DB->insert_record('block_instances', $instance);
+        \context_block::instance($instance->id);
+        $block = block_instance($name, $instance);
+        if ($block) {
+            $block->instance_create();
+        }
+        if (!$visible) {
+            $DB->insert_record('block_positions', (object) [
+                'blockinstanceid' => $instance->id,
+                'contextid' => $to->context()->id,
+                'pagetype' => self::PAGETYPE,
+                'subpage' => $to->subpage(),
+                'visible' => 0,
+                'region' => $region,
+                'weight' => $weight,
+            ]);
+        }
+        return (int) $instance->id;
+    }
+
+    /**
+     * Move the blocks of some regions of a dashboard to other regions, where they were put and where they were moved to.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @param string[] $moves The new region by old region.
+     */
+    public function relocate(dashboard $dashboard, array $moves): void {
+        global $DB;
+
+        $where = $this->where();
+        $params = $this->params($dashboard->context(), $dashboard->subpage());
+        foreach ($moves as $from => $to) {
+            $DB->set_field_select('block_instances', 'defaultregion', $to, $where . ' AND defaultregion = :region', $params +
+                ['region' => $from]);
+            $DB->set_field('block_positions', 'region', $to, ['contextid' => $dashboard->context()->id,
+                'pagetype' => self::PAGETYPE, 'subpage' => $dashboard->subpage(), 'region' => $from]);
+        }
     }
 
     /**

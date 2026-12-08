@@ -15,7 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * The places of the plugin in the administration of the site: the dashboards of the site and the settings.
+ * The places of the plugin in the administration of the site: the dashboards of the site, the report of every dashboard and
+ * the settings.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -34,6 +35,13 @@ $ADMIN->add('local_multidash_category', new admin_externalpage(
     'local/multidash:manage'
 ));
 
+$ADMIN->add('local_multidash_category', new admin_externalpage(
+    'local_multidash_report',
+    get_string('report_title', 'local_multidash'),
+    new moodle_url('/local/multidash/report.php'),
+    'local/multidash:viewall'
+));
+
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_multidash_settings', get_string('settings', 'local_multidash'));
 
@@ -43,6 +51,18 @@ if ($hassiteconfig) {
             get_string('setting_replacedashboard', 'local_multidash'),
             get_string('setting_replacedashboard_desc', 'local_multidash'),
             1
+        ));
+        $settings->add(new admin_setting_configcheckbox(
+            'local_multidash/remembercurrent',
+            get_string('setting_remembercurrent', 'local_multidash'),
+            get_string('setting_remembercurrent_desc', 'local_multidash'),
+            1
+        ));
+        $settings->add(new admin_setting_configcheckbox(
+            'local_multidash/collapsiblesections',
+            get_string('setting_collapsiblesections', 'local_multidash'),
+            get_string('setting_collapsiblesections_desc', 'local_multidash'),
+            0
         ));
     }
 

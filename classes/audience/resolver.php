@@ -17,8 +17,10 @@
 namespace local_multidash\audience;
 
 use local_multidash\access;
+use local_multidash\audience\type\registry;
 use local_multidash\dashboard\dashboard;
 use local_multidash\dashboard\store;
+use local_multidash\preferences;
 
 /**
  * Which dashboards a person can use, and which one they are using.
@@ -34,7 +36,10 @@ use local_multidash\dashboard\store;
  */
 class resolver {
     /** @var string The user preference that keeps the dashboard a person chose. */
-    public const PREFERENCE = 'local_multidash_current';
+    public const PREFERENCE = preferences::CURRENT;
+
+    /** @var string Where the session keeps the dashboard a person chose, when it is not remembered. */
+    private const SESSION_KEY = 'local_multidash_current';
 
     /** @var array[] The dashboards each person can use, kept while the request lasts. */
     private array $available = [];
@@ -55,33 +60,33 @@ class resolver {
             return $this->available[$userid] = [];
         }
 
+        // Each kind of audience says which of its rules a person matches; a rule of a kind no plugin offers any more matches
+        // nobody.
+        $conditions = [];
+        $params = ['ownerid' => $userid];
+        $index = 0;
+        foreach (registry::types() as $name => $type) {
+            [$match, $matchparams] = $type->match_sql('a.targetid', $userid);
+            $conditions[] = "(a.targettype = :type$index AND ($match))";
+            $params["type$index"] = $name;
+            $params += $matchparams;
+            $index++;
+        }
         $table = store::TABLE;
         $assign = assignment_store::TABLE;
+        $matches = implode(' OR ', $conditions);
         $sql = "SELECT d.*
                   FROM {{$table}} d
                  WHERE d.ownerid = :ownerid
+                    OR (d.standard = 1 AND d.enabled = 1)
                     OR (d.ownerid IS NULL AND d.enabled = 1 AND EXISTS (
                            SELECT 1
                              FROM {{$assign}} a
                             WHERE a.dashboardid = d.id
-                              AND (a.targettype = :everyone
-                                   OR (a.targettype = :byuser AND a.targetid = :userid)
-                                   OR (a.targettype = :bycohort AND a.targetid IN (
-                                          SELECT cm.cohortid FROM {cohort_members} cm WHERE cm.userid = :cohortuser))
-                                   OR (a.targettype = :byrole AND a.targetid IN (
-                                          SELECT ra.roleid FROM {role_assignments} ra WHERE ra.userid = :roleuser)))
+                              AND ($matches)
                        ))
               ORDER BY d.sortorder ASC, d.id ASC";
-        $records = $DB->get_records_sql($sql, [
-            'ownerid' => $userid,
-            'everyone' => assignment_store::ALL,
-            'byuser' => assignment_store::USER,
-            'userid' => $userid,
-            'bycohort' => assignment_store::COHORT,
-            'cohortuser' => $userid,
-            'byrole' => assignment_store::ROLE,
-            'roleuser' => $userid,
-        ]);
+        $records = $DB->get_records_sql($sql, $params);
 
         $site = [];
         $own = [];
@@ -119,7 +124,7 @@ class resolver {
             return null;
         }
         if (access::can_switch($userid)) {
-            $chosen = (int) get_user_preferences(self::PREFERENCE, 0, $userid);
+            $chosen = $this->chosen($userid);
             if (isset($available[$chosen])) {
                 return $available[$chosen];
             }
@@ -137,7 +142,32 @@ class resolver {
         if (!$this->is_available($dashboard, $userid)) {
             throw new \moodle_exception('error_notavailable', 'local_multidash');
         }
-        set_user_preference(self::PREFERENCE, $dashboard->id, $userid);
+        global $SESSION, $USER;
+
+        if ((int) $USER->id === $userid) {
+            $SESSION->{self::SESSION_KEY} = $dashboard->id;
+        }
+        if (preferences::remembers($userid)) {
+            set_user_preference(self::PREFERENCE, $dashboard->id, $userid);
+        } else {
+            unset_user_preference(self::PREFERENCE, $userid);
+        }
+    }
+
+    /**
+     * The dashboard a person chose: the one of this session or, when the site and the person remember it, the one they chose
+     * last time.
+     *
+     * @param int $userid Id of the person.
+     * @return int Id of the dashboard, 0 when they chose none.
+     */
+    private function chosen(int $userid): int {
+        global $SESSION, $USER;
+
+        if ((int) $USER->id === $userid && !empty($SESSION->{self::SESSION_KEY})) {
+            return (int) $SESSION->{self::SESSION_KEY};
+        }
+        return preferences::remembers($userid) ? (int) get_user_preferences(self::PREFERENCE, 0, $userid) : 0;
     }
 
     /**

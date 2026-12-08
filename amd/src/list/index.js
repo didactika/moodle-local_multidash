@@ -14,9 +14,11 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * A list of dashboards: the ones of the site, or the ones the person made. The page comes drawn with its first page; this module
- * searches, filters and pages the rows in the browser, keeps what was asked in the address, and asks the server for every change,
- * which answers with the list as it is now.
+ * A list of dashboards: the head of the page with its actions, a tile for each part of the list with how many dashboards it
+ * holds, which shows only them when it is chosen, and the list with its search, its pager and the actions of each row. The same
+ * page lists the dashboards of the site, for whoever manages them, the dashboards a person made for themselves, and every
+ * dashboard of the site and of its people, for whoever looks after them all. Everything is filtered and paged here and kept in
+ * the address; a change is asked of the server, which answers with the list as it is now.
  *
  * @module     local_multidash/list/index
  * @copyright  2026 Didactika.org
@@ -24,34 +26,80 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {getString} from 'core/str';
-import {add as addToast} from 'core/toast';
-import ModalDeleteCancel from 'core/modal_delete_cancel';
-import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import Notification from 'core/notification';
-import selectors from './selectors';
-import {matches, narrowed, paginate, parseState, stateQuery} from './listing';
-import {registerListeners} from './listeners';
-import {renderPager, renderRows} from './templates';
+import ModalDeleteCancel from 'core/modal_delete_cancel';
+import ModalEvents from 'core/modal_events';
+import {add as addToast} from 'core/toast';
+import {createText} from '../common/text';
+import {install as installMenus} from '../common/menu';
+import {startDrag} from '../common/dragsort';
+import {fitHeight, stableColumns} from '../common/table';
+import {showModalForm} from '../common/modalform';
+import {dropTooltips} from '../common/tooltips';
+import {FILTERS, matches, paginate, parseState, stateQuery} from './listing';
+import {startImport} from './importer';
 import * as Services from './services';
+import * as View from './view';
+
+/** How long the address waits for the search to stop changing before it follows it, in milliseconds. */
+const ADDRESS_DELAY = 300;
 
 /**
- * Take over a list drawn by the template local_multidash/list/page.
+ * Take over the element a list is drawn in.
  *
  * @param {string} selector Where the list is.
  */
-export const init = (selector) => {
-    const root = document.querySelector(selector);
-    if (!root || root.dataset.ready) {
+export const init = async(selector) => {
+    const holder = document.querySelector(selector);
+    if (!holder || holder.dataset.ready) {
         return;
     }
-    root.dataset.ready = '1';
-    const site = root.dataset.scope === 'site';
-    const perpage = Number(root.dataset.perpage);
-    let rows = JSON.parse(root.dataset.rows);
-    let state = parseState(window.location.search, perpage);
+    holder.dataset.ready = '1';
+    installMenus();
+    const props = JSON.parse(holder.dataset.props);
+    const {scope} = props;
+    const text = createText(props.strings);
+    const perpage = props.perpageoptions[0];
+    let rows = props.rows;
+    let state = parseState(window.location.search, perpage, props.perpageoptions);
+    let busy = false;
+    let dragging = false;
+    let addressTimer = 0;
     let drawing = Promise.resolve();
+    let keptFocus = null;
+
+    const frame = await Templates.renderForPromise('local_multidash/list/page', View.page(props, text));
+    Templates.replaceNodeContents(holder, frame.html, frame.js);
+    const root = holder.querySelector('[data-region="dashboards"]');
+    const wrap = root.querySelector('[data-region="tablewrap"]');
+    const search = root.querySelector('[data-action="search"]');
+    search.value = state.query;
+    fitHeight(wrap);
+    const keepColumns = stableColumns(wrap);
+
+    /**
+     * Whether the list is searched or filtered.
+     *
+     * @returns {boolean}
+     */
+    const narrowed = () => state.query !== '' || state.status !== '';
+
+    /**
+     * Where the focus is, as a row and an action, to give it back once the list is drawn again.
+     *
+     * @returns {?{id: string, action: string}}
+     */
+    const focusOf = () => {
+        const element = document.activeElement;
+        const row = element?.closest?.('[data-region="tablewrap"] tr[data-id]');
+        if (!row || !root.contains(row)) {
+            return null;
+        }
+        const action = element.closest('[data-menu]') ? '[data-menu-toggle]'
+            : (element.dataset.action ? `[data-action="${element.dataset.action}"]` : '[data-region="row-handle"]');
+        return {id: row.dataset.id, action};
+    };
 
     /**
      * Draw the list as it is asked for now.
@@ -59,116 +107,278 @@ export const init = (selector) => {
      * @returns {Promise<void>}
      */
     const draw = async() => {
-        const isnarrowed = narrowed(state);
         const found = rows.filter((row) => matches(row, state));
         const paged = paginate(found, state.page, state.perpage);
         state.page = paged.page;
-        const last = rows.length - 1;
-        const shown = paged.rows.map((row) => {
-            const index = rows.indexOf(row);
-            return {...row, canup: !isnarrowed && index > 0, candown: !isnarrowed && index < last};
-        });
-        const [body, pager, message, statusLabel] = await Promise.all([
-            renderRows(shown, site),
-            renderPager(paged, state.perpage),
-            getString(isnarrowed ? 'no_dashboards_filtered' : `no_dashboards_${root.dataset.scope}`, 'local_multidash'),
-            getString(state.status ? `status_${state.status}` : 'filter_status', 'local_multidash'),
+        const focus = focusOf() ?? keptFocus;
+        keptFocus = null;
+        const [body, foot] = await Promise.all([
+            paged.total === 0
+                ? Templates.renderForPromise('local_multidash/list/empty', View.empty(scope, narrowed(), text))
+                : Templates.renderForPromise('local_multidash/list/table', View.table(props, paged.rows,
+                    {sortable: !narrowed() && scope !== 'all', busy}, text)),
+            Templates.renderForPromise('local_multidash/list/pager', View.pager(paged.page, state.perpage, paged.total, text)),
         ]);
-        Templates.replaceNodeContents(root.querySelector(selectors.regions.rows), body.html, body.js);
-        Templates.replaceNodeContents(root.querySelector(selectors.regions.pagerHolder), pager.html, pager.js);
-
-        root.querySelector(selectors.regions.table).hidden = paged.total === 0;
-        root.querySelector(selectors.regions.empty).hidden = paged.total > 0;
-        root.querySelector(selectors.regions.emptyMessage).textContent = message;
-        root.querySelectorAll(selectors.actions.reset).forEach((button) => {
-            button.disabled = !isnarrowed;
-            if (button.closest(selectors.regions.empty)) {
-                button.hidden = !isnarrowed;
-            }
+        dropTooltips(wrap);
+        Templates.replaceNodeContents(wrap, body.html, body.js);
+        Templates.replaceNode(root.querySelector('[data-region="foot"]'), foot.html, foot.js);
+        if (paged.total > 0) {
+            keepColumns();
+        }
+        if (focus) {
+            wrap.querySelector(`tr[data-id="${focus.id}"] ${focus.action}`)?.focus();
+        }
+        root.querySelectorAll('[data-region="tiles"] [data-filter]').forEach((tile) => {
+            const filter = tile.dataset.value;
+            tile.setAttribute('aria-pressed', state.status === filter ? 'true' : 'false');
+            tile.classList.toggle('active', state.status === filter);
+            tile.querySelector('[data-region="tile-count"]').textContent =
+                String(rows.filter((row) => matches(row, {...state, status: filter})).length);
         });
-        const search = root.querySelector(selectors.actions.search);
-        if (search.value.trim() !== state.query) {
-            search.value = state.query;
+        const reset = root.querySelector('[data-region="filters"] [data-action="clearfilters"]');
+        reset.disabled = !narrowed();
+        reset.classList.toggle('text-primary', narrowed());
+        reset.classList.toggle('text-secondary', !narrowed());
+        root.querySelector('[data-action="clear-search"]').hidden = state.query === '';
+        const exportAll = root.querySelector('[data-action="export"]');
+        if (exportAll) {
+            exportAll.hidden = !rows.some((row) => row.canedit && !row.standard);
         }
-        root.querySelector(selectors.actions.clearSearch).hidden = state.query === '';
-        const label = root.querySelector(selectors.regions.statusLabel);
-        if (label) {
-            label.textContent = statusLabel;
-            root.querySelector(selectors.actions.clearStatus).hidden = state.status === '';
-            root.querySelectorAll(selectors.actions.status).forEach((option) => {
-                option.setAttribute('aria-selected', option.dataset.value === state.status ? 'true' : 'false');
-            });
-        }
-        const query = stateQuery(state, perpage, window.location.search);
-        window.history.replaceState(null, '', window.location.pathname + query);
+        window.clearTimeout(addressTimer);
+        addressTimer = window.setTimeout(() => {
+            const url = window.location.pathname + stateQuery(state, perpage, window.location.search) + window.location.hash;
+            window.history.replaceState(window.history.state, '', url);
+        }, ADDRESS_DELAY);
     };
 
     /**
      * Draw the list again, after any drawing that is on its way.
+     *
+     * @returns {Promise<void>}
      */
     const redraw = () => {
         drawing = drawing.then(draw).catch(Notification.exception);
+        return drawing;
+    };
+
+    /**
+     * Change what the list asks for and draw it; any change but the page goes back to the first page.
+     *
+     * @param {Object} changes What changes.
+     */
+    const set = (changes) => {
+        state = {...state, page: 0, ...changes};
+        redraw();
+    };
+
+    /**
+     * Show that a change is on its way: the buttons of the list wait for it.
+     *
+     * @param {boolean} value Whether it is.
+     */
+    const setBusy = (value) => {
+        busy = value;
+        wrap.setAttribute('aria-busy', value ? 'true' : 'false');
+        root.querySelectorAll('[data-region="tablewrap"] button, [data-region="foot"] button, [data-action="import"]')
+            .forEach((button) => {
+                if (value) {
+                    button.dataset.wasDisabled = button.disabled ? '1' : '';
+                    button.disabled = true;
+                } else if (button.dataset.wasDisabled !== undefined) {
+                    button.disabled = button.dataset.wasDisabled === '1';
+                    delete button.dataset.wasDisabled;
+                }
+            });
     };
 
     /**
      * Ask the server for a change and draw the list it answers with.
      *
      * @param {Promise<Array>} change The change, which resolves to the rows of the list.
-     * @param {string} [done] Name of the text that says it was done.
+     * @param {string} [done] What says it was done, when it is worth saying.
+     * @returns {Promise<void>}
      */
     const run = async(change, done) => {
-        const wrap = root.querySelector(selectors.regions.tablewrap);
-        wrap.setAttribute('aria-busy', 'true');
+        // The buttons wait while the change is on its way, so the one that has the focus loses it; it gets it back after.
+        keptFocus = focusOf() ?? keptFocus;
+        setBusy(true);
         try {
             rows = await change;
-            redraw();
-            await drawing;
+            setBusy(false);
+            await redraw();
             if (done) {
-                addToast(await getString(done, 'local_multidash'), {type: 'success'});
+                addToast(done, {type: 'success'});
             }
         } catch (error) {
-            addToast(await getString('toast_error', 'local_multidash'), {type: 'danger'});
-        } finally {
-            wrap.setAttribute('aria-busy', 'false');
+            setBusy(false);
+            addToast(text('toast_error'), {type: 'danger'});
         }
     };
 
     /**
      * The row of a dashboard.
      *
-     * @param {number} id Id of the dashboard.
+     * @param {HTMLElement} element An element inside its line of the table.
      * @returns {Object|undefined}
      */
-    const find = (id) => rows.find((row) => row.id === id);
+    const rowOf = (element) => {
+        const id = Number(element.closest('tr[data-id]')?.dataset.id);
+        return rows.find((row) => row.id === id);
+    };
 
-    registerListeners(root, {
-        set: (changes) => {
-            state = {...state, ...changes};
-            redraw();
-        },
-        reset: () => {
-            state = {...state, query: '', status: '', page: 0};
-            redraw();
-        },
-        move: (id, direction) => run(Services.moveDashboard(id, direction)),
-        toggle: (id, enabled) => run(Services.setEnabled(id, enabled), enabled ? 'toast_enabled' : 'toast_disabled'),
-        duplicate: (id) => run(Services.duplicateDashboard(id), 'toast_duplicated'),
-        remove: async(id) => {
-            const row = find(id);
-            if (!row) {
-                return;
-            }
-            const modal = await ModalDeleteCancel.create({
-                title: getString('delete_title', 'local_multidash'),
-                body: getString(site ? 'delete_confirm' : 'delete_confirm_own', 'local_multidash', row.name),
-                removeOnClose: true,
-                show: true,
-            });
-            modal.getRoot().on(ModalEvents.delete, () => run(Services.deleteDashboard(id), 'toast_deleted'));
-        },
+    /**
+     * Ask before deleting a dashboard, and delete it.
+     *
+     * @param {Object} row The dashboard.
+     */
+    const remove = async(row) => {
+        const modal = await ModalDeleteCancel.create({
+            title: `<span class="d-inline-flex align-items-center gap-2"><span class="icon-box text-danger">${
+                text('pix:i/risk_xss')}</span><span>${text('delete_title')}</span></span>`,
+            body: `<p class="mb-0">${text(row.site ? 'delete_confirm' : 'delete_confirm_own', row.name)}</p>`,
+            removeOnClose: true,
+        });
+        modal.getRoot()[0].classList.add('lmd');
+        modal.getRoot().on(ModalEvents.delete, () => run(Services.deleteDashboard(row.id, scope), text('toast_deleted')));
+        modal.show();
+    };
+
+    /**
+     * Start dragging a dashboard by its handle; where it is let go is kept, as so many places up or down.
+     *
+     * @param {Object} row The dashboard.
+     * @param {PointerEvent} event The pointer pressing the handle.
+     */
+    const drag = (row, event) => {
+        const body = wrap.querySelector('tbody');
+        if (busy || dragging || !body) {
+            return;
+        }
+        event.preventDefault();
+        const ids = () => Array.from(body.rows).map((line) => line.dataset.id);
+        startDrag({
+            id: String(row.id),
+            ids,
+            element: (id) => body.querySelector(`tr[data-id="${id}"]`),
+            onStart: () => {
+                dragging = true;
+            },
+            onMove: (order) => order.forEach((id) => body.appendChild(body.querySelector(`tr[data-id="${id}"]`))),
+            onEnd: () => {
+                dragging = false;
+            },
+            onDrop: (before, after) => {
+                const places = after.indexOf(String(row.id)) - before.indexOf(String(row.id));
+                if (places !== 0) {
+                    run(Services.moveDashboard(row.id, places));
+                }
+            },
+        }, event);
+    };
+
+    search.addEventListener('input', () => set({query: search.value.trim()}));
+    search.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+        }
     });
 
-    if (narrowed(state) || state.page > 0 || state.perpage !== perpage) {
-        redraw();
+    root.addEventListener('click', (event) => {
+        const target = event.target.closest('[data-action], [data-filter]');
+        if (!target || !root.contains(target) || target.disabled) {
+            return;
+        }
+        if (target.dataset.filter !== undefined) {
+            set({status: target.dataset.value});
+            return;
+        }
+        const row = rowOf(target);
+        switch (target.dataset.action) {
+            case 'clear-search':
+                search.value = '';
+                set({query: ''});
+                search.focus();
+                break;
+            case 'clearfilters':
+                search.value = '';
+                set({query: '', status: ''});
+                break;
+            case 'perpage':
+                set({perpage: Number(target.dataset.value)});
+                break;
+            case 'page':
+                state = {...state, page: Number(target.dataset.page)};
+                redraw();
+                break;
+            case 'import':
+                startImport(scope, target, async(draftid, include, replacements, enable) => {
+                    setBusy(true);
+                    try {
+                        const result = await Services.importDashboards(scope, draftid, include, replacements, enable);
+                        rows = result.rows;
+                        setBusy(false);
+                        await redraw();
+                        addToast(text('toast_imported', result.created.length), {type: 'success'});
+                        return result.created;
+                    } catch (error) {
+                        setBusy(false);
+                        addToast(text('toast_error'), {type: 'danger'});
+                        throw error;
+                    }
+                }, text);
+                break;
+            case 'audience':
+                if (row) {
+                    showModalForm({
+                        formClass: 'local_multidash\\form\\audience_form',
+                        args: {id: row.id},
+                        title: text('audience_title', row.name),
+                        returnFocus: target,
+                    }, () => run(Services.getDashboards(scope), text('toast_saved')));
+                }
+                break;
+            case 'toggle':
+                if (row) {
+                    run(Services.setEnabled(row.id, !row.enabled), text(row.enabled ? 'toast_disabled' : 'toast_enabled'));
+                }
+                break;
+            case 'duplicate':
+                if (row) {
+                    run(Services.duplicateDashboard(row.id), text('toast_duplicated'));
+                }
+                break;
+            case 'delete':
+                if (row) {
+                    remove(row);
+                }
+                break;
+        }
+    });
+
+    wrap.addEventListener('pointerdown', (event) => {
+        const handle = event.target.closest('[data-region="row-handle"]');
+        const row = handle && !handle.disabled && event.button === 0 ? rowOf(handle) : null;
+        if (row) {
+            drag(row, event);
+        }
+    });
+    wrap.addEventListener('keydown', (event) => {
+        const handle = event.target.closest('[data-region="row-handle"]');
+        const places = {ArrowUp: -1, ArrowDown: 1}[event.key] ?? 0;
+        if (!handle || handle.disabled || places === 0) {
+            return;
+        }
+        event.preventDefault();
+        const line = handle.closest('tr');
+        const sibling = places < 0 ? line.previousElementSibling : line.nextElementSibling;
+        const row = rowOf(handle);
+        if (sibling && row) {
+            run(Services.moveDashboard(row.id, places));
+        }
+    });
+
+    if (!FILTERS[scope].includes(state.status)) {
+        state.status = '';
     }
+    redraw();
 };

@@ -25,9 +25,11 @@ use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use local_multidash\audience\assignment_store;
 use local_multidash\audience\resolver;
+use local_multidash\audience\type\user;
 use local_multidash\dashboard\dashboard;
 use local_multidash\dashboard\manager;
 use local_multidash\dashboard\store;
+use local_multidash\preferences;
 
 /**
  * What the plugin keeps about people: the dashboards a person made (in their own context), who is given a dashboard of
@@ -64,6 +66,8 @@ class provider implements
             'timecreated' => 'privacy:metadata:assign:timecreated',
         ], 'privacy:metadata:assign');
         $collection->add_user_preference(resolver::PREFERENCE, 'privacy:metadata:preference:current');
+        $collection->add_user_preference(preferences::REMEMBER, 'privacy:metadata:preference:remember');
+        $collection->add_user_preference(preferences::COLLAPSED, 'privacy:metadata:preference:collapsed');
         return $collection;
     }
 
@@ -90,7 +94,7 @@ class provider implements
                               WHERE a.targettype = :byuser AND a.targetid = :givenuser)
                      OR EXISTS (SELECT 1 FROM {" . store::TABLE . "} d
                                  WHERE d.ownerid IS NULL AND d.usermodified = :modifier))",
-            ['level' => CONTEXT_SYSTEM, 'byuser' => assignment_store::USER, 'givenuser' => $userid, 'modifier' => $userid]
+            ['level' => CONTEXT_SYSTEM, 'byuser' => user::NAME, 'givenuser' => $userid, 'modifier' => $userid]
         );
         return $contextlist;
     }
@@ -112,7 +116,7 @@ class provider implements
             $userlist->add_from_sql(
                 'targetid',
                 "SELECT targetid FROM {" . assignment_store::TABLE . "} WHERE targettype = :byuser",
-                ['byuser' => assignment_store::USER]
+                ['byuser' => user::NAME]
             );
             $userlist->add_from_sql('usermodified', "SELECT usermodified FROM {" . store::TABLE . "} WHERE ownerid IS NULL");
         }
@@ -142,7 +146,7 @@ class provider implements
                        FROM {" . store::TABLE . "} d
                        JOIN {" . assignment_store::TABLE . "} a ON a.dashboardid = d.id
                       WHERE a.targettype = :byuser AND a.targetid = :userid",
-                    ['byuser' => assignment_store::USER, 'userid' => $userid]
+                    ['byuser' => user::NAME, 'userid' => $userid]
                 );
                 if ($given) {
                     writer::with_context($context)->export_data([get_string('privacy:path:given', 'local_multidash')], (object) [
@@ -177,14 +181,16 @@ class provider implements
      * @param int $userid Id of the person.
      */
     public static function export_user_preferences(int $userid): void {
-        $chosen = get_user_preferences(resolver::PREFERENCE, null, $userid);
-        if ($chosen !== null) {
-            writer::export_user_preference(
-                'local_multidash',
-                resolver::PREFERENCE,
-                $chosen,
-                get_string('privacy:metadata:preference:current', 'local_multidash')
-            );
+        $described = [
+            resolver::PREFERENCE => 'privacy:metadata:preference:current',
+            preferences::REMEMBER => 'privacy:metadata:preference:remember',
+            preferences::COLLAPSED => 'privacy:metadata:preference:collapsed',
+        ];
+        foreach ($described as $name => $description) {
+            $value = get_user_preferences($name, null, $userid);
+            if ($value !== null) {
+                writer::export_user_preference('local_multidash', $name, $value, get_string($description, 'local_multidash'));
+            }
         }
     }
 
@@ -199,7 +205,7 @@ class provider implements
         if ($context->contextlevel == CONTEXT_USER) {
             self::delete_own((int) $context->instanceid);
         } else if ($context->contextlevel == CONTEXT_SYSTEM) {
-            $DB->delete_records(assignment_store::TABLE, ['targettype' => assignment_store::USER]);
+            $DB->delete_records(assignment_store::TABLE, ['targettype' => user::NAME]);
             $DB->set_field_select(store::TABLE, 'usermodified', 0, 'ownerid IS NULL');
         }
     }
@@ -257,7 +263,7 @@ class provider implements
     private static function forget_in_site(int $userid): void {
         global $DB;
 
-        (new assignment_store())->delete_target(assignment_store::USER, $userid);
+        (new assignment_store())->delete_target(user::NAME, $userid);
         $DB->set_field_select(
             store::TABLE,
             'usermodified',

@@ -21,8 +21,9 @@ use local_multidash\audience\audience;
 use local_multidash\audience\resolver;
 
 /**
- * What happens to a dashboard as a whole: it is created with or without blocks, copied with its blocks, and removed with
- * its blocks, with who got it and with the choice of whoever was using it.
+ * What happens to a dashboard as a whole: it is created with or without blocks, laid out again with its blocks moved to the
+ * regions that are left, copied with its blocks, and removed with its blocks, with who got it and with the choice of whoever
+ * was using it.
  *
  * Permissions are checked by whoever calls: a page, a form or a web service.
  *
@@ -35,7 +36,7 @@ class manager {
     /** @var string A new dashboard starts with no blocks. */
     public const START_EMPTY = 'empty';
 
-    /** @var string A new dashboard starts with a copy of the blocks of the dashboard of Moodle. */
+    /** @var string A new dashboard starts with a welcome text and a copy of the blocks of the dashboard of Moodle. */
     public const START_STANDARD = 'standard';
 
     /**
@@ -75,9 +76,10 @@ class manager {
      * @param string $start One of the START constants: what blocks it starts with.
      * @return dashboard The new dashboard.
      */
-    public function create(\stdClass $data, ?int $ownerid, string $start = self::START_EMPTY): dashboard {
+    public function create(\stdClass $data, ?int $ownerid, string $start = self::START_STANDARD): dashboard {
         $dashboard = $this->store->create($data, $ownerid);
         if ($start === self::START_STANDARD) {
+            $this->blocks->add_welcome($dashboard);
             $this->blocks->copy_standard($dashboard);
         }
         $this->resolver->reset();
@@ -85,16 +87,36 @@ class manager {
     }
 
     /**
-     * Change a dashboard.
+     * Change a dashboard. When its layout loses a column or a section, the blocks that were there move to a region that is
+     * left, as {@see layout::relocations()} says.
      *
      * @param dashboard $dashboard The dashboard.
      * @param \stdClass $data What changes.
      * @return dashboard The dashboard after the change.
      */
     public function update(dashboard $dashboard, \stdClass $data): dashboard {
+        global $DB;
+
+        $transaction = $DB->start_delegated_transaction();
         $updated = $this->store->update($dashboard->id, $data);
+        $moves = $dashboard->layout->relocations($updated->layout);
+        if ($moves) {
+            $this->blocks->relocate($updated, $moves);
+        }
+        $transaction->allow_commit();
         $this->resolver->reset();
         return $updated;
+    }
+
+    /**
+     * Lay a dashboard out again: its sections, each with the widths of its columns.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @param array $sections The sections from top to bottom, each with id and widths; a section without id is a new one.
+     * @return dashboard The dashboard after the change.
+     */
+    public function set_sections(dashboard $dashboard, array $sections): dashboard {
+        return $this->update($dashboard, (object) $dashboard->layout->with_sections($sections)->to_record());
     }
 
     /**
@@ -104,7 +126,7 @@ class manager {
      * @param audience $audience Who gets it.
      */
     public function assign(dashboard $dashboard, audience $audience): void {
-        if (!$dashboard->is_site()) {
+        if (!$dashboard->is_site() || $dashboard->is_standard()) {
             throw new \coding_exception('Only a dashboard of the site is given to people.');
         }
         $this->assignments->set($dashboard->id, $audience);
@@ -123,13 +145,13 @@ class manager {
     }
 
     /**
-     * Move a dashboard one place up or down.
+     * Move a dashboard up or down by as many places as asked.
      *
      * @param dashboard $dashboard The dashboard.
-     * @param int $direction A negative number to move it up, a positive one to move it down.
+     * @param int $places How many places: negative to move it up, positive to move it down.
      */
-    public function move(dashboard $dashboard, int $direction): void {
-        $this->store->move($dashboard->id, $direction);
+    public function move(dashboard $dashboard, int $places): void {
+        $this->store->move($dashboard->id, $places);
         $this->resolver->reset();
     }
 
@@ -143,13 +165,18 @@ class manager {
     public function duplicate(dashboard $dashboard, ?int $ownerid): dashboard {
         global $DB;
 
+        if ($dashboard->is_standard()) {
+            throw new \coding_exception('The dashboard of Moodle is copied by Moodle itself, to each person.');
+        }
         $transaction = $DB->start_delegated_transaction();
-        $data = (object) [
+        $data = (object) ([
             'name' => get_string('copyof', 'local_multidash', $dashboard->name),
             'description' => $dashboard->description,
+            'descriptionformat' => $dashboard->descriptionformat,
+            'showtitle' => $dashboard->showtitle,
+            'showdescription' => $dashboard->showdescription,
             'enabled' => $ownerid !== null,
-            'layout' => $dashboard->layout,
-        ];
+        ] + $dashboard->layout->to_record());
         foreach (array_keys(style::PROPERTIES) as $property) {
             $data->$property = $dashboard->$property;
         }
@@ -168,6 +195,9 @@ class manager {
     public function delete(dashboard $dashboard): void {
         global $DB;
 
+        if ($dashboard->is_standard()) {
+            throw new \coding_exception('The dashboard of Moodle is never removed.');
+        }
         $transaction = $DB->start_delegated_transaction();
         $this->blocks->delete_all($dashboard);
         $this->assignments->delete_for_dashboard($dashboard->id);

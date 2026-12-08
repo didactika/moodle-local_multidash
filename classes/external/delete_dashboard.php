@@ -40,6 +40,8 @@ class delete_dashboard extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'id' => new external_value(PARAM_INT, 'Id of the dashboard'),
+            'scope' => new external_value(PARAM_ALPHA, 'The list to answer with: site, own or all; the list of the dashboard ' .
+                'when empty', VALUE_DEFAULT, ''),
         ]);
     }
 
@@ -47,14 +49,17 @@ class delete_dashboard extends external_api {
      * Remove the dashboard.
      *
      * @param int $id Id of the dashboard.
-     * @return array The rows of its list.
+     * @param string $scope The list to answer with.
+     * @return array The rows of the list.
      */
-    public static function execute(int $id): array {
-        ['id' => $id] = self::validate_parameters(self::execute_parameters(), ['id' => $id]);
-        $dashboard = list_result::editable($id);
+    public static function execute(int $id, string $scope = ''): array {
+        ['id' => $id, 'scope' => $scope] = self::validate_parameters(self::execute_parameters(), ['id' => $id,
+            'scope' => $scope]);
+        $dashboard = list_result::deletable($id);
         manager::instance()->delete($dashboard);
 
-        return list_result::for_scope(access::scope_of($dashboard));
+        return list_result::for_scope($scope === access::SCOPE_ALL ? list_result::require_scope($scope)
+            : access::scope_of($dashboard));
     }
 
     /**

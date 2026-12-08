@@ -16,7 +16,8 @@
 
 /**
  * Capabilities of the plugin: using the dashboards a person is given, switching between them, making dashboards of
- * one's own, and managing and giving out the dashboards of the site.
+ * one's own, managing and giving out the dashboards of the site, importing dashboards from files, and looking after the
+ * dashboards of every person. Importing brings blocks with their settings and texts, so it has risks of its own.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -50,6 +51,22 @@ $capabilities = [
     ],
     'local/multidash:manage' => [
         'riskbitmask' => RISK_CONFIG,
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
+    'local/multidash:import' => [
+        'riskbitmask' => RISK_XSS | RISK_CONFIG,
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
+    'local/multidash:viewall' => [
+        'riskbitmask' => RISK_PERSONAL,
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => [
