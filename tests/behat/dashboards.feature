@@ -64,7 +64,7 @@ Feature: Several dashboards for each person
     When I put the focus on the "Drag to change the order: Study" "button"
     And I press the down key
     Then "Scholarships" "link" should appear before "Study" "link"
-    And I wait until "button[aria-label='More actions: Study']:not([disabled])" "css_element" exists
+    And I wait until "[data-region='tablewrap'][aria-busy='false']" "css_element" exists
     When I click on "More actions: Study" "button"
     And I click on "Disable" "button" in the "Study" "table_row"
     Then I should see "Disabled" in the "Study" "table_row"
