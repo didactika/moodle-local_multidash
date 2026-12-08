@@ -62,10 +62,10 @@ Feature: Several dashboards for each person
     When I click on "Move down: Study" "button"
     Then "Scholarships" "link" should appear before "Study" "link"
     When I click on "More actions: Study" "button"
-    And I click on "Disable" "button" in the "[data-region='dashboards']" "css_element"
+    And I click on "Disable" "button" in the "Study" "table_row"
     Then I should see "Disabled" in the "[data-id] + [data-id]" "css_element"
     When I click on "More actions: Scholarships" "button"
-    And I click on "Delete" "button" in the "[data-region='dashboards']" "css_element"
+    And I click on "Delete" "button" in the "Scholarships" "table_row"
     And I click on "Delete" "button" in the "Delete dashboard" "dialogue"
     Then I should not see "Scholarships" in the "[data-region='dashboards']" "css_element"
 
