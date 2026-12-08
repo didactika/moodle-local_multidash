@@ -4186,15 +4186,6 @@ html[data-version=v41] :is(.lmd, .path-local-multidash .modal) .activityiconcont
     margin-bottom: 0.5rem;
 }
 
-@media (min-width: 768px) {
-
-    [data-region=local_multidash-dashboard][data-width=custom] {
-        max-width: var(--lmd-width, 100%);
-        margin-right: auto;
-        margin-left: auto;
-    }
-}
-
 [data-region=local_multidash-dashboard] [data-region=local_multidash-section-head] {
     margin-bottom: 0.25rem;
 }
@@ -4300,6 +4291,60 @@ html[data-version=v41] :is(.lmd, .path-local-multidash .modal) .activityiconcont
 [data-region=local_multidash-section-handle][data-dragging] {
     cursor: grabbing;
 }
+
+/* stylelint-disable declaration-no-important */
+
+@media (min-width: 768px) {
+
+    .path-local-multidash.local-multidash-width-40 .main-inner {
+        max-width: 40% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-45 .main-inner {
+        max-width: 45% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-50 .main-inner {
+        max-width: 50% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-55 .main-inner {
+        max-width: 55% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-60 .main-inner {
+        max-width: 60% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-65 .main-inner {
+        max-width: 65% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-70 .main-inner {
+        max-width: 70% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-75 .main-inner {
+        max-width: 75% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-80 .main-inner {
+        max-width: 80% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-85 .main-inner {
+        max-width: 85% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-90 .main-inner {
+        max-width: 90% !important;
+    }
+
+    .path-local-multidash.local-multidash-width-95 .main-inner {
+        max-width: 95% !important;
+    }
+}
+/* stylelint-enable declaration-no-important */
 
 body.local-multidash-dragging {
     cursor: grabbing;

@@ -176,8 +176,9 @@ class view_page implements \renderable, \templatable {
     }
 
     /**
-     * The custom properties of the root of the dashboard for a colour of the theme kept by its property and for a width
-     * chosen by hand. The name of the property is checked when it is kept, so it is safe in the attribute.
+     * The custom property of the root of the dashboard for a colour of the theme kept by its property. The name of the property
+     * is checked when it is kept, so it is safe in the attribute. A width chosen by hand is a class of the page instead (see
+     * {@see self::width_class()}), since the title of the page keeps to it too.
      *
      * @param dashboard $dashboard The dashboard.
      * @return string The declarations, or an empty text.
@@ -188,11 +189,19 @@ class view_page implements \renderable, \templatable {
         if ($variable !== null) {
             $style[] = '--lmd-accent: var(' . $variable . ')';
         }
-        $percent = $dashboard->layout->percent();
-        if ($percent !== null) {
-            $style[] = '--lmd-width: ' . $percent . '%';
-        }
         return implode('; ', $style);
+    }
+
+    /**
+     * The class of the page for a width chosen by hand: the page keeps to that share of the window, the title and the tools of
+     * the header included, as it does with the narrower width of the theme.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @return string|null The class, or null when the width is not chosen by hand.
+     */
+    public static function width_class(dashboard $dashboard): ?string {
+        $percent = $dashboard->layout->percent();
+        return $percent === null ? null : 'local-multidash-width-' . $percent;
     }
 
     /**

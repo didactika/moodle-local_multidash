@@ -66,4 +66,18 @@ final class view_page_test extends \advanced_testcase {
         $this->assertContains('md-top-d', $regions);
         $this->assertContains($spares[0]->region(3), $regions);
     }
+
+    /**
+     * A width chosen by hand is a class of the page, so the title of the page keeps to it too; the widths of the theme are not.
+     */
+    public function test_width_class(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator()->get_plugin_generator('local_multidash');
+
+        $this->assertSame('local-multidash-width-80', view_page::width_class($generator->create_dashboard(['width' => '80'])));
+        $this->assertNull(view_page::width_class($generator->create_dashboard(['width' => 'limited'])));
+        $this->assertNull(view_page::width_class($generator->create_dashboard(['width' => 'full'])));
+        $this->assertStringNotContainsString('width', view_page::style($generator->create_dashboard(['width' => '80'])));
+    }
 }

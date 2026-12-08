@@ -37,6 +37,9 @@ import type {Design, EditToolsProps, Section} from './types';
 /** Where the page keeps, across its reload, the message of what was saved. */
 const SAVED_KEY = 'local_multidash_saved';
 
+/** How the class of the page for a width chosen by hand starts; the share of the page follows. */
+const WIDTH_CLASS = 'local-multidash-width-';
+
 /**
  * Show the design on the dashboard, before it is kept: what the page draws itself, and not what the theme draws.
  *
@@ -52,13 +55,18 @@ const drawDesign = (design: Design): void => {
         root.dataset.accent = variable ? 'variable' : design.accent;
         root.dataset.width = custom ? 'custom' : design.width;
         root.style.setProperty('--lmd-accent', variable ? `var(${variable})` : '');
-        root.style.setProperty('--lmd-width', custom ? `${design.width}%` : '');
         const description = root.querySelector<HTMLElement>('[data-region="local_multidash-description"]');
         if (description) {
             description.hidden = !design.showdescription;
         }
     }
+    // The page keeps to the width, the title and the tools of the header included, as the server draws it.
     document.body.classList.toggle('limitedwidth', design.width === 'limited');
+    Array.from(document.body.classList).filter((name) => name.startsWith(WIDTH_CLASS))
+        .forEach((name) => document.body.classList.remove(name));
+    if (/^\d+$/.test(design.width)) {
+        document.body.classList.add(WIDTH_CLASS + design.width);
+    }
 };
 
 /**

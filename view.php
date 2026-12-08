@@ -103,6 +103,10 @@ $PAGE->add_body_class('path-local-multidash');
 if ($dashboard->layout->width === 'limited') {
     $PAGE->add_body_class('limitedwidth');
 }
+$widthclass = view_page::width_class($dashboard);
+if ($widthclass !== null) {
+    $PAGE->add_body_class($widthclass);
+}
 $view = new view_page($dashboard, $resolver, $usable);
 foreach ($view->regions() as $region) {
     $PAGE->blocks->add_region($region);

@@ -19,15 +19,6 @@
         margin-bottom: 0.5rem;
     }
 
-    // A width chosen by hand is a share of the page, the dashboard in the middle of it; a narrow window uses all of it.
-    @media (min-width: 768px) {
-        &[data-width="custom"] {
-            max-width: var(--lmd-width, 100%);
-            margin-right: auto;
-            margin-left: auto;
-        }
-    }
-
     & [data-region="local_multidash-section-head"] {
         margin-bottom: 0.25rem;
     }
@@ -125,6 +116,19 @@
         cursor: grabbing;
     }
 }
+
+// A width chosen by hand is a share of the page, kept by the title and the tools of the header as much as by the dashboard, the
+// way the theme keeps its narrower width; a narrow window uses all of it. The theme sets the width through the id of the page, which
+// no class outweighs, so the share is important.
+/* stylelint-disable declaration-no-important */
+@media (min-width: 768px) {
+    @for $step from 8 through 19 {
+        .path-local-multidash.local-multidash-width-#{$step * 5} .main-inner {
+            max-width: #{$step * 5}#{"%"} !important;
+        }
+    }
+}
+/* stylelint-enable declaration-no-important */
 
 body.local-multidash-dragging {
     cursor: grabbing;
