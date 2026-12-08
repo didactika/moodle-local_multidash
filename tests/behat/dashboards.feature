@@ -110,10 +110,10 @@ Feature: Several dashboards for each person
     And I click on "Three equal columns" "button"
     And I click on "Add a section" "button"
     And I click on "Two equal columns" "button"
-    Then "[data-name='md-main-3']" "css_element" should be visible
+    Then "[data-name='md-main-c']" "css_element" should be visible
     And I should see "Section 2"
     And I reload the page
-    And "[data-name='md-main-3']" "css_element" should be visible
+    And "[data-name='md-main-c']" "css_element" should be visible
     And I should see "Section 2"
 
   @javascript @_file_upload

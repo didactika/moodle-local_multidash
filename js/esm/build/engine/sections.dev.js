@@ -15,8 +15,9 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 const REGION_PREFIX = "md-";
+const COLUMN_LETTERS = "abcd";
 const sectionElement = /* @__PURE__ */ __name((id) => document.querySelector(`[data-region="local_multidash-section"][data-section="${id}"]`), "sectionElement");
-const columnElement = /* @__PURE__ */ __name((id, index) => document.querySelector(`[data-region="local_multidash-column"][data-name="${REGION_PREFIX}${id}-${index + 1}"]`), "columnElement");
+const columnElement = /* @__PURE__ */ __name((id, index) => document.querySelector(`[data-region="local_multidash-column"][data-name="${REGION_PREFIX}${id}-${COLUMN_LETTERS[index]}"]`), "columnElement");
 const blockCount = /* @__PURE__ */ __name((id) => sectionElement(id)?.querySelectorAll("aside[data-blockregion] > .block").length ?? 0, "blockCount");
 const moveBlocks = /* @__PURE__ */ __name((from, to) => {
   const source = from?.querySelector("aside[data-blockregion]");

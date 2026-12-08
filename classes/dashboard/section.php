@@ -40,8 +40,14 @@ final class section {
     /** @var string What the region names of the dashboards start with, which no theme uses. */
     public const REGION_PREFIX = 'md-';
 
-    /** @var string What an id can be: a few lowercase letters and digits, so a region name fits the 16 characters of Moodle. */
-    private const ID_PATTERN = '/^[a-z0-9]{1,6}$/';
+    /**
+     * @var string What an id can be: a few lowercase letters, so a region name fits the 16 characters of Moodle. Moodle reads
+     * the region a block is dragged to as letters, hyphens and underscores only, so no region name has a digit.
+     */
+    private const ID_PATTERN = '/^[a-z]{1,6}$/';
+
+    /** @var string The letters that name the columns of a section, from left to right. */
+    private const COLUMN_LETTERS = 'abcd';
 
     /**
      * Describe a section.
@@ -93,7 +99,10 @@ final class section {
      */
     public static function new_id(array $taken): string {
         do {
-            $id = substr(base_convert((string) random_int(46656, 2176782335), 10, 36), 0, 5);
+            $id = '';
+            for ($i = 0; $i < 5; $i++) {
+                $id .= chr(ord('a') + random_int(0, 25));
+            }
         } while (in_array($id, $taken, true));
         return $id;
     }
@@ -126,13 +135,13 @@ final class section {
     }
 
     /**
-     * The region of one column.
+     * The region of one column: the prefix, the id of the section and the letter of the column, such as md-main-a.
      *
      * @param int $index The column, counted from 0.
      * @return string
      */
     public function region(int $index): string {
-        return self::REGION_PREFIX . $this->id . '-' . ($index + 1);
+        return self::REGION_PREFIX . $this->id . '-' . self::COLUMN_LETTERS[$index];
     }
 
     /**

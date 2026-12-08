@@ -35,7 +35,7 @@ final class layout_test extends \advanced_testcase {
      */
     public function test_defaults(): void {
         $layout = layout::from_data([]);
-        $this->assertSame(['md-main-1'], $layout->regions());
+        $this->assertSame(['md-main-a'], $layout->regions());
         $this->assertTrue($layout->drawer);
         $this->assertSame('full', $layout->width);
 
@@ -60,7 +60,7 @@ final class layout_test extends \advanced_testcase {
         $this->assertSame([4, 4, 4], $sections[1]->widths);
         $this->assertNotSame('a', $sections[1]->id);
         $this->assertSame([3, 3, 3, 3], $sections[2]->widths);
-        $this->assertMatchesRegularExpression('/^[a-z0-9]{1,6}$/', $sections[2]->id);
+        $this->assertMatchesRegularExpression('/^[a-z]{1,6}$/', $sections[2]->id);
         $this->assertSame([7, 5], $sections[3]->widths);
 
         $many = array_fill(0, 20, ['widths' => [12]]);
@@ -69,17 +69,21 @@ final class layout_test extends \advanced_testcase {
     }
 
     /**
-     * The regions go from the top left to the bottom right, and fit the 16 characters of Moodle.
+     * The regions go from the top left to the bottom right, fit the 16 characters of Moodle and come back whole from the
+     * way Moodle reads the region a block is dragged to, which drops digits.
      */
     public function test_regions(): void {
         $layout = layout::from_data(['sections' => [
             ['id' => 'top', 'widths' => [12]],
             ['id' => 'abcdef', 'widths' => [3, 3, 3, 3]],
+            ['widths' => [6, 6]],
         ]]);
-        $this->assertSame(['md-top-1', 'md-abcdef-1', 'md-abcdef-2', 'md-abcdef-3', 'md-abcdef-4'], $layout->regions());
-        $this->assertSame('md-top-1', $layout->first_region());
+        $first = array_slice($layout->regions(), 0, 5);
+        $this->assertSame(['md-top-a', 'md-abcdef-a', 'md-abcdef-b', 'md-abcdef-c', 'md-abcdef-d'], $first);
+        $this->assertSame('md-top-a', $layout->first_region());
         foreach ($layout->regions() as $region) {
             $this->assertLessThanOrEqual(16, strlen($region));
+            $this->assertSame($region, clean_param($region, PARAM_ALPHAEXT));
         }
     }
 
@@ -95,14 +99,14 @@ final class layout_test extends \advanced_testcase {
         ]]);
         $after = $before->with_sections([['id' => 'two', 'widths' => [6, 6]], ['id' => 'three', 'widths' => [12]]]);
         $this->assertSame([
-            'md-one-1' => 'md-two-1',
-            'md-one-2' => 'md-two-1',
-            'md-two-3' => 'md-two-2',
+            'md-one-a' => 'md-two-a',
+            'md-one-b' => 'md-two-a',
+            'md-two-c' => 'md-two-b',
         ], $before->relocations($after));
 
         $middle = $before->with_sections([['id' => 'one', 'widths' => [6, 6]], ['id' => 'three', 'widths' => [12]]]);
         $this->assertSame(
-            ['md-two-1' => 'md-one-1', 'md-two-2' => 'md-one-1', 'md-two-3' => 'md-one-1'],
+            ['md-two-a' => 'md-one-a', 'md-two-b' => 'md-one-a', 'md-two-c' => 'md-one-a'],
             $before->relocations($middle)
         );
         $this->assertSame([], $before->relocations($before));

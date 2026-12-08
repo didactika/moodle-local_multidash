@@ -49,7 +49,7 @@ final class view_page_test extends \advanced_testcase {
         $PAGE->set_context($dashboard->context());
 
         $view = new view_page($dashboard, new resolver());
-        $this->assertSame(['md-top-1', 'md-mid-1', 'md-mid-2'], $view->regions());
+        $this->assertSame(['md-top-a', 'md-mid-a', 'md-mid-b'], $view->regions());
 
         $USER->editing = 1;
         $view = new view_page($dashboard, new resolver());
@@ -63,7 +63,7 @@ final class view_page_test extends \advanced_testcase {
 
         $regions = $view->regions();
         $this->assertCount(layout::MAX_SECTIONS * section::MAX_COLUMNS, $regions);
-        $this->assertContains('md-top-4', $regions);
+        $this->assertContains('md-top-d', $regions);
         $this->assertContains($spares[0]->region(3), $regions);
     }
 }

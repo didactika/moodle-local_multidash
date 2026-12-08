@@ -139,7 +139,7 @@ final class exchange_test extends \advanced_testcase {
             ['type' => 'cohort', 'key' => 'idnumber:example-gone', 'label' => 'Example gone'],
             ['type' => 'example_type', 'key' => '1', 'label' => 'Example'],
         ];
-        $file['dashboards'][0]['blocks'][] = ['name' => 'example_missing', 'region' => 'md-x-1', 'weight' => 3,
+        $file['dashboards'][0]['blocks'][] = ['name' => 'example_missing', 'region' => 'md-x-a', 'weight' => 3,
             'visible' => true, 'config' => null, 'files' => false];
 
         $importer = new importer(json_encode($file), access::SCOPE_SITE);

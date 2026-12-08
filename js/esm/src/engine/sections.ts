@@ -17,6 +17,9 @@ import type {Section, Text} from '../types';
 /** The prefix of the names of the regions of the dashboards. */
 const REGION_PREFIX = 'md-';
 
+/** The letters that name the columns of a section, as the server names their regions: Moodle allows no digit in them. */
+const COLUMN_LETTERS = 'abcd';
+
 /**
  * The element of a section.
  *
@@ -34,7 +37,7 @@ export const sectionElement = (id: string): HTMLElement | null =>
  * @returns The element, when the page has it.
  */
 export const columnElement = (id: string, index: number): HTMLElement | null =>
-    document.querySelector(`[data-region="local_multidash-column"][data-name="${REGION_PREFIX}${id}-${index + 1}"]`);
+    document.querySelector(`[data-region="local_multidash-column"][data-name="${REGION_PREFIX}${id}-${COLUMN_LETTERS[index]}"]`);
 
 /**
  * How many blocks a section holds.

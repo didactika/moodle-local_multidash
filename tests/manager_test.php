@@ -98,9 +98,9 @@ final class manager_test extends \advanced_testcase {
             ['id' => 'mid', 'widths' => [4, 4, 4]],
             ['id' => 'end', 'widths' => [6, 6]],
         ]]);
-        $dashboards->add_block($dashboard, 'calendar_month', 'md-mid-3');
-        $dashboards->add_block($dashboard, 'calendar_upcoming', 'md-end-2');
-        $dashboards->add_block($dashboard, 'html', 'md-top-1');
+        $dashboards->add_block($dashboard, 'calendar_month', 'md-mid-c');
+        $dashboards->add_block($dashboard, 'calendar_upcoming', 'md-end-b');
+        $dashboards->add_block($dashboard, 'html', 'md-top-a');
 
         $manager = manager::instance();
         $changed = $manager->set_sections($dashboard, [['id' => 'mid', 'widths' => [8, 4]], ['id' => 'top', 'widths' => [12]],
@@ -109,7 +109,7 @@ final class manager_test extends \advanced_testcase {
         $this->assertSame(['mid', 'top'], [$changed->layout->sections[0]->id, $changed->layout->sections[1]->id]);
         $this->assertSame([3, 9], $changed->layout->sections[2]->widths);
         $this->assertSame(
-            ['calendar_month' => 'md-mid-2', 'calendar_upcoming' => 'md-mid-1', 'html' => 'md-top-1'],
+            ['calendar_month' => 'md-mid-b', 'calendar_upcoming' => 'md-mid-a', 'html' => 'md-top-a'],
             self::regions($changed)
         );
     }
