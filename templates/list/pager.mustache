@@ -1,0 +1,81 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/list/pager
+
+    The foot of a list: the size of the page, the rows shown and the four arrows (first, previous, next and last page).
+    An arrow that leads nowhere stays in its place, disabled.
+
+    Context variables required for this template:
+    * hidden - whether the list is empty, and so has no pages
+    * sizes - the sizes of page offered, each with value, label and selected
+    * sizelabel - the size chosen
+    * range - the rows shown, such as 1–12 of 30
+    * first, previous, next, last - each with page and disabled
+
+    Example context (json):
+    {
+        "hidden": false,
+        "sizes": [{"value": 12, "label": "12", "selected": true}, {"value": 0, "label": "All", "selected": false}],
+        "sizelabel": "12",
+        "range": "1–12 of 30",
+        "first": {"page": 0, "disabled": true},
+        "previous": {"page": -1, "disabled": true},
+        "next": {"page": 1, "disabled": false},
+        "last": {"page": 2, "disabled": false}
+    }
+}}
+{{^hidden}}
+<div class="px-3 py-2 border-top" data-region="pager">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 small text-muted">
+        <div class="d-none d-sm-flex align-items-center gap-2">
+            <span>{{#str}}pagination_per_page, local_multidash{{/str}}</span>
+            <span class="dropup d-inline-flex" data-menu="perpage">
+                <button type="button" class="form-select custom-select form-select-sm custom-select-sm" aria-haspopup="true" aria-expanded="false"
+                    aria-label="{{#str}}pagination_per_page, local_multidash{{/str}}" data-action="toggle-menu">{{sizelabel}}</button>
+                <div class="dropdown-menu" role="group" aria-label="{{#str}}pagination_per_page, local_multidash{{/str}}">
+                    {{#sizes}}
+                        <button type="button" class="dropdown-item" role="option" aria-selected="{{#selected}}true{{/selected}}{{^selected}}false{{/selected}}"
+                            data-action="perpage" data-value="{{value}}">{{label}}</button>
+                    {{/sizes}}
+                </div>
+            </span>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3 ms-auto">
+            <span class="text-body text-nowrap" role="status" data-region="range">{{range}}</span>
+            <div class="btn-group gap-1" role="group" aria-label="{{#str}}pagination_label, local_multidash{{/str}}">
+                {{#first}}
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="page" data-page="{{page}}"{{#disabled}} disabled{{/disabled}}
+                        title="{{#str}}pagination_first, local_multidash{{/str}}" aria-label="{{#str}}pagination_first, local_multidash{{/str}}">{{#pix}}t/angles-left, core{{/pix}}</button>
+                {{/first}}
+                {{#previous}}
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="page" data-page="{{page}}"{{#disabled}} disabled{{/disabled}}
+                        title="{{#str}}pagination_previous, local_multidash{{/str}}" aria-label="{{#str}}pagination_previous, local_multidash{{/str}}">{{#pix}}i/previous, core{{/pix}}</button>
+                {{/previous}}
+                {{#next}}
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="page" data-page="{{page}}"{{#disabled}} disabled{{/disabled}}
+                        title="{{#str}}pagination_next, local_multidash{{/str}}" aria-label="{{#str}}pagination_next, local_multidash{{/str}}">{{#pix}}i/next, core{{/pix}}</button>
+                {{/next}}
+                {{#last}}
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="page" data-page="{{page}}"{{#disabled}} disabled{{/disabled}}
+                        title="{{#str}}pagination_last, local_multidash{{/str}}" aria-label="{{#str}}pagination_last, local_multidash{{/str}}">{{#pix}}t/angles-right, core{{/pix}}</button>
+                {{/last}}
+            </div>
+        </div>
+    </div>
+</div>
+{{/hidden}}

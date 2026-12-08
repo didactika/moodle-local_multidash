@@ -1,0 +1,106 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/list/rows
+
+    The rows of a page of a list of dashboards: the name with what it is for, its arrangement, its blocks, who gets it and
+    its status for a dashboard of the site and, at the end, the icon buttons of the row and a menu for the rest. An action
+    the row cannot take leaves its place empty, so the buttons of every row line up.
+
+    Context variables required for this template:
+    * rows - the rows, each with id, name, description, layoutlabel, blocks, enabled, everyone, audience, audiencemore,
+      viewurl, editurl, site, canup, candown, hasaudience
+
+    Example context (json):
+    {
+        "rows": [{
+            "id": 1, "name": "Study", "description": "Your courses and what is due.", "layoutlabel": "One column",
+            "blocks": 3, "enabled": true, "everyone": false, "hasaudience": true,
+            "audience": [{"type": "role", "label": "Student"}], "audiencemore": 0,
+            "viewurl": "https://example.org/local/multidash/view.php?id=1",
+            "editurl": "https://example.org/local/multidash/edit.php?id=1",
+            "site": true, "canup": false, "candown": true
+        }]
+    }
+}}
+{{#rows}}
+<tr data-id="{{id}}">
+    <td>
+        <span class="d-flex flex-column">
+            <a href="{{viewurl}}" class="fw-bold">{{name}}</a>
+            {{#description}}<small class="text-muted">{{description}}</small>{{/description}}
+        </span>
+    </td>
+    <td class="d-none d-lg-table-cell">{{layoutlabel}}</td>
+    <td class="d-none d-md-table-cell">{{blocks}}</td>
+    {{#site}}
+        <td>
+            {{#everyone}}
+                <span class="badge rounded-pill text-bg-primary">{{#pix}}i/users, core{{/pix}} {{#str}}audience_all_badge, local_multidash{{/str}}</span>
+            {{/everyone}}
+            {{^everyone}}
+                {{#hasaudience}}
+                    <span class="d-flex flex-wrap gap-1">
+                        {{#audience}}
+                            <span class="badge rounded-pill text-bg-secondary" data-type="{{type}}">{{label}}</span>
+                        {{/audience}}
+                        {{#audiencemore}}
+                            <span class="badge rounded-pill text-bg-secondary border" title="{{#str}}audience_more_title, local_multidash, {{audiencemore}}{{/str}}">{{#str}}audience_more, local_multidash, {{audiencemore}}{{/str}}</span>
+                        {{/audiencemore}}
+                    </span>
+                {{/hasaudience}}
+                {{^hasaudience}}<small class="text-muted">{{#str}}audience_nobody, local_multidash{{/str}}</small>{{/hasaudience}}
+            {{/everyone}}
+        </td>
+        <td>
+            {{#enabled}}<span class="badge rounded-pill text-bg-success">{{#str}}status_enabled, local_multidash{{/str}}</span>{{/enabled}}
+            {{^enabled}}<span class="badge rounded-pill text-bg-secondary">{{#str}}status_disabled, local_multidash{{/str}}</span>{{/enabled}}
+        </td>
+    {{/site}}
+    <td class="text-end text-nowrap" data-column="actions">
+        <a class="btn btn-link btn-icon btn-sm" href="{{editurl}}" title="{{#str}}action_edit, local_multidash{{/str}}"
+            aria-label="{{#str}}action_edit, local_multidash{{/str}}: {{name}}">{{#pix}}t/edit, core{{/pix}}</a>
+        {{#canup}}
+            <button type="button" class="btn btn-link btn-icon btn-sm" data-action="move" data-direction="-1"
+                title="{{#str}}action_moveup, local_multidash{{/str}}" aria-label="{{#str}}action_moveup, local_multidash{{/str}}: {{name}}">{{#pix}}t/up, core{{/pix}}</button>
+        {{/canup}}
+        {{^canup}}<span class="btn btn-icon btn-sm invisible" aria-hidden="true"></span>{{/canup}}
+        {{#candown}}
+            <button type="button" class="btn btn-link btn-icon btn-sm" data-action="move" data-direction="1"
+                title="{{#str}}action_movedown, local_multidash{{/str}}" aria-label="{{#str}}action_movedown, local_multidash{{/str}}: {{name}}">{{#pix}}t/down, core{{/pix}}</button>
+        {{/candown}}
+        {{^candown}}<span class="btn btn-icon btn-sm invisible" aria-hidden="true"></span>{{/candown}}
+        <span class="dropdown d-inline-flex" data-menu="row">
+            <button type="button" class="btn btn-link btn-icon btn-sm" aria-haspopup="true" aria-expanded="false" data-action="toggle-menu"
+                title="{{#str}}row_more, local_multidash{{/str}}: {{name}}" aria-label="{{#str}}row_more, local_multidash{{/str}}: {{name}}">{{#pix}}i/moremenu, core{{/pix}}</button>
+            <div class="dropdown-menu dropdown-menu-right dropdown-menu-end" role="group" aria-label="{{#str}}row_more, local_multidash{{/str}}: {{name}}">
+                {{#site}}
+                    {{#enabled}}
+                        <button type="button" class="dropdown-item" data-action="toggle" data-enable="0">{{#pix}}t/hide, core{{/pix}} {{#str}}action_disable, local_multidash{{/str}}</button>
+                    {{/enabled}}
+                    {{^enabled}}
+                        <button type="button" class="dropdown-item" data-action="toggle" data-enable="1">{{#pix}}t/show, core{{/pix}} {{#str}}action_enable, local_multidash{{/str}}</button>
+                    {{/enabled}}
+                {{/site}}
+                <button type="button" class="dropdown-item" data-action="duplicate">{{#pix}}t/copy, core{{/pix}} {{#str}}action_duplicate, local_multidash{{/str}}</button>
+                <div class="dropdown-divider"></div>
+                <button type="button" class="dropdown-item text-danger" data-action="delete">{{#pix}}t/delete, core{{/pix}} {{#str}}action_delete, local_multidash{{/str}}</button>
+            </div>
+        </span>
+    </td>
+</tr>
+{{/rows}}

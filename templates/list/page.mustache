@@ -1,0 +1,143 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/list/page
+
+    A list of dashboards, drawn with the Didactika design system: the head of the page with its action, and the list
+    with its search, its status filter (dashboards of the site), its table and its pager. The module
+    local_multidash/list/index takes it over and draws the rows and the pager again as the person searches and pages.
+
+    Context variables required for this template:
+    * scope - site or own
+    * site - whether they are the dashboards of the site
+    * own - whether they are the dashboards of the person
+    * subtitle - what the list is
+    * caption - the caption of the table
+    * createurl - where a dashboard is created
+    * homeurl - the dashboard of the person
+    * rowsjson - every row of the list, as JSON
+    * perpage - the rows of a page
+    * rows - the rows of the first page
+    * empty - whether the list has no rows
+    * emptymessage - what the list says when it has no rows
+    * pager - the foot of the list
+
+    Example context (json):
+    {
+        "scope": "site",
+        "site": true,
+        "own": false,
+        "subtitle": "The dashboards people are given.",
+        "caption": "Dashboards of the site",
+        "createurl": "https://example.org/local/multidash/edit.php?scope=site",
+        "homeurl": "https://example.org/local/multidash/view.php",
+        "rowsjson": "[]",
+        "perpage": 12,
+        "rows": [],
+        "empty": true,
+        "emptymessage": "There are no dashboards yet.",
+        "pager": {"hidden": true}
+    }
+}}
+<div class="lmd d-grid gap-3" data-region="dashboards" data-scope="{{scope}}" data-perpage="{{perpage}}" data-rows="{{rowsjson}}">
+    <header class="d-grid gap-3 pb-3 border-bottom">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <span class="icon-box">{{#pix}}i/dashboard, core{{/pix}}</span>
+                <p class="text-muted mb-0">{{subtitle}}</p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                {{#own}}
+                    <a class="btn btn-outline-secondary" href="{{homeurl}}">
+                        {{#pix}}i/dashboard, core{{/pix}} {{#str}}back_to_dashboard, local_multidash{{/str}}
+                    </a>
+                {{/own}}
+                <a class="btn btn-primary" href="{{createurl}}">
+                    {{#pix}}t/add, core{{/pix}} {{#str}}new_dashboard, local_multidash{{/str}}
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="card">
+        <div class="d-flex align-items-center justify-content-between gap-3 px-3 py-2 border-bottom" data-region="filters">
+            <div class="d-flex align-items-center gap-2 flex-grow-1">
+                <div class="position-relative d-flex align-items-center" role="search">
+                    {{#pix}}a/search, core{{/pix}}
+                    <label class="visually-hidden" for="local_multidash-search-{{uniqid}}">{{#str}}filter_name, local_multidash{{/str}}</label>
+                    <input class="form-control" type="search" id="local_multidash-search-{{uniqid}}" autocomplete="off"
+                        placeholder="{{#str}}filter_name, local_multidash{{/str}}" data-action="search">
+                    <button type="button" class="btn btn-link btn-icon btn-sm" data-action="clear-search" hidden
+                        title="{{#str}}filter_clear, local_multidash{{/str}}" aria-label="{{#str}}filter_clear, local_multidash{{/str}}">
+                        {{#pix}}e/cancel, core{{/pix}}
+                    </button>
+                </div>
+                {{#site}}
+                    <span class="dropdown d-inline-flex" data-menu="status">
+                        <button type="button" class="form-select custom-select" aria-haspopup="true" aria-expanded="false"
+                            aria-label="{{#str}}filter_status, local_multidash{{/str}}" data-action="toggle-menu">
+                            <span data-region="status-label">{{#str}}filter_status, local_multidash{{/str}}</span>
+                        </button>
+                        <button type="button" class="btn btn-link p-0" data-menu-clear data-action="clear-status" hidden
+                            title="{{#str}}filter_clear, local_multidash{{/str}}: {{#str}}filter_status, local_multidash{{/str}}"
+                            aria-label="{{#str}}filter_clear, local_multidash{{/str}}: {{#str}}filter_status, local_multidash{{/str}}">
+                            {{#pix}}e/cancel, core{{/pix}}
+                        </button>
+                        <div class="dropdown-menu" role="group" aria-label="{{#str}}filter_status, local_multidash{{/str}}">
+                            <button type="button" class="dropdown-item" role="option" aria-selected="false" data-action="status" data-value="enabled">{{#str}}status_enabled, local_multidash{{/str}}</button>
+                            <button type="button" class="dropdown-item" role="option" aria-selected="false" data-action="status" data-value="disabled">{{#str}}status_disabled, local_multidash{{/str}}</button>
+                        </div>
+                    </span>
+                {{/site}}
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <button type="button" class="btn btn-link btn-icon" data-action="reset" disabled
+                    title="{{#str}}filters_reset, local_multidash{{/str}}" aria-label="{{#str}}filters_reset, local_multidash{{/str}}">
+                    {{#pix}}i/reload, core{{/pix}}
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive" data-region="tablewrap" aria-busy="false">
+            <table class="table"{{#empty}} hidden{{/empty}}>
+                <caption class="visually-hidden">{{caption}}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}name{{/str}}</th>
+                        <th scope="col" class="d-none d-lg-table-cell">{{#str}}col_layout, local_multidash{{/str}}</th>
+                        <th scope="col" class="d-none d-md-table-cell">{{#str}}col_blocks, local_multidash{{/str}}</th>
+                        {{#site}}
+                            <th scope="col">{{#str}}col_audience, local_multidash{{/str}}</th>
+                            <th scope="col">{{#str}}status{{/str}}</th>
+                        {{/site}}
+                        <th scope="col" class="text-end text-nowrap" data-column="actions"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
+                    </tr>
+                </thead>
+                <tbody data-region="rows">
+                    {{> local_multidash/list/rows }}
+                </tbody>
+            </table>
+            <div class="d-flex flex-column align-items-center gap-2 px-4 py-5 text-center" data-region="empty" role="status"{{^empty}} hidden{{/empty}}>
+                <span class="icon-box">{{#pix}}i/dashboard, core{{/pix}}</span>
+                <p class="text-muted mb-0" data-region="empty-message">{{emptymessage}}</p>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-action="reset" hidden>{{#str}}filters_reset, local_multidash{{/str}}</button>
+            </div>
+        </div>
+        <div data-region="pager-holder">
+            {{#pager}}{{> local_multidash/list/pager }}{{/pager}}
+        </div>
+    </div>
+</div>

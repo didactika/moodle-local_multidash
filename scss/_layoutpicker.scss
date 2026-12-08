@@ -1,0 +1,107 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// The field that chooses the arrangement of a dashboard: the choice cards of the design system, each a real radio button
+// with a small picture of the rows and columns it stands for. The picture is drawn with boxes, in the colours of the
+// theme, so it has no image to keep.
+// @copyright 2026 Didactika.org
+// @author Hector Arrechea <hectorlazaroarrechea@gmail.com>
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+// The field is drawn as a static element, whose box in the row of the form is only as wide as what it holds; it takes the
+// width of the field so the cards can stand side by side.
+.lmd .mform .felement > :has(.lmd-layouts) {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+.lmd .mform .lmd-layouts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 0.75rem;
+    max-width: 46rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    & .lmd-layout {
+        position: relative;
+        display: grid;
+        align-content: start;
+        gap: 0.625rem;
+        margin: 0;
+        padding: 0.75rem;
+        border: 1px solid var(--dd-line);
+        border-radius: var(--dd-radius);
+        background-color: var(--dd-surface);
+        cursor: pointer;
+        transition: border-color var(--dd-ease), background-color var(--dd-ease), box-shadow var(--dd-ease);
+
+        &:hover {
+            border-color: var(--dd-line-hover);
+        }
+
+        &:has(input:checked) {
+            border-color: var(--dd-primary);
+            background-color: var(--dd-primary-soft);
+            box-shadow: 0 0 0 1px var(--dd-primary);
+        }
+
+        &:has(input:focus-visible) {
+            box-shadow: 0 0 0 3px var(--dd-ring);
+        }
+
+        &:has(input:disabled) {
+            cursor: default;
+            opacity: 0.6;
+        }
+    }
+
+    // The radio button stays in the corner of its card, so the choice is told by more than a colour.
+    & .lmd-layout > input {
+        position: absolute;
+        top: 0.625rem;
+        right: 0.625rem;
+        margin: 0;
+    }
+
+    & .lmd-layout-picture {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        height: 3.75rem;
+        margin-right: 1.75rem;
+    }
+
+    & .lmd-layout-row {
+        display: flex;
+        flex: 1 1 0;
+        gap: 3px;
+        min-height: 0;
+    }
+
+    // A row that crosses the page, above or under the columns, is a thin band.
+    & .lmd-layout-row:not(:only-child):has(.lmd-layout-cell:only-child) {
+        flex: 0 0 22%;
+    }
+
+    & .lmd-layout-cell {
+        flex: 1 1 0;
+        border-radius: 3px;
+        background-color: color-mix(in srgb, var(--dd-ink) 18%, var(--dd-surface));
+    }
+
+    & .lmd-layout-cell.lmd-col-2 {
+        flex-grow: 2;
+    }
+
+    & .lmd-layout:has(input:checked) .lmd-layout-cell {
+        background-color: color-mix(in srgb, var(--dd-primary) 60%, var(--dd-surface));
+    }
+
+    & .lmd-layout-name {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+}
