@@ -33,8 +33,7 @@ Feature: Several dashboards for each person
     And I follow "Dashboard"
     Then I should see "Study" in the "page-header" "region"
     And I should see "Your courses and what is due."
-    When I click on "Dashboards" "button"
-    And I click on "Scholarships" "link" in the "[data-region='local_multidash-dashboard']" "css_element"
+    When I click on "Scholarships" "link" in the "[data-region='local_multidash-dashboard']" "css_element"
     Then I should see "Scholarships" in the "page-header" "region"
     And I follow "Dashboard"
     And I should see "Scholarships" in the "page-header" "region"
@@ -67,7 +66,7 @@ Feature: Several dashboards for each person
     Then I should see "Disabled" in the "[data-id] + [data-id]" "css_element"
     When I click on "More actions: Scholarships" "button"
     And I click on "Delete" "button" in the "[data-region='dashboards']" "css_element"
-    And I click on "Delete" "button" in the "[role='dialog']" "css_element"
+    And I click on "Delete" "button" in the "Delete dashboard" "dialogue"
     Then I should not see "Scholarships" in the "[data-region='dashboards']" "css_element"
 
   @javascript
@@ -77,7 +76,7 @@ Feature: Several dashboards for each person
     When I click on "New dashboard" "link"
     And I set the field "Name" to "Campus"
     And I click on "Three equal columns" "text"
-    And I set the field "Give it to everyone" to "1"
+    And I set the field "Everyone" to "1"
     And I press "Create dashboard"
     Then I should see "Campus" in the "page-header" "region"
     And I should see "Third column"
