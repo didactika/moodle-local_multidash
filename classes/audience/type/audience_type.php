@@ -24,6 +24,10 @@ namespace local_multidash\audience\type;
  * targets are chosen in a form, what they are called, and which of them a person matches, as SQL, so the dashboards of a
  * person are found in one query whatever the types are.
  *
+ * When dashboards are exported, a type describes each target by what identifies it on any site (a short name, an idnumber,
+ * a username), finds it again on the site they are imported into and, when it is not there, offers the targets it can be
+ * replaced with. A type that does none of this has its rules left out of an export, with a warning.
+ *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
@@ -97,5 +101,35 @@ abstract class audience_type {
      */
     protected static function plain(string $html): string {
         return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
+    /**
+     * Describe a target so another site can find it.
+     *
+     * @param int $id Id of the target.
+     * @return array|null What identifies it on any site (key) and what it is called (label), as plain text; null when the
+     * type cannot be exported or the target no longer exists.
+     */
+    public function export_target(int $id): ?array {
+        return null;
+    }
+
+    /**
+     * The target of this site an exported one stands for.
+     *
+     * @param string $key What identifies it, as {@see self::export_target()} wrote it.
+     * @return int|null Its id, or null when this site does not have it.
+     */
+    public function find_target(string $key): ?int {
+        return null;
+    }
+
+    /**
+     * The targets a target this site does not have can be replaced with, when it is imported.
+     *
+     * @return string[] Name by id, as plain text; empty when it can only be left out.
+     */
+    public function replacement_choices(): array {
+        return [];
     }
 }

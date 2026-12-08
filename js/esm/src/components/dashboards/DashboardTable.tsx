@@ -28,6 +28,8 @@ export interface RowActions {
     duplicate: (row: DashboardRow) => void;
     remove: (row: DashboardRow) => void;
     audience: (row: DashboardRow, button: HTMLElement) => void;
+    /** Where the dashboard is downloaded as a file, or nothing when the person may not. */
+    exportUrl: (row: DashboardRow) => string;
 }
 
 /** The place an action leaves when the row cannot take it, so the buttons of every row line up. */
@@ -167,29 +169,36 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                         ? <RowButton shown={row.canDelete} icon="t/delete" tone="danger" label={text('action_delete')} name={row.name} busy={busy}
                             onClick={() => actions.remove(row)} text={text} />
                         : <Menu button={<Icon name="i/moremenu" text={text} />} label={`${text('row_more')}: ${row.name}`}
-                            place="end" icon>
+                            place="end" icon buttonClass="btn btn-link btn-icon btn-sm text-secondary">
                             {(close) => <>
                                 {row.canToggle && <button type="button" className="dropdown-item" disabled={busy}
                                     onClick={() => {
                                         close();
                                         actions.toggle(row);
                                     }}>
-                                    <Icon name={row.enabled ? 't/hide' : 't/show'} text={text} />{' '}
+                                    <span className={`icon-box p-1 text-${row.enabled ? 'secondary' : 'success'}`}>
+                                        <Icon name={row.enabled ? 't/hide' : 't/show'} text={text} />
+                                    </span>{' '}
                                     {text(row.enabled ? 'action_disable' : 'action_enable')}
                                 </button>}
                                 {row.canDuplicate && <button type="button" className="dropdown-item" disabled={busy} onClick={() => {
                                     close();
                                     actions.duplicate(row);
                                 }}>
-                                    <Icon name="t/copy" text={text} /> {text('action_duplicate')}
+                                    <span className="icon-box p-1 text-info"><Icon name="t/copy" text={text} /></span> {text('action_duplicate')}
                                 </button>}
+                                {actions.exportUrl(row) !== '' && <a className="dropdown-item" href={actions.exportUrl(row)}
+                                    data-action="export-row" onClick={close}>
+                                    <span className="icon-box p-1 text-primary"><Icon name="t/download" text={text} /></span> {text('action_export')}
+                                </a>}
                                 {row.canDelete && <>
                                     <hr className="dropdown-divider" />
                                     <button type="button" className="dropdown-item text-danger" disabled={busy} onClick={() => {
                                         close();
                                         actions.remove(row);
                                     }}>
-                                        <Icon name="t/delete" text={text} /> {text('action_delete')}
+                                        <span className="icon-box p-1 text-danger"><Icon name="t/delete" text={text} /></span>{' '}
+                                        {text('action_delete')}
                                     </button>
                                 </>}
                             </>}

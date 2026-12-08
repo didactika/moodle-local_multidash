@@ -134,7 +134,21 @@ foreach ([$view->menu_html($OUTPUT), $view->actions_html($OUTPUT)] as $action) {
     }
 }
 
+// A theme with a block drawer draws it, in edit mode, only to hold its own "Add a block" button. Without the drawer each
+// section has that button, so the theme's one is not offered while the header is drawn and the drawer stays away, as it
+// does out of edit mode. The blocks of the first column are made first, while the theme still places the button itself, so
+// Moodle does not add its older "Add a block" block there.
+$hidedrawer = !$dashboard->layout->drawer && $PAGE->user_is_editing() && isset($PAGE->theme->addblockposition);
+$addblockposition = $hidedrawer ? $PAGE->theme->addblockposition : null;
+if ($hidedrawer) {
+    $PAGE->blocks->load_blocks();
+    $PAGE->blocks->ensure_content_created($PAGE->blocks->get_default_region(), $OUTPUT);
+    unset($PAGE->theme->addblockposition);
+}
 echo $OUTPUT->header();
+if ($hidedrawer) {
+    $PAGE->theme->addblockposition = $addblockposition;
+}
 // Written on the page and not queued in the session, so the actions on the blocks, which come back here through a
 // redirect, do not show it twice.
 if (!$usable && !$PAGE->user_is_editing()) {

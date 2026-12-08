@@ -75,4 +75,11 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/multidash:manage, local/multidash:createown',
     ],
+    'local_multidash_import_dashboards' => [
+        'classname' => \local_multidash\external\import_dashboards::class,
+        'description' => 'Create the dashboards of a file another site exported, with the choices made when it was reviewed.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/multidash:import',
+    ],
 ];

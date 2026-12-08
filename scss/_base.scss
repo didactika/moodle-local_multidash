@@ -68,7 +68,9 @@
 :is(.lmd, .path-local-multidash .modal) :is(.icon-box, .btn-icon, .nav-search-toggle, .table-actions .btn, [data-region="search"] form, .navbar .nav-link:has(> .icon:only-child)) > .icon {
   width: 1em; height: 1em; margin: 0 !important; line-height: 1; text-align: center; vertical-align: 0;
 }
-:is(.lmd, .path-local-multidash .modal) :is(.icon-box, .btn-icon, .nav-search-toggle) > .icon::before { display: block; line-height: 1; }
+// A glyph wider than its box, such as a crossed eye, is centred on it instead of spilling to the right.
+:is(.lmd, .path-local-multidash .modal) :is(.icon-box, .btn-icon, .nav-search-toggle) > .icon { display: inline-flex; align-items: center; justify-content: center; }
+:is(.lmd, .path-local-multidash .modal) :is(.icon-box, .btn-icon, .nav-search-toggle) > .icon::before { display: block; flex: none; line-height: 1; }
 :is(.lmd, .path-local-multidash .modal) [data-region="search"] form > .icon { flex: none; }
 
 

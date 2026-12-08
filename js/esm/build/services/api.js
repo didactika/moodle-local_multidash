@@ -1,4 +1,4 @@
-import{fetchOne as a}from"@moodle/lms/core/ajax";import{toRows as t}from"../lib/rows";/**
+import{fetchOne as a}from"@moodle/lms/core/ajax";import{toRows as n}from"../lib/rows";/**
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
@@ -9,4 +9,4 @@ import{fetchOne as a}from"@moodle/lms/core/ajax";import{toRows as t}from"../lib/
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */const s=async(o,e)=>{const r=await a({methodname:o,args:e});return t(r.rows)},d=o=>s("local_multidash_get_dashboards",{scope:o}),c=(o,e)=>s("local_multidash_set_enabled",{id:o,enabled:e}),m=(o,e)=>s("local_multidash_move_dashboard",{id:o,direction:e}),l=o=>s("local_multidash_duplicate_dashboard",{id:o}),b=(o,e)=>s("local_multidash_delete_dashboard",{id:o,scope:e}),h=async(o,e)=>(await a({methodname:"local_multidash_save_sections",args:{id:o,sections:e}})).sections,u=(o,e)=>a({methodname:"local_multidash_save_design",args:{id:o,...e}});export{b as deleteDashboard,l as duplicateDashboard,d as getDashboards,m as moveDashboard,u as saveDesign,h as saveSections,c as setEnabled};
+ */const r=async(e,o)=>{const s=await a({methodname:e,args:o});return n(s.rows)},h=e=>r("local_multidash_get_dashboards",{scope:e}),u=(e,o)=>r("local_multidash_set_enabled",{id:e,enabled:o}),_=(e,o)=>r("local_multidash_move_dashboard",{id:e,direction:o}),p=e=>r("local_multidash_duplicate_dashboard",{id:e}),w=(e,o)=>r("local_multidash_delete_dashboard",{id:e,scope:o}),D=async(e,o)=>(await a({methodname:"local_multidash_save_sections",args:{id:e,sections:o}})).sections,g=async(e,o,s,d,i)=>{const t=await a({methodname:"local_multidash_import_dashboards",args:{scope:e,draftid:o,include:s,replacements:Object.entries(d).map(([c,m])=>({ref:Number(c),id:m})),enable:i}});return{rows:n(t.rows),created:t.created}},R=(e,o)=>a({methodname:"local_multidash_save_design",args:{id:e,...o}});export{w as deleteDashboard,p as duplicateDashboard,h as getDashboards,g as importDashboards,_ as moveDashboard,R as saveDesign,D as saveSections,u as setEnabled};

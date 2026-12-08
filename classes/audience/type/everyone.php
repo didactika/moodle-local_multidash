@@ -38,6 +38,26 @@ class everyone extends audience_type {
     }
 
     /**
+     * Everyone is the same on every site.
+     *
+     * @param int $id Always 0.
+     * @return array|null
+     */
+    public function export_target(int $id): ?array {
+        return ['key' => '', 'label' => $this->label()];
+    }
+
+    /**
+     * Everyone is the same on every site.
+     *
+     * @param string $key Always empty.
+     * @return int|null
+     */
+    public function find_target(string $key): ?int {
+        return 0;
+    }
+
+    /**
      * What people call the type.
      *
      * @return string

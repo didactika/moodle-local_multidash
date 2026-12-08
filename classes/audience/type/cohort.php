@@ -102,4 +102,53 @@ class cohort extends audience_type {
         return ["$targetfield IN (SELECT cm.cohortid FROM {cohort_members} cm WHERE cm.userid = :cohort_userid)",
             ['cohort_userid' => $userid]];
     }
+
+    /** @var int The most cohorts offered to replace one that is missing. */
+    private const MAX_CHOICES = 500;
+
+    /**
+     * A cohort is found on another site by its idnumber or, when it has none, by its name.
+     *
+     * @param int $id Id of the cohort.
+     * @return array|null
+     */
+    public function export_target(int $id): ?array {
+        global $DB;
+
+        $cohort = $DB->get_record('cohort', ['id' => $id], 'id, name, idnumber');
+        if (!$cohort) {
+            return null;
+        }
+        $key = (string) $cohort->idnumber !== '' ? 'idnumber:' . $cohort->idnumber : 'name:' . $cohort->name;
+        return ['key' => $key, 'label' => $this->target_names([$id])[$id] ?? $cohort->name];
+    }
+
+    /**
+     * The cohort with an idnumber, or with a name when it was exported without one.
+     *
+     * @param string $key idnumber: or name: and the value.
+     * @return int|null
+     */
+    public function find_target(string $key): ?int {
+        global $DB;
+
+        [$field, $value] = array_pad(explode(':', $key, 2), 2, '');
+        if (!in_array($field, ['idnumber', 'name'], true) || $value === '') {
+            return null;
+        }
+        $ids = $DB->get_fieldset_select('cohort', 'id', $DB->sql_equal($field, ':value'), ['value' => $value]);
+        return count($ids) === 1 ? (int) reset($ids) : null;
+    }
+
+    /**
+     * The cohorts of the site, by name.
+     *
+     * @return string[]
+     */
+    public function replacement_choices(): array {
+        global $DB;
+
+        $ids = array_keys($DB->get_records('cohort', null, 'name ASC', 'id', 0, self::MAX_CHOICES));
+        return $this->target_names(array_map('intval', $ids));
+    }
 }

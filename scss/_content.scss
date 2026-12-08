@@ -83,7 +83,7 @@
 :is(.lmd, .path-local-multidash .modal) .table .table-select .form-check { min-height: 0; margin: 0; padding-left: 0; }
 :is(.lmd, .path-local-multidash .modal) .table .table-select .form-check:not(.form-check-inline):not(.form-switch) .form-check-input { position: static; margin: 0; float: none; }
 :is(.lmd, .path-local-multidash .modal) .table .table-actions { width: 1%; text-align: right; white-space: nowrap; }
-:is(.lmd, .path-local-multidash .modal) .table .table-actions .btn + .btn { margin-left: .125rem; }
+:is(.lmd, .path-local-multidash .modal) .table .table-actions > * + * { margin-left: .375rem; }
 
 :is(.lmd, .path-local-multidash .modal) .table :is(.table-actions, [data-column="actions"]) { line-height: 1; }
 :is(.lmd, .path-local-multidash .modal) .table :is(.table-actions, td[data-column="actions"]) > .btn { vertical-align: middle; }
@@ -148,7 +148,7 @@
 
 :is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody code { line-height: 1; }
 :is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody .table-actions .placeholder, :is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody [data-column="actions"] .placeholder { display: inline-block; width: var(--lmd-h-sm); height: var(--lmd-h-sm); margin-block: 0; margin-inline-start: 0; border-radius: var(--lmd-radius-icon-sm); vertical-align: middle; }
-:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody :is(.table-actions, [data-column="actions"]) .placeholder + .placeholder { margin-inline-start: .125rem; }
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody :is(.table-actions, [data-column="actions"]) .placeholder + .placeholder { margin-inline-start: .375rem; }
 @keyframes dd-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) {
   :is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody .placeholder { animation: none; }

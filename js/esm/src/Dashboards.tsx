@@ -17,6 +17,7 @@ import {useMemo, useRef, useState} from 'react';
 import type {PointerEvent as ReactPointerEvent} from 'react';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import DashboardTable from './components/dashboards/DashboardTable';
+import ImportReview from './components/dashboards/ImportReview';
 import {Dialog, Empty, Icon, Pager, SearchBox, TableBox} from './components/common/ui';
 import {createText} from './engine/text';
 import {startDrag} from './engine/dragsort';
@@ -26,8 +27,8 @@ import {tooltip} from './engine/tooltip';
 import {useListState} from './hooks/useListState';
 import {FILTERS, matches, paginate} from './lib/listing';
 import {toRows} from './lib/rows';
-import {deleteDashboard, duplicateDashboard, getDashboards, moveDashboard, setEnabled} from './services/api';
-import type {DashboardRow, DashboardsProps} from './types';
+import {deleteDashboard, duplicateDashboard, getDashboards, importDashboards, moveDashboard, setEnabled} from './services/api';
+import type {DashboardRow, DashboardsProps, ImportUpload} from './types';
 
 /** The icon and the colour of the tile of each filter. */
 const TILES: Record<string, {icon: string; tone: string}> = {
@@ -55,6 +56,8 @@ const Dashboards = (props: DashboardsProps) => {
     const [removing, setRemoving] = useState<DashboardRow | null>(null);
     const [order, setOrder] = useState<number[] | null>(null);
     const [dragging, setDragging] = useState<number | null>(null);
+    const [upload, setUpload] = useState<ImportUpload | null>(null);
+    const importButton = useRef<HTMLButtonElement>(null);
     const dragOrder = useRef<number[]>([]);
     const filters = FILTERS[scope];
 
@@ -123,7 +126,58 @@ const Dashboards = (props: DashboardsProps) => {
         }, event);
     };
 
+    /**
+     * The first step of an import: the file, in a form of Moodle, which answers with what importing it would do.
+     */
+    const chooseFile = (): void => {
+        setUpload(null);
+        void showModalForm<ImportUpload>({
+            formClass: 'local_multidash\\form\\import_form',
+            args: {scope},
+            title: text('import_title'),
+            saveLabel: text('import_read'),
+            returnFocus: importButton.current,
+        }, (result) => setUpload(result));
+    };
+
+    /**
+     * The last step of an import: create the dashboards chosen and draw the list as it is now.
+     *
+     * @param include The places in the file of the dashboards to create.
+     * @param replacements The target chosen in place of each one this site does not have.
+     * @param enable Whether dashboards of the site are turned on at once.
+     * @returns The names of the new dashboards.
+     */
+    const runImport = async(include: number[], replacements: Record<number, number>, enable: boolean): Promise<string[]> => {
+        if (!upload) {
+            return [];
+        }
+        setBusy(true);
+        try {
+            const result = await importDashboards(scope, upload.draftid, include, replacements, enable);
+            setRows(result.rows);
+            void addToast(text('toast_imported', result.created.length), {type: 'success'});
+            return result.created;
+        } catch (error) {
+            void addToast(text('toast_error'), {type: 'danger'});
+            throw error;
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    /**
+     * Where a dashboard, or every dashboard of the list the person may change, is downloaded.
+     *
+     * @param row The dashboard, or nothing for the whole list.
+     * @returns The address.
+     */
+    const exportUrl = (row?: DashboardRow): string =>
+        urls.export ? `${urls.export}&${row ? `id=${row.id}` : `scope=${scope}`}` : '';
+    const exportable = rows.some((row) => row.canEdit && !row.standard);
+
     const actions = {
+        exportUrl: (row: DashboardRow) => (row.canEdit && !row.standard ? exportUrl(row) : ''),
         toggle: (row: DashboardRow) => run(setEnabled(row.id, !row.enabled), text(row.enabled ? 'toast_disabled' : 'toast_enabled')),
         move: (row: DashboardRow, places: number) => run(moveDashboard(row.id, places)),
         drag: (row: DashboardRow, event: ReactPointerEvent<HTMLButtonElement>) => drag(row, event),
@@ -162,6 +216,13 @@ const Dashboards = (props: DashboardsProps) => {
                         {urls.home && <a className="btn btn-outline-secondary" href={urls.home}>
                             <Icon name="i/dashboard" text={text} /> {text('back_to_dashboard')}
                         </a>}
+                        {props.canImport && <button type="button" className="btn btn-outline-secondary" data-action="import"
+                            ref={importButton} disabled={busy} onClick={chooseFile}>
+                            <span className="text-success"><Icon name="i/import" text={text} /></span> {text('action_import')}
+                        </button>}
+                        {exportable && urls.export && <a className="btn btn-outline-secondary" data-action="export" href={exportUrl()}>
+                            <span className="text-info"><Icon name="i/export" text={text} /></span> {text('action_export_all')}
+                        </a>}
                         {urls.create && <a className="btn btn-primary" href={urls.create}>
                             <Icon name="t/add" text={text} /> {text('new_dashboard')}
                         </a>}
@@ -197,7 +258,7 @@ const Dashboards = (props: DashboardsProps) => {
                             text={text} />
                     </div>
                     <div className="table-toolbar-end">
-                        <button type="button" className={`btn btn-link btn-icon${narrowed ? ' text-primary' : ''}`} data-action="clearfilters" disabled={!narrowed}
+                        <button type="button" className={`btn btn-link btn-icon text-${narrowed ? 'primary' : 'secondary'}`} data-action="clearfilters" disabled={!narrowed}
                             ref={tooltip} aria-label={text('filters_reset')} onClick={list.reset}>
                             <Icon name="i/reload" text={text} />
                         </button>
@@ -224,6 +285,12 @@ const Dashboards = (props: DashboardsProps) => {
                 <Pager page={page.page} perpage={list.state.perpage} total={page.total} disabled={busy} text={text}
                     onChange={(changes) => list.set({...changes, page: changes.page ?? 0})} />
             </div>
+
+            {upload && <ImportReview upload={upload} scope={scope} onImport={runImport} onAgain={chooseFile}
+                onClose={() => {
+                    setUpload(null);
+                    importButton.current?.focus();
+                }} text={text} />}
 
             {removing && <Dialog title={text('delete_title')} icon="i/risk_xss" tone="danger" onClose={() => setRemoving(null)}
                 text={text} footer={<>

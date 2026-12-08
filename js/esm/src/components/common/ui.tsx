@@ -388,7 +388,7 @@ export function Dialog({title, icon, tone = 'primary', children, footer, onClose
     return createPortal(<>
         <div
             ref={root}
-            className="modal show d-block"
+            className="modal show d-block lmd"
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}

@@ -83,9 +83,55 @@ export interface DashboardsProps {
     scope: Scope;
     strings: Record<string, string>;
     rows: ServerRow[];
-    /** Where a new dashboard is made and where the dashboard of the person is, when the list links to them. */
-    urls: {create?: string; home?: string};
+    /** Where a new dashboard is made, where the dashboard of the person is and where dashboards are downloaded, when the list
+     * links to them. */
+    urls: {create?: string; home?: string; export?: string};
+    /** Whether the person may import dashboards from a file into this list. */
+    canImport: boolean;
     perPageOptions: number[];
+}
+
+/** A dashboard of a file being imported, as the review shows it. */
+export interface ImportDashboard {
+    /** Its place in the file. */
+    index: number;
+    name: string;
+    description: string;
+    sections: number;
+    /** How many of its blocks this site has. */
+    blocks: number;
+    enabled: boolean;
+    /** The refs of the targets of who can see it. */
+    audience: number[];
+    /** What will not come across as it was. */
+    warnings: string[];
+}
+
+/** A target of who can see the dashboards of a file: a role, a cohort or a person of the site the file came from. */
+export interface ImportTarget {
+    ref: number;
+    type: string;
+    typelabel: string;
+    label: string;
+    /** Whether this site has it. */
+    found: boolean;
+    /** What may replace it when this site does not have it. */
+    choices: {id: number; label: string}[];
+}
+
+/** What importing a file would do. */
+export interface ImportPlan {
+    dashboards: ImportDashboard[];
+    targets: ImportTarget[];
+    /** What applies to the whole file. */
+    notes: string[];
+}
+
+/** What the first step of an import answers: the file, kept in a draft area, and its plan. */
+export interface ImportUpload {
+    draftid: number;
+    filename: string;
+    plan: ImportPlan;
 }
 
 /** One button of the bar of edit mode that opens a dialog. */

@@ -105,8 +105,12 @@ class manage_page implements react_component_renderable, \renderable {
         if ($this->scope === access::SCOPE_OWN) {
             $urls['home'] = (new \moodle_url('/local/multidash/view.php'))->out(false);
         }
+        if ($this->scope !== access::SCOPE_ALL) {
+            $urls['export'] = (new \moodle_url('/local/multidash/export.php', ['sesskey' => sesskey()]))->out(false);
+        }
         return (object) [
             'scope' => $this->scope,
+            'canImport' => access::can_import($this->scope),
             'strings' => page_text::strings(),
             'rows' => $this->rows(),
             'urls' => (object) $urls,

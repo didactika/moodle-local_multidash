@@ -104,4 +104,30 @@ class user extends audience_type {
     public function match_sql(string $targetfield, int $userid): array {
         return ["$targetfield = :user_userid", ['user_userid' => $userid]];
     }
+
+    /**
+     * A person is found on another site by their username.
+     *
+     * @param int $id Id of the person.
+     * @return array|null
+     */
+    public function export_target(int $id): ?array {
+        global $DB;
+
+        $person = $DB->get_record('user', ['id' => $id, 'deleted' => 0], 'id, username');
+        return $person ? ['key' => $person->username, 'label' => $this->target_names([$id])[$id] ?? $person->username] : null;
+    }
+
+    /**
+     * The person with a username.
+     *
+     * @param string $key The username.
+     * @return int|null
+     */
+    public function find_target(string $key): ?int {
+        global $CFG, $DB;
+
+        $id = $DB->get_field('user', 'id', ['username' => $key, 'deleted' => 0, 'mnethostid' => $CFG->mnet_localhost_id]);
+        return $id === false ? null : (int) $id;
+    }
 }

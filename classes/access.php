@@ -151,6 +151,40 @@ class access {
     }
 
     /**
+     * Whether a person may import dashboards from a file into a list: the dashboards of the site or their own. The file
+     * brings blocks with their settings and texts, so importing has a capability of its own.
+     *
+     * @param string $scope One of the SCOPE constants.
+     * @param int|null $userid Id of the person; the one who is logged in when null.
+     * @return bool
+     */
+    public static function can_import(string $scope, ?int $userid = null): bool {
+        return $scope !== self::SCOPE_ALL && self::can_manage_scope($scope, $userid)
+            && has_capability('local/multidash:import', \context_system::instance(), $userid);
+    }
+
+    /**
+     * Stop whoever may not import dashboards into a list.
+     *
+     * @param string $scope One of the SCOPE constants.
+     */
+    public static function require_import(string $scope): void {
+        if (!self::can_import($scope)) {
+            throw new \required_capability_exception(\context_system::instance(), 'local/multidash:import', 'nopermissions', '');
+        }
+    }
+
+    /**
+     * Whether a person may export a dashboard to a file: whoever may change it, but not the one of Moodle.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @return bool
+     */
+    public static function can_export(dashboard $dashboard): bool {
+        return !$dashboard->is_standard() && self::can_edit($dashboard);
+    }
+
+    /**
      * A scope that exists: the one asked for, or the dashboards of the site.
      *
      * @param string $scope The scope asked for.

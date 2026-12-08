@@ -27,11 +27,22 @@ const saveSections = /* @__PURE__ */ __name(async (id, sections) => {
   const result = await fetchOne({ methodname: "local_multidash_save_sections", args: { id, sections } });
   return result.sections;
 }, "saveSections");
+const importDashboards = /* @__PURE__ */ __name(async (scope, draftid, include, replacements, enable) => {
+  const result = await fetchOne({ methodname: "local_multidash_import_dashboards", args: {
+    scope,
+    draftid,
+    include,
+    replacements: Object.entries(replacements).map(([ref, id]) => ({ ref: Number(ref), id })),
+    enable
+  } });
+  return { rows: toRows(result.rows), created: result.created };
+}, "importDashboards");
 const saveDesign = /* @__PURE__ */ __name((id, design) => fetchOne({ methodname: "local_multidash_save_design", args: { id, ...design } }), "saveDesign");
 export {
   deleteDashboard,
   duplicateDashboard,
   getDashboards,
+  importDashboards,
   moveDashboard,
   saveDesign,
   saveSections,

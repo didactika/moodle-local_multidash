@@ -127,13 +127,19 @@
   transition: background-color var(--lmd-ease), color var(--lmd-ease), box-shadow var(--lmd-ease);
 }
 :is(.lmd, .path-local-multidash .modal) .dropdown-item + .dropdown-item { margin-top: 2px; }
-:is(.lmd, .path-local-multidash .modal) .dropdown-item:hover { background-color: var(--lmd-primary-soft); color: var(--lmd-ink); }
+:is(.lmd, .path-local-multidash .modal) .dropdown-item:hover { background-color: var(--lmd-surface-2); color: var(--lmd-ink); }
+// The icon of an action keeps the colour of what it does and grows stronger while its item is pointed at.
+:is(.lmd, .path-local-multidash .modal) .dropdown-item > .icon-box { transition: background-color var(--lmd-ease), transform var(--lmd-ease); }
+:is(.lmd, .path-local-multidash .modal) .dropdown-item:is(:hover, :focus-visible) > .icon-box { background-color: var(--lmd-c-soft-2); background-image: none; transform: scale(1.06); }
+// The theme turns coloured text white on a pointed item, for its own filled highlight; on the light one here it keeps its colour.
+:is(.lmd, .path-local-multidash .modal) .dropdown-item:is(:hover, :focus)[class*="text-"] { color: var(--lmd-c) !important; }
+:is(.lmd, .path-local-multidash .modal) .dropdown-item:is(:hover, :focus) .icon-box[class*="text-"] { color: var(--lmd-c-ink) !important; }
 
 :is(.lmd, .path-local-multidash .modal) .dropdown-item:focus-visible { outline: 0; background-color: var(--lmd-surface-2); box-shadow: inset 0 0 0 2px var(--lmd-primary); color: var(--lmd-ink); }
 :is(.lmd, .path-local-multidash .modal) .dropdown-item.active, :is(.lmd, .path-local-multidash .modal) .dropdown-item:active { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); font-weight: 600; }
 :is(.lmd, .path-local-multidash .modal) .dropdown-item.active:hover { background-color: var(--lmd-primary-soft-2); }
 :is(.lmd, .path-local-multidash .modal) .dropdown-item.disabled, :is(.lmd, .path-local-multidash .modal) .dropdown-item:disabled { background: none; color: var(--lmd-muted); opacity: .55; pointer-events: none; }
-:is(.lmd, .path-local-multidash .modal) .dropdown-item.text-danger:hover { background-color: color-mix(in srgb, var(--lmd-danger) 10%, var(--lmd-surface)); }
+:is(.lmd, .path-local-multidash .modal) .dropdown-item.text-danger:hover { background-color: color-mix(in srgb, var(--lmd-danger) 8%, var(--lmd-surface)); color: var(--lmd-danger); }
 :is(.lmd, .path-local-multidash .modal) .dropdown-header { padding: .625rem .75rem .25rem; color: var(--lmd-muted); font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 :is(.lmd, .path-local-multidash .modal) .dropdown-divider { margin: .375rem .25rem; border-top: 1px solid var(--lmd-hairline); opacity: 1; }
 :is(.lmd, .path-local-multidash .modal) .dropdown-toggle::after { margin-left: .5rem; vertical-align: .14em; }
@@ -157,6 +163,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :is(.lmd, .path-local-multidash .modal) .dropdown-menu.show { animation: none; }
+  :is(.lmd, .path-local-multidash .modal) .dropdown-item:is(:hover, :focus-visible) > .icon-box { transform: none; }
   :is(.lmd, .path-local-multidash .modal) .nav-link, :is(.lmd, .path-local-multidash .modal) .page-link, :is(.lmd, .path-local-multidash .modal) .dropdown-item { transition: none; }
 }
 

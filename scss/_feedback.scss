@@ -130,4 +130,15 @@
 :is(.lmd, .path-local-multidash .modal) .modal.position-static .modal-dialog-scrollable .modal-content { max-height: none; }
 :is(.lmd, .path-local-multidash .modal) .navbar .nav-link .badge-float { right: 0; }
 
+// The steps of a task done in a dialog, such as an import: the ones done in green, the one shown in the primary colour.
+:is(.lmd, .path-local-multidash .modal) .lmd-steps > li { font-size: .875rem; font-weight: 600; }
+:is(.lmd, .path-local-multidash .modal) .lmd-steps > li + li::before { content: ""; width: 1.5rem; height: 1px; background-color: var(--lmd-line); }
+:is(.lmd, .path-local-multidash .modal) .lmd-steps .lmd-step-number {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: .5rem;
+  background-color: var(--lmd-line); font-size: .75rem;
+}
+:is(.lmd, .path-local-multidash .modal) .lmd-steps [data-state="next"] { opacity: .6; }
+:is(.lmd, .path-local-multidash .modal) .lmd-steps [data-state="current"] .lmd-step-number { background-color: var(--lmd-primary); color: #fff; }
+:is(.lmd, .path-local-multidash .modal) .lmd-steps [data-state="done"] .lmd-step-number { background-color: var(--lmd-success); color: #fff; }
+
 /* stylelint-enable declaration-no-important, csstree/validator, max-line-length */

@@ -84,6 +84,28 @@ export const saveSections = async(id: number, sections: Section[]): Promise<Sect
 };
 
 /**
+ * Create the dashboards of a file that was uploaded and reviewed.
+ *
+ * @param scope The list they go to.
+ * @param draftid The draft area of the file.
+ * @param include The places in the file of the dashboards to create.
+ * @param replacements The target chosen in place of each one this site does not have, by its ref; 0 leaves it out.
+ * @param enable Whether dashboards of the site are turned on at once.
+ * @returns The rows of the list and the names of the new dashboards.
+ */
+export const importDashboards = async(scope: Scope, draftid: number, include: number[], replacements: Record<number, number>,
+    enable: boolean): Promise<{rows: DashboardRow[]; created: string[]}> => {
+    const result = await fetchOne<{rows: ServerRow[]; created: string[]}>({methodname: 'local_multidash_import_dashboards', args: {
+        scope,
+        draftid,
+        include,
+        replacements: Object.entries(replacements).map(([ref, id]) => ({ref: Number(ref), id})),
+        enable,
+    }});
+    return {rows: toRows(result.rows), created: result.created};
+};
+
+/**
  * Keep the design of a dashboard.
  *
  * @param id Id of the dashboard.

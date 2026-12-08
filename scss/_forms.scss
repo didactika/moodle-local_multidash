@@ -41,7 +41,9 @@
 :is(.lmd, .path-local-multidash .modal) .btn-block { display: flex; width: 100%; }
 
 
-:is(.lmd, .path-local-multidash .modal) .btn-link { --lmd-c: var(--lmd-primary); min-height: 0; padding: .25rem .75rem; color: var(--lmd-c-ink); font-weight: 600; text-decoration: none; }
+// A link button takes the primary colour unless a text colour gives it the tone of what it does.
+:is(.lmd, .path-local-multidash .modal) .btn-link:not([class*="text-"]) { --lmd-c: var(--lmd-primary); }
+:is(.lmd, .path-local-multidash .modal) .btn-link { min-height: 0; padding: .25rem .75rem; color: var(--lmd-c-ink); font-weight: 600; text-decoration: none; }
 :is(.lmd, .path-local-multidash .modal) .btn.btn[class*="btn-outline-"] { background-color: transparent; border-color: var(--lmd-c); color: var(--lmd-c-ink); }
 :is(.lmd, .path-local-multidash .modal) .btn.btn[class*="btn-outline-"]:hover,
 :is(.lmd, .path-local-multidash .modal) .btn.btn-link:hover { background-color: var(--lmd-c-soft); border-color: var(--lmd-c); color: var(--lmd-c-ink); text-decoration: none; }
@@ -232,6 +234,8 @@
 :is(.lmd, .path-local-multidash .modal) .btn.btn-link.btn-icon:hover { background-color: color-mix(in srgb, var(--lmd-primary) 12%, transparent); color: var(--lmd-primary-ink); }
 :is(.lmd, .path-local-multidash .modal) .btn.btn-link.btn-icon:is(:active, .active, [aria-expanded="true"], [data-dragging]):not(:disabled):not(.disabled) { background-color: var(--lmd-primary-soft-2); color: var(--lmd-primary-ink); }
 :is(.lmd, .path-local-multidash .modal) .btn-link.btn-icon[class*="text-"] { background-color: var(--lmd-c-soft); color: var(--lmd-c) !important; }
+// The grey of a neutral icon button, such as the menu of a row, is as light as the colours of the others.
+:is(.lmd, .path-local-multidash .modal) :is(.btn-link.btn-icon, .icon-box).text-secondary { --lmd-c: var(--lmd-muted); --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 12%, var(--lmd-surface)); --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 22%, var(--lmd-surface)); }
 :is(.lmd, .path-local-multidash .modal) .btn-link.btn-icon[class*="text-"]:hover { background-color: var(--lmd-c-soft-2); color: var(--lmd-c-strong) !important; }
 :is(.lmd, .path-local-multidash .modal) .btn-link.btn-icon[class*="text-"]:is(:active, .active, [aria-expanded="true"]):not(:disabled) { background-color: var(--lmd-c-line); }
 :is(.lmd, .path-local-multidash .modal) .btn-link.btn-icon[class*="text-"]:is(:disabled, .disabled) { background-color: var(--lmd-surface-3); color: var(--lmd-muted) !important; }

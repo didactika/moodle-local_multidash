@@ -11,6 +11,10 @@
     "eject": "risky",
     "wrap": "risky"
   },
+  "components/dashboards/ImportReview": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
   "components/edit/Columns": {
     "eject": "risky",
     "wrap": "risky"

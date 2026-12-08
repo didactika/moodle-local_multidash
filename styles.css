@@ -277,8 +277,15 @@
     vertical-align: 0;
 }
 
+:is(.lmd, .path-local-multidash .modal) :is(.icon-box, .btn-icon, .nav-search-toggle) > .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 :is(.lmd, .path-local-multidash .modal) :is(.icon-box, .btn-icon, .nav-search-toggle) > .icon::before {
     display: block;
+    flex: none;
     line-height: 1;
 }
 
@@ -421,8 +428,11 @@
     width: 100%;
 }
 
-:is(.lmd, .path-local-multidash .modal) .btn-link {
+:is(.lmd, .path-local-multidash .modal) .btn-link:not([class*=text-]) {
     --lmd-c: var(--lmd-primary);
+}
+
+:is(.lmd, .path-local-multidash .modal) .btn-link {
     min-height: 0;
     padding: 0.25rem 0.75rem;
     color: var(--lmd-c-ink);
@@ -1029,6 +1039,12 @@
 :is(.lmd, .path-local-multidash .modal) .btn-link.btn-icon[class*=text-] {
     background-color: var(--lmd-c-soft);
     color: var(--lmd-c) !important;
+}
+
+:is(.lmd, .path-local-multidash .modal) :is(.btn-link.btn-icon, .icon-box).text-secondary {
+    --lmd-c: var(--lmd-muted);
+    --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 12%, var(--lmd-surface));
+    --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 22%, var(--lmd-surface));
 }
 
 :is(.lmd, .path-local-multidash .modal) .btn-link.btn-icon[class*=text-]:hover {
@@ -1922,8 +1938,26 @@
 }
 
 :is(.lmd, .path-local-multidash .modal) .dropdown-item:hover {
-    background-color: var(--lmd-primary-soft);
+    background-color: var(--lmd-surface-2);
     color: var(--lmd-ink);
+}
+
+:is(.lmd, .path-local-multidash .modal) .dropdown-item > .icon-box {
+    transition: background-color var(--lmd-ease), transform var(--lmd-ease);
+}
+
+:is(.lmd, .path-local-multidash .modal) .dropdown-item:is(:hover, :focus-visible) > .icon-box {
+    background-color: var(--lmd-c-soft-2);
+    background-image: none;
+    transform: scale(1.06);
+}
+
+:is(.lmd, .path-local-multidash .modal) .dropdown-item:is(:hover, :focus)[class*=text-] {
+    color: var(--lmd-c) !important;
+}
+
+:is(.lmd, .path-local-multidash .modal) .dropdown-item:is(:hover, :focus) .icon-box[class*=text-] {
+    color: var(--lmd-c-ink) !important;
 }
 
 :is(.lmd, .path-local-multidash .modal) .dropdown-item:focus-visible {
@@ -1953,7 +1987,8 @@
 }
 
 :is(.lmd, .path-local-multidash .modal) .dropdown-item.text-danger:hover {
-    background-color: color-mix(in srgb, var(--lmd-danger) 10%, var(--lmd-surface));
+    background-color: color-mix(in srgb, var(--lmd-danger) 8%, var(--lmd-surface));
+    color: var(--lmd-danger);
 }
 
 :is(.lmd, .path-local-multidash .modal) .dropdown-header {
@@ -2060,6 +2095,10 @@
 
     :is(.lmd, .path-local-multidash .modal) .dropdown-menu.show {
         animation: none;
+    }
+
+    :is(.lmd, .path-local-multidash .modal) .dropdown-item:is(:hover, :focus-visible) > .icon-box {
+        transform: none;
     }
 
     :is(.lmd, .path-local-multidash .modal) .nav-link,
@@ -2750,6 +2789,43 @@
     right: 0;
 }
 
+:is(.lmd, .path-local-multidash .modal) .lmd-steps > li {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+:is(.lmd, .path-local-multidash .modal) .lmd-steps > li + li::before {
+    content: "";
+    width: 1.5rem;
+    height: 1px;
+    background-color: var(--lmd-line);
+}
+
+:is(.lmd, .path-local-multidash .modal) .lmd-steps .lmd-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--lmd-line);
+    font-size: 0.75rem;
+}
+
+:is(.lmd, .path-local-multidash .modal) .lmd-steps [data-state=next] {
+    opacity: 0.6;
+}
+
+:is(.lmd, .path-local-multidash .modal) .lmd-steps [data-state=current] .lmd-step-number {
+    background-color: var(--lmd-primary);
+    color: #fff;
+}
+
+:is(.lmd, .path-local-multidash .modal) .lmd-steps [data-state=done] .lmd-step-number {
+    background-color: var(--lmd-success);
+    color: #fff;
+}
+
 /* stylelint-enable declaration-no-important, csstree/validator, max-line-length */
 /* stylelint-disable csstree/validator, max-line-length */
 
@@ -3007,8 +3083,8 @@
     white-space: nowrap;
 }
 
-:is(.lmd, .path-local-multidash .modal) .table .table-actions .btn + .btn {
-    margin-left: 0.125rem;
+:is(.lmd, .path-local-multidash .modal) .table .table-actions > * + * {
+    margin-left: 0.375rem;
 }
 
 :is(.lmd, .path-local-multidash .modal) .table :is(.table-actions, [data-column=actions]) {
@@ -3251,7 +3327,7 @@
 }
 
 :is(.lmd, .path-local-multidash .modal) [data-region=tablewrap] tbody :is(.table-actions, [data-column=actions]) .placeholder + .placeholder {
-    margin-inline-start: 0.125rem;
+    margin-inline-start: 0.375rem;
 }
 
 @keyframes dd-shimmer {

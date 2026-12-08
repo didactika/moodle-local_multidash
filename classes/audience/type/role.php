@@ -101,4 +101,45 @@ class role extends audience_type {
         return ["$targetfield IN (SELECT ra.roleid FROM {role_assignments} ra WHERE ra.userid = :role_userid)",
             ['role_userid' => $userid]];
     }
+
+    /**
+     * A role is found on another site by its short name.
+     *
+     * @param int $id Id of the role.
+     * @return array|null
+     */
+    public function export_target(int $id): ?array {
+        global $DB;
+
+        $role = $DB->get_record('role', ['id' => $id], 'id, shortname');
+        return $role ? ['key' => $role->shortname, 'label' => $this->target_names([$id])[$id] ?? $role->shortname] : null;
+    }
+
+    /**
+     * The role with a short name.
+     *
+     * @param string $key The short name.
+     * @return int|null
+     */
+    public function find_target(string $key): ?int {
+        global $DB;
+
+        $id = $DB->get_field('role', 'id', ['shortname' => $key]);
+        return $id === false ? null : (int) $id;
+    }
+
+    /**
+     * Any role of the site but the one of guests.
+     *
+     * @return string[]
+     */
+    public function replacement_choices(): array {
+        $roles = [];
+        foreach (role_fix_names(get_all_roles(), \context_system::instance(), ROLENAME_ORIGINAL) as $role) {
+            if ($role->archetype !== 'guest') {
+                $roles[(int) $role->id] = self::plain($role->localname);
+            }
+        }
+        return $roles;
+    }
 }
