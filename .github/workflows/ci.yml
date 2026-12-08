@@ -23,6 +23,7 @@ name: Moodle Plugin CI
 # branch by hand, without opening a pull request to do it.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - main
       - 'MOODLE_*_STABLE'
