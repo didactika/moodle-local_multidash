@@ -61,9 +61,10 @@ Feature: Several dashboards for each person
     When I navigate to "Appearance > Multiple dashboards > Site dashboards" in site administration
     Then I should see "Study" in the "[data-region='dashboards']" "css_element"
     And I should see "Scholarship holders" in the "[data-region='dashboards']" "css_element"
-    When I set the focus on the "Drag to change the order: Study" "button"
+    When I put the focus on the "Drag to change the order: Study" "button"
     And I press the down key
     Then "Scholarships" "link" should appear before "Study" "link"
+    And I wait until "button[aria-label='More actions: Study']:not([disabled])" "css_element" exists
     When I click on "More actions: Study" "button"
     And I click on "Disable" "button" in the "Study" "table_row"
     Then I should see "Disabled" in the "Study" "table_row"
@@ -107,9 +108,9 @@ Feature: Several dashboards for each person
     And I wait until "a[aria-label='Edit: Study']" "css_element" exists
     And I click on "a[aria-label='Edit: Study']" "css_element"
     When I click on "Columns of Section 1" "button"
-    And I click on "Three equal columns" "button"
+    And I click on "Three equal columns" "button" in the ".dropdown-menu.show" "css_element"
     And I click on "Add a section" "button"
-    And I click on "Two equal columns" "button"
+    And I click on "Two equal columns" "button" in the ".dropdown-menu.show" "css_element"
     Then "[data-name='md-main-c']" "css_element" should be visible
     And I should see "Section 2"
     And I reload the page

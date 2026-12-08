@@ -18,6 +18,7 @@
 
 require_once(__DIR__ . '/../../../../lib/behat/behat_base.php');
 
+use Behat\Mink\Exception\ExpectationException;
 use local_multidash\dashboard\manager;
 use local_multidash\dashboard\store;
 
@@ -42,5 +43,20 @@ class behat_local_multidash extends behat_base {
         if ($standard !== null) {
             manager::instance()->set_enabled($standard, false);
         }
+    }
+
+    /**
+     * Put the focus on an element, as the keyboard does, to use the keys a control answers to. Moodle 4.5 has no step for it,
+     * and the scenarios run on every version the plugin supports.
+     *
+     * @When /^I put the focus on the "(?P<element_string>(?:[^"]|\\")*)" "(?P<selector_string>[^"]*)"$/
+     * @param string $element The element.
+     * @param string $selectortype The kind of selector.
+     */
+    public function i_put_the_focus_on_the(string $element, string $selectortype): void {
+        if (!$this->running_javascript()) {
+            throw new ExpectationException('The focus can only be put on "' . $element . '" with JavaScript', $this->getSession());
+        }
+        $this->get_selected_node($selectortype, $element)->focus();
     }
 }
