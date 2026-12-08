@@ -12,7 +12,7 @@
  */
 import {fetchOne} from '@moodle/lms/core/ajax';
 import {toRows} from '../lib/rows';
-import type {DashboardRow, Scope, ServerRow} from '../types';
+import type {DashboardRow, Design, Scope, Section, ServerRow} from '../types';
 
 /**
  * Call one web service of the plugin and read the rows it answers with.
@@ -68,4 +68,27 @@ export const duplicateDashboard = (id: number): Promise<DashboardRow[]> => rows(
  * @param id Id of the dashboard.
  * @returns The rows of its list.
  */
-export const deleteDashboard = (id: number): Promise<DashboardRow[]> => rows('local_multidash_delete_dashboard', {id});
+export const deleteDashboard = (id: number, scope: Scope): Promise<DashboardRow[]> =>
+    rows('local_multidash_delete_dashboard', {id, scope});
+
+/**
+ * Keep the sections of a dashboard. The blocks of a column or a section that is gone move to one that is left.
+ *
+ * @param id Id of the dashboard.
+ * @param sections The sections from top to bottom; a new one has an empty id.
+ * @returns The sections as they were kept, with the ids of the new ones.
+ */
+export const saveSections = async(id: number, sections: Section[]): Promise<Section[]> => {
+    const result = await fetchOne<{sections: Section[]}>({methodname: 'local_multidash_save_sections', args: {id, sections}});
+    return result.sections;
+};
+
+/**
+ * Keep the design of a dashboard.
+ *
+ * @param id Id of the dashboard.
+ * @param design The width of the page, the block drawer, the frame of the blocks, their spacing and the colour.
+ * @returns The design as it was kept.
+ */
+export const saveDesign = (id: number, design: Design): Promise<Design> =>
+    fetchOne<Design>({methodname: 'local_multidash_save_design', args: {id, ...design}});

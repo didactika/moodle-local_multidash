@@ -18,7 +18,6 @@ namespace local_multidash;
 
 use local_multidash\audience\assignment_store;
 use local_multidash\dashboard\block_pages;
-use local_multidash\dashboard\layout;
 use local_multidash\dashboard\manager;
 use local_multidash\dashboard\store;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -51,8 +50,8 @@ final class manager_test extends \advanced_testcase {
     }
 
     /**
-     * A dashboard that starts with the blocks of the standard dashboard has its content in the first column and its
-     * drawer in the second, or in the first when the arrangement has one column.
+     * A dashboard that starts with the blocks of the standard dashboard has a welcome text and the content of the standard
+     * dashboard in its first column, and the blocks of the drawer in the drawer.
      */
     public function test_create_from_standard(): void {
         global $CFG, $DB;
@@ -70,17 +69,87 @@ final class manager_test extends \advanced_testcase {
         $standard->set_subpage((string) $page->id);
         $standard->set_url('/my/indexsys.php');
         $standard->blocks->add_regions(['content', 'side-post'], false);
-        $standard->blocks->add_block('html', 'side-post', 0, false, block_pages::PAGETYPE, (string) $page->id);
+        $standard->blocks->add_block('calendar_upcoming', 'side-post', 0, false, block_pages::PAGETYPE, (string) $page->id);
         $standard->blocks->add_block('calendar_month', 'content', 0, false, block_pages::PAGETYPE, (string) $page->id);
 
         $manager = manager::instance();
-        $two = $manager->create((object) ['name' => 'Two', 'layout' => 'mainside'], null, manager::START_STANDARD);
-        $regions = self::regions($two);
-        $this->assertSame(layout::MAIN, $regions['calendar_month']);
-        $this->assertSame(layout::SECOND, $regions['html']);
+        $dashboard = $manager->create((object) ['name' => 'Two'], null);
+        $first = $dashboard->layout->first_region();
+        $this->assertSame(
+            ['calendar_month' => $first, 'calendar_upcoming' => 'side-post', 'html' => $first],
+            self::regions($dashboard)
+        );
+        $config = unserialize_object(base64_decode($DB->get_field('block_instances', 'configdata', ['blockname' => 'html',
+            'subpagepattern' => $dashboard->subpage()])));
+        $this->assertSame(get_string('welcome_title', 'local_multidash'), $config->title);
+    }
 
-        $one = $manager->create((object) ['name' => 'One', 'layout' => 'single'], null, manager::START_STANDARD);
-        $this->assertSame([layout::MAIN], array_values(array_unique(self::regions($one))));
+    /**
+     * When a column or a section is removed, its blocks go to a region that is left: the last column of their section, or the
+     * first column of the section above.
+     */
+    public function test_set_sections_moves_blocks(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        /** @var local_multidash_generator $dashboards */
+        $dashboards = $this->getDataGenerator()->get_plugin_generator('local_multidash');
+        $dashboard = $dashboards->create_dashboard(['name' => 'Study', 'sections' => [
+            ['id' => 'top', 'widths' => [12]],
+            ['id' => 'mid', 'widths' => [4, 4, 4]],
+            ['id' => 'end', 'widths' => [6, 6]],
+        ]]);
+        $dashboards->add_block($dashboard, 'calendar_month', 'md-mid-3');
+        $dashboards->add_block($dashboard, 'calendar_upcoming', 'md-end-2');
+        $dashboards->add_block($dashboard, 'html', 'md-top-1');
+
+        $manager = manager::instance();
+        $changed = $manager->set_sections($dashboard, [['id' => 'mid', 'widths' => [8, 4]], ['id' => 'top', 'widths' => [12]],
+            ['id' => '', 'widths' => [3, 9]]]);
+
+        $this->assertSame(['mid', 'top'], [$changed->layout->sections[0]->id, $changed->layout->sections[1]->id]);
+        $this->assertSame([3, 9], $changed->layout->sections[2]->widths);
+        $this->assertSame(
+            ['calendar_month' => 'md-mid-2', 'calendar_upcoming' => 'md-mid-1', 'html' => 'md-top-1'],
+            self::regions($changed)
+        );
+    }
+
+    /**
+     * The installation adds the dashboard of Moodle: everyone can use it while it is enabled, only its state changes here,
+     * and it is never copied or removed.
+     */
+    public function test_standard_dashboard(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $person = $this->getDataGenerator()->create_user();
+        $store = new store();
+        $standard = $store->standard();
+        $this->assertNotNull($standard);
+        $this->assertTrue($standard->is_standard());
+        $this->assertSame($standard->id, $store->ensure_standard()->id);
+
+        $resolver = new \local_multidash\audience\resolver();
+        $this->assertTrue($resolver->is_available($standard, (int) $person->id));
+        $this->assertFalse(\local_multidash\access::can_edit($standard));
+        $this->assertFalse(\local_multidash\access::can_delete($standard));
+        $this->assertTrue(\local_multidash\access::can_order($standard));
+
+        $manager = manager::instance();
+        $changed = $manager->update($standard, (object) ['name' => 'Other', 'enabled' => 0, 'surface' => 'flat']);
+        $this->assertFalse($changed->enabled);
+        $this->assertSame('theme', $changed->surface);
+        $this->assertSame(get_string('standard_name', 'local_multidash'), $changed->display_name());
+        $resolver->reset();
+        $this->assertFalse($resolver->is_available($changed, (int) $person->id));
+
+        try {
+            $manager->delete($changed);
+            $this->fail('The dashboard of Moodle was removed.');
+        } catch (\coding_exception $exception) {
+            $this->assertNotNull($store->standard());
+        }
+        $this->expectException(\coding_exception::class);
+        $manager->duplicate($changed, null);
     }
 
     /**
@@ -94,13 +163,14 @@ final class manager_test extends \advanced_testcase {
         $dashboards = $this->getDataGenerator()->get_plugin_generator('local_multidash');
         $person = $this->getDataGenerator()->create_user();
 
-        $original = $dashboards->create_dashboard(['name' => 'Study', 'layout' => 'three', 'surface' => 'elevated',
+        $original = $dashboards->create_dashboard(['name' => 'Study', 'sections' => [['id' => 'a', 'widths' => [4, 4, 4]]],
+            'surface' => 'elevated',
             'everyone' => true, 'blocks' => 'html,calendar_month']);
         $manager = manager::instance();
 
         $copy = $manager->duplicate($original, null);
         $this->assertSame(get_string('copyof', 'local_multidash', 'Study'), $copy->name);
-        $this->assertSame('three', $copy->layout);
+        $this->assertSame([4, 4, 4], $copy->layout->sections[0]->widths);
         $this->assertSame('elevated', $copy->surface);
         $this->assertFalse($copy->enabled);
         $this->assertTrue((new assignment_store())->get($copy->id)->is_empty());
@@ -139,6 +209,7 @@ final class manager_test extends \advanced_testcase {
      */
     public function test_move(): void {
         $this->resetAfterTest();
+        $this->getDataGenerator()->get_plugin_generator('local_multidash')->remove_standard();
         /** @var \local_multidash_generator $dashboards */
         $dashboards = $this->getDataGenerator()->get_plugin_generator('local_multidash');
         $first = $dashboards->create_dashboard();

@@ -56,7 +56,7 @@ class move_dashboard extends external_api {
             self::execute_parameters(),
             ['id' => $id, 'direction' => $direction]
         );
-        $dashboard = list_result::editable($id);
+        $dashboard = list_result::orderable($id);
         manager::instance()->move($dashboard, $direction);
 
         return list_result::for_scope(access::scope_of($dashboard));

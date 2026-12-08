@@ -53,6 +53,7 @@ final class dashboards_test extends \advanced_testcase {
      */
     public function test_manager_changes_the_site_list(): void {
         $this->resetAfterTest();
+        $this->getDataGenerator()->get_plugin_generator('local_multidash')->remove_standard();
         $this->setAdminUser();
         /** @var \local_multidash_generator $dashboards */
         $dashboards = $this->getDataGenerator()->get_plugin_generator('local_multidash');

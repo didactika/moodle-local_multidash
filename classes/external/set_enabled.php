@@ -56,7 +56,7 @@ class set_enabled extends external_api {
             self::execute_parameters(),
             ['id' => $id, 'enabled' => $enabled]
         );
-        $dashboard = list_result::editable($id);
+        $dashboard = list_result::orderable($id);
         manager::instance()->set_enabled($dashboard, $enabled);
 
         return list_result::for_scope(access::scope_of($dashboard));

@@ -33,6 +33,9 @@ class access {
     /** @var string The dashboards a person made for themselves. */
     public const SCOPE_OWN = 'own';
 
+    /** @var string Every dashboard, of the site and of every person. */
+    public const SCOPE_ALL = 'all';
+
     /**
      * Whether a person may use the dashboards they are given.
      *
@@ -84,14 +87,77 @@ class access {
     }
 
     /**
-     * Whether a person may work with the dashboards of a scope: the ones of the site or their own.
+     * Whether a person may see, preview and delete the dashboards of every person and of the site.
+     *
+     * @param int|null $userid Id of the person; the one who is logged in when null.
+     * @return bool
+     */
+    public static function can_view_all(?int $userid = null): bool {
+        return self::has('local/multidash:viewall', $userid);
+    }
+
+    /**
+     * Whether a person may look at a dashboard they are not given: to change it, or to look after it from the report.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @param int|null $userid Id of the person; the one who is logged in when null.
+     * @return bool
+     */
+    public static function can_preview(dashboard $dashboard, ?int $userid = null): bool {
+        return self::can_edit($dashboard, $userid) || self::can_view_all($userid);
+    }
+
+    /**
+     * Whether a person may delete a dashboard: whoever may change it, or whoever looks after every dashboard.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @param int|null $userid Id of the person; the one who is logged in when null.
+     * @return bool
+     */
+    public static function can_delete(dashboard $dashboard, ?int $userid = null): bool {
+        if ($dashboard->is_standard()) {
+            return false;
+        }
+        return self::can_edit($dashboard, $userid) || self::can_view_all($userid);
+    }
+
+    /**
+     * Whether a person may work with the dashboards of a scope: the ones of the site, their own, or all of them.
      *
      * @param string $scope One of the SCOPE constants.
      * @param int|null $userid Id of the person; the one who is logged in when null.
      * @return bool
      */
     public static function can_manage_scope(string $scope, ?int $userid = null): bool {
-        return $scope === self::SCOPE_SITE ? self::can_manage($userid) : self::can_create_own($userid);
+        return match ($scope) {
+            self::SCOPE_SITE => self::can_manage($userid),
+            self::SCOPE_ALL => self::can_view_all($userid),
+            default => self::can_create_own($userid),
+        };
+    }
+
+    /**
+     * The capability that opens the dashboards of a scope.
+     *
+     * @param string $scope One of the SCOPE constants.
+     * @return string
+     */
+    public static function scope_capability(string $scope): string {
+        return match ($scope) {
+            self::SCOPE_SITE => 'local/multidash:manage',
+            self::SCOPE_ALL => 'local/multidash:viewall',
+            default => 'local/multidash:createown',
+        };
+    }
+
+    /**
+     * A scope that exists: the one asked for, or the dashboards of the site.
+     *
+     * @param string $scope The scope asked for.
+     * @return string
+     */
+    public static function clean_scope(string $scope): string {
+        return in_array($scope, [self::SCOPE_OWN, self::SCOPE_ALL], true) ? $scope : self::SCOPE_SITE;
     }
 
     /**
@@ -104,10 +170,26 @@ class access {
     public static function can_edit(dashboard $dashboard, ?int $userid = null): bool {
         global $USER;
 
+        if ($dashboard->is_standard()) {
+            // The dashboard of Moodle is changed with the editing of Moodle.
+            return false;
+        }
         if ($dashboard->is_site()) {
             return self::can_manage($userid);
         }
         return $dashboard->ownerid === (int) ($userid ?? $USER->id) && self::can_create_own($userid);
+    }
+
+    /**
+     * Whether a person may enable, disable or move a dashboard in its list: whoever may change it and, for the dashboard of
+     * Moodle, whoever manages the dashboards of the site.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @param int|null $userid Id of the person; the one who is logged in when null.
+     * @return bool
+     */
+    public static function can_order(dashboard $dashboard, ?int $userid = null): bool {
+        return $dashboard->is_standard() ? self::can_manage($userid) : self::can_edit($dashboard, $userid);
     }
 
     /**

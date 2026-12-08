@@ -33,14 +33,15 @@ class page_text {
         'closebuttontitle' => 'moodle',
         'delete' => 'moodle',
         'name' => 'moodle',
+        'savechanges' => 'moodle',
         'status' => 'moodle',
     ];
 
     /** @var string[] The icons of Moodle the components draw, by id, so they follow the icons of the theme. */
     private const ICONS = [
-        'a/search', 'e/cancel', 'i/cohort', 'i/dashboard', 'i/next', 'i/previous', 'i/reload', 'i/user', 'i/users',
-        'i/assignroles', 'i/moremenu', 't/add', 't/angles-left', 't/angles-right', 't/copy', 't/delete', 't/down', 't/edit',
-        't/hide', 't/show', 't/up',
+        'a/search', 'e/cancel', 'i/assignroles', 'i/cohort', 'i/dashboard', 'i/dragdrop', 'i/marker', 'i/moremenu', 'i/next',
+        'i/previous', 'i/reload', 'i/report', 'i/risk_xss', 'i/user', 'i/users', 't/add', 't/angles-left', 't/angles-right',
+        't/check', 't/copy', 't/delete', 't/down', 't/edit', 't/hide', 't/preview', 't/show', 't/up',
     ];
 
     /**

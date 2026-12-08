@@ -1,0 +1,155 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+namespace local_multidash\dashboard;
+
+/**
+ * One section of a dashboard: a row across the page split into columns, each one a block region.
+ *
+ * The widths of the columns are parts of a grid of 12, as the grid of Bootstrap counts them. The id of the section names its
+ * regions, so the blocks of a column stay in it when the section moves or its columns change width.
+ *
+ * @package    local_multidash
+ * @copyright  2026 Didactika.org
+ * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+final class section {
+    /** @var int The parts of the grid a section is split into. */
+    public const GRID = 12;
+
+    /** @var int The most columns a section can have. */
+    public const MAX_COLUMNS = 4;
+
+    /** @var int The least width of a column, in parts of the grid. */
+    public const MIN_WIDTH = 2;
+
+    /** @var string What the region names of the dashboards start with, which no theme uses. */
+    public const REGION_PREFIX = 'md-';
+
+    /** @var string What an id can be: a few lowercase letters and digits, so a region name fits the 16 characters of Moodle. */
+    private const ID_PATTERN = '/^[a-z0-9]{1,6}$/';
+
+    /**
+     * Describe a section.
+     *
+     * @param string $id Id, unique in its dashboard.
+     * @param int[] $widths The width of each column, from left to right, in parts of the grid.
+     */
+    public function __construct(
+        /** @var string Id, unique in its dashboard. */
+        public readonly string $id,
+        /** @var int[] The width of each column, from left to right, in parts of the grid. */
+        public readonly array $widths,
+    ) {
+    }
+
+    /**
+     * The section some data describes, or null when its id cannot be one.
+     *
+     * Widths that do not add up to the grid, or with a column narrower than the least, are split evenly among the same number
+     * of columns.
+     *
+     * @param mixed $data An array or an object with id and widths.
+     * @return self|null
+     */
+    public static function from_data(mixed $data): ?self {
+        $data = (array) $data;
+        $id = is_string($data['id'] ?? null) ? $data['id'] : '';
+        if (!self::valid_id($id)) {
+            return null;
+        }
+        return new self($id, self::clean_widths((array) ($data['widths'] ?? [])));
+    }
+
+    /**
+     * Whether a text can be the id of a section.
+     *
+     * @param string $id The text.
+     * @return bool
+     */
+    public static function valid_id(string $id): bool {
+        return (bool) preg_match(self::ID_PATTERN, $id);
+    }
+
+    /**
+     * A new id, unlike the ones taken.
+     *
+     * @param string[] $taken The ids of the other sections.
+     * @return string
+     */
+    public static function new_id(array $taken): string {
+        do {
+            $id = substr(base_convert((string) random_int(46656, 2176782335), 10, 36), 0, 5);
+        } while (in_array($id, $taken, true));
+        return $id;
+    }
+
+    /**
+     * Widths that can be used: from one to the most columns, none narrower than the least, adding up to the grid.
+     *
+     * @param array $widths What was asked for.
+     * @return int[]
+     */
+    public static function clean_widths(array $widths): array {
+        $widths = array_values(array_map('intval', $widths));
+        $count = max(1, min(self::MAX_COLUMNS, count($widths)));
+        $valid = count($widths) === $count && array_sum($widths) === self::GRID
+            && min($widths) >= self::MIN_WIDTH;
+        return $valid ? $widths : self::even($count);
+    }
+
+    /**
+     * A number of columns of the same width, the last one taking what is left.
+     *
+     * @param int $count How many columns.
+     * @return int[]
+     */
+    public static function even(int $count): array {
+        $width = intdiv(self::GRID, $count);
+        $widths = array_fill(0, $count, $width);
+        $widths[$count - 1] += self::GRID - $width * $count;
+        return $widths;
+    }
+
+    /**
+     * The region of one column.
+     *
+     * @param int $index The column, counted from 0.
+     * @return string
+     */
+    public function region(int $index): string {
+        return self::REGION_PREFIX . $this->id . '-' . ($index + 1);
+    }
+
+    /**
+     * The regions of its columns, from left to right.
+     *
+     * @return string[]
+     */
+    public function regions(): array {
+        return array_map([$this, 'region'], array_keys($this->widths));
+    }
+
+    /**
+     * What the database keeps.
+     *
+     * @return array
+     */
+    public function to_array(): array {
+        return ['id' => $this->id, 'widths' => $this->widths];
+    }
+}

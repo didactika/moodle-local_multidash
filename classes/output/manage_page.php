@@ -20,7 +20,8 @@ use core\output\react_component_renderable;
 use local_multidash\access;
 
 /**
- * A list of dashboards people work on: the ones of the site, or the ones the person made.
+ * A list of dashboards people work on: the ones of the site, the ones the person made, or every one, for whoever looks after
+ * them all.
  *
  * The page is drawn by the React component local_multidash/Dashboards, which gets everything it shows here and asks the
  * web services of the plugin for what changes.
@@ -66,16 +67,18 @@ class manage_page implements react_component_renderable, \renderable {
         global $USER;
         unset($renderer);
 
-        $site = $this->scope === access::SCOPE_SITE;
+        $urls = [];
+        if ($this->scope !== access::SCOPE_ALL) {
+            $urls['create'] = (new \moodle_url('/local/multidash/edit.php', ['scope' => $this->scope]))->out(false);
+        }
+        if ($this->scope === access::SCOPE_OWN) {
+            $urls['home'] = (new \moodle_url('/local/multidash/view.php'))->out(false);
+        }
         return (object) [
             'scope' => $this->scope,
             'strings' => page_text::strings(),
             'rows' => (new dashboard_list())->rows($this->scope, (int) $USER->id),
-            'canAssign' => $site && access::can_assign(),
-            'urls' => [
-                'create' => (new \moodle_url('/local/multidash/edit.php', ['scope' => $this->scope]))->out(false),
-                'home' => (new \moodle_url('/local/multidash/view.php'))->out(false),
-            ],
+            'urls' => (object) $urls,
             'perPageOptions' => self::PERPAGE_OPTIONS,
         ];
     }

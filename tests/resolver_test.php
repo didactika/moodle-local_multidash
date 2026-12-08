@@ -46,6 +46,7 @@ final class resolver_test extends \advanced_testcase {
      */
     public function test_available_by_every_kind_of_audience(): void {
         $this->resetAfterTest();
+        $this->getDataGenerator()->get_plugin_generator('local_multidash')->remove_standard();
         $generator = $this->getDataGenerator();
         /** @var \local_multidash_generator $dashboards */
         $dashboards = $generator->get_plugin_generator('local_multidash');
@@ -78,6 +79,7 @@ final class resolver_test extends \advanced_testcase {
      */
     public function test_current_follows_the_choice(): void {
         $this->resetAfterTest();
+        $this->getDataGenerator()->get_plugin_generator('local_multidash')->remove_standard();
         $generator = $this->getDataGenerator();
         /** @var \local_multidash_generator $dashboards */
         $dashboards = $generator->get_plugin_generator('local_multidash');
@@ -102,6 +104,7 @@ final class resolver_test extends \advanced_testcase {
      */
     public function test_current_without_switch_is_the_first(): void {
         $this->resetAfterTest();
+        $this->getDataGenerator()->get_plugin_generator('local_multidash')->remove_standard();
         $generator = $this->getDataGenerator();
         /** @var \local_multidash_generator $dashboards */
         $dashboards = $generator->get_plugin_generator('local_multidash');
@@ -122,6 +125,7 @@ final class resolver_test extends \advanced_testcase {
      */
     public function test_nothing_available(): void {
         $this->resetAfterTest();
+        $this->getDataGenerator()->get_plugin_generator('local_multidash')->remove_standard();
         $generator = $this->getDataGenerator();
         /** @var \local_multidash_generator $dashboards */
         $dashboards = $generator->get_plugin_generator('local_multidash');

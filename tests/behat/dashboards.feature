@@ -2,7 +2,7 @@
 Feature: Several dashboards for each person
   In order to see what matters to each of them
   As an administrator
-  I give dashboards to roles, cohorts and people, and they change between the ones they get
+  I prepare dashboards, choose who can see them, and people change between the ones they can see
 
   Background:
     Given the following "users" exist:
@@ -42,7 +42,7 @@ Feature: Several dashboards for each person
     Given I log in as "student1"
     When I follow "Dashboard"
     Then I should see "Study" in the "page-header" "region"
-    And "Dashboards" "button" should not exist
+    And "Change dashboard" "button" should not exist
 
   Scenario: A person who gets no dashboard keeps the standard one
     Given the following "users" exist:
@@ -66,17 +66,35 @@ Feature: Several dashboards for each person
     Then I should see "Disabled" in the "[data-id] + [data-id]" "css_element"
     When I click on "More actions: Scholarships" "button"
     And I click on "Delete" "button" in the "Scholarships" "table_row"
-    And I click on "Delete" "button" in the "Delete dashboard" "dialogue"
+    And I click on "Delete" "button" in the "Delete dashboard?" "dialogue"
     Then I should not see "Scholarships" in the "[data-region='dashboards']" "css_element"
 
   @javascript
-  Scenario: The administrator creates a dashboard and gives it to everyone
+  Scenario: The administrator creates a dashboard, edits it and lets everyone see it
     Given I log in as "admin"
     And I navigate to "Appearance > Multiple dashboards > Site dashboards" in site administration
     When I click on "New dashboard" "link"
     And I set the field "Name" to "Campus"
-    And I click on "Three equal columns" "text"
-    And I set the field "Everyone" to "1"
-    And I press "Create dashboard"
+    And I press "Create and add blocks"
     Then I should see "Campus" in the "page-header" "region"
-    And I should see "Third column"
+    And "Design" "button" should exist in the "page-header" "region"
+    And I should see "Nobody can see this dashboard yet"
+    When I click on "Next: who can see it" "link"
+    And I set the field "Who" to "Everyone"
+    And I press "Add"
+    Then I should see "Everyone" in the "Who can see this dashboard" "table"
+
+  @javascript
+  Scenario: The sections are split and added on the dashboard without leaving it
+    Given I log in as "admin"
+    And I navigate to "Appearance > Multiple dashboards > Site dashboards" in site administration
+    And I click on "Edit: Study" "link"
+    When I click on "Columns of Section 1" "button"
+    And I click on "Three equal columns" "button"
+    And I click on "Add a section" "button"
+    And I click on "Two equal columns" "button"
+    Then "[data-name='md-main-3']" "css_element" should be visible
+    And I should see "Section 2"
+    And I reload the page
+    And "[data-name='md-main-3']" "css_element" should be visible
+    And I should see "Section 2"

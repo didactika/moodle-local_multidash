@@ -61,4 +61,18 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/multidash:manage, local/multidash:createown',
     ],
+    'local_multidash_save_sections' => [
+        'classname' => \local_multidash\external\save_sections::class,
+        'description' => 'Lay a dashboard out again: its sections and the widths of their columns.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/multidash:manage, local/multidash:createown',
+    ],
+    'local_multidash_save_design' => [
+        'classname' => \local_multidash\external\save_design::class,
+        'description' => 'Change the design of a dashboard: page width, block drawer, frame, spacing and colour.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/multidash:manage, local/multidash:createown',
+    ],
 ];

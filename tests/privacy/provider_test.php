@@ -108,10 +108,10 @@ final class provider_test extends provider_testcase {
 
         $this->assertNull((new store())->find($own->id));
         $this->assertNotNull((new store())->find($site->id));
-        $this->assertFalse($DB->record_exists(assignment_store::TABLE, ['targettype' => assignment_store::USER,
+        $this->assertFalse($DB->record_exists(assignment_store::TABLE, ['targettype' => \local_multidash\audience\type\user::NAME,
             'targetid' => $person->id]));
         $this->assertNotNull((new store())->find($othersown->id));
-        $this->assertTrue($DB->record_exists(assignment_store::TABLE, ['targettype' => assignment_store::USER,
+        $this->assertTrue($DB->record_exists(assignment_store::TABLE, ['targettype' => \local_multidash\audience\type\user::NAME,
             'targetid' => $other->id]));
     }
 
@@ -131,8 +131,8 @@ final class provider_test extends provider_testcase {
         ));
 
         $this->assertFalse($DB->record_exists(assignment_store::TABLE, ['targetid' => $person->id,
-            'targettype' => assignment_store::USER]));
+            'targettype' => \local_multidash\audience\type\user::NAME]));
         $this->assertTrue($DB->record_exists(assignment_store::TABLE, ['targetid' => $other->id,
-            'targettype' => assignment_store::USER]));
+            'targettype' => \local_multidash\audience\type\user::NAME]));
     }
 }

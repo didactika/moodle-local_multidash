@@ -16,9 +16,11 @@
 
 namespace local_multidash\audience;
 
+use local_multidash\audience\type\everyone;
+
 /**
- * Who gets a dashboard of the site: everyone, or the people who have one of some roles, belong to one of some cohorts or
- * are named one by one. A person who matches any of them gets the dashboard.
+ * Who can see a dashboard of the site: a list of rules, each a kind of audience and one of its targets (a role, a cohort, a
+ * person...). A person who matches any rule can see the dashboard.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -26,40 +28,95 @@ namespace local_multidash\audience;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class audience {
-    /** @var bool Whether everyone who can use dashboards gets it. */
-    public readonly bool $everyone;
-
-    /** @var int[] Ids of the roles whose people get it. */
-    public readonly array $roleids;
-
-    /** @var int[] Ids of the cohorts whose members get it. */
-    public readonly array $cohortids;
-
-    /** @var int[] Ids of the people who get it by name. */
-    public readonly array $userids;
+    /** @var int[][] The ids of the targets of each kind, by name of the kind. */
+    public readonly array $rules;
 
     /**
-     * Describe who gets a dashboard.
+     * Describe who can see a dashboard.
      *
-     * @param bool $everyone Whether everyone who can use dashboards gets it.
-     * @param array $roleids Ids of the roles whose people get it.
-     * @param array $cohortids Ids of the cohorts whose members get it.
-     * @param array $userids Ids of the people who get it by name.
+     * @param array $rules The ids of the targets of each kind, by name of the kind; a kind without targets, such as everyone,
+     * has the target 0.
      */
-    public function __construct(bool $everyone = false, array $roleids = [], array $cohortids = [], array $userids = []) {
-        $this->everyone = $everyone;
-        $this->roleids = self::ids($roleids);
-        $this->cohortids = self::ids($cohortids);
-        $this->userids = self::ids($userids);
+    public function __construct(array $rules = []) {
+        $clean = [];
+        foreach ($rules as $type => $ids) {
+            $ids = (array) $ids;
+            $targets = self::clean_ids($ids);
+            if ($type === everyone::NAME || (!$targets && in_array(0, array_map('intval', $ids), true))) {
+                $targets = $ids ? [0] : [];
+            }
+            $ids = $targets;
+            if ($ids) {
+                $clean[(string) $type] = $ids;
+            }
+        }
+        $this->rules = $clean;
     }
 
     /**
-     * Whether nobody gets the dashboard.
+     * Whether everyone can see the dashboard.
+     *
+     * @return bool
+     */
+    public function everyone(): bool {
+        return isset($this->rules[everyone::NAME]);
+    }
+
+    /**
+     * The targets of one kind.
+     *
+     * @param string $type Name of the kind.
+     * @return int[]
+     */
+    public function ids(string $type): array {
+        return $this->rules[$type] ?? [];
+    }
+
+    /**
+     * Whether nobody can see the dashboard.
      *
      * @return bool
      */
     public function is_empty(): bool {
-        return !$this->everyone && !$this->roleids && !$this->cohortids && !$this->userids;
+        return !$this->rules;
+    }
+
+    /**
+     * How many rules there are.
+     *
+     * @return int
+     */
+    public function count(): int {
+        return array_sum(array_map('count', $this->rules));
+    }
+
+    /**
+     * The same audience with some more rules.
+     *
+     * @param string $type Name of the kind.
+     * @param int[] $ids Ids of the targets; [0] for a kind without targets.
+     * @return self
+     */
+    public function with(string $type, array $ids): self {
+        $rules = $this->rules;
+        $rules[$type] = array_merge($rules[$type] ?? [], $type === everyone::NAME ? [0] : $ids);
+        return new self($rules);
+    }
+
+    /**
+     * The same audience without one rule.
+     *
+     * @param string $type Name of the kind.
+     * @param int $id Id of the target.
+     * @return self
+     */
+    public function without(string $type, int $id): self {
+        $rules = $this->rules;
+        $rules[$type] = array_values(array_diff($rules[$type] ?? [], [$id]));
+        if ($type === everyone::NAME) {
+            unset($rules[$type]);
+        }
+        return new self($rules);
     }
 
     /**
@@ -68,7 +125,7 @@ final class audience {
      * @param array $ids What was written.
      * @return int[]
      */
-    private static function ids(array $ids): array {
+    private static function clean_ids(array $ids): array {
         return array_values(array_unique(array_filter(array_map('intval', $ids), static fn(int $id): bool => $id > 0)));
     }
 }

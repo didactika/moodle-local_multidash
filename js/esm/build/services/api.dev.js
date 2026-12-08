@@ -22,12 +22,19 @@ const getDashboards = /* @__PURE__ */ __name((scope) => rows("local_multidash_ge
 const setEnabled = /* @__PURE__ */ __name((id, enabled) => rows("local_multidash_set_enabled", { id, enabled }), "setEnabled");
 const moveDashboard = /* @__PURE__ */ __name((id, direction) => rows("local_multidash_move_dashboard", { id, direction }), "moveDashboard");
 const duplicateDashboard = /* @__PURE__ */ __name((id) => rows("local_multidash_duplicate_dashboard", { id }), "duplicateDashboard");
-const deleteDashboard = /* @__PURE__ */ __name((id) => rows("local_multidash_delete_dashboard", { id }), "deleteDashboard");
+const deleteDashboard = /* @__PURE__ */ __name((id, scope) => rows("local_multidash_delete_dashboard", { id, scope }), "deleteDashboard");
+const saveSections = /* @__PURE__ */ __name(async (id, sections) => {
+  const result = await fetchOne({ methodname: "local_multidash_save_sections", args: { id, sections } });
+  return result.sections;
+}, "saveSections");
+const saveDesign = /* @__PURE__ */ __name((id, design) => fetchOne({ methodname: "local_multidash_save_design", args: { id, ...design } }), "saveDesign");
 export {
   deleteDashboard,
   duplicateDashboard,
   getDashboards,
   moveDashboard,
+  saveDesign,
+  saveSections,
   setEnabled
 };
 //# sourceMappingURL=api.dev.js.map

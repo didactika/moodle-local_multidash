@@ -2,7 +2,7 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * What a person asked of a list (a search, a status, a page) and the rows that answer it. Everything is filtered and paged
+ * What a person asked of a list (a search, a filter, a page) and the rows that answer it. Everything is filtered and paged
  * in the browser, since a site has a handful of dashboards.
  *
  * @module     local_multidash/lib/listing
@@ -14,7 +14,7 @@
 /** What a person asked of a list. */
 export interface ListState {
     query: string;
-    /** enabled, disabled, or an empty text for both. */
+    /** One of the filters, or an empty text for every row. */
     status: string;
     perpage: number;
     /** Page, counted from 0. */
@@ -25,11 +25,15 @@ export interface ListState {
 export interface Findable {
     /** Texts that the search looks in. */
     texts: string[];
-    status: string;
+    /** The filters the row answers to. */
+    tags: string[];
 }
 
-/** The statuses a list can be narrowed to. */
-export const STATUSES = ['enabled', 'disabled'];
+/** The filters a list can be narrowed to, by list: the status in the list of the site, the kind in the list of every dashboard. */
+export const FILTERS: Record<string, string[]> = {site: ['enabled', 'disabled'], own: [], all: ['site', 'own']};
+
+/** Every filter, of any list. */
+export const STATUSES = ['enabled', 'disabled', 'site', 'own'];
 
 /**
  * Read what was asked from the query of an address.
@@ -80,7 +84,7 @@ export const stateQuery = (state: ListState, perpage: number, search = ''): stri
  * @returns True when the row is shown.
  */
 export const matches = (row: Findable, state: ListState): boolean => {
-    if (state.status && state.status !== row.status) {
+    if (state.status && !row.tags.includes(state.status)) {
         return false;
     }
     const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);

@@ -15,7 +15,10 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Create or change a dashboard: one of the site, or one of the person.
+ * Create a dashboard, or change its details: one of the site, or one of the person.
+ *
+ * A new dashboard starts with the blocks of the standard dashboard and opens in edit mode, where its layout, its appearance
+ * and its blocks are chosen.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -24,12 +27,9 @@
  */
 
 use local_multidash\access;
-use local_multidash\audience\assignment_store;
-use local_multidash\audience\audience;
 use local_multidash\audience\resolver;
 use local_multidash\dashboard\manager;
 use local_multidash\dashboard\store;
-use local_multidash\dashboard\style;
 use local_multidash\form\dashboard_form;
 
 require_once(__DIR__ . '/../../config.php');
@@ -47,16 +47,17 @@ if ($dashboard !== null) {
     access::require_edit($dashboard);
 } else {
     $scope = $scope === access::SCOPE_OWN ? access::SCOPE_OWN : access::SCOPE_SITE;
-    require_capability($scope === access::SCOPE_SITE ? 'local/multidash:manage' : 'local/multidash:createown', $context);
+    require_capability(access::scope_capability($scope), $context);
     if ($scope === access::SCOPE_OWN) {
         require_capability('local/multidash:view', $context);
     }
 }
 $site = $scope === access::SCOPE_SITE;
-$canassign = $site && access::can_assign();
 
 $listurl = new moodle_url($site ? '/local/multidash/manage.php' : '/local/multidash/mine.php');
-$title = get_string($dashboard === null ? 'edit_title_new' : 'edit_title', 'local_multidash');
+$back = $dashboard === null ? $listurl : new moodle_url('/local/multidash/view.php', ['id' => $dashboard->id]);
+$title = $dashboard === null ? get_string('edit_title_new', 'local_multidash')
+    : get_string('edit_title', 'local_multidash', $dashboard->display_name());
 
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/multidash/edit.php', $id ? ['id' => $id] : ['scope' => $scope]));
@@ -66,60 +67,53 @@ $PAGE->set_heading($site ? get_string('manage_title', 'local_multidash') : get_s
 $PAGE->navbar->add(get_string($site ? 'manage_title' : 'mine_title', 'local_multidash'), $listurl);
 $PAGE->navbar->add($title);
 
-$form = new dashboard_form($PAGE->url->out(false), ['scope' => $scope, 'creating' => $dashboard === null,
-    'canassign' => $canassign]);
-$assignments = new assignment_store();
-$manager = manager::instance();
-
+$form = new dashboard_form($PAGE->url->out(false), ['scope' => $scope, 'creating' => $dashboard === null]);
 if ($dashboard !== null) {
-    $data = ['id' => $dashboard->id, 'scope' => $scope, 'name' => $dashboard->name, 'description' => $dashboard->description,
-        'enabled' => (int) $dashboard->enabled, 'layout' => $dashboard->layout];
-    foreach (array_keys(style::PROPERTIES) as $property) {
-        $data[$property] = $dashboard->$property;
-    }
-    if ($canassign) {
-        $audience = $assignments->get($dashboard->id);
-        $data += ['everyone' => (int) $audience->everyone, 'roleids' => $audience->roleids, 'cohortids' => $audience->cohortids,
-            'userids' => $audience->userids];
-    }
-    $form->set_data($data);
+    $form->set_data(['id' => $dashboard->id, 'scope' => $scope, 'name' => $dashboard->name, 'enabled' => (int) $dashboard->enabled,
+        'description_editor' => ['text' => $dashboard->description, 'format' => $dashboard->descriptionformat]]);
 } else {
     $form->set_data(['scope' => $scope]);
 }
 
 if ($form->is_cancelled()) {
-    redirect($listurl);
+    redirect($back);
 }
 
 if ($data = $form->get_data()) {
+    $data->description = $data->description_editor['text'] ?? '';
+    $data->descriptionformat = $data->description_editor['format'] ?? FORMAT_HTML;
+    unset($data->description_editor);
+    $manager = manager::instance();
     if ($dashboard === null) {
-        $dashboard = $manager->create($data, $site ? null : (int) $USER->id, $data->start ?? manager::START_EMPTY);
+        $dashboard = $manager->create($data, $site ? null : (int) $USER->id);
         if (!$site && access::can_switch()) {
             // A dashboard a person makes for themselves is the one they go on using.
             (new resolver())->choose((int) $USER->id, $dashboard);
         }
-        $next = new moodle_url('/local/multidash/view.php', ['id' => $dashboard->id, 'edit' => 1, 'sesskey' => sesskey()]);
-        $message = get_string('notice_created', 'local_multidash', $dashboard->display_name());
-    } else {
-        $dashboard = $manager->update($dashboard, $data);
-        $next = $listurl;
-        $message = get_string('notice_saved', 'local_multidash', $dashboard->display_name());
+        redirect(
+            new moodle_url('/local/multidash/view.php', ['id' => $dashboard->id, 'edit' => 1, 'sesskey' => sesskey()]),
+            get_string('notice_created', 'local_multidash', $dashboard->display_name()),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
     }
-    if ($canassign) {
-        $everyone = !empty($data->everyone);
-        $manager->assign($dashboard, new audience(
-            $everyone,
-            $everyone ? [] : (array) ($data->roleids ?? []),
-            $everyone ? [] : (array) ($data->cohortids ?? []),
-            $everyone ? [] : (array) ($data->userids ?? []),
-        ));
-    }
-    redirect($next, $message, null, \core\output\notification::NOTIFY_SUCCESS);
+    $dashboard = $manager->update($dashboard, $data);
+    redirect(
+        $back,
+        get_string('notice_saved', 'local_multidash', $dashboard->display_name()),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
 }
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading($title);
-echo html_writer::start_div('lmd lmd-form');
+if ($dashboard === null) {
+    echo html_writer::tag('p', get_string('edit_intro_new', 'local_multidash'), ['class' => 'text-muted']);
+}
+echo html_writer::start_div('lmd');
 $form->display();
 echo html_writer::end_div();
+// The selects of the form open the menu of the plugin instead of the list of the browser.
+echo html_writer::react_component('@moodle/lms/local_multidash/SelectMenus', []);
 echo $OUTPUT->footer();

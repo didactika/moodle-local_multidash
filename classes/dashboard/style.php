@@ -17,8 +17,8 @@
 namespace local_multidash\dashboard;
 
 /**
- * The looks a dashboard can have, besides its arrangement: its header, how its blocks are drawn, how close they sit, the
- * colour that marks it and how wide it is. Every colour is one of the theme, so a dashboard follows the theme of the site.
+ * The appearance of a dashboard, besides its layout: how its blocks are framed, how close they sit and the colour
+ * that marks it. Every colour is one of the theme, so a dashboard follows the theme of the site.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -28,11 +28,9 @@ namespace local_multidash\dashboard;
 class style {
     /** @var array[] The values of each property; the first one is the value of a new dashboard. */
     public const PROPERTIES = [
-        'header' => ['plain', 'banner', 'none'],
         'surface' => ['theme', 'outlined', 'elevated', 'flat', 'accent'],
         'density' => ['comfortable', 'compact'],
         'accent' => ['primary', 'secondary', 'success', 'info', 'warning', 'danger'],
-        'width' => ['full', 'limited'],
     ];
 
     /**

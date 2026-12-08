@@ -17,13 +17,23 @@
 namespace local_multidash\output;
 
 use local_multidash\access;
+use local_multidash\audience\assignment_store;
 use local_multidash\audience\resolver;
 use local_multidash\dashboard\dashboard;
 use local_multidash\dashboard\layout;
+use local_multidash\dashboard\section;
 
 /**
- * A dashboard on the screen: its header, with the menu to change to another one, and its rows of columns, each column a
- * block region that Moodle fills.
+ * A dashboard on the screen.
+ *
+ * While nobody edits it, it is only the dashboard: a discreet menu to change to another dashboard and its sections, each a row
+ * of the grid of Bootstrap split into columns that hold blocks. In edit mode, for whoever may change it, a row of icons on the
+ * line of the title holds everything that changes it (the design, the details, who can see it, a preview and the way out),
+ * every section gets the tools that split, move or remove it, and every column Moodle's "Add a block".
+ *
+ * In edit mode every section is drawn with all the columns it could have, the ones it does not use hidden, and hidden spare
+ * sections follow, up to the most a dashboard can have: each of them is a block region of the page, so the tools change the
+ * sections on the page as they are kept, without drawing the page again.
  *
  * It is exported after the header of the page is out, which is when Moodle has loaded the blocks.
  *
@@ -38,13 +48,68 @@ class view_page implements \renderable, \templatable {
      *
      * @param dashboard $dashboard The dashboard to show.
      * @param resolver $resolver Which dashboards the person can use.
+     * @param bool $usable Whether the person is given the dashboard, and not only previewing it.
      */
     public function __construct(
         /** @var dashboard The dashboard to show. */
         private readonly dashboard $dashboard,
         /** @var resolver Which dashboards the person can use. */
         private readonly resolver $resolver,
+        /** @var bool Whether the person is given the dashboard. */
+        private readonly bool $usable = true,
     ) {
+    }
+
+    /** @var section[]|null The hidden sections edit mode keeps ready to be added, made once. */
+    private ?array $spares = null;
+
+    /**
+     * Whether the dashboard is being edited by whoever may change it.
+     *
+     * @return bool
+     */
+    public function editing(): bool {
+        global $PAGE;
+
+        return $PAGE->user_is_editing() && access::can_edit($this->dashboard);
+    }
+
+    /**
+     * The block regions the page has: the columns of the sections and, in edit mode, every column the sections could have
+     * and the ones of the spare sections.
+     *
+     * @return string[]
+     */
+    public function regions(): array {
+        if (!$this->editing()) {
+            return $this->dashboard->layout->regions();
+        }
+        $regions = [];
+        foreach (array_merge($this->dashboard->layout->sections, $this->spares()) as $section) {
+            for ($column = 0; $column < section::MAX_COLUMNS; $column++) {
+                $regions[] = $section->region($column);
+            }
+        }
+        return $regions;
+    }
+
+    /**
+     * The hidden sections edit mode keeps ready to be added, with ids no section of the dashboard has.
+     *
+     * @return section[]
+     */
+    public function spares(): array {
+        if ($this->spares === null) {
+            $sections = $this->dashboard->layout->sections;
+            $taken = array_map(static fn(section $section): string => $section->id, $sections);
+            $this->spares = [];
+            for ($count = count($sections); $count < layout::MAX_SECTIONS; $count++) {
+                $id = section::new_id($taken);
+                $taken[] = $id;
+                $this->spares[] = new section($id, [section::GRID]);
+            }
+        }
+        return $this->spares;
     }
 
     /**
@@ -54,79 +119,159 @@ class view_page implements \renderable, \templatable {
      * @return array
      */
     public function export_for_template(\renderer_base $output): array {
-        global $PAGE, $USER;
-
         $dashboard = $this->dashboard;
-        $editing = $PAGE->user_is_editing();
-        $canedit = access::can_edit($dashboard);
-        $rows = $this->rows($output, $editing);
+        $editing = $this->editing();
+        // In edit mode a hidden description is drawn hidden, so the Design panel can show it while it is being chosen.
+        $description = ($dashboard->showdescription || $editing) && trim(strip_tags($dashboard->description)) !== ''
+            ? $dashboard->display_description() : '';
+        $sections = [];
+        foreach ($dashboard->layout->sections as $index => $section) {
+            $exported = $this->section($section, $index, $output, $editing);
+            if ($exported !== null) {
+                $sections[] = $exported;
+            }
+        }
+        if ($editing) {
+            $used = count($sections);
+            foreach ($this->spares() as $index => $section) {
+                $sections[] = ['spare' => true] + $this->section($section, $used + $index, $output, true);
+            }
+        }
 
         return [
-            'layout' => $dashboard->layout,
-            'header' => $dashboard->header,
-            'banner' => $dashboard->header === 'banner',
-            'plain' => $dashboard->header === 'plain',
+            'id' => $dashboard->id,
             'surface' => $dashboard->surface,
             'density' => $dashboard->density,
             'accent' => $dashboard->accent,
-            'name' => $dashboard->display_name(),
-            'description' => $dashboard->display_description(),
-            'greeting' => get_string('greeting', 'local_multidash', fullname($USER)),
             'editing' => $editing,
-            'rows' => $rows,
-            'empty' => !$rows,
-            'canedit' => $canedit,
-            'editblocksurl' => $canedit ? (new \moodle_url('/local/multidash/view.php', ['id' => $dashboard->id, 'edit' => 1,
-                'sesskey' => sesskey()]))->out(false) : '',
-            'settingsurl' => $canedit ? (new \moodle_url('/local/multidash/edit.php', ['id' => $dashboard->id]))->out(false) : '',
-            'copyurl' => $dashboard->is_site() && access::can_create_own() ? (new \moodle_url(
-                '/local/multidash/copy.php',
-                ['id' => $dashboard->id, 'sesskey' => sesskey()]
-            ))->out(false) : '',
-        ] + $this->menu();
+            'description' => $description,
+            'descriptionhidden' => !$dashboard->showdescription,
+            'editbar' => $editing ? $this->editbar() : null,
+            'sections' => $sections,
+            'empty' => !$editing && !$sections,
+            'canedit' => access::can_edit($dashboard),
+            'editurl' => (new \moodle_url('/local/multidash/view.php', ['id' => $dashboard->id, 'edit' => 1,
+                'sesskey' => sesskey()]))->out(false),
+            'preview' => !$this->usable,
+        ];
     }
 
     /**
-     * The rows of the arrangement, each with its columns and the blocks Moodle drew for them.
-     *
-     * While nobody is editing, a column without blocks is left out and its row is shared by the others, so an arrangement
-     * never shows a hole; while editing every column is there to receive blocks.
+     * The discreet menu of the dashboard, drawn for the header of the page, on the line of the title. It is left out in edit
+     * mode, where the bar holds what matters, and when it would have nothing in it.
      *
      * @param \renderer_base $output Renderer.
-     * @param bool $editing Whether the person is editing the blocks.
-     * @return array[]
+     * @return string HTML, or an empty text.
      */
-    private function rows(\renderer_base $output, bool $editing): array {
-        global $PAGE;
-
-        $rows = [];
-        foreach (layout::rows($this->dashboard->layout) as $columns) {
-            $row = [];
-            foreach ($columns as $region => $weight) {
-                if (!$editing && !$PAGE->blocks->region_has_content($region, $output)) {
-                    continue;
-                }
-                $row[] = [
-                    'region' => $region,
-                    'weight' => $weight,
-                    'label' => layout::region_label($region),
-                    'addblock' => $output->addblockbutton($region),
-                    'blocks' => $output->custom_block_region($region),
-                ];
-            }
-            if ($row) {
-                $rows[] = ['columns' => $row];
-            }
-        }
-        return $rows;
+    public function menu_html(\renderer_base $output): string {
+        $menu = $this->menu($this->editing());
+        return $menu['hasmenu'] ? $output->render_from_template('local_multidash/view/switcher', $menu) : '';
     }
 
     /**
-     * The menu of the header: the dashboards the person can change to and the places where dashboards are kept.
+     * The icons of edit mode, drawn for the header of the page, on the line of the title: the design, the details, who can
+     * see it, a preview and the way out. Each one says what it does in a tooltip of Moodle.
+     *
+     * @param \renderer_base $output Renderer.
+     * @return string HTML, or an empty text out of edit mode.
+     */
+    public function actions_html(\renderer_base $output): string {
+        return $this->editing() ? $output->render_from_template('local_multidash/view/edit_actions', $this->actions()) : '';
+    }
+
+    /**
+     * One section: its columns, each with its width, Moodle's "Add a block" in edit mode and its blocks. Without edit mode a
+     * section with no blocks at all is left out; an empty column of a section with blocks keeps its room, so the others keep
+     * their width. In edit mode the section has every column it could have, the ones it does not use hidden.
+     *
+     * @param section $section The section.
+     * @param int $index Its place, counted from 0.
+     * @param \renderer_base $output Renderer.
+     * @param bool $editing Whether the dashboard is being edited.
+     * @return array|null Null when the section is left out.
+     */
+    private function section(section $section, int $index, \renderer_base $output, bool $editing): ?array {
+        global $PAGE;
+
+        $columns = [];
+        $content = false;
+        $count = $editing ? section::MAX_COLUMNS : count($section->widths);
+        for ($column = 0; $column < $count; $column++) {
+            $region = $section->region($column);
+            $content = $content || $PAGE->blocks->region_has_content($region, $output);
+            $columns[] = [
+                'region' => $region,
+                'width' => $section->widths[$column] ?? section::GRID / section::MAX_COLUMNS,
+                'hidden' => !isset($section->widths[$column]),
+                'label' => get_string('column_label', 'local_multidash', ['section' => $index + 1, 'column' => $column + 1]),
+                'addblock' => $editing ? $output->addblockbutton($region) : '',
+                'blocks' => $output->custom_block_region($region),
+            ];
+        }
+        if (!$editing && !$content) {
+            return null;
+        }
+        return [
+            'spare' => false,
+            'id' => $section->id,
+            'number' => $index + 1,
+            'label' => get_string('section_label', 'local_multidash', $index + 1),
+            'columns' => $columns,
+        ];
+    }
+
+    /**
+     * What edit mode adds to the page: the tools that change the sections and, when nobody can see the dashboard yet, a
+     * notice.
      *
      * @return array
      */
-    private function menu(): array {
+    private function editbar(): array {
+        return [
+            'tools' => edit_tools::render($this->dashboard, $this->spares()),
+            'nobody' => $this->nobody(),
+        ];
+    }
+
+    /**
+     * Whether the dashboard is one of the site that nobody can see yet, while whoever edits it can choose who can.
+     *
+     * @return bool
+     */
+    private function nobody(): bool {
+        $dashboard = $this->dashboard;
+        return $dashboard->is_site() && access::can_assign() && (new assignment_store())->get($dashboard->id)->is_empty();
+    }
+
+    /**
+     * The icons of edit mode.
+     *
+     * @return array
+     */
+    private function actions(): array {
+        $id = $this->dashboard->id;
+        $canassign = $this->dashboard->is_site() && access::can_assign();
+        $nobody = $this->nobody();
+        $leave = new \moodle_url('/local/multidash/view.php', ['id' => $id, 'edit' => 0, 'sesskey' => sesskey()]);
+        $audience = new \moodle_url('/local/multidash/audience.php', ['id' => $id]);
+
+        return [
+            'detailsurl' => (new \moodle_url('/local/multidash/edit.php', ['id' => $id]))->out(false),
+            'audienceurl' => $canassign ? $audience->out(false) : '',
+            'previewurl' => $leave->out(false),
+            'doneurl' => ($nobody ? $audience : $leave)->out(false),
+            'donelabel' => get_string($nobody ? 'action_done_audience' : 'action_done', 'local_multidash'),
+        ];
+    }
+
+    /**
+     * The discreet menu of the dashboard: the dashboards the person can change to and the places where dashboards are kept.
+     * It is left out in edit mode, where the bar holds what matters.
+     *
+     * @param bool $editing Whether the dashboard is being edited.
+     * @return array
+     */
+    private function menu(bool $editing): array {
         global $USER;
 
         $choices = [];
@@ -143,20 +288,36 @@ class view_page implements \renderable, \templatable {
             }
         }
         $links = [];
+        if (access::can_edit($this->dashboard)) {
+            $links[] = ['label' => get_string('action_edit_dashboard', 'local_multidash'), 'icon' => 't/edit',
+                'url' => (new \moodle_url('/local/multidash/view.php', ['id' => $this->dashboard->id, 'edit' => 1,
+                    'sesskey' => sesskey()]))->out(false)];
+        }
+        if ($this->dashboard->is_site() && !$this->dashboard->is_standard() && $this->usable && access::can_create_own()) {
+            $links[] = ['label' => get_string('action_copytomine', 'local_multidash'), 'icon' => 't/copy',
+                'url' => (new \moodle_url('/local/multidash/copy.php', ['id' => $this->dashboard->id,
+                    'sesskey' => sesskey()]))->out(false)];
+        }
         if (access::can_create_own()) {
-            $links[] = ['label' => get_string('mine_title', 'local_multidash'),
+            $links[] = ['label' => get_string('mine_title', 'local_multidash'), 'icon' => 'i/dashboard',
                 'url' => (new \moodle_url('/local/multidash/mine.php'))->out(false)];
         }
         if (access::can_manage()) {
-            $links[] = ['label' => get_string('manage_title', 'local_multidash'),
+            $links[] = ['label' => get_string('manage_title', 'local_multidash'), 'icon' => 'i/settings',
                 'url' => (new \moodle_url('/local/multidash/manage.php'))->out(false)];
         }
+        if (access::can_view_all()) {
+            $links[] = ['label' => get_string('report_title', 'local_multidash'), 'icon' => 'i/report',
+                'url' => (new \moodle_url('/local/multidash/report.php'))->out(false)];
+        }
+        $hasmenu = !$editing && ($choices || $links);
         return [
             'choices' => $choices,
             'haschoices' => (bool) $choices,
+            'current' => $this->dashboard->display_name(),
             'links' => $links,
             'haslinks' => (bool) $links,
-            'hasmenu' => $choices || $links,
+            'hasmenu' => $hasmenu,
             'divider' => $choices && $links,
         ];
     }

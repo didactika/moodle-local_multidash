@@ -13,12 +13,16 @@
 /** Looks a text of the page up, with its values in place. */
 export type Text = (name: string, value?: string | number | Record<string, string | number>) => string;
 
-/** A list of dashboards: the ones of the site, or the ones the person made. */
-export type Scope = 'site' | 'own';
+/** A list of dashboards: the ones of the site, the ones the person made, or every one of them. */
+export type Scope = 'site' | 'own' | 'all';
 
-/** Someone a dashboard is given to. */
+/** A rule of who can see a dashboard: a kind of audience and one of its targets. */
 export interface AudienceItem {
-    type: 'role' | 'cohort' | 'user';
+    /** The kind: all, role, cohort, user or one another plugin adds. */
+    type: string;
+    /** What people call the kind. */
+    typelabel: string;
+    /** The name of the target. */
     label: string;
 }
 
@@ -27,32 +31,53 @@ export interface DashboardRow {
     id: number;
     name: string;
     description: string;
-    layout: string;
     layoutLabel: string;
     enabled: boolean;
+    /** Whether it is a dashboard of the site. */
+    site: boolean;
+    /** Whether it is the dashboard of Moodle itself, which Moodle edits and which is never removed. */
+    standard: boolean;
+    /** The person it belongs to, in the list of every dashboard. */
+    owner: string;
     blocks: number;
     everyone: boolean;
     audience: AudienceItem[];
-    /** How many more people get it than the ones named. */
+    /** How many more rules there are than the ones named. */
     audienceMore: number;
+    modified: string;
+    canEdit: boolean;
+    canDelete: boolean;
+    canAssign: boolean;
+    canToggle: boolean;
+    canDuplicate: boolean;
     viewUrl: string;
     editUrl: string;
+    audienceUrl: string;
 }
 
-/** A row as the server writes it in the properties of the page. */
+/** A row as the server writes it. */
 export interface ServerRow {
     id: number;
     name: string;
     description: string;
-    layout: string;
     layoutlabel: string;
     enabled: boolean;
+    site: boolean;
+    standard: boolean;
+    owner: string;
     blocks: number;
     everyone: boolean;
     audience: AudienceItem[];
     audiencemore: number;
+    modified: string;
+    canedit: boolean;
+    candelete: boolean;
+    canassign: boolean;
+    cantoggle: boolean;
+    canduplicate: boolean;
     viewurl: string;
     editurl: string;
+    audienceurl: string;
 }
 
 /** What the server gives the list of dashboards. */
@@ -60,8 +85,69 @@ export interface DashboardsProps {
     scope: Scope;
     strings: Record<string, string>;
     rows: ServerRow[];
-    /** Whether the person chooses who gets each dashboard of the site. */
-    canAssign: boolean;
-    urls: {create: string; home: string};
+    /** Where a new dashboard is made and where the dashboard of the person is, when the list links to them. */
+    urls: {create?: string; home?: string};
     perPageOptions: number[];
+}
+
+/** One button of the bar of edit mode that opens a dialog. */
+export interface DialogButton {
+    key: string;
+    label: string;
+    title: string;
+    /** The dynamic form the dialog opens, with its namespace. */
+    formclass: string;
+    /** The icon, as Moodle draws it. */
+    icon: string;
+    /** The theme colour of the icon. */
+    colour: string;
+    /** Id of the dashboard. */
+    id: number;
+}
+
+/** What the server gives the buttons that open dialogs. */
+export interface DialogButtonsProps {
+    dialogs: DialogButton[];
+    /** What the page says once a dialog was saved. */
+    saved: string;
+}
+
+/** One section of a dashboard: its id and the widths of its columns on the grid. */
+export interface Section {
+    /** Id of the section; empty for one the server has not kept yet. */
+    id: string;
+    widths: number[];
+}
+
+/** The design of a dashboard, besides its sections. */
+export interface Design {
+    showtitle: boolean;
+    showdescription: boolean;
+    width: string;
+    drawer: boolean;
+    surface: string;
+    density: string;
+    accent: string;
+}
+
+/** One value of a property of the design, with what people call it. */
+export interface Option {
+    value: string;
+    label: string;
+}
+
+/** What the server gives the tools of edit mode. */
+export interface EditToolsProps {
+    id: number;
+    sections: Section[];
+    /** The ids of the hidden sections the page keeps ready to be added. */
+    spares: string[];
+    /** The splits offered for a section, as lists of widths. */
+    presets: number[][];
+    /** The most sections and columns, the least width of a column and the parts of the grid. */
+    limits: {sections: number; columns: number; width: number; grid: number};
+    design: Design;
+    /** The values of each property of the design. */
+    options: Record<'width' | 'surface' | 'density' | 'accent', Option[]>;
+    strings: Record<string, string>;
 }

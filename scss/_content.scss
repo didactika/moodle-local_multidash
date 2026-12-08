@@ -1,24 +1,233 @@
 // This file is part of Moodle - https://moodle.org/
 // Moodle is free software under the GNU General Public License, version 3 or later.
 
-// What the pages of the plugin add around their lists.
+// Cards, tables, lists and dialogs. Every rule restyles a class of Bootstrap or Moodle under the root of the screens of the plugin
+// and its dialogs, at a specificity a theme can still override.
 // @copyright 2026 Didactika.org
+// @author Hector Arrechea <hectorlazaroarrechea@gmail.com>
 // @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
-.lmd {
-    // A list and its chips: the chips stand 1rem above the card.
-    & [data-region="list"] {
-        display: grid;
-        gap: 1rem;
-        min-width: 0;
-    }
+/* stylelint-disable csstree/validator, max-line-length */
 
-    // The tools of a list, in one row that wraps.
-    & [data-region="filters"] {
-        gap: 0.75rem;
+:is(.lmd, .path-local-multidash .modal) .card { border: 1px solid var(--lmd-hairline); border-radius: var(--lmd-radius-lg); background-color: var(--lmd-surface); box-shadow: var(--lmd-shadow-sm); color: var(--lmd-ink); overflow: hidden; }
+:is(.lmd, .path-local-multidash .modal) .card-body { padding: 1.25rem 1.5rem; }
+:is(.lmd, .path-local-multidash .modal) .card-title { margin-bottom: .5rem; font-size: 1.125rem; font-weight: 700; letter-spacing: -.011em; }
+:is(.lmd, .path-local-multidash .modal) .card-subtitle { color: var(--lmd-muted); font-size: .875rem; }
+:is(.lmd, .path-local-multidash .modal) .card-text:last-child { margin-bottom: 0; }
+:is(.lmd, .path-local-multidash .modal) .card-header, :is(.lmd, .path-local-multidash .modal) .card-footer { padding: .875rem 1.5rem; border-color: var(--lmd-hairline); background-color: transparent; font-size: .875rem; font-weight: 600; }
+:is(.lmd, .path-local-multidash .modal) .card-footer { color: var(--lmd-muted); font-weight: 400; }
+:is(.lmd, .path-local-multidash .modal) .card-img-top { border-radius: 0; }
+:is(.lmd, .path-local-multidash .modal) .card-link + .card-link { margin-left: 1rem; }
+:is(.lmd, .path-local-multidash .modal) .card-hover { transition: box-shadow var(--lmd-ease), border-color var(--lmd-ease); }
+:is(.lmd, .path-local-multidash .modal) .card-hover:hover { border-color: var(--lmd-line); box-shadow: var(--lmd-shadow-md); }
+:is(.lmd, .path-local-multidash .modal) .card-hover:focus-within { box-shadow: 0 0 0 3px var(--lmd-ring); }
+:is(.lmd, .path-local-multidash .modal) .card-flat { box-shadow: none; }
 
-        & .form-control {
-            border-color: var(--dd-line);
-        }
-    }
+
+:is(.lmd, .path-local-multidash .modal) .list-group { border-radius: var(--lmd-radius-lg); }
+:is(.lmd, .path-local-multidash .modal) .list-group-item { padding: .75rem 1rem; border-color: var(--lmd-hairline); background-color: var(--lmd-surface); color: var(--lmd-ink); font-size: .9375rem; line-height: 1.5; transition: background-color var(--lmd-ease), color var(--lmd-ease), box-shadow var(--lmd-ease); }
+:is(.lmd, .path-local-multidash .modal) .list-group:not(.list-group-flush) > .list-group-item:first-child { border-top-left-radius: var(--lmd-radius-lg); border-top-right-radius: var(--lmd-radius-lg); }
+:is(.lmd, .path-local-multidash .modal) .list-group:not(.list-group-flush) > .list-group-item:last-child { border-bottom-left-radius: var(--lmd-radius-lg); border-bottom-right-radius: var(--lmd-radius-lg); }
+:is(.lmd, .path-local-multidash .modal) .list-group-item-action:hover { background-color: var(--lmd-primary-soft); color: var(--lmd-ink); }
+:is(.lmd, .path-local-multidash .modal) .list-group-item-action:focus-visible { z-index: 2; outline: 0; background-color: var(--lmd-surface-2); box-shadow: inset 0 0 0 2px var(--lmd-primary); color: var(--lmd-ink); }
+:is(.lmd, .path-local-multidash .modal) .list-group-item.active { border-color: var(--lmd-primary); background-color: var(--lmd-primary); color: #fff; font-weight: 600; }
+:is(.lmd, .path-local-multidash .modal) .list-group-item.disabled, :is(.lmd, .path-local-multidash .modal) .list-group-item:disabled { background-color: var(--lmd-surface-2); color: var(--lmd-muted); }
+
+
+:is(.lmd, .path-local-multidash .modal) .table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: var(--lmd-surface-2);
+  --bs-table-striped-bg: var(--lmd-surface-2);
+  --bs-table-active-bg: var(--lmd-primary-soft);
+  --bs-table-hover-color: var(--lmd-ink);
+  --bs-table-border-color: var(--lmd-hairline);
+  width: 100%;
+  margin-bottom: 0;
+  border-color: var(--lmd-hairline);
+  color: var(--lmd-ink);
+  font-size: .9375rem;
 }
+:is(.lmd, .path-local-multidash .modal) .table th, :is(.lmd, .path-local-multidash .modal) .table td { padding: .8125rem 1rem; border-color: var(--lmd-hairline); vertical-align: middle; }
+:is(.lmd, .path-local-multidash .modal) .table-sm th, :is(.lmd, .path-local-multidash .modal) .table-sm td { padding: .5rem .75rem; }
+
+:is(.lmd, .path-local-multidash .modal) .table thead th { border-top: 0; border-bottom: 1px solid var(--lmd-hairline); color: var(--lmd-muted); font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+:is(.lmd, .path-local-multidash .modal) .table tbody tr:first-child > * { border-top-width: 0; }
+:is(.lmd, .path-local-multidash .modal) .table tbody th { font-weight: 600; }
+:is(.lmd, .path-local-multidash .modal) .table-hover tbody tr:hover, :is(.lmd, .path-local-multidash .modal) .table-striped tbody tr:nth-of-type(odd), :is(.lmd, .path-local-multidash .modal) .table tbody tr.table-active { background-color: transparent; color: var(--lmd-ink); }
+:is(.lmd, .path-local-multidash .modal) .table-hover tbody tr:hover > * { background-color: color-mix(in srgb, var(--lmd-primary) 5%, var(--lmd-surface)); }
+:is(.lmd, .path-local-multidash .modal) .table-striped tbody tr:nth-of-type(odd) > * { background-color: var(--lmd-surface-2); }
+:is(.lmd, .path-local-multidash .modal) .table tbody tr.table-active > * { background-color: var(--lmd-primary-soft); box-shadow: none; }
+
+:is(.lmd, .path-local-multidash .modal) .table :is(tr, td, th):is(.table-primary, .table-secondary, .table-success, .table-info, .table-warning, .table-danger, .table-light, .table-dark) {
+  --bs-table-bg: var(--lmd-c-soft);
+  --bs-table-color: var(--lmd-ink);
+  --bs-table-border-color: var(--lmd-c-line);
+  --bs-table-striped-bg: var(--lmd-c-soft);
+  --bs-table-hover-bg: var(--lmd-c-soft-2);
+  color: var(--lmd-ink);
+}
+:is(.lmd, .path-local-multidash .modal) .table tr:is(.table-primary, .table-secondary, .table-success, .table-info, .table-warning, .table-danger, .table-light, .table-dark) > *,
+:is(.lmd, .path-local-multidash .modal) .table :is(td, th):is(.table-primary, .table-secondary, .table-success, .table-info, .table-warning, .table-danger, .table-light, .table-dark) { background-color: var(--lmd-c-soft); border-color: var(--lmd-c-line); box-shadow: none; color: var(--lmd-ink); }
+:is(.lmd, .path-local-multidash .modal) .table-hover tbody tr:is(.table-primary, .table-secondary, .table-success, .table-info, .table-warning, .table-danger, .table-light, .table-dark):hover > * { background-color: var(--lmd-c-soft-2); }
+
+:is(.lmd, .path-local-multidash .modal) .table tr:is(.table-primary, .table-secondary, .table-success, .table-info, .table-warning, .table-danger) > :first-child { box-shadow: inset 3px 0 0 var(--lmd-c); }
+
+:is(.lmd, .path-local-multidash .modal) .table tbody tr:last-child > * { border-bottom: 1px solid var(--lmd-hairline); }
+:is(.lmd, .path-local-multidash .modal) :is(.card, .table-responsive:not([data-region="tablewrap"])) > .table:last-child tbody tr:last-child > *,
+:is(.lmd, .path-local-multidash .modal) .card > .table-responsive:not([data-region="tablewrap"]):last-child > .table tbody tr:last-child > * { border-bottom-width: 0; }
+:is(.lmd, .path-local-multidash .modal) .table-responsive { border: 1px solid var(--lmd-hairline); border-radius: var(--lmd-radius-lg); }
+
+:is(.lmd, .path-local-multidash .modal) .card > .table-responsive { border: 0; border-radius: 0; }
+:is(.lmd, .path-local-multidash .modal) caption { color: var(--lmd-muted); }
+:is(.lmd, .path-local-multidash .modal) .table .table-select { width: 2.75rem; padding-right: 0; }
+:is(.lmd, .path-local-multidash .modal) .table .table-select .form-check { min-height: 0; margin: 0; padding-left: 0; }
+:is(.lmd, .path-local-multidash .modal) .table .table-select .form-check:not(.form-check-inline):not(.form-switch) .form-check-input { position: static; margin: 0; float: none; }
+:is(.lmd, .path-local-multidash .modal) .table .table-actions { width: 1%; text-align: right; white-space: nowrap; }
+:is(.lmd, .path-local-multidash .modal) .table .table-actions .btn + .btn { margin-left: .125rem; }
+
+:is(.lmd, .path-local-multidash .modal) .table :is(.table-actions, [data-column="actions"]) { line-height: 1; }
+:is(.lmd, .path-local-multidash .modal) .table :is(.table-actions, td[data-column="actions"]) > .btn { vertical-align: middle; }
+
+:is(.lmd, .path-local-multidash .modal) .table :is(td, th).text-end { font-variant-numeric: tabular-nums; }
+:is(.lmd, .path-local-multidash .modal) .table th.text-end .table-sort { justify-content: flex-end; max-width: 100%; }
+
+:is(.lmd, .path-local-multidash .modal) .table th .table-sort { white-space: nowrap; }
+
+:is(.lmd, .path-local-multidash .modal) .table td > :is(.d-flex, .d-inline-flex), :is(.lmd, .path-local-multidash .modal) .table th > :is(.d-flex, .d-inline-flex) { align-items: center; }
+:is(.lmd, .path-local-multidash .modal) .table-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: .75rem 1rem; border-bottom: 1px solid var(--lmd-hairline); }
+:is(.lmd, .path-local-multidash .modal) .table-toolbar-start, :is(.lmd, .path-local-multidash .modal) .table-toolbar-end { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+
+:is(.lmd, .path-local-multidash .modal) .table-toolbar-start { flex: 1 1 0; min-width: min(100%, 20rem); }
+:is(.lmd, .path-local-multidash .modal) .table-toolbar .form-control { max-width: 18rem; }
+
+:is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group { flex: 1 1 14rem; width: auto; min-width: 10rem; max-width: 18rem; border-radius: 999px; }
+:is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group :is(.input-group-text, .form-control, .btn) { min-height: var(--lmd-h); border-radius: 999px; font-size: .9375rem; }
+:is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group > .input-group-text, :is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group-prepend .input-group-text { padding-inline: 1rem .5rem; }
+:is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group > .form-control { padding-inline: .5rem 1rem; }
+
+:is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group :is(.input-group-text, .form-control, .btn):not(:only-child):first-child, :is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group > .input-group-prepend:first-child > :is(.input-group-text, .btn) { border-radius: 999px 0 0 999px; }
+:is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group :is(.input-group-text, .form-control, .btn):not(:only-child):last-child:not(:first-child), :is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group-prepend + .form-control:last-child, :is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group > .input-group-append:last-child > :is(.input-group-text, .btn) { border-radius: 0 999px 999px 0; }
+:is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group > :is(.input-group-text, .form-control, .btn):not(:first-child):not(:last-child), :is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group-prepend + .form-control:not(:last-child) { border-radius: 0; }
+:is(.lmd, .path-local-multidash .modal) .table-toolbar .input-group-prepend { display: flex; }
+:is(.lmd, .path-local-multidash .modal) .table-toolbar-selection { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); font-size: .875rem; font-weight: 600; }
+:is(.lmd, .path-local-multidash .modal) .table-foot { padding: .75rem 1rem; }
+
+
+:is(.lmd, .path-local-multidash .modal) :is(.table-foot, [data-region="foot"]) { position: relative; z-index: 2; margin-top: -1px; border-top: 1px solid var(--lmd-hairline); background-color: var(--lmd-surface); }
+
+
+:is(.lmd, .path-local-multidash .modal) .card { isolation: isolate; }
+
+
+:is(.lmd, .path-local-multidash .modal) { --lmd-table-h: 34rem; --lmd-table-min: 48rem; }
+:is(.lmd, .path-local-multidash .modal) .table-responsive[data-region="tablewrap"], :is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] { block-size: var(--lmd-table-h); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scroll-padding-block-start: 3rem; }
+
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] .table { border-collapse: separate; border-spacing: 0; }
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] thead th { position: sticky; inset-block-start: 0; z-index: 1; background-color: var(--lmd-surface); }
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] > [data-region="empty"] { display: grid; place-content: center; justify-items: center; min-block-size: 100%; }
+
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody tr { transition: opacity var(--lmd-ease); }
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"][aria-busy="true"] tbody tr:not([aria-hidden="true"]) { opacity: .6; }
+
+
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] .table:has(> colgroup) { table-layout: fixed; min-width: var(--lmd-table-min); }
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] .table:has(> colgroup) thead th { overflow: hidden; text-overflow: ellipsis; }
+:is(.lmd, .path-local-multidash .modal) .table col[data-column="name"] { width: 28%; }
+:is(.lmd, .path-local-multidash .modal) .table col[data-column="select"] { width: 2.75rem; }
+:is(.lmd, .path-local-multidash .modal) .table col[data-column="toggle"] { width: 6.5rem; }
+:is(.lmd, .path-local-multidash .modal) .table col[data-column="number"] { width: 7rem; }
+:is(.lmd, .path-local-multidash .modal) .table col[data-column="actions"] { width: 7.5rem; }
+:is(.lmd, .path-local-multidash .modal) .table col[data-column="status"] { width: 9rem; }
+:is(.lmd, .path-local-multidash .modal) .table col[data-column="date"] { width: 10rem; }
+:is(.lmd, .path-local-multidash .modal) .table col[data-column="progress"] { width: 10rem; }
+:is(.lmd, .path-local-multidash .modal) .table col[data-column="datetime"] { width: 13rem; }
+
+
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody .placeholder { display: block; height: .875rem; min-height: 0; margin-block: calc((1lh - .875rem) / 2); border-radius: .375rem; background: linear-gradient(90deg, var(--lmd-hairline) 0%, var(--lmd-surface-3) 50%, var(--lmd-hairline) 100%); background-size: 200% 100%; opacity: 1; cursor: default; animation: dd-shimmer 1.4s linear infinite; }
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody .flex-column > .placeholder + .placeholder { height: .625rem; margin-block: calc((1lh - .625rem) / 2); }
+
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody code { line-height: 1; }
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody .table-actions .placeholder, :is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody [data-column="actions"] .placeholder { display: inline-block; width: var(--lmd-h-sm); height: var(--lmd-h-sm); margin-block: 0; margin-inline-start: 0; border-radius: var(--lmd-radius-icon-sm); vertical-align: middle; }
+:is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody :is(.table-actions, [data-column="actions"]) .placeholder + .placeholder { margin-inline-start: .125rem; }
+@keyframes dd-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody .placeholder { animation: none; }
+  :is(.lmd, .path-local-multidash .modal) [data-region="tablewrap"] tbody tr { transition: none; }
+}
+:is(.lmd, .path-local-multidash .modal) .table-sort { display: inline-flex; align-items: center; gap: .375rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+:is(.lmd, .path-local-multidash .modal) .table-sort:hover { color: var(--lmd-ink); }
+:is(.lmd, .path-local-multidash .modal) th[aria-sort="ascending"] .table-sort, :is(.lmd, .path-local-multidash .modal) th[aria-sort="descending"] .table-sort { color: var(--lmd-primary-ink, var(--lmd-primary)); }
+:is(.lmd, .path-local-multidash .modal) .table-sort:focus-visible { outline: 0; border-radius: .25rem; box-shadow: 0 0 0 3px var(--lmd-ring); }
+:is(.lmd, .path-local-multidash .modal) th[aria-sort] { color: var(--lmd-ink); }
+
+
+:is(.lmd, .path-local-multidash .modal) .accordion {
+  --bs-accordion-border-color: var(--lmd-hairline);
+  --bs-accordion-border-radius: var(--lmd-radius-lg);
+  --bs-accordion-inner-border-radius: calc(var(--lmd-radius-lg) - 1px);
+  --bs-accordion-btn-padding-x: 1.25rem;
+  --bs-accordion-btn-padding-y: 1rem;
+  --bs-accordion-body-padding-x: 1.25rem;
+  --bs-accordion-body-padding-y: 1rem;
+  --bs-accordion-active-bg: var(--lmd-primary-soft);
+  --bs-accordion-active-color: var(--lmd-primary-ink);
+  --bs-accordion-btn-focus-border-color: var(--lmd-primary);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 3px var(--lmd-ring);
+  --bs-accordion-bg: var(--lmd-surface);
+  --bs-accordion-color: var(--lmd-ink);
+}
+:is(.lmd, .path-local-multidash .modal) .accordion-header { margin: 0; font-size: inherit; font-weight: inherit; letter-spacing: normal; line-height: inherit; }
+:is(.lmd, .path-local-multidash .modal) .accordion-button { gap: .75rem; font-size: .9375rem; font-weight: 600; line-height: 1.5; }
+:is(.lmd, .path-local-multidash .modal) .accordion-button:not(.collapsed) { box-shadow: none; }
+:is(.lmd, .path-local-multidash .modal) .accordion-body { font-size: .9375rem; line-height: 1.6; }
+:is(.lmd, .path-local-multidash .modal) .accordion > .card { border-radius: 0; box-shadow: none; }
+:is(.lmd, .path-local-multidash .modal) .accordion > .card:first-of-type { border-radius: var(--lmd-radius-lg) var(--lmd-radius-lg) 0 0; }
+:is(.lmd, .path-local-multidash .modal) .accordion > .card:last-of-type { border-radius: 0 0 var(--lmd-radius-lg) var(--lmd-radius-lg); }
+:is(.lmd, .path-local-multidash .modal) .accordion > .card .card-header { padding: 0; border-bottom: 0; }
+:is(.lmd, .path-local-multidash .modal) .accordion .card-header .btn-link { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 1rem 1.25rem; border-radius: 0; color: var(--lmd-ink); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+:is(.lmd, .path-local-multidash .modal) .accordion .card-header .btn-link:not(.collapsed) { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); }
+:is(.lmd, .path-local-multidash .modal) .accordion .card-header .btn-link::after { content: "\203A"; font-size: 1.5em; line-height: 1; transform: rotate(-90deg); transition: transform var(--lmd-ease); }
+:is(.lmd, .path-local-multidash .modal) .accordion .card-header .btn-link.collapsed::after { transform: rotate(90deg); }
+:is(.lmd, .path-local-multidash .modal) .collapse:not(.show) { display: none; }
+
+
+:is(.lmd, .path-local-multidash .modal) .carousel { border-radius: var(--lmd-radius-lg); overflow: hidden; }
+:is(.lmd, .path-local-multidash .modal) .carousel-control-prev, :is(.lmd, .path-local-multidash .modal) .carousel-control-next { top: 50%; bottom: auto; width: 2.5rem; height: 2.5rem; margin: 0 .75rem; border-radius: var(--lmd-radius-icon); background-color: rgb(15 23 42 / 55%); opacity: 1; transform: translateY(-50%); transition: background-color var(--lmd-ease), box-shadow var(--lmd-ease); }
+:is(.lmd, .path-local-multidash .modal) .carousel-control-prev:hover, :is(.lmd, .path-local-multidash .modal) .carousel-control-next:hover { background-color: rgb(15 23 42 / 75%); }
+:is(.lmd, .path-local-multidash .modal) .carousel-control-prev:focus-visible, :is(.lmd, .path-local-multidash .modal) .carousel-control-next:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--lmd-ring); }
+:is(.lmd, .path-local-multidash .modal) .carousel-control-prev-icon, :is(.lmd, .path-local-multidash .modal) .carousel-control-next-icon { width: 1rem; height: 1rem; }
+:is(.lmd, .path-local-multidash .modal) .carousel-indicators { margin-bottom: .75rem; }
+:is(.lmd, .path-local-multidash .modal) .carousel-indicators [data-bs-target], :is(.lmd, .path-local-multidash .modal) .carousel-indicators [data-target], :is(.lmd, .path-local-multidash .modal) .carousel-indicators li { box-sizing: border-box; width: .5rem; height: .5rem; margin: 0 .25rem; padding: 0; border: 0; border-radius: 999px; box-shadow: 0 0 0 1px rgb(15 23 42 / 30%); opacity: .7; transition: width var(--lmd-ease), opacity var(--lmd-ease); }
+:is(.lmd, .path-local-multidash .modal) .carousel-indicators .active { width: 1.5rem; opacity: 1; }
+:is(.lmd, .path-local-multidash .modal) .carousel-caption { padding-bottom: 2.5rem; }
+
+
+:is(.lmd, .path-local-multidash .modal) .offcanvas { border: 1px solid var(--lmd-hairline); background-color: var(--lmd-surface); box-shadow: var(--lmd-shadow-lg); color: var(--lmd-ink); }
+:is(.lmd, .path-local-multidash .modal) .offcanvas-header { padding: 1.25rem 1.25rem .5rem 1.5rem; }
+:is(.lmd, .path-local-multidash .modal) .offcanvas-title { font-size: 1.125rem; font-weight: 700; }
+:is(.lmd, .path-local-multidash .modal) .offcanvas-body { padding: .5rem 1.5rem 1.5rem; }
+:is(.lmd, .path-local-multidash .modal) .placeholder { border-radius: .375rem; }
+
+
+:is(.lmd, .path-local-multidash .modal) .img-thumbnail { padding: .25rem; border: 1px solid var(--lmd-hairline); border-radius: var(--lmd-radius); background-color: var(--lmd-surface); }
+:is(.lmd, .path-local-multidash .modal) .figure-caption { color: var(--lmd-muted); font-size: .8125rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.lmd, .path-local-multidash .modal) .list-group-item, :is(.lmd, .path-local-multidash .modal) .card-hover { transition: none; }
+}
+
+
+:is(.lmd, .path-local-multidash .modal) .table-sort::after { content: ""; flex: none; width: .4375rem; height: .4375rem; border: solid currentColor; border-width: 0 2px 2px 0; opacity: .35; transform: translateY(-2px) rotate(45deg); transition: transform .2s cubic-bezier(.2, 0, 0, 1), opacity .15s, color .15s; }
+:is(.lmd, .path-local-multidash .modal) .table-sort:hover::after,
+:is(.lmd, .path-local-multidash .modal) .table-sort:focus-visible::after { opacity: .8; }
+:is(.lmd, .path-local-multidash .modal) th[aria-sort="ascending"] .table-sort::after { opacity: 1; color: var(--lmd-primary); transform: translateY(2px) rotate(-135deg); }
+:is(.lmd, .path-local-multidash .modal) th[aria-sort="descending"] .table-sort::after { opacity: 1; color: var(--lmd-primary); }
+
+
+@media (max-width: 767.98px) {
+  :is(.lmd, .path-local-multidash .modal) .table-responsive .table th, :is(.lmd, .path-local-multidash .modal) .table-responsive .table td { white-space: nowrap; }
+  :is(.lmd, .path-local-multidash .modal) .table-responsive .table th:first-child, :is(.lmd, .path-local-multidash .modal) .table-responsive .table td:first-child { position: sticky; inset-inline-start: 0; z-index: 1; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; background-color: var(--lmd-surface); box-shadow: inset -1px 0 0 var(--lmd-hairline); }
+  :is(.lmd, .path-local-multidash .modal) .table-responsive .table thead th:first-child { z-index: 2; }
+}
+
+/* stylelint-enable csstree/validator, max-line-length */

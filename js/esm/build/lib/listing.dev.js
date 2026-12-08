@@ -4,7 +4,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * What a person asked of a list (a search, a status, a page) and the rows that answer it. Everything is filtered and paged
+ * What a person asked of a list (a search, a filter, a page) and the rows that answer it. Everything is filtered and paged
  * in the browser, since a site has a handful of dashboards.
  *
  * @module     local_multidash/lib/listing
@@ -12,7 +12,8 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-const STATUSES = ["enabled", "disabled"];
+const FILTERS = { site: ["enabled", "disabled"], own: [], all: ["site", "own"] };
+const STATUSES = ["enabled", "disabled", "site", "own"];
 const parseState = /* @__PURE__ */ __name((search, perpage, options) => {
   const params = new URLSearchParams(search);
   const asked = Number(params.get("perpage"));
@@ -36,7 +37,7 @@ const stateQuery = /* @__PURE__ */ __name((state, perpage, search = "") => {
   return text ? "?" + text : "";
 }, "stateQuery");
 const matches = /* @__PURE__ */ __name((row, state) => {
-  if (state.status && state.status !== row.status) {
+  if (state.status && !row.tags.includes(state.status)) {
     return false;
   }
   const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -53,6 +54,7 @@ const paginate = /* @__PURE__ */ __name((rows, page, perpage) => {
   return { rows: rows.slice(at * size, (at + 1) * size), page: at, pages, total: rows.length };
 }, "paginate");
 export {
+  FILTERS,
   STATUSES,
   matches,
   paginate,

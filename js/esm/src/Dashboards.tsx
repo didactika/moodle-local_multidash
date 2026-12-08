@@ -2,10 +2,11 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * The list of dashboards, drawn with the Didactika design system: the head of the page with its action, and the list with its
- * search, its filter, its pager and the actions of each row. The same page lists the dashboards of the site, for whoever manages
- * them, and the dashboards a person made for themselves. Everything is filtered and paged here; a change is asked of the server,
- * which answers with the list as it is now.
+ * A list of dashboards: the head of the page with its action, a tile for each part of the list with how many dashboards it
+ * holds, which shows only them when it is chosen, and the list with its search, its pager and the actions of each row. The same page lists the dashboards of the site, for whoever
+ * manages them, the dashboards a person made for themselves, and every dashboard of the site and of its people, for whoever
+ * looks after them all. Everything is filtered and paged here; a change is asked of the server, which answers with the list as
+ * it is now.
  *
  * @module     local_multidash/Dashboards
  * @copyright  2026 Didactika.org
@@ -15,28 +16,46 @@
 import {useMemo, useState} from 'react';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import DashboardTable from './components/dashboards/DashboardTable';
-import {Dialog, Empty, Icon, Pager, SearchBox, SelectMenu, TableBox} from './ds/ui';
+import {Dialog, Empty, Icon, Pager, SearchBox, TableBox} from './components/common/ui';
 import {createText} from './engine/text';
 import {addToast} from './engine/toast';
+import {tooltip} from './engine/tooltip';
 import {useListState} from './hooks/useListState';
-import {matches, paginate, STATUSES} from './lib/listing';
+import {FILTERS, matches, paginate} from './lib/listing';
 import {toRows} from './lib/rows';
 import {deleteDashboard, duplicateDashboard, moveDashboard, setEnabled} from './services/api';
 import type {DashboardRow, DashboardsProps} from './types';
 
+/** The icon and the colour of the tile of each filter. */
+const TILES: Record<string, {icon: string; tone: string}> = {
+    '': {icon: 'i/dashboard', tone: 'primary'},
+    site: {icon: 'i/dashboard', tone: 'info'},
+    own: {icon: 'i/user', tone: 'success'},
+    enabled: {icon: 't/hide', tone: 'success'},
+    disabled: {icon: 't/show', tone: 'secondary'},
+};
+
+/**
+ * The filters a row answers to: its status and whether it belongs to the site or to a person.
+ *
+ * @param row The row.
+ * @returns The filters.
+ */
+const tagsOf = (row: DashboardRow): string[] => [row.enabled ? 'enabled' : 'disabled', row.site ? 'site' : 'own'];
+
 const Dashboards = (props: DashboardsProps) => {
     const {scope, urls, perPageOptions} = props;
-    const site = scope === 'site';
     const text = useMemo(() => createText(props.strings), [props.strings]);
     const list = useListState(perPageOptions[0], perPageOptions);
     const [rows, setRows] = useState<DashboardRow[]>(() => toRows(props.rows));
     const [busy, setBusy] = useState(false);
     const [removing, setRemoving] = useState<DashboardRow | null>(null);
+    const filters = FILTERS[scope];
 
     const found = useMemo(
         () => rows.filter((row) => matches({
-            texts: [row.name, row.description, row.layoutLabel, ...row.audience.map((item) => item.label)],
-            status: row.enabled ? 'enabled' : 'disabled',
+            texts: [row.name, row.description, row.owner, row.layoutLabel, ...row.audience.map((item) => item.label)],
+            tags: tagsOf(row),
         }, list.state)),
         [rows, list.state.query, list.state.status]
     );
@@ -70,48 +89,70 @@ const Dashboards = (props: DashboardsProps) => {
         remove: (row: DashboardRow) => setRemoving(row),
     };
 
-    const resetButton = <button type="button" className="btn btn-link btn-icon" disabled={!narrowed} title={text('filters_reset')}
-        aria-label={text('filters_reset')} onClick={list.reset}>
-        <Icon name="i/reload" text={text} />
-    </button>;
+    /**
+     * How many rows of the whole list answer to a filter, searched as the list is now.
+     *
+     * @param filter The filter, or an empty text for every row.
+     * @returns How many.
+     */
+    const count = (filter: string): number => rows.filter((row) => matches({
+        texts: [row.name, row.description, row.owner, row.layoutLabel, ...row.audience.map((item) => item.label)],
+        tags: tagsOf(row),
+    }, {...list.state, status: filter})).length;
 
     return <ErrorBoundary strings={props.strings}>
         <div className="lmd d-grid gap-3" data-region="dashboards" data-scope={scope}>
-            <header className="d-grid gap-3 pb-3 border-bottom">
+            <header data-region="page-header" className="d-flex flex-column gap-3 pb-3 border-bottom">
                 <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
                     <div className="d-flex align-items-center gap-3">
-                        <span className="icon-box"><Icon name="i/dashboard" text={text} /></span>
+                        <span className="icon-box p-3">
+                            <Icon name={scope === 'all' ? 'i/report' : 'i/dashboard'} text={text} />
+                        </span>
                         <p className="text-muted mb-0">{text(`list_subtitle_${scope}`)}</p>
                     </div>
                     <div className="d-flex flex-wrap align-items-center gap-2">
-                        {!site && <a className="btn btn-outline-secondary" href={urls.home}>
+                        {urls.home && <a className="btn btn-outline-secondary" href={urls.home}>
                             <Icon name="i/dashboard" text={text} /> {text('back_to_dashboard')}
                         </a>}
-                        <a className="btn btn-primary" href={urls.create}>
+                        {urls.create && <a className="btn btn-primary" href={urls.create}>
                             <Icon name="t/add" text={text} /> {text('new_dashboard')}
-                        </a>
+                        </a>}
                     </div>
                 </div>
             </header>
 
+            {filters.length > 0 && <div className="row g-3" role="group" aria-label={text(`filter_label_${scope}`)}
+                data-region="tiles">
+                {['', ...filters].map((filter) => {
+                    const pressed = list.state.status === filter;
+                    const tile = TILES[filter];
+                    return <div key={filter || 'all'} className="col-12 col-sm">
+                        <button type="button" className={`card w-100 h-100 text-start${pressed ? ' active' : ''}`} aria-pressed={pressed}
+                            data-filter={filter || 'all'} onClick={() => list.set({status: filter})}>
+                            <span className="card-body d-flex align-items-center gap-3">
+                                <span className={`icon-box text-${tile.tone}`}><Icon name={tile.icon} text={text} /></span>
+                                <span className="d-flex flex-column">
+                                    <span className="h4 fw-bold mb-0" data-region="tile-count">{count(filter)}</span>
+                                    <span className="fw-semibold">{filter ? text(`filter_${filter}`) : text('core_all')}</span>
+                                    <span className="small text-muted">{text(`tile_hint_${filter || 'all'}`)}</span>
+                                </span>
+                            </span>
+                        </button>
+                    </div>;
+                })}
+            </div>}
+
             <div className="card">
-                <div className="d-flex align-items-center justify-content-between gap-3 px-3 py-2 border-bottom" data-region="filters">
-                    <div className="d-flex align-items-center gap-2 flex-grow-1">
-                        <SearchBox value={list.state.query} onChange={(query) => list.set({query})} label={text('filter_name')} text={text} />
-                        {site && <SelectMenu
-                            label={text('filter_status')}
-                            value={list.state.status}
-                            base=""
-                            options={[
-                                {value: '', label: text('filter_status')},
-                                ...STATUSES.map((status) => ({value: status, label: text(`status_${status}`)})),
-                            ]}
-                            text={text}
-                            onChange={(status) => list.set({status})}
-                        />}
+                <div className="table-toolbar" data-region="filters">
+                    <div className="table-toolbar-start">
+                        <SearchBox value={list.state.query} onChange={(query) => list.set({query})} label={text(`filter_name_${scope}`)}
+                            text={text} />
                     </div>
-                    <div className="d-flex align-items-center gap-2 flex-shrink-0">
-                        {resetButton}
+                    <div className="table-toolbar-end">
+                        <button type="button" className="btn btn-link btn-icon" data-action="clearfilters" disabled={!narrowed}
+                            ref={tooltip} aria-label={text('filters_reset')} onClick={list.reset}>
+                            <Icon name="i/reload" text={text} />
+                        </button>
                     </div>
                 </div>
                 <TableBox busy={busy} empty={page.total === 0 && <Empty
@@ -123,10 +164,10 @@ const Dashboards = (props: DashboardsProps) => {
                 />}>
                     <DashboardTable
                         rows={page.rows}
-                        site={site}
+                        scope={scope}
                         first={rows[0]?.id ?? 0}
                         last={rows[rows.length - 1]?.id ?? 0}
-                        sortable={!narrowed}
+                        sortable={!narrowed && scope !== 'all'}
                         busy={busy}
                         actions={actions}
                         caption={text(`list_caption_${scope}`)}
@@ -137,15 +178,16 @@ const Dashboards = (props: DashboardsProps) => {
                     onChange={(changes) => list.set({...changes, page: changes.page ?? 0})} />
             </div>
 
-            {removing && <Dialog title={text('delete_title')} onClose={() => setRemoving(null)} text={text} footer={<>
-                <button type="button" className="btn btn-secondary" onClick={() => setRemoving(null)}>{text('core_cancel')}</button>
-                <button type="button" className="btn btn-danger" data-action="confirm-delete" onClick={() => {
-                    const row = removing;
-                    setRemoving(null);
-                    void run(deleteDashboard(row.id), text('toast_deleted'));
-                }}>{text('core_delete')}</button>
-            </>}>
-                <p className="mb-0">{text(site ? 'delete_confirm' : 'delete_confirm_own', removing.name)}</p>
+            {removing && <Dialog title={text('delete_title')} icon="i/risk_xss" tone="danger" onClose={() => setRemoving(null)}
+                text={text} footer={<>
+                    <button type="button" className="btn btn-secondary" onClick={() => setRemoving(null)}>{text('core_cancel')}</button>
+                    <button type="button" className="btn btn-danger" data-action="confirm-delete" onClick={() => {
+                        const row = removing;
+                        setRemoving(null);
+                        void run(deleteDashboard(row.id, scope), text('toast_deleted'));
+                    }}>{text('core_delete')}</button>
+                </>}>
+                <p className="mb-0">{text(removing.site ? 'delete_confirm' : 'delete_confirm_own', removing.name)}</p>
             </Dialog>}
         </div>
     </ErrorBoundary>;

@@ -17,8 +17,8 @@
 namespace local_multidash\audience;
 
 /**
- * Who gets each dashboard of the site, as the database keeps it: everyone, the people with a role, the members of a
- * cohort or one person.
+ * Who can see each dashboard of the site, as the database keeps it: one row for each rule, a kind of audience and one of its
+ * targets. The kinds are the ones of {@see type\registry}; this store does not need to know them.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -26,23 +26,11 @@ namespace local_multidash\audience;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class assignment_store {
-    /** @var string The table of who gets each dashboard. */
+    /** @var string The table of who can see each dashboard. */
     public const TABLE = 'local_multidash_assign';
 
-    /** @var string Everyone who can use dashboards. */
-    public const ALL = 'all';
-
-    /** @var string The people who have a role anywhere in the site. */
-    public const ROLE = 'role';
-
-    /** @var string The members of a cohort. */
-    public const COHORT = 'cohort';
-
-    /** @var string One person. */
-    public const USER = 'user';
-
     /**
-     * Who gets a dashboard.
+     * Who can see a dashboard.
      *
      * @param int $dashboardid Id of the dashboard.
      * @return audience
@@ -50,33 +38,24 @@ class assignment_store {
     public function get(int $dashboardid): audience {
         global $DB;
 
-        $ids = [self::ROLE => [], self::COHORT => [], self::USER => []];
-        $everyone = false;
+        $rules = [];
         foreach ($DB->get_records(self::TABLE, ['dashboardid' => $dashboardid], 'id ASC') as $record) {
-            if ($record->targettype === self::ALL) {
-                $everyone = true;
-            } else if (isset($ids[$record->targettype])) {
-                $ids[$record->targettype][] = (int) $record->targetid;
-            }
+            $rules[$record->targettype][] = (int) $record->targetid;
         }
-        return new audience($everyone, $ids[self::ROLE], $ids[self::COHORT], $ids[self::USER]);
+        return new audience($rules);
     }
 
     /**
-     * Say who gets a dashboard, in place of whoever got it before.
+     * Say who can see a dashboard, in place of whoever could before.
      *
      * @param int $dashboardid Id of the dashboard.
-     * @param audience $audience Who gets it now.
+     * @param audience $audience Who can see it now.
      */
     public function set(int $dashboardid, audience $audience): void {
         global $DB;
 
         $wanted = [];
-        if ($audience->everyone) {
-            $wanted[self::ALL . ':0'] = [self::ALL, 0];
-        }
-        $given = [self::ROLE => $audience->roleids, self::COHORT => $audience->cohortids, self::USER => $audience->userids];
-        foreach ($given as $type => $ids) {
+        foreach ($audience->rules as $type => $ids) {
             foreach ($ids as $id) {
                 $wanted[$type . ':' . $id] = [$type, $id];
             }
@@ -99,7 +78,7 @@ class assignment_store {
     }
 
     /**
-     * Forget who gets a dashboard that is removed.
+     * Forget who could see a dashboard that is removed.
      *
      * @param int $dashboardid Id of the dashboard.
      */
@@ -110,10 +89,10 @@ class assignment_store {
     }
 
     /**
-     * Forget a role, a cohort or a person that no longer exists.
+     * Forget a target that no longer exists, such as a role, a cohort or a person that was deleted.
      *
-     * @param string $type One of the ROLE, COHORT and USER constants.
-     * @param int $targetid Id of the role, the cohort or the person.
+     * @param string $type Name of the kind of audience.
+     * @param int $targetid Id of the target.
      */
     public function delete_target(string $type, int $targetid): void {
         global $DB;
@@ -122,22 +101,17 @@ class assignment_store {
     }
 
     /**
-     * Who gets each dashboard of the site, in one read.
+     * Who can see each dashboard of the site, in one read.
      *
-     * @return audience[] By id of the dashboard; a dashboard nobody gets is not in the list.
+     * @return audience[] By id of the dashboard; a dashboard nobody can see is not in the list.
      */
     public function all(): array {
         global $DB;
 
         $grouped = [];
         foreach ($DB->get_records(self::TABLE, null, 'id ASC') as $record) {
-            $grouped[$record->dashboardid][$record->targettype][] = (int) $record->targetid;
+            $grouped[(int) $record->dashboardid][$record->targettype][] = (int) $record->targetid;
         }
-        return array_map(static fn(array $types): audience => new audience(
-            isset($types[self::ALL]),
-            $types[self::ROLE] ?? [],
-            $types[self::COHORT] ?? [],
-            $types[self::USER] ?? [],
-        ), $grouped);
+        return array_map(static fn(array $rules): audience => new audience($rules), $grouped);
     }
 }

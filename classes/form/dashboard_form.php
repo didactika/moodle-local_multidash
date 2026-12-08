@@ -17,9 +17,6 @@
 namespace local_multidash\form;
 
 use local_multidash\access;
-use local_multidash\dashboard\layout;
-use local_multidash\dashboard\manager;
-use local_multidash\dashboard\style;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -27,10 +24,11 @@ global $CFG;
 require_once($CFG->libdir . '/formslib.php');
 
 /**
- * The form of a dashboard: its name, its arrangement, its look and, for a dashboard of the site, who gets it.
+ * The details of a dashboard: its name, what it is for and, for a dashboard of the site, whether people can use it. A new
+ * dashboard starts with the blocks of the standard dashboard of Moodle; the layout, the appearance and the blocks are chosen
+ * on the dashboard itself, in edit mode, and who can see a dashboard of the site on a page of its own.
  *
- * It is given, as custom data: scope (one of the scopes of {@see access}), creating (whether the dashboard is new) and
- * canassign (whether the person may say who gets it).
+ * It is given, as custom data: scope (one of the scopes of {@see access}) and creating (whether the dashboard is new).
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -42,24 +40,14 @@ class dashboard_form extends \moodleform {
      * The fields of the form.
      */
     protected function definition(): void {
-        global $CFG;
-
         $mform = $this->_form;
         $site = $this->_customdata['scope'] === access::SCOPE_SITE;
         $creating = !empty($this->_customdata['creating']);
-
-        \MoodleQuickForm::registerElementType(
-            'multidash_layout',
-            $CFG->dirroot . '/local/multidash/classes/form/layout_picker.php',
-            layout_picker::class
-        );
 
         $mform->addElement('hidden', 'id');
         $mform->setType('id', PARAM_INT);
         $mform->addElement('hidden', 'scope');
         $mform->setType('scope', PARAM_ALPHA);
-
-        $mform->addElement('header', 'generalheader', get_string('general'));
 
         $mform->addElement('text', 'name', get_string('field_name', 'local_multidash'), ['maxlength' => 255, 'size' => 50]);
         $mform->setType('name', PARAM_TEXT);
@@ -67,104 +55,37 @@ class dashboard_form extends \moodleform {
         $mform->addRule('name', get_string('maximumchars', '', 255), 'maxlength', 255, 'client');
 
         $mform->addElement(
-            'textarea',
-            'description',
+            'editor',
+            'description_editor',
             get_string('field_description', 'local_multidash'),
-            ['rows' => 2, 'cols' => 50]
+            ['rows' => 4],
+            self::editor_options()
         );
-        $mform->setType('description', PARAM_TEXT);
-        $mform->addHelpButton('description', 'field_description', 'local_multidash');
+        $mform->setType('description_editor', PARAM_CLEANHTML);
+        $mform->addHelpButton('description_editor', 'field_description', 'local_multidash');
 
         if ($site) {
-            $mform->addElement('selectyesno', 'enabled', get_string('field_enabled', 'local_multidash'));
+            $mform->addElement(
+                'advcheckbox',
+                'enabled',
+                get_string('field_enabled', 'local_multidash'),
+                get_string('field_enabled_label', 'local_multidash')
+            );
             $mform->setDefault('enabled', 1);
             $mform->addHelpButton('enabled', 'field_enabled', 'local_multidash');
         }
 
-        if ($creating) {
-            $mform->addElement('select', 'start', get_string('field_start', 'local_multidash'), [
-                manager::START_EMPTY => get_string('start_empty', 'local_multidash'),
-                manager::START_STANDARD => get_string('start_standard', 'local_multidash'),
-            ]);
-            $mform->setDefault('start', manager::START_EMPTY);
-            $mform->addHelpButton('start', 'field_start', 'local_multidash');
-        }
-
-        $mform->addElement('header', 'layoutheader', get_string('field_layout', 'local_multidash'));
-        $mform->setExpanded('layoutheader');
-        $mform->addElement('multidash_layout', 'layout', get_string('field_layout', 'local_multidash'));
-        $mform->setType('layout', PARAM_ALPHANUMEXT);
-        $mform->setDefault('layout', layout::DEFAULT);
-        $mform->addHelpButton('layout', 'field_layout', 'local_multidash');
-
-        $mform->addElement('header', 'lookheader', get_string('form_look', 'local_multidash'));
-        $mform->setExpanded('lookheader');
-        foreach (array_keys(style::PROPERTIES) as $property) {
-            $mform->addElement(
-                'select',
-                $property,
-                get_string('field_' . $property, 'local_multidash'),
-                style::options($property)
-            );
-            $mform->setDefault($property, style::clean($property, null));
-            $mform->addHelpButton($property, 'field_' . $property, 'local_multidash');
-        }
-
-        if ($site && !empty($this->_customdata['canassign'])) {
-            $this->audience_fields();
-        }
-
-        $submit = $creating ? get_string('action_create', 'local_multidash') : get_string('savechanges');
-        $this->add_action_buttons(true, $submit);
+        $this->add_action_buttons(true, get_string($creating ? 'action_create' : 'savechanges', $creating ? 'local_multidash'
+            : 'moodle'));
     }
 
     /**
-     * The fields that say who gets a dashboard of the site.
+     * The options of the editor of the description: text only, no files.
+     *
+     * @return array
      */
-    private function audience_fields(): void {
-        $mform = $this->_form;
-
-        $mform->addElement('header', 'audienceheader', get_string('form_audience', 'local_multidash'));
-        $mform->setExpanded('audienceheader');
-        $mform->addElement('static', 'audienceintro', '', get_string('form_audience_desc', 'local_multidash'));
-
-        $mform->addElement(
-            'advcheckbox',
-            'everyone',
-            get_string('audience_everyone', 'local_multidash'),
-            get_string('audience_everyone_label', 'local_multidash')
-        );
-
-        $roles = [];
-        foreach (role_fix_names(get_all_roles(), \context_system::instance(), ROLENAME_ORIGINAL) as $role) {
-            if ($role->archetype !== 'guest') {
-                $roles[$role->id] = $role->localname;
-            }
-        }
-        $mform->addElement('autocomplete', 'roleids', get_string('audience_roles', 'local_multidash'), $roles, [
-            'multiple' => true,
-            'noselectionstring' => get_string('audience_none', 'local_multidash'),
-        ]);
-        $mform->addHelpButton('roleids', 'audience_roles', 'local_multidash');
-        $mform->hideIf('roleids', 'everyone', 'checked');
-
-        $mform->addElement('cohort', 'cohortids', get_string('audience_cohorts', 'local_multidash'), [
-            'multiple' => true,
-            'includes' => 'all',
-            'noselectionstring' => get_string('audience_none', 'local_multidash'),
-        ]);
-        $mform->hideIf('cohortids', 'everyone', 'checked');
-
-        $mform->addElement('autocomplete', 'userids', get_string('audience_users', 'local_multidash'), [], [
-            'ajax' => 'core_user/form_user_selector',
-            'multiple' => true,
-            'noselectionstring' => get_string('audience_none', 'local_multidash'),
-            'valuehtmlcallback' => static function ($userid): string {
-                $user = \core_user::get_user((int) $userid);
-                return $user ? s(fullname($user)) : '';
-            },
-        ]);
-        $mform->hideIf('userids', 'everyone', 'checked');
+    public static function editor_options(): array {
+        return ['maxfiles' => 0, 'noclean' => false, 'context' => \context_system::instance(), 'autosave' => false];
     }
 
     /**

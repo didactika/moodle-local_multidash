@@ -38,7 +38,8 @@ class get_dashboards extends external_api {
      */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'scope' => new external_value(PARAM_ALPHA, 'site for the dashboards of the site, own for the ones the person made'),
+            'scope' => new external_value(PARAM_ALPHA, 'site for the dashboards of the site, own for the ones the person made, ' .
+                'all for every dashboard'),
         ]);
     }
 
@@ -50,12 +51,7 @@ class get_dashboards extends external_api {
      */
     public static function execute(string $scope): array {
         ['scope' => $scope] = self::validate_parameters(self::execute_parameters(), ['scope' => $scope]);
-        $context = \context_system::instance();
-        self::validate_context($context);
-        $scope = $scope === access::SCOPE_OWN ? access::SCOPE_OWN : access::SCOPE_SITE;
-        require_capability($scope === access::SCOPE_SITE ? 'local/multidash:manage' : 'local/multidash:createown', $context);
-
-        return list_result::for_scope($scope);
+        return list_result::for_scope(list_result::require_scope($scope));
     }
 
     /**

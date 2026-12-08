@@ -15,9 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 use local_multidash\audience\audience;
+use local_multidash\audience\type\cohort;
+use local_multidash\audience\type\everyone;
+use local_multidash\audience\type\role;
+use local_multidash\audience\type\user;
 use local_multidash\dashboard\block_pages;
 use local_multidash\dashboard\dashboard;
-use local_multidash\dashboard\layout;
 use local_multidash\dashboard\manager;
 
 /**
@@ -35,25 +38,27 @@ class local_multidash_generator extends component_generator_base {
     /**
      * Make a dashboard.
      *
-     * @param array $data Its fields; ownerid makes it a dashboard of that person, and everyone, roles, cohorts and users
-     * (ids, or for Behat the shortname of a role, the idnumber of a cohort and the username of a person) say who gets it.
+     * @param array $data Its fields; ownerid makes it a dashboard of that person, everyone, roles, cohorts and users (ids, or
+     * for Behat the shortname of a role, the idnumber of a cohort and the username of a person) say who can see it, blocks
+     * are the blocks it gets, and standard starts it with the blocks of the standard dashboard instead of none.
      * @return dashboard
      */
     public function create_dashboard(array $data = []): dashboard {
         $this->count++;
         $ownerid = isset($data['ownerid']) ? (int) $data['ownerid'] : null;
-        $fields = array_diff_key($data, array_flip(['ownerid', 'everyone', 'roles', 'cohorts', 'users', 'blocks']));
-        $record = (object) array_merge(['name' => 'Dashboard ' . $this->count, 'layout' => layout::DEFAULT], $fields);
+        $fields = array_diff_key($data, array_flip(['ownerid', 'everyone', 'roles', 'cohorts', 'users', 'blocks', 'standard']));
+        $record = (object) array_merge(['name' => 'Dashboard ' . $this->count], $fields);
         $manager = manager::instance();
-        $dashboard = $manager->create($record, $ownerid);
+        $start = empty($data['standard']) ? manager::START_EMPTY : manager::START_STANDARD;
+        $dashboard = $manager->create($record, $ownerid, $start);
 
         if ($ownerid === null) {
-            $audience = new audience(
-                !empty($data['everyone']),
-                $this->ids($data['roles'] ?? [], 'role', 'shortname'),
-                $this->ids($data['cohorts'] ?? [], 'cohort', 'idnumber'),
-                $this->ids($data['users'] ?? [], 'user', 'username')
-            );
+            $audience = new audience([
+                everyone::NAME => empty($data['everyone']) ? [] : [0],
+                role::NAME => $this->ids($data['roles'] ?? [], 'role', 'shortname'),
+                cohort::NAME => $this->ids($data['cohorts'] ?? [], 'cohort', 'idnumber'),
+                user::NAME => $this->ids($data['users'] ?? [], 'user', 'username'),
+            ]);
             $manager->assign($dashboard, $audience);
         }
         foreach ($this->values($data['blocks'] ?? []) as $block) {
@@ -92,19 +97,30 @@ class local_multidash_generator extends component_generator_base {
     }
 
     /**
+     * Remove the dashboard of Moodle that the installation adds, for a test that is not about it and counts the dashboards
+     * of the site.
+     */
+    public function remove_standard(): void {
+        global $DB;
+
+        $DB->delete_records(\local_multidash\dashboard\store::TABLE, ['standard' => 1]);
+    }
+
+    /**
      * Add a block to a dashboard.
      *
      * @param dashboard $dashboard The dashboard.
      * @param string $blockname The name of the block, such as html.
      * @param string $region The region; the first column when none is given.
      */
-    public function add_block(dashboard $dashboard, string $blockname, string $region = layout::MAIN): void {
+    public function add_block(dashboard $dashboard, string $blockname, string $region = ''): void {
+        $region = $region ?: $dashboard->layout->first_region();
         $page = new moodle_page();
         $page->set_context($dashboard->context());
         $page->set_pagetype(block_pages::PAGETYPE);
         $page->set_subpage($dashboard->subpage());
         $page->set_url('/local/multidash/view.php', ['id' => $dashboard->id]);
-        foreach (layout::regions($dashboard->layout) as $name) {
+        foreach ($dashboard->layout->regions() as $name) {
             $page->blocks->add_region($name);
         }
         $page->blocks->add_block($blockname, $region, 0, false, block_pages::PAGETYPE, $dashboard->subpage());

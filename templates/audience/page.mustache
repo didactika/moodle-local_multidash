@@ -1,0 +1,105 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/audience/page
+
+    Who can see a dashboard of the site: the head of the page, with the way back to the dashboard, and one row for each rule
+    with the kind of audience, the name of its target and a button that removes it.
+
+    Context variables required for this template:
+    * name - the name of the dashboard
+    * enabled - whether people can use it
+    * sesskey - the key of the session, for the buttons that remove a rule
+    * rows - the rules, each with type, typelabel, colour, label, targetid and removeurl
+    * empty - whether nobody can see it
+    * viewurl, editurl, listurl - the dashboard, the dashboard in edit mode and the list of dashboards
+
+    Example context (json):
+    {
+        "name": "Study",
+        "enabled": true,
+        "sesskey": "abc123",
+        "rows": [
+            {"type": "role", "typelabel": "Role", "colour": "info", "label": "Student", "targetid": 5,
+             "removeurl": "https://example.org/local/multidash/audience.php?id=1&remove=role&targetid=5"}
+        ],
+        "empty": false,
+        "viewurl": "https://example.org/local/multidash/view.php?id=1",
+        "editurl": "https://example.org/local/multidash/view.php?id=1&edit=1",
+        "listurl": "https://example.org/local/multidash/manage.php"
+    }
+}}
+<div class="lmd d-grid gap-3" data-region="audience">
+    <header data-region="page-header" class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-3 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+            <span class="icon-box p-3">{{#pix}}i/users, core{{/pix}}</span>
+            <div>
+                <h2 class="h4 fw-bold mb-0">{{#str}}audience_heading, local_multidash, {{name}}{{/str}}</h2>
+                <p class="text-muted mb-0">{{#str}}audience_intro, local_multidash{{/str}}</p>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <a class="btn btn-outline-secondary" href="{{viewurl}}">{{#pix}}t/preview, core{{/pix}} {{#str}}action_preview, local_multidash{{/str}}</a>
+            <a class="btn btn-outline-secondary" href="{{editurl}}">{{#pix}}t/edit, core{{/pix}} {{#str}}action_edit_dashboard, local_multidash{{/str}}</a>
+            <a class="btn btn-primary" href="{{listurl}}">{{#pix}}t/check, core{{/pix}} {{#str}}action_done, local_multidash{{/str}}</a>
+        </div>
+    </header>
+
+    {{^enabled}}
+        <div class="alert alert-warning mb-0" role="status">{{#str}}audience_disabled_notice, local_multidash{{/str}}</div>
+    {{/enabled}}
+
+    <div class="card">
+        {{#empty}}
+            <div data-region="empty" class="d-flex flex-column align-items-center text-center gap-2 p-5" role="status">
+                <span class="icon-box p-3 text-warning">{{#pix}}i/users, core{{/pix}}</span>
+                <h3 class="h6 fw-bold mb-0">{{#str}}audience_empty_title, local_multidash{{/str}}</h3>
+                <p class="text-muted mb-0">{{#str}}audience_empty, local_multidash{{/str}}</p>
+            </div>
+        {{/empty}}
+        {{^empty}}
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <caption class="visually-hidden sr-only">{{#str}}audience_caption, local_multidash{{/str}}</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}}audience_kind, local_multidash{{/str}}</th>
+                            <th scope="col">{{#str}}audience_who, local_multidash{{/str}}</th>
+                            <th scope="col" class="table-actions"><span class="visually-hidden sr-only">{{#str}}actions{{/str}}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#rows}}
+                            <tr data-type="{{type}}" data-targetid="{{targetid}}">
+                                <td><span class="badge badge-soft rounded-pill text-bg-{{colour}} badge-{{colour}}">{{typelabel}}</span></td>
+                                <td>{{label}}</td>
+                                <td class="table-actions">
+                                    <form method="post" action="{{removeurl}}" class="d-inline">
+                                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                        <button type="submit" class="btn btn-link btn-icon btn-sm text-danger"
+                                            title="{{#str}}audience_remove, local_multidash{{/str}}"
+                                            aria-label="{{#str}}audience_remove, local_multidash{{/str}}: {{typelabel}} {{label}}">{{#pix}}t/delete, core{{/pix}}</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+            </div>
+        {{/empty}}
+    </div>
+</div>

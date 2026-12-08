@@ -19,13 +19,14 @@ namespace local_multidash\output;
 use local_multidash\access;
 use local_multidash\audience\assignment_store;
 use local_multidash\audience\audience;
+use local_multidash\audience\type\registry;
 use local_multidash\dashboard\block_pages;
 use local_multidash\dashboard\dashboard;
-use local_multidash\dashboard\layout;
 use local_multidash\dashboard\store;
 
 /**
- * The rows of a list of dashboards, as the page and the web services give them to the script that draws the list.
+ * The rows of a list of dashboards, as the page and the web services give them to the script that draws the list: the
+ * dashboards of the site, the ones a person made, or every dashboard for whoever looks after them.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -33,11 +34,11 @@ use local_multidash\dashboard\store;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class dashboard_list {
-    /** @var int Most names of people a row carries; the rest are told as a number. */
+    /** @var int Most rules of who can see a dashboard a row names; the rest are told as a number. */
     private const NAMED = 3;
 
     /**
-     * The rows of the dashboards of the site, or of the ones a person made.
+     * The rows of a list.
      *
      * @param string $scope One of the scopes of {@see access}.
      * @param int $userid Id of the person who asks.
@@ -45,10 +46,14 @@ class dashboard_list {
      */
     public function rows(string $scope, int $userid): array {
         $store = new store();
-        $site = $scope === access::SCOPE_SITE;
-        $dashboards = $site ? $store->site_dashboards() : $store->owned_by($userid);
-        $audiences = $site ? (new assignment_store())->all() : [];
+        $dashboards = match ($scope) {
+            access::SCOPE_SITE => $store->site_dashboards(),
+            access::SCOPE_ALL => $store->all(),
+            default => $store->owned_by($userid),
+        };
+        $audiences = $scope === access::SCOPE_OWN ? [] : (new assignment_store())->all();
         $names = $this->names($audiences);
+        $owners = $scope === access::SCOPE_ALL ? $this->owners($dashboards) : [];
         $counts = (new block_pages())->counts();
 
         $rows = [];
@@ -57,6 +62,7 @@ class dashboard_list {
                 $dashboard,
                 $audiences[$dashboard->id] ?? new audience(),
                 $names,
+                $owners[$dashboard->ownerid] ?? '',
                 $counts[$dashboard->subpage()] ?? 0
             );
         }
@@ -67,84 +73,88 @@ class dashboard_list {
      * One row.
      *
      * @param dashboard $dashboard The dashboard.
-     * @param audience $audience Who gets it.
-     * @param array[] $names The names of the roles, cohorts and people, by type and id.
+     * @param audience $audience Who can see it.
+     * @param array[] $names The names of the targets, by kind of audience and id.
+     * @param string $owner The name of the person it belongs to, when the list shows it.
      * @param int $blocks How many blocks it has.
      * @return array
      */
-    private function row(dashboard $dashboard, audience $audience, array $names, int $blocks): array {
-        $given = [];
-        $groups = [assignment_store::ROLE => $audience->roleids, assignment_store::COHORT => $audience->cohortids];
-        foreach ($groups as $type => $ids) {
+    private function row(dashboard $dashboard, audience $audience, array $names, string $owner, int $blocks): array {
+        $rules = [];
+        foreach ($audience->rules as $type => $ids) {
+            $kind = registry::get($type);
             foreach ($ids as $id) {
-                if (isset($names[$type][$id])) {
-                    $given[] = ['type' => $type, 'label' => $names[$type][$id]];
+                if ($kind && isset($names[$type][$id])) {
+                    $rules[] = ['type' => $type, 'typelabel' => $kind->label(), 'label' => $names[$type][$id]];
                 }
             }
         }
-        foreach (array_slice($audience->userids, 0, self::NAMED) as $id) {
-            if (isset($names[assignment_store::USER][$id])) {
-                $given[] = ['type' => assignment_store::USER, 'label' => $names[assignment_store::USER][$id]];
-            }
-        }
+        $site = $dashboard->is_site();
+        $standard = $dashboard->is_standard();
+        // The dashboard of Moodle is edited where Moodle edits the dashboard everyone starts with.
+        $editurl = $standard
+            ? (has_capability('moodle/my:configsyspages', \context_system::instance()) ? new \moodle_url('/my/indexsys.php') : null)
+            : (access::can_edit($dashboard) ? new \moodle_url('/local/multidash/view.php', ['id' => $dashboard->id, 'edit' => 1,
+                'sesskey' => sesskey()]) : null);
 
         return [
             'id' => $dashboard->id,
             'name' => self::plain($dashboard->display_name()),
             'description' => self::plain($dashboard->display_description()),
-            'layout' => $dashboard->layout,
-            'layoutlabel' => layout::label($dashboard->layout),
+            'layoutlabel' => $standard ? get_string('layout_standard', 'local_multidash') : $dashboard->layout->label(),
             'enabled' => $dashboard->enabled,
+            'site' => $site,
+            'standard' => $standard,
+            'owner' => $owner,
             'blocks' => $blocks,
-            'everyone' => $audience->everyone,
-            'audience' => $audience->everyone ? [] : $given,
-            'audiencemore' => $audience->everyone ? 0 : max(0, count($audience->userids) - self::NAMED),
-            'viewurl' => (new \moodle_url('/local/multidash/view.php', ['id' => $dashboard->id]))->out(false),
-            'editurl' => (new \moodle_url('/local/multidash/edit.php', ['id' => $dashboard->id]))->out(false),
+            'everyone' => $standard || $audience->everyone(),
+            'audience' => $standard || $audience->everyone() ? [] : array_slice($rules, 0, self::NAMED),
+            'audiencemore' => $standard || $audience->everyone() ? 0 : max(0, count($rules) - self::NAMED),
+            'modified' => userdate($dashboard->timemodified, get_string('strftimedatetimeshort', 'langconfig')),
+            'canedit' => $editurl !== null,
+            'candelete' => access::can_delete($dashboard),
+            'canassign' => $site && !$standard && access::can_assign(),
+            'cantoggle' => $site && access::can_order($dashboard),
+            'canduplicate' => !$standard,
+            'viewurl' => ($standard ? $dashboard::standard_url()
+                : new \moodle_url('/local/multidash/view.php', ['id' => $dashboard->id]))->out(false),
+            'editurl' => $editurl ? $editurl->out(false) : '',
+            'audienceurl' => $site && !$standard
+                ? (new \moodle_url('/local/multidash/audience.php', ['id' => $dashboard->id]))->out(false) : '',
         ];
     }
 
     /**
-     * What the roles, the cohorts and the people who get dashboards are called.
+     * What the targets of the rules are called, read once for every row.
      *
-     * @param audience[] $audiences Who gets each dashboard.
-     * @return array[] Name by id, for each type.
+     * @param audience[] $audiences Who can see each dashboard.
+     * @return array[] Name by id, for each kind of audience.
      */
     private function names(array $audiences): array {
-        global $DB;
-
-        $names = [assignment_store::ROLE => [], assignment_store::COHORT => [], assignment_store::USER => []];
-        if (!$audiences) {
-            return $names;
-        }
-        $cohortids = [];
-        $userids = [];
+        $ids = [];
         foreach ($audiences as $audience) {
-            $cohortids = array_merge($cohortids, $audience->cohortids);
-            // Only the people a row names are read.
-            $userids = array_merge($userids, array_slice($audience->userids, 0, self::NAMED));
-        }
-        foreach (role_fix_names(get_all_roles(), \context_system::instance(), ROLENAME_ORIGINAL) as $role) {
-            $names[assignment_store::ROLE][(int) $role->id] = self::plain($role->localname);
-        }
-        if ($cohortids) {
-            foreach ($DB->get_records_list('cohort', 'id', array_unique($cohortids), '', 'id, name') as $cohort) {
-                $names[assignment_store::COHORT][(int) $cohort->id] = self::plain(format_string(
-                    $cohort->name,
-                    true,
-                    ['context' => \context_system::instance()]
-                ));
+            foreach ($audience->rules as $type => $targets) {
+                // Only the rules a row names are read.
+                $ids[$type] = array_merge($ids[$type] ?? [], array_slice($targets, 0, self::NAMED));
             }
         }
-        if ($userids) {
-            $fields = \core_user\fields::for_name()->get_sql('', false, '', '', false)->selects;
-            foreach ($DB->get_records_list('user', 'id', array_unique($userids), '', 'id, deleted, ' . $fields) as $user) {
-                if (!$user->deleted) {
-                    $names[assignment_store::USER][(int) $user->id] = fullname($user);
-                }
-            }
+        $names = [];
+        foreach ($ids as $type => $targets) {
+            $kind = registry::get($type);
+            $names[$type] = $kind ? $kind->target_names(array_values(array_unique($targets))) : [];
         }
         return $names;
+    }
+
+    /**
+     * What the owners of some dashboards are called.
+     *
+     * @param dashboard[] $dashboards The dashboards.
+     * @return string[] Name by id of the person.
+     */
+    private function owners(array $dashboards): array {
+        $ids = array_filter(array_map(static fn(dashboard $dashboard): ?int => $dashboard->ownerid, $dashboards));
+        return $ids ? (new \local_multidash\audience\type\user())->target_names(array_values(array_unique($ids))) : [];
     }
 
     /**

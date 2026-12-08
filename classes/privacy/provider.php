@@ -25,6 +25,7 @@ use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use local_multidash\audience\assignment_store;
 use local_multidash\audience\resolver;
+use local_multidash\audience\type\user;
 use local_multidash\dashboard\dashboard;
 use local_multidash\dashboard\manager;
 use local_multidash\dashboard\store;
@@ -90,7 +91,7 @@ class provider implements
                               WHERE a.targettype = :byuser AND a.targetid = :givenuser)
                      OR EXISTS (SELECT 1 FROM {" . store::TABLE . "} d
                                  WHERE d.ownerid IS NULL AND d.usermodified = :modifier))",
-            ['level' => CONTEXT_SYSTEM, 'byuser' => assignment_store::USER, 'givenuser' => $userid, 'modifier' => $userid]
+            ['level' => CONTEXT_SYSTEM, 'byuser' => user::NAME, 'givenuser' => $userid, 'modifier' => $userid]
         );
         return $contextlist;
     }
@@ -112,7 +113,7 @@ class provider implements
             $userlist->add_from_sql(
                 'targetid',
                 "SELECT targetid FROM {" . assignment_store::TABLE . "} WHERE targettype = :byuser",
-                ['byuser' => assignment_store::USER]
+                ['byuser' => user::NAME]
             );
             $userlist->add_from_sql('usermodified', "SELECT usermodified FROM {" . store::TABLE . "} WHERE ownerid IS NULL");
         }
@@ -142,7 +143,7 @@ class provider implements
                        FROM {" . store::TABLE . "} d
                        JOIN {" . assignment_store::TABLE . "} a ON a.dashboardid = d.id
                       WHERE a.targettype = :byuser AND a.targetid = :userid",
-                    ['byuser' => assignment_store::USER, 'userid' => $userid]
+                    ['byuser' => user::NAME, 'userid' => $userid]
                 );
                 if ($given) {
                     writer::with_context($context)->export_data([get_string('privacy:path:given', 'local_multidash')], (object) [
@@ -199,7 +200,7 @@ class provider implements
         if ($context->contextlevel == CONTEXT_USER) {
             self::delete_own((int) $context->instanceid);
         } else if ($context->contextlevel == CONTEXT_SYSTEM) {
-            $DB->delete_records(assignment_store::TABLE, ['targettype' => assignment_store::USER]);
+            $DB->delete_records(assignment_store::TABLE, ['targettype' => user::NAME]);
             $DB->set_field_select(store::TABLE, 'usermodified', 0, 'ownerid IS NULL');
         }
     }
@@ -257,7 +258,7 @@ class provider implements
     private static function forget_in_site(int $userid): void {
         global $DB;
 
-        (new assignment_store())->delete_target(assignment_store::USER, $userid);
+        (new assignment_store())->delete_target(user::NAME, $userid);
         $DB->set_field_select(
             store::TABLE,
             'usermodified',

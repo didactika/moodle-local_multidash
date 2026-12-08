@@ -1,0 +1,41 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/view/edit_actions
+
+    The icons of edit mode, on the line of the title: the design of the dashboard (opened by the tools of edit mode), its
+    name and description, who can see it, a preview and the way out. Each one says what it does in a tooltip of Moodle.
+
+    Context variables required for this template:
+    * detailsurl - the page of the name and description
+    * audienceurl - the page of who can see it, when the person may choose
+    * previewurl - the dashboard without edit mode
+    * doneurl, donelabel - the way out of edit mode and what it says
+
+    Example context (json):
+    {"detailsurl": "#", "audienceurl": "#", "previewurl": "#", "doneurl": "#", "donelabel": "Done"}
+}}
+<div class="lmd d-flex align-items-center gap-1" data-region="local_multidash-edit-actions">
+    <button type="button" class="btn btn-link btn-icon" data-action="local_multidash-design" data-bs-toggle="tooltip" title="{{#str}}action_design, local_multidash{{/str}}" aria-label="{{#str}}action_design, local_multidash{{/str}}">{{#pix}}i/marker, core{{/pix}}</button>
+    <a class="btn btn-link btn-icon" href="{{detailsurl}}" data-action="details" data-bs-toggle="tooltip" title="{{#str}}action_details, local_multidash{{/str}}" aria-label="{{#str}}action_details, local_multidash{{/str}}">{{#pix}}i/settings, core{{/pix}}</a>
+    {{#audienceurl}}
+        <a class="btn btn-link btn-icon" href="{{audienceurl}}" data-action="audience" data-bs-toggle="tooltip" title="{{#str}}action_audience, local_multidash{{/str}}" aria-label="{{#str}}action_audience, local_multidash{{/str}}">{{#pix}}i/users, core{{/pix}}</a>
+    {{/audienceurl}}
+    <a class="btn btn-link btn-icon" href="{{previewurl}}" data-action="preview" data-bs-toggle="tooltip" title="{{#str}}action_preview, local_multidash{{/str}}" aria-label="{{#str}}action_preview, local_multidash{{/str}}">{{#pix}}t/preview, core{{/pix}}</a>
+    <span class="vr mx-1" aria-hidden="true"></span>
+    <a class="btn btn-primary btn-icon" href="{{doneurl}}" data-action="done" data-bs-toggle="tooltip" title="{{donelabel}}" aria-label="{{donelabel}}">{{#pix}}t/check, core{{/pix}}</a>
+</div>

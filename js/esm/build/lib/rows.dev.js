@@ -15,15 +15,24 @@ const toRows = /* @__PURE__ */ __name((rows) => rows.map((row) => ({
   id: row.id,
   name: row.name,
   description: row.description,
-  layout: row.layout,
   layoutLabel: row.layoutlabel,
   enabled: row.enabled,
+  site: row.site,
+  standard: row.standard,
+  owner: row.owner,
   blocks: row.blocks,
   everyone: row.everyone,
   audience: row.audience,
   audienceMore: row.audiencemore,
+  modified: row.modified,
+  canEdit: row.canedit,
+  canDelete: row.candelete,
+  canAssign: row.canassign,
+  canToggle: row.cantoggle,
+  canDuplicate: row.canduplicate,
   viewUrl: row.viewurl,
-  editUrl: row.editurl
+  editUrl: row.editurl,
+  audienceUrl: row.audienceurl
 })), "toRows");
 export {
   toRows

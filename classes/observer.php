@@ -35,7 +35,7 @@ class observer {
      * @param \core\event\role_deleted $event The event.
      */
     public static function role_deleted(\core\event\role_deleted $event): void {
-        (new assignment_store())->delete_target(assignment_store::ROLE, (int) $event->objectid);
+        (new assignment_store())->delete_target(\local_multidash\audience\type\role::NAME, (int) $event->objectid);
     }
 
     /**
@@ -44,7 +44,7 @@ class observer {
      * @param \core\event\cohort_deleted $event The event.
      */
     public static function cohort_deleted(\core\event\cohort_deleted $event): void {
-        (new assignment_store())->delete_target(assignment_store::COHORT, (int) $event->objectid);
+        (new assignment_store())->delete_target(\local_multidash\audience\type\cohort::NAME, (int) $event->objectid);
     }
 
     /**
@@ -53,7 +53,7 @@ class observer {
      * @param \core\event\user_deleted $event The event.
      */
     public static function user_deleted(\core\event\user_deleted $event): void {
-        (new assignment_store())->delete_target(assignment_store::USER, (int) $event->objectid);
+        (new assignment_store())->delete_target(\local_multidash\audience\type\user::NAME, (int) $event->objectid);
         manager::instance()->delete_owned_by((int) $event->objectid);
     }
 }
