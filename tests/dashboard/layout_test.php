@@ -16,7 +16,6 @@
 
 namespace local_multidash\dashboard;
 
-
 /**
  * The layout of a dashboard: its sections, their columns, the regions they make and where blocks go when they change.
  *

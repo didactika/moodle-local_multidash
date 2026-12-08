@@ -14,8 +14,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * The tooltips of a part of the page that is about to be drawn again. A tooltip whose element goes away would stay on the page
- * with nothing under it and, when it was fading out, never say it is hidden, which leaves Moodle waiting for it.
+ * The tooltips of a part of the page that is about to be drawn again. Drawing it again takes the jQuery handlers off the
+ * elements it replaces, among them the ones Moodle waits on until a tooltip has finished showing or hiding; a tooltip caught
+ * half way would leave Moodle waiting for ever and stay on the page with nothing under it.
  *
  * @module     local_multidash/common/tooltips
  * @copyright  2026 Didactika.org
@@ -26,7 +27,8 @@
 import $ from 'jquery';
 
 /**
- * Take away the tooltips of the elements inside a part of the page, saying each one is hidden.
+ * Take away the tooltips of the elements inside a part of the page, saying each one has finished showing and is hidden.
+ * Saying so when nothing waits on it changes nothing.
  *
  * @param {Element} root The part of the page.
  */
@@ -36,7 +38,7 @@ export const dropTooltips = (root) => {
             const tip = document.getElementById(id);
             if (tip?.classList.contains('tooltip')) {
                 tip.remove();
-                $(element).trigger('hidden.bs.tooltip');
+                $(element).trigger('shown.bs.tooltip').trigger('hidden.bs.tooltip');
             }
         });
     });

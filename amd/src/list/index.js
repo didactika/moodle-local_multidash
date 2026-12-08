@@ -96,9 +96,13 @@ export const init = async(selector) => {
         if (!row || !root.contains(row)) {
             return null;
         }
-        const action = element.closest('[data-menu]') ? '[data-menu-toggle]'
-            : (element.dataset.action ? `[data-action="${element.dataset.action}"]` : '[data-region="row-handle"]');
-        return {id: row.dataset.id, action};
+        if (element.closest('[data-menu]')) {
+            return {id: row.dataset.id, action: '[data-menu-toggle]'};
+        }
+        if (element.dataset.action) {
+            return {id: row.dataset.id, action: `[data-action="${element.dataset.action}"]`};
+        }
+        return {id: row.dataset.id, action: '[data-region="row-handle"]'};
     };
 
     /**

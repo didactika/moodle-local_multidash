@@ -237,6 +237,22 @@ export const init = (selector) => {
     };
 
     /**
+     * Give the handles between the columns of a section the values of their widths, as the section is now.
+     *
+     * @param {Object} section The section.
+     */
+    const showValues = (section) => {
+        document.querySelectorAll(`${RESIZE}[data-section="${section.id}"]`).forEach((handle) => {
+            const context = handleContext(section, Number(handle.dataset.index));
+            handle.setAttribute('aria-valuemin', context.min);
+            handle.setAttribute('aria-valuemax', context.max);
+            handle.setAttribute('aria-valuenow', context.now);
+            handle.setAttribute('aria-valuetext', context.valuetext);
+            handle.querySelector('[data-region="local_multidash-resize-value"]').textContent = `${context.left} · ${context.right}`;
+        });
+    };
+
+    /**
      * Draw the tools of every section, the lines under them and the handles between their columns, as the sections are now.
      * The focus goes back to the tool that had it, once it can take it.
      */
@@ -303,6 +319,7 @@ export const init = (selector) => {
                     Templates.appendNodeContents(element, html, js);
                 }
             });
+            showValues(section);
         });
         const target = pendingFocus ? document.querySelector(pendingFocus) : null;
         if (target && !target.disabled && target.tabIndex >= 0) {
@@ -322,14 +339,7 @@ export const init = (selector) => {
     const showWidths = (sectionId, widths) => {
         sections = sections.map((item) => (item.id === sectionId ? {...item, widths} : item));
         arrange(sections, spares, limits.columns, text);
-        const section = sections.find((item) => item.id === sectionId);
-        document.querySelectorAll(`${RESIZE}[data-section="${sectionId}"]`).forEach((handle) => {
-            const context = handleContext(section, Number(handle.dataset.index));
-            handle.setAttribute('aria-valuemax', context.max);
-            handle.setAttribute('aria-valuenow', context.now);
-            handle.setAttribute('aria-valuetext', context.valuetext);
-            handle.querySelector('[data-region="local_multidash-resize-value"]').textContent = `${context.left} · ${context.right}`;
-        });
+        showValues(sections.find((item) => item.id === sectionId));
     };
 
     /**

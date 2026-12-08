@@ -18,7 +18,7 @@
     @template local_multidash/edit/resize_handle
 
     The handle between two columns of a section. Dragging it, or pressing the arrows while it has the focus, gives one column
-    the width the other loses, a twelfth of the row at a time.
+    the width the other loses, a twelfth of the row at a time. The script sets the aria values once the handle is on the page.
 
     Example context (json):
     {
@@ -26,14 +26,10 @@
         "index": 0,
         "label": "Width of columns 1 and 2",
         "tabindex": 0,
-        "min": 3,
-        "max": 9,
-        "now": 8,
-        "valuetext": "8 and 4 of 12",
         "left": 8,
         "right": 4
     }
 }}
-<div role="separator" tabindex="{{tabindex}}" aria-orientation="vertical" aria-label="{{label}}" aria-valuemin="{{min}}" aria-valuemax="{{max}}" aria-valuenow="{{now}}" aria-valuetext="{{valuetext}}" data-region="local_multidash-resize" data-section="{{section}}" data-index="{{index}}" data-focus="resize-{{index}}">
+<div role="separator" tabindex="{{tabindex}}" aria-orientation="vertical" aria-label="{{label}}" data-region="local_multidash-resize" data-section="{{section}}" data-index="{{index}}" data-focus="resize-{{index}}">
     <span class="badge text-bg-dark badge-dark" data-region="local_multidash-resize-value" aria-hidden="true">{{left}} · {{right}}</span>
 </div>

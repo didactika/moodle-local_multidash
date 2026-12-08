@@ -108,7 +108,12 @@ export const startDrag = (options, start) => {
     };
 
     const scroll = () => {
-        const step = y < EDGE ? -STEP : (y > window.innerHeight - EDGE ? STEP : 0);
+        let step = 0;
+        if (y < EDGE) {
+            step = -STEP;
+        } else if (y > window.innerHeight - EDGE) {
+            step = STEP;
+        }
         if (step === 0) {
             frame = 0;
             return;

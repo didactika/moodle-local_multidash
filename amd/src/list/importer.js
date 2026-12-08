@@ -35,6 +35,20 @@ import {showModalForm} from '../common/modalform';
 const STEPS = ['import_step_file', 'import_step_review', 'import_step_result'];
 
 /**
+ * How a step stands against the one shown.
+ *
+ * @param {number} index The step, from 0.
+ * @param {number} current The step shown, from 0.
+ * @returns {string} done, current or next.
+ */
+const stepState = (index, current) => {
+    if (index < current) {
+        return 'done';
+    }
+    return index === current ? 'current' : 'next';
+};
+
+/**
  * Where the import is.
  *
  * @param {number} current The step shown, from 0.
@@ -46,7 +60,7 @@ const steps = (current, text) => ({
     steps: STEPS.map((step, index) => ({
         number: index + 1,
         label: text(step),
-        state: index < current ? 'done' : (index === current ? 'current' : 'next'),
+        state: stepState(index, current),
         current: index === current,
     })),
 });
