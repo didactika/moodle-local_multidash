@@ -74,6 +74,18 @@ Feature: Several dashboards for each person
     Then I should not see "Scholarships" in the "[data-region='dashboards']" "css_element"
 
   @javascript
+  Scenario: A person makes their own copy of a dashboard with a text block and opens it
+    Given the following "role capability" exists:
+      | role                      | user  |
+      | local/multidash:createown | allow |
+    And I log in as "student1"
+    And I follow "Dashboard"
+    When I click on "[data-region='local_multidash-switcher'] button" "css_element"
+    And I click on "Make my own copy" "link"
+    Then I should see "This is your own copy"
+    And I should see "Study (copy)" in the "page-header" "region"
+
+  @javascript
   Scenario: The administrator creates a dashboard, edits it and lets everyone see it
     Given I log in as "admin"
     And I navigate to "Appearance > Multiple dashboards > Site dashboards" in site administration
