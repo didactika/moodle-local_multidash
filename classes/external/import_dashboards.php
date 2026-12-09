@@ -75,7 +75,11 @@ class import_dashboards extends external_api {
         $params = self::validate_parameters(self::execute_parameters(), [
             'scope' => $scope, 'draftid' => $draftid, 'include' => $include, 'replacements' => $replacements, 'enable' => $enable,
         ]);
-        $scope = list_result::require_scope($params['scope']);
+        $context = \context_system::instance();
+        self::validate_context($context);
+        $scope = access::clean_scope($params['scope']);
+        require_capability('local/multidash:import', $context);
+        require_capability(access::scope_capability($scope), $context);
         access::require_import($scope);
 
         $chosen = [];

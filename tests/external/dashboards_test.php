@@ -102,6 +102,59 @@ final class dashboards_test extends \advanced_testcase {
     }
 
     /**
+     * A person who may make dashboards of their own never disables, moves, changes or deletes the dashboard of someone else.
+     */
+    public function test_person_leaves_the_dashboards_of_others_alone(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $generator->get_plugin_generator('local_multidash');
+        $person = $generator->create_user();
+        $other = $generator->create_user();
+        $userrole = (int) \core\di::get(\moodle_database::class)->get_field('role', 'id', ['shortname' => 'user']);
+        assign_capability('local/multidash:createown', CAP_ALLOW, $userrole, \context_system::instance()->id, true);
+        $theirs = $dashboards->create_dashboard(['name' => 'Theirs', 'ownerid' => $other->id]);
+        $this->setUser($person);
+
+        $calls = [
+            [set_enabled::class, [$theirs->id, false]],
+            [move_dashboard::class, [$theirs->id, 1]],
+            [duplicate_dashboard::class, [$theirs->id]],
+            [delete_dashboard::class, [$theirs->id]],
+        ];
+        $refused = [];
+        foreach ($calls as [$class, $args]) {
+            try {
+                self::call($class, $args);
+            } catch (\required_capability_exception $e) {
+                $refused[] = $class;
+            }
+        }
+        $this->assertSame(array_column($calls, 0), $refused);
+    }
+
+    /**
+     * Whoever reviews every dashboard deletes the one of any person and gets the list of all of them back.
+     */
+    public function test_reviewer_deletes_any_dashboard(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $generator->get_plugin_generator('local_multidash');
+        $reviewer = $generator->create_user();
+        $owner = $generator->create_user();
+        $role = $generator->create_role();
+        assign_capability('local/multidash:viewall', CAP_ALLOW, $role, \context_system::instance()->id, true);
+        $generator->role_assign($role, $reviewer->id);
+        $theirs = $dashboards->create_dashboard(['name' => 'Theirs', 'ownerid' => $owner->id]);
+        $this->setUser($reviewer);
+
+        $this->assertContains('Theirs', array_column(self::call(get_dashboards::class, ['all']), 'name'));
+        $rows = self::call(delete_dashboard::class, [$theirs->id, 'all']);
+        $this->assertNotContains('Theirs', array_column($rows, 'name'));
+    }
+
+    /**
      * Nobody else lists the dashboards of the site.
      */
     public function test_site_list_needs_manage(): void {

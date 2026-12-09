@@ -21,8 +21,10 @@ use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
+use local_multidash\access;
 use local_multidash\dashboard\manager;
 use local_multidash\dashboard\section;
+use local_multidash\dashboard\store;
 
 /**
  * Web service: lay a dashboard out again, with its sections from top to bottom and the widths of their columns. The blocks of
@@ -58,7 +60,12 @@ class save_sections extends external_api {
             self::execute_parameters(),
             ['id' => $id, 'sections' => $sections]
         );
-        $dashboard = manager::instance()->set_sections(list_result::editable($id), $sections);
+        $context = \context_system::instance();
+        self::validate_context($context);
+        $dashboard = (new store())->get($id);
+        require_capability(access::editing_capability($dashboard), $context);
+        access::require_edit($dashboard);
+        $dashboard = manager::instance()->set_sections($dashboard, $sections);
 
         return ['sections' => array_map(static fn(section $section): array => $section->to_array(), $dashboard->layout->sections)];
     }
