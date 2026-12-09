@@ -19,9 +19,6 @@ namespace local_multidash\external;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_multidash\access;
-use local_multidash\dashboard\dashboard;
-use local_multidash\dashboard\store;
 use local_multidash\output\dashboard_list;
 
 /**
@@ -44,68 +41,6 @@ class list_result {
         global $USER;
 
         return ['rows' => (new dashboard_list())->rows($scope, (int) $USER->id)];
-    }
-
-    /**
-     * Check that the person may open a list, and the list it is.
-     *
-     * @param string $scope The list asked for.
-     * @return string One of the scopes of {@see access}.
-     */
-    public static function require_scope(string $scope): string {
-        $context = \context_system::instance();
-        \core_external\external_api::validate_context($context);
-        $scope = access::clean_scope($scope);
-        require_capability(access::scope_capability($scope), $context);
-        return $scope;
-    }
-
-    /**
-     * A dashboard the person may change, after checking that they may.
-     *
-     * @param int $id Id of the dashboard.
-     * @return dashboard
-     */
-    public static function editable(int $id): dashboard {
-        $context = \context_system::instance();
-        \core_external\external_api::validate_context($context);
-        $dashboard = (new store())->get($id);
-        require_capability(access::editing_capability($dashboard), $context);
-        access::require_edit($dashboard);
-        return $dashboard;
-    }
-
-    /**
-     * A dashboard the person may enable, disable or move, after checking that they may.
-     *
-     * @param int $id Id of the dashboard.
-     * @return dashboard
-     */
-    public static function orderable(int $id): dashboard {
-        $context = \context_system::instance();
-        \core_external\external_api::validate_context($context);
-        $dashboard = (new store())->get($id);
-        require_capability(access::editing_capability($dashboard), $context);
-        if (!access::can_order($dashboard)) {
-            access::require_edit($dashboard);
-        }
-        return $dashboard;
-    }
-
-    /**
-     * A dashboard the person may delete, after checking that they may.
-     *
-     * @param int $id Id of the dashboard.
-     * @return dashboard
-     */
-    public static function deletable(int $id): dashboard {
-        $context = \context_system::instance();
-        \core_external\external_api::validate_context($context);
-        $dashboard = (new store())->get($id);
-        if (!access::can_delete($dashboard)) {
-            throw new \required_capability_exception($context, access::editing_capability($dashboard), 'nopermissions', '');
-        }
-        return $dashboard;
     }
 
     /**

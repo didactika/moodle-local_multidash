@@ -22,6 +22,7 @@ use core_external\external_single_structure;
 use core_external\external_value;
 use local_multidash\access;
 use local_multidash\dashboard\manager;
+use local_multidash\dashboard\store;
 
 /**
  * Web service: copy a dashboard, with its blocks, into the list it is in.
@@ -51,7 +52,11 @@ class duplicate_dashboard extends external_api {
      */
     public static function execute(int $id): array {
         ['id' => $id] = self::validate_parameters(self::execute_parameters(), ['id' => $id]);
-        $dashboard = list_result::editable($id);
+        $context = \context_system::instance();
+        self::validate_context($context);
+        $dashboard = (new store())->get($id);
+        require_capability(access::editing_capability($dashboard), $context);
+        access::require_edit($dashboard);
         manager::instance()->duplicate($dashboard, $dashboard->ownerid);
 
         return list_result::for_scope(access::scope_of($dashboard));

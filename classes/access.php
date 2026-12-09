@@ -244,6 +244,35 @@ class access {
     }
 
     /**
+     * Stop unless the person may enable, disable or move a dashboard.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @throws \required_capability_exception When they may not.
+     */
+    public static function require_order(dashboard $dashboard): void {
+        if (!self::can_order($dashboard)) {
+            self::require_edit($dashboard);
+        }
+    }
+
+    /**
+     * Stop unless the person may delete a dashboard.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @throws \required_capability_exception When they may not.
+     */
+    public static function require_delete(dashboard $dashboard): void {
+        if (!self::can_delete($dashboard)) {
+            throw new \required_capability_exception(
+                \context_system::instance(),
+                self::deleting_capability($dashboard),
+                'nopermissions',
+                ''
+            );
+        }
+    }
+
+    /**
      * The capability that lets a person change a dashboard and its blocks.
      *
      * @param dashboard $dashboard The dashboard.
@@ -251,6 +280,18 @@ class access {
      */
     public static function editing_capability(dashboard $dashboard): string {
         return $dashboard->is_site() ? 'local/multidash:manage' : 'local/multidash:createown';
+    }
+
+    /**
+     * The capability a person deletes a dashboard with: the one that reviews every dashboard, when they hold it, or the one
+     * that changes it.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @param int|null $userid Id of the person; the one who is logged in when null.
+     * @return string
+     */
+    public static function deleting_capability(dashboard $dashboard, ?int $userid = null): string {
+        return self::can_view_all($userid) ? 'local/multidash:viewall' : self::editing_capability($dashboard);
     }
 
     /**

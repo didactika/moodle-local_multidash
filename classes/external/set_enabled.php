@@ -22,6 +22,7 @@ use core_external\external_single_structure;
 use core_external\external_value;
 use local_multidash\access;
 use local_multidash\dashboard\manager;
+use local_multidash\dashboard\store;
 
 /**
  * Web service: enable or disable a dashboard.
@@ -56,7 +57,11 @@ class set_enabled extends external_api {
             self::execute_parameters(),
             ['id' => $id, 'enabled' => $enabled]
         );
-        $dashboard = list_result::orderable($id);
+        $context = \context_system::instance();
+        self::validate_context($context);
+        $dashboard = (new store())->get($id);
+        require_capability(access::editing_capability($dashboard), $context);
+        access::require_order($dashboard);
         manager::instance()->set_enabled($dashboard, $enabled);
 
         return list_result::for_scope(access::scope_of($dashboard));

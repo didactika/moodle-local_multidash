@@ -51,7 +51,12 @@ class get_dashboards extends external_api {
      */
     public static function execute(string $scope): array {
         ['scope' => $scope] = self::validate_parameters(self::execute_parameters(), ['scope' => $scope]);
-        return list_result::for_scope(list_result::require_scope($scope));
+        $context = \context_system::instance();
+        self::validate_context($context);
+        $scope = access::clean_scope($scope);
+        require_capability(access::scope_capability($scope), $context);
+
+        return list_result::for_scope($scope);
     }
 
     /**

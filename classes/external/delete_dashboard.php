@@ -22,6 +22,7 @@ use core_external\external_single_structure;
 use core_external\external_value;
 use local_multidash\access;
 use local_multidash\dashboard\manager;
+use local_multidash\dashboard\store;
 
 /**
  * Web service: remove a dashboard, with its blocks.
@@ -55,11 +56,15 @@ class delete_dashboard extends external_api {
     public static function execute(int $id, string $scope = ''): array {
         ['id' => $id, 'scope' => $scope] = self::validate_parameters(self::execute_parameters(), ['id' => $id,
             'scope' => $scope]);
-        $dashboard = list_result::deletable($id);
+        $context = \context_system::instance();
+        self::validate_context($context);
+        $dashboard = (new store())->get($id);
+        require_capability(access::deleting_capability($dashboard), $context);
+        access::require_delete($dashboard);
+        $answer = access::clean_scope($scope) === access::SCOPE_ALL ? access::SCOPE_ALL : access::scope_of($dashboard);
         manager::instance()->delete($dashboard);
 
-        return list_result::for_scope($scope === access::SCOPE_ALL ? list_result::require_scope($scope)
-            : access::scope_of($dashboard));
+        return list_result::for_scope($answer);
     }
 
     /**

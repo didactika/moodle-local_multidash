@@ -20,7 +20,9 @@ use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
+use local_multidash\access;
 use local_multidash\dashboard\manager;
+use local_multidash\dashboard\store;
 use local_multidash\dashboard\style;
 
 /**
@@ -80,7 +82,11 @@ class save_design extends external_api {
             'drawer' => $drawer, 'surface' => $surface, 'density' => $density,
             'accent' => $accent,
         ]);
-        $dashboard = list_result::editable($params['id']);
+        $context = \context_system::instance();
+        self::validate_context($context);
+        $dashboard = (new store())->get($params['id']);
+        require_capability(access::editing_capability($dashboard), $context);
+        access::require_edit($dashboard);
         $changes = (object) $dashboard->layout->with_page($params['drawer'], $params['width'])->to_record();
         foreach (array_keys(style::PROPERTIES) as $property) {
             $changes->$property = style::clean($property, $params[$property]);
