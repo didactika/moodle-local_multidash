@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/view/switcher
+
+    The discreet menu of a dashboard: the dashboards the person can change to, with the one on screen marked, and the places
+    where dashboards are made and kept.
+
+    Context variables required for this template:
+    * haschoices, choices - the dashboards to change to, each with name, current, own and url
+    * remember - when the site remembers the dashboard chosen: whether the person has it on (on) and the link that turns it
+      over (url)
+    * divider - whether a line parts the dashboards from the places
+    * haslinks, links - the places, each with label, icon and url
+
+    Example context (json):
+    {
+        "haschoices": true,
+        "choices": [{"name": "Study", "current": true, "own": false, "url": "#"}, {"name": "Focus", "current": false, "own": true, "url": "#"}],
+        "remember": {"on": true, "url": "#"}, "divider": true, "haslinks": true, "links": [{"label": "My dashboards", "icon": "i/dashboard", "url": "#"}]
+    }
+}}
+<div class="lmd dropdown flex-shrink-0" data-region="local_multidash-switcher">
+    <button type="button" class="btn btn-link btn-sm text-muted dropdown-toggle" data-bs-toggle="dropdown" data-toggle="dropdown"
+        aria-haspopup="true" aria-expanded="false" data-action="switch">
+        {{#haschoices}}{{#str}}switcher, local_multidash{{/str}}{{/haschoices}}{{^haschoices}}{{#str}}switcher_options, local_multidash{{/str}}{{/haschoices}}
+    </button>
+    <div class="dropdown-menu dropdown-menu-end dropdown-menu-right">
+        {{#haschoices}}
+            <h6 class="dropdown-header">{{#str}}switcher_choose, local_multidash{{/str}}</h6>
+            {{#choices}}
+                <a class="dropdown-item d-flex align-items-center justify-content-between gap-3" href="{{url}}"{{#current}} aria-current="true"{{/current}}>
+                    <span>{{{name}}}</span>
+                    {{#own}}<span class="badge badge-soft rounded-pill text-bg-info badge-info">{{#str}}badge_own, local_multidash{{/str}}</span>{{/own}}
+                </a>
+            {{/choices}}
+            {{#remember}}
+                <a class="dropdown-item d-flex align-items-center gap-2" href="{{url}}" role="switch" aria-checked="{{#on}}true{{/on}}{{^on}}false{{/on}}" data-action="remember">
+                    <span class="lmd-switch" aria-hidden="true"></span>
+                    {{#str}}switcher_remember, local_multidash{{/str}}
+                </a>
+            {{/remember}}
+        {{/haschoices}}
+        {{#divider}}<div class="dropdown-divider"></div>{{/divider}}
+        {{#links}}
+            <a class="dropdown-item" href="{{url}}">{{#pix}}{{icon}}, core{{/pix}} {{label}}</a>
+        {{/links}}
+    </div>
+</div>

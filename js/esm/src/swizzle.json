@@ -1,0 +1,54 @@
+{
+  "components/common/ErrorBoundary": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/dashboards/Audience": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/dashboards/DashboardTable": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/dashboards/ImportReview": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/edit/Columns": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/edit/DesignPanel": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/edit/InsertSection": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/edit/ResizeHandle": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/edit/SectionTools": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "Dashboards": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "EditTools": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "FoldSections": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "SelectMenus": {
+    "eject": "risky",
+    "wrap": "risky"
+  }
+}

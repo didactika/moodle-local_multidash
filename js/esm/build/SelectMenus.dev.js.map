@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "sources": ["../src/SelectMenus.tsx"],
+  "sourceRoot": "../../../../../../sources/public/local/multidash/js/esm/build",
+  "sourcesContent": ["/**\n * This file is part of Moodle - https://moodle.org/\n * Moodle is free software under the GNU General Public License, version 3 or later.\n *\n * Makes the selects of a page of the plugin that the server draws, such as the ones of its forms, open a dropdown menu instead of\n * the list of the browser. It draws nothing of its own.\n *\n * @module     local_multidash/SelectMenus\n * @copyright  2026 Didactika.org\n * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>\n * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later\n */\nimport {useEffect} from 'react';\nimport {installSelectMenus} from './engine/selectmenu';\n\nconst SelectMenus = () => {\n    useEffect(() => installSelectMenus(), []);\n    return null;\n};\n\nexport default SelectMenus;\n"],
+  "mappings": ";;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAYA,SAAQ,iBAAgB;AACxB,SAAQ,0BAAyB;AAEjC,MAAM,cAAc,6BAAM;AACtB,YAAU,MAAM,mBAAmB,GAAG,CAAC,CAAC;AACxC,SAAO;AACX,GAHoB;AAKpB,IAAO,sBAAQ;",
+  "names": []
+}

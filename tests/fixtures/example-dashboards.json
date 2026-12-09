@@ -1,0 +1,24 @@
+{
+    "format": "local_multidash",
+    "version": 1,
+    "exported": 1796000000,
+    "dashboards": [
+        {
+            "name": "Example campus",
+            "description": "<p>Example dashboard for everyone.</p>",
+            "descriptionformat": 1,
+            "enabled": true,
+            "showtitle": true,
+            "showdescription": true,
+            "layout": {"sections": [{"id": "main", "widths": [8, 4]}], "drawer": false, "width": "full"},
+            "audience": [{"type": "cohort", "key": "idnumber:example-alumni", "label": "Example alumni"}],
+            "blocks": [
+                {"name": "calendar_month", "region": "md-main-a", "weight": 0, "visible": true, "config": null, "files": false},
+                {"name": "example_missing", "region": "md-main-b", "weight": 1, "visible": true, "config": null, "files": false}
+            ],
+            "surface": "theme",
+            "density": "comfortable",
+            "accent": "primary"
+        }
+    ]
+}

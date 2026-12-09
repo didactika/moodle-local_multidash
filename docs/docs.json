@@ -1,0 +1,11 @@
+{
+  "kind": "plugin",
+  "slug": "local-multidash",
+  "title": { "en": "Multiple dashboards", "es": "Varios paneles" },
+  "summary": {
+    "en": "Give each group of people a dashboard of its own, and let people change between the dashboards they can see.",
+    "es": "Dé a cada grupo de personas un panel propio y permita que cada persona cambie entre los paneles que puede ver."
+  },
+  "directory": { "published": "auto", "url": null },
+  "translations": { "source": "l10n" }
+}
