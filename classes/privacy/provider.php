@@ -52,7 +52,7 @@ class provider implements
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table(store::TABLE, [
+        $collection->add_database_table('local_multidash_dash', [
             'name' => 'privacy:metadata:dash:name',
             'description' => 'privacy:metadata:dash:description',
             'ownerid' => 'privacy:metadata:dash:ownerid',
@@ -60,7 +60,7 @@ class provider implements
             'timecreated' => 'privacy:metadata:dash:timecreated',
             'timemodified' => 'privacy:metadata:dash:timemodified',
         ], 'privacy:metadata:dash');
-        $collection->add_database_table(assignment_store::TABLE, [
+        $collection->add_database_table('local_multidash_assign', [
             'targetid' => 'privacy:metadata:assign:targetid',
             'dashboardid' => 'privacy:metadata:assign:dashboardid',
             'timecreated' => 'privacy:metadata:assign:timecreated',
