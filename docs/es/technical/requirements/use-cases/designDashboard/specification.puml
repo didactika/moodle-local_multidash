@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "designDashboard" as designDashboard {
+  state "Panel" as Panel
+  state "Saved" as Saved
+
+  [*] --> Panel : Editor selects Design
+  Panel --> Panel : System previews each change
+  Panel --> Saved : System saves the design
+  Panel --> [*] : Editor cancels
+  Saved --> [*] : System draws the dashboard with it
+
+  note on link
+    Editor: chooses the design
+    System: previews and saves it
+  end note
+}
+
+@enduml

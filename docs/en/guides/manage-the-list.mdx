@@ -1,0 +1,43 @@
+---
+title: Manage the list of dashboards
+summary: Order, search, enable, disable, duplicate, export and delete the dashboards of the site.
+order: 60
+---
+
+**Site administration > Appearance > Multiple dashboards > Site dashboards** lists the dashboards of the site, for whoever has `local/multidash:manage`.
+
+<Screenshot src="asset:manage.webp" alt="The page Site dashboards with five dashboards, their layout, blocks, audience and status" caption="The dashboards of the site." url="/local/multidash/manage.php" />
+
+1. **Import**: create dashboards from a file. See [Import and export](page:guides/import-and-export).
+2. **Export all**: save every dashboard of the list in one file.
+3. **New dashboard**. See [Create a dashboard](page:guides/create-a-dashboard).
+4. The status tiles: **All**, **Enabled** and **Disabled**, with how many there are. Select one to show only those dashboards.
+5. **Search dashboards** by name.
+6. The handle of the row: drag it, or focus it and press the up and down arrow keys, to change the order.
+7. **Layout**: how many sections the dashboard has and whether it keeps the block drawer.
+8. **Who can see it**: the audience of the dashboard.
+9. **Status**: **Enabled** or **Disabled**.
+10. The actions of the row: **Edit**, **Preview**, **Who can see it** and **More actions**.
+
+## The order
+
+The order of the list is the order of **Change dashboard**, and **someone who can see several dashboards starts with the first one**. Put first the dashboards that should be found first. **Moodle dashboard** has a place in the order like any other.
+
+While a search or a filter is applied the handles are disabled: clear them to order the list.
+
+## More actions
+
+<Screenshot src="asset:row-menu.webp" alt="The menu More actions of a row, open, with Disable, Duplicate, Export and Delete" caption="The actions that are not used every day." url="/local/multidash/manage.php" />
+
+1. **Disable** or **Enable**: a disabled dashboard is seen by nobody, but keeps its blocks and its audience.
+2. **Duplicate**: a copy at the end of the list, disabled and seen by nobody.
+3. **Export**: save this dashboard in a file.
+4. **Delete**: delete the dashboard and its blocks, after confirming. The people who were using it go back to another dashboard they can see, or to the standard one. This cannot be undone.
+
+## Moodle dashboard
+
+The row **Moodle dashboard**, with the badge **Moodle**, is the standard Dashboard of Moodle. It can be moved, enabled and disabled, but not duplicated, exported or deleted, and its audience is everyone. **Edit** opens **Default Dashboard page** of Moodle, for whoever may change it. When it is disabled, nobody finds it in **Change dashboard**; whoever has no other dashboard still gets the standard Dashboard.
+
+## Rows per page
+
+**Rows per page** at the foot of the list chooses how many dashboards are shown at once; the arrows next to it move between pages.

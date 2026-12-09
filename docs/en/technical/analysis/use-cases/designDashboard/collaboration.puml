@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "Editor" as Editor <<actor>>
+class "Design panel" as Designpanel <<boundary>>
+class "Theme colours" as Themecolours <<control>>
+class "Style" as Style <<control>>
+class "Dashboard" as Dashboard <<entity>>
+
+Editor --> Designpanel : 1: chooses
+Designpanel --> Themecolours : 2: colours of the theme
+Designpanel --> Style : 3: save_design(values)
+Style --> Dashboard : 4: stores
+
+@enduml

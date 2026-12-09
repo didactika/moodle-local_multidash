@@ -1,0 +1,107 @@
+---
+title: Formato del fichero
+summary: El fichero JSON que escribe Exportar y que lee Importar.
+order: 20
+---
+
+Un fichero de paneles es un objeto JSON. **Exportar** lo escribe e **Importar** lo lee; también puede escribirse a mano o desde otro sistema, siempre que siga este formato.
+
+```json
+{
+  "format": "local_multidash",
+  "version": 1,
+  "exported": 1765238400,
+  "dashboards": [
+    {
+      "name": "Study",
+      "description": "<p>Your courses and what is due.</p>",
+      "descriptionformat": 1,
+      "enabled": true,
+      "showtitle": true,
+      "showdescription": true,
+      "layout": {
+        "sections": [
+          {"id": "hello", "widths": [12]},
+          {"id": "main", "widths": [8, 4]}
+        ],
+        "drawer": true,
+        "width": "full"
+      },
+      "audience": [
+        {"type": "role", "key": "student", "label": "Student"},
+        {"type": "cohort", "key": "example-alumni", "label": "Example alumni"}
+      ],
+      "blocks": [
+        {
+          "name": "html",
+          "region": "md-hello-a",
+          "weight": 0,
+          "visible": true,
+          "config": {"title": "Welcome", "text": "<p>Welcome to Example Campus.</p>", "format": 1},
+          "files": false
+        },
+        {"name": "myoverview", "region": "md-main-a", "weight": 0, "visible": true, "config": null, "files": false},
+        {"name": "timeline", "region": "md-main-b", "weight": 0, "visible": true, "config": null, "files": false},
+        {"name": "calendar_upcoming", "region": "side-pre", "weight": 0, "visible": true, "config": null, "files": false}
+      ],
+      "surface": "outlined",
+      "density": "comfortable",
+      "accent": "primary"
+    }
+  ]
+}
+```
+
+## El fichero
+
+| Clave | Valor |
+|---|---|
+| `format` | Siempre `local_multidash` |
+| `version` | La versión del formato, `1`. Un fichero con una versión superior se rechaza |
+| `exported` | Cuándo se exportó, como tiempo Unix |
+| `dashboards` | De 1 a 50 paneles |
+
+El fichero puede ocupar hasta 4 MB.
+
+## Un panel
+
+| Clave | Valor |
+|---|---|
+| `name` | El nombre. Si el sitio tiene un panel con el mismo nombre, se conservan los dos |
+| `description`, `descriptionformat` | La descripción y su formato de texto de Moodle |
+| `enabled` | Se ignora al importar: el paso de revisión decide si los paneles del sitio se activan; los paneles personales siempre se activan |
+| `showtitle`, `showdescription` | Si el nombre se muestra como título y la descripción debajo |
+| `layout.sections` | De 1 a 12 secciones, de arriba abajo. `id` consta de 1 a 6 letras minúsculas, y una sección con otro id se deja fuera; `widths` contiene de 1 a 4 anchos sobre una cuadrícula de 12, cada uno de al menos 2, que suman 12; los anchos que no suman 12 se reparten a partes iguales entre el mismo número de columnas |
+| `layout.drawer` | Si el panel conserva el cajón de bloques |
+| `layout.width` | `full`, `limited` o una proporción de la página de `40` a `95`, de 5 en 5 |
+| `audience` | Quién puede verlo; vacío en los paneles personales. Consulte más abajo |
+| `blocks` | Hasta 100 bloques. Consulte más abajo |
+| `surface` | `theme`, `outlined`, `elevated`, `flat` o `accent` |
+| `density` | `comfortable` o `compact` |
+| `accent` | `primary`, `secondary`, `success`, `info`, `warning`, `danger`, o un color del tema como `var:--name-of-the-property` |
+
+Un valor que falta o que no es válido toma el valor de un panel nuevo.
+
+## La audiencia
+
+Cada regla tiene un `type` y una `key`; `label` solo se muestra en el paso de revisión.
+
+| `type` | `key` | Se busca en el sitio por |
+|---|---|---|
+| `all` | Vacía | Todos |
+| `role` | El nombre corto del rol | Nombre corto |
+| `cohort` | El ID de la cohorte, o su nombre cuando no lo tiene | ID y, después, nombre |
+| `user` | El nombre de usuario | Nombre de usuario |
+
+Otros plugins pueden añadir más tipos: consulte [Añadir tipos de audiencia](page:reference/extend-audiences). Un tipo que este sitio no ofrece se deja fuera con una advertencia.
+
+## Un bloque
+
+| Clave | Valor |
+|---|---|
+| `name` | El nombre del plugin del bloque, sin `block_`, como `html` o `timeline` |
+| `region` | `md-<section>-<column>`, donde `<column>` es `a`, `b`, `c` o `d` de izquierda a derecha; o `side-pre` para el cajón de bloques. Una región que la disposición no tiene toma la primera columna |
+| `weight` | El orden dentro de la región, de arriba abajo |
+| `visible` | Si el bloque se muestra |
+| `config` | Los ajustes del bloque, tal como los guarda Moodle, o `null` |
+| `files` | Si el bloque tenía ficheros en el sitio que lo exportó. Los ficheros nunca viajan en el fichero |

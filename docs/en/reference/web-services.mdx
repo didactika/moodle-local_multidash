@@ -1,0 +1,45 @@
+---
+title: Web services
+summary: The functions behind the lists and edit mode, which another system can call too.
+order: 40
+---
+
+Every action of the lists and of edit mode goes through a web service function, so the pages and any other system do the same checks. The functions are available to AJAX and can be added to an external service of the site. Each one checks the capabilities of the user who calls it, as the page would.
+
+| Function | Type | What it does | Capabilities |
+|---|---|---|---|
+| `local_multidash_get_dashboards` | Read | The dashboards of a list, with their layout, blocks, audience and status | `manage` for `site`, `createown` for `own`, `viewall` for `all` |
+| `local_multidash_set_enabled` | Write | Enable or disable a dashboard | `manage`, or `createown` for one's own |
+| `local_multidash_move_dashboard` | Write | Move a dashboard some places up or down in its list | `manage`, or `createown` for one's own |
+| `local_multidash_duplicate_dashboard` | Write | Copy a dashboard, with its blocks, into its list | `manage`, or `createown` for one's own |
+| `local_multidash_delete_dashboard` | Write | Delete a dashboard, with its blocks | `manage`, `viewall`, or `createown` for one's own |
+| `local_multidash_save_sections` | Write | Lay a dashboard out again: its sections and the widths of their columns. Blocks of columns that are gone are moved | `manage`, or `createown` for one's own |
+| `local_multidash_save_design` | Write | Change the design: title, description, width, block drawer, frame, spacing and colour | `manage`, or `createown` for one's own |
+| `local_multidash_import_dashboards` | Write | Create the dashboards of a file uploaded to a draft area, with the choices of the review | `import`, and `manage` or `createown` for the list |
+
+## Parameters
+
+| Function | Parameters |
+|---|---|
+| `get_dashboards` | `scope`: `site`, `own` or `all` |
+| `set_enabled` | `id`, `enabled` |
+| `move_dashboard` | `id`, `direction`: negative to move up, positive to move down |
+| `duplicate_dashboard` | `id` |
+| `delete_dashboard` | `id`, `scope`: the list to answer with |
+| `save_sections` | `id`, `sections`: a list of `{id, widths}` from top to bottom; `id` empty for a new section |
+| `save_design` | `id`, `showtitle`, `showdescription`, `width`, `drawer`, `surface`, `density`, `accent` (values as in the [file format](page:reference/file-format)) |
+| `import_dashboards` | `scope`: `site` or `own`; `draftid`; `include`: the places in the file of the dashboards to create; `replacements`: a list of `{ref, id}`, where `id` 0 leaves the target out; `enable` |
+
+The write functions that change a list answer with the list as it is after the change, so the page draws it again without another call.
+
+## Example
+
+```bash
+curl -s https://moodle.example.org/webservice/rest/server.php \
+  -d wstoken=0123456789abcdef0123456789abcdef \
+  -d wsfunction=local_multidash_set_enabled \
+  -d moodlewsrestformat=json \
+  -d id=12 -d enabled=1
+```
+
+Who can see a dashboard is chosen with the form of the dialog, and has no function of its own.

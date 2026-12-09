@@ -1,0 +1,126 @@
+---
+title: Añadir tipos de audiencia
+summary: Permita que otro plugin añada su propio tipo de audiencia, como los miembros de un equipo, a Quién puede verlo.
+order: 30
+---
+
+**Quién puede verlo** ofrece **Todos**, **Roles**, **Cohortes** y **Personas**. Otro plugin puede añadir más tipos mediante el gancho `\local_multidash\hook\audience_types`. Cada tipo se convierte en un campo más del diálogo, en un tipo más de insignia en las listas y en un `type` más del [formato del fichero](page:reference/file-format).
+
+## 1. Escribir el tipo de audiencia
+
+Extienda `\local_multidash\audience\type\audience_type`. El ejemplo añade los equipos de un plugin inventado, `local_example`, cuya tabla `local_example_team_member` contiene `teamid` y `userid`.
+
+```php
+namespace local_example\multidash;
+
+use local_multidash\audience\type\audience_type;
+
+/**
+ * The members of the teams of local_example.
+ *
+ * @package    local_example
+ * @copyright  2026 Example Org
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class team extends audience_type {
+    /**
+     * The name the database keeps: it starts with the name of the plugin.
+     *
+     * @return string
+     */
+    public function name(): string {
+        return 'local_example_team';
+    }
+
+    /**
+     * What people call it.
+     *
+     * @return string
+     */
+    public function label(): string {
+        return get_string('team', 'local_example');
+    }
+
+    /**
+     * The field where teams are chosen.
+     *
+     * @param \MoodleQuickForm $mform The form.
+     * @param string $field The name of the field.
+     */
+    public function add_picker(\MoodleQuickForm $mform, string $field): void {
+        global $DB;
+
+        $mform->addElement('autocomplete', $field, get_string('teams', 'local_example'),
+            $DB->get_records_menu('local_example_team', null, 'name', 'id, name'), ['multiple' => true]);
+    }
+
+    /**
+     * What some teams are called.
+     *
+     * @param int[] $ids Ids of the teams.
+     * @return string[]
+     */
+    public function target_names(array $ids): array {
+        global $DB;
+
+        return $ids ? $DB->get_records_list_menu('local_example_team', 'id', $ids, '', 'id, name') : [];
+    }
+
+    /**
+     * A person matches the teams they belong to.
+     *
+     * @param string $targetfield The SQL expression of the id of the target.
+     * @param int $userid Id of the person.
+     * @return array
+     */
+    public function match_sql(string $targetfield, int $userid): array {
+        return ["$targetfield IN (SELECT m.teamid FROM {local_example_team_member} m WHERE m.userid = :local_example_team_userid)",
+            ['local_example_team_userid' => $userid]];
+    }
+}
+```
+
+| Método | Obligatorio | Qué hace |
+|---|---|---|
+| `name()` | Sí | El nombre que se guarda en la base de datos: letras minúsculas, dígitos y guiones bajos, como máximo 40 caracteres, empezando por el nombre del plugin. Un tipo cuyo nombre no es válido o ya está en uso se deja fuera |
+| `label()` | Sí | Cómo llaman las personas al tipo, como *Equipo* |
+| `description()` | No | Una frase que se muestra cuando se eligen sus destinatarios |
+| `has_targets()` | No | `false` para un tipo sin destinatarios, como **Todos** |
+| `add_picker()` | No | Añade al formulario un campo, con el nombre indicado, cuyo valor es una lista de ids |
+| `target_names()` | Sí | Los nombres de algunos destinatarios, como texto sin formato. Un destinatario que ya no existe se deja fuera |
+| `match_sql()` | Sí | La condición SQL, sobre el id del destinatario, que cumple una persona. Los nombres de los parámetros empiezan por el nombre del tipo |
+| `export_target()` | No | `['key' => …, 'label' => …]`: lo que identifica al destinatario en cualquier sitio. Sin él, las reglas de este tipo se dejan fuera de las exportaciones |
+| `find_target()` | No | El id del destinatario al que corresponde una clave exportada en este sitio, o `null` |
+| `replacement_choices()` | No | Los destinatarios que pueden reemplazar a uno que este sitio no tiene, al importar |
+
+## 2. Registrarlo
+
+En `db/hooks.php` de su plugin:
+
+```php
+$callbacks = [
+    [
+        'hook' => \local_multidash\hook\audience_types::class,
+        'callback' => \local_example\hook_callbacks::class . '::audience_types',
+    ],
+];
+```
+
+Y la función de retorno:
+
+```php
+/**
+ * Add the teams to the kinds of audience of the dashboards.
+ *
+ * @param \local_multidash\hook\audience_types $hook The hook.
+ */
+public static function audience_types(\local_multidash\hook\audience_types $hook): void {
+    $hook->add(new \local_example\multidash\team());
+}
+```
+
+Purgue las cachés después de añadir la función de retorno. El nuevo tipo aparece al momento en **Quién puede verlo**.
+
+## Cuando se elimina el plugin
+
+Las reglas de un tipo que ya no ofrece ningún plugin se conservan, pero no coinciden con nadie. Si el plugin vuelve, funcionan de nuevo.

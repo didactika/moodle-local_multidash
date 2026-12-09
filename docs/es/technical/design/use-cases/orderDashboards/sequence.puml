@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as actor
+participant "list/index.js" as js
+participant "move_dashboard" as ws
+participant "manager" as manager
+database "local_multidash_dash" as dash
+
+actor -> js : drops a row two places up
+js -> ws : id, direction = -2
+ws -> manager : move(dashboard, -2)
+manager -> dash : renumber sortorder in its list
+ws --> js : list_result for the scope
+js --> actor : the list in the new order
+
+@enduml

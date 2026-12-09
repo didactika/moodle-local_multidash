@@ -1,0 +1,67 @@
+---
+title: Importación y exportación
+summary: Copie paneles, con sus bloques, su diseño y su audiencia, de un sitio a otro.
+order: 70
+---
+
+Un fichero de paneles contiene todo lo necesario para volver a crearlos: el nombre, la descripción, las secciones y columnas, el diseño, los bloques con sus ajustes y, en los paneles del sitio, quién puede verlos. Es un fichero JSON; consulte [Formato del fichero](page:reference/file-format).
+
+## Exportar
+
+- **Exportar todos**, en la parte superior de **Paneles del sitio** o de **Mis paneles**, guarda todos los paneles de esa lista.
+- **Exportar**, en **Más acciones** de una fila, guarda un panel.
+
+El fichero recibe el nombre del panel, o *paneles* cuando contiene varios, seguido de la fecha, como `study-20261209.json`. **Panel de Moodle** nunca se exporta: lo conserva Moodle.
+
+> [!NOTE]
+> Los ficheros que usan los bloques, como las imágenes de un bloque Texto, no pueden viajar en el fichero. La importación indica qué bloques tenían ficheros, para que se vuelvan a añadir.
+
+## Importar
+
+**Importar** está en la parte superior de **Paneles del sitio** para quien tiene `local/multidash:import`, y en la parte superior de **Mis paneles** para quien además puede hacer sus propios paneles. Abre un diálogo en tres pasos.
+
+<Steps>
+1. **Fichero**: elija el fichero y seleccione **Leer el fichero**.
+2. **Revisión**: elija los paneles que se crearán y decida qué reemplaza lo que este sitio no tiene.
+3. **Resultado**: los paneles creados.
+</Steps>
+
+### 1. Fichero
+
+<Screenshot src="asset:import-file.webp" alt="El primer paso de la importación, con el campo del fichero y el botón Leer el fichero" caption="Elija un fichero de paneles." url="/local/multidash/manage.php" />
+
+1. **Fichero**: un fichero de paneles exportado desde este sitio o desde otro, de hasta 4 MB y con hasta 50 paneles.
+2. **Leer el fichero**: todavía no se crea nada; el siguiente paso muestra lo que contiene el fichero.
+
+### 2. Revisión
+
+<Screenshot src="asset:import-review.webp" alt="El paso de revisión de la importación, con un panel del fichero, una advertencia, una cohorte no encontrada y el interruptor para activar los paneles" caption="Revise lo que no llegará igual." url="/local/multidash/manage.php" />
+
+1. Un panel del fichero: su nombre, su descripción, cuántas secciones y bloques tiene, y quién podía verlo. Desmárquelo para dejarlo fuera.
+2. Una advertencia sobre este panel. Un bloque que no está instalado en este sitio se deja fuera; a un bloque que tenía ficheros hay que volver a añadírselos; un panel con el mismo nombre que uno de este sitio se conserva junto a él.
+3. **No encontrados en este sitio**: un rol, una cohorte o una persona del fichero que este sitio no tiene. Elija qué lo reemplaza, como **Reemplazar por** otra cohorte, o **Dejar fuera**.
+4. **Activar los paneles ahora**: si está desactivado, los paneles se crean desactivados y nadie los ve hasta que los active en la lista.
+5. **Importar**, con el número de paneles elegidos.
+
+Los roles se buscan por su nombre corto, las cohortes por su ID (o por su nombre cuando no lo tienen) y las personas por su nombre de usuario. Un panel que se quede sin nadie se crea, pero nadie lo ve hasta que elija quién puede. **Elegir otro fichero** vuelve al primer paso.
+
+### 3. Resultado
+
+<Screenshot src="asset:import-result.webp" alt="El resultado de la importación, con el panel creado" caption="Los paneles creados." url="/local/multidash/manage.php" />
+
+1. Cuántos paneles se han creado, sus nombres y si están desactivados.
+
+Los paneles nuevos se colocan al final de la lista.
+
+## Qué se deja fuera
+
+| En el fichero | Al importar |
+|---|---|
+| Un bloque no instalado en este sitio | Se deja fuera, con una advertencia |
+| Los ficheros de un bloque | No están en el fichero; vuelva a añadirlos |
+| Un rol, una cohorte o una persona que este sitio no tiene | Se reemplaza o se deja fuera, según elija |
+| Un tipo de audiencia que no ofrece ningún plugin de este sitio | Se deja fuera, con una advertencia |
+| Quién podía ver un panel personal | Los paneles personales son solo para quien los importa |
+| Quién puede verlo, cuando usted no puede elegirlo | Se deja vacío: alguien con `local/multidash:assign` lo elige más tarde |
+
+Un fichero exportado con una versión más reciente del plugin se rechaza: actualice antes este sitio.

@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "Administrator" as Administrator <<actor>>
+class "List of dashboards" as Listofdashboards <<boundary>>
+class "List services" as Listservices <<control>>
+class "Dashboard manager" as Dashboardmanager <<control>>
+class "Dashboard" as Dashboard <<entity>>
+
+Administrator --> Listofdashboards : 1: drags a row
+Listofdashboards --> Listservices : 2: move(id, places)
+Listservices --> Dashboardmanager : 3: move / set_enabled
+Dashboardmanager --> Dashboard : 4: sortorder, enabled
+
+@enduml

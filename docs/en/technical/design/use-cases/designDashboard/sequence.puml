@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as actor
+participant "edit/design.js" as js
+participant "save_design" as ws
+participant "style" as style
+database "local_multidash_dash" as dash
+
+actor -> js : Design
+js --> actor : panel with the current design
+actor -> js : Custom 80 %, Thin outline, Save changes
+js -> ws : id, showtitle, showdescription, width, drawer, surface, density, accent
+ws -> style : value(property, value)
+ws -> dash : update the design
+ws --> js : the design as kept
+js --> actor : the dashboard with the new design
+
+@enduml

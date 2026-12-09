@@ -1,0 +1,38 @@
+---
+title: Choose who sees a dashboard
+summary: Give a dashboard of the site to everyone, to some roles, to some cohorts or to some people.
+order: 50
+---
+
+Each dashboard of the site has its own audience, chosen by whoever has `local/multidash:assign`. Open it from the list, with the people button of the row, or from the dashboard in edit mode, with **Who can see it**.
+
+<Screenshot src="asset:audience.webp" alt="The dialog Who can see it, with the option Everyone and the fields Roles, Cohorts and People" caption="Whoever matches any of these sees the dashboard." url="/local/multidash/manage.php" />
+
+1. **Everyone**: everyone who can use dashboards on this site. When it is checked, the other fields are not needed.
+2. **Roles**: the people who have one of these roles anywhere in the site: in the whole site, in a category or in a course. Type to search a role.
+3. **Cohorts**: the members of these cohorts.
+4. **People**: these people, by name. Type to search a person.
+5. **Save changes**.
+
+A person who matches any of the choices sees the dashboard, as long as it is enabled. The list shows the audience of each dashboard in **Who can see it**, with a badge for each choice; when there are many, a **+N** badge says how many more.
+
+## Examples
+
+| You want | Choose |
+|---|---|
+| Every student of any course | **Roles**: *Student* |
+| The teachers, editing or not | **Roles**: *Teacher* and *Non-editing teacher* |
+| The people of one programme | **Cohorts**: the cohort of that programme |
+| A pilot group | **People**: the people of the pilot |
+| Everybody | **Everyone** |
+
+## Nobody yet
+
+A dashboard nobody has been chosen for shows **Nobody yet** in the list, and nobody sees it. In edit mode, a notice says so, and **Done** becomes **Next: who can see it** so that the audience is not forgotten.
+
+## Who can see the other dashboards
+
+- **Moodle dashboard** is for everyone while it is enabled; its audience cannot be changed. Disable it to keep it from everyone.
+- Personal dashboards are only for their owner.
+
+Other plugins can add more kinds of audience to this dialog, such as the members of a team. See [Add kinds of audience](page:reference/extend-audiences).

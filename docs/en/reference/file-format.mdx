@@ -1,0 +1,107 @@
+---
+title: File format
+summary: The JSON file that Export writes and Import reads.
+order: 20
+---
+
+A file of dashboards is a JSON object. **Export** writes it and **Import** reads it; it can also be written by hand or by another system, as long as it follows this format.
+
+```json
+{
+  "format": "local_multidash",
+  "version": 1,
+  "exported": 1765238400,
+  "dashboards": [
+    {
+      "name": "Study",
+      "description": "<p>Your courses and what is due.</p>",
+      "descriptionformat": 1,
+      "enabled": true,
+      "showtitle": true,
+      "showdescription": true,
+      "layout": {
+        "sections": [
+          {"id": "hello", "widths": [12]},
+          {"id": "main", "widths": [8, 4]}
+        ],
+        "drawer": true,
+        "width": "full"
+      },
+      "audience": [
+        {"type": "role", "key": "student", "label": "Student"},
+        {"type": "cohort", "key": "example-alumni", "label": "Example alumni"}
+      ],
+      "blocks": [
+        {
+          "name": "html",
+          "region": "md-hello-a",
+          "weight": 0,
+          "visible": true,
+          "config": {"title": "Welcome", "text": "<p>Welcome to Example Campus.</p>", "format": 1},
+          "files": false
+        },
+        {"name": "myoverview", "region": "md-main-a", "weight": 0, "visible": true, "config": null, "files": false},
+        {"name": "timeline", "region": "md-main-b", "weight": 0, "visible": true, "config": null, "files": false},
+        {"name": "calendar_upcoming", "region": "side-pre", "weight": 0, "visible": true, "config": null, "files": false}
+      ],
+      "surface": "outlined",
+      "density": "comfortable",
+      "accent": "primary"
+    }
+  ]
+}
+```
+
+## The file
+
+| Key | Value |
+|---|---|
+| `format` | Always `local_multidash` |
+| `version` | The version of the format, `1`. A file with a higher version is refused |
+| `exported` | When it was exported, as a Unix time |
+| `dashboards` | From 1 to 50 dashboards |
+
+The file can be up to 4 MB.
+
+## A dashboard
+
+| Key | Value |
+|---|---|
+| `name` | The name. If the site has a dashboard with the same name, both are kept |
+| `description`, `descriptionformat` | The description and its Moodle text format |
+| `enabled` | Ignored on import: the review step decides whether dashboards of the site are enabled; personal dashboards are always enabled |
+| `showtitle`, `showdescription` | Whether the name is shown as the title and the description under it |
+| `layout.sections` | From 1 to 12 sections, from top to bottom. `id` is made of 1 to 6 lowercase letters, and a section with another id is left out; `widths` holds 1 to 4 widths on a grid of 12, each at least 2, adding up to 12, and widths that do not are split evenly among the same number of columns |
+| `layout.drawer` | Whether the dashboard keeps the block drawer |
+| `layout.width` | `full`, `limited`, or a share of the page from `40` to `95` in steps of 5 |
+| `audience` | Who can see it; empty for personal dashboards. See below |
+| `blocks` | Up to 100 blocks. See below |
+| `surface` | `theme`, `outlined`, `elevated`, `flat` or `accent` |
+| `density` | `comfortable` or `compact` |
+| `accent` | `primary`, `secondary`, `success`, `info`, `warning`, `danger`, or a colour of the theme as `var:--name-of-the-property` |
+
+A value that is missing or not valid takes the value of a new dashboard.
+
+## The audience
+
+Each rule has a `type` and a `key`; `label` is only shown in the review step.
+
+| `type` | `key` | Found on the site by |
+|---|---|---|
+| `all` | Empty | Everyone |
+| `role` | The short name of the role | Short name |
+| `cohort` | The ID of the cohort, or its name when it has none | ID, then name |
+| `user` | The username | Username |
+
+Other plugins can add more types: see [Add kinds of audience](page:reference/extend-audiences). A type this site does not offer is left out with a warning.
+
+## A block
+
+| Key | Value |
+|---|---|
+| `name` | The name of the block plugin, without `block_`, such as `html` or `timeline` |
+| `region` | `md-<section>-<column>`, where `<column>` is `a`, `b`, `c` or `d` from left to right; or `side-pre` for the block drawer. A region the layout does not have takes the first column |
+| `weight` | The order inside the region, from top to bottom |
+| `visible` | Whether the block is shown |
+| `config` | The settings of the block, as Moodle keeps them, or `null` |
+| `files` | Whether the block had files on the site that exported it. Files never travel in the file |

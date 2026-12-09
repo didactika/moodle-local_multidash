@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "Administrator" as Administrator <<actor>>
+class "Import dialog" as Importdialog <<boundary>>
+class "Import form" as Importform <<control>>
+class "Importer" as Importer <<control>>
+class "Audience types" as Audiencetypes <<control>>
+class "Dashboard manager" as Dashboardmanager <<control>>
+
+Administrator --> Importdialog : 1: file
+Importdialog --> Importform : 2: draft area
+Importform --> Importer : 3: plan()
+Importer --> Audiencetypes : 4: find_target, replacement_choices
+Importdialog --> Importer : 5: import(include, replacements, enable)
+Importer --> Dashboardmanager : 6: create, assign, blocks
+
+@enduml

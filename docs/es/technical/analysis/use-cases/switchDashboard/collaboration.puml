@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "User" as User <<actor>>
+class "Dashboard menu" as Dashboardmenu <<boundary>>
+class "Resolver" as Resolver <<control>>
+class "Preferences" as Preferences <<control>>
+class "Choice" as Choice <<entity>>
+
+User --> Dashboardmenu : 1: picks a dashboard
+Dashboardmenu --> Resolver : 2: choose(user, dashboard)
+Resolver --> Preferences : 3: remembers(user)
+Resolver --> Choice : 4: keeps
+
+@enduml

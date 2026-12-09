@@ -1,0 +1,58 @@
+---
+title: Multiple dashboards
+summary: Give each group of people a dashboard of its own, and let people change between the dashboards they can see.
+order: 1
+---
+
+Multiple dashboards (`local_multidash`) is a Moodle local plugin that replaces the single Dashboard of Moodle with as many dashboards as the site needs. A dashboard is a page of blocks with a name, a layout of sections and columns, and a design. Administrators prepare dashboards for students, teachers, a cohort or a list of people; each person opens the one meant for them and changes to any other they can see. People can also make dashboards of their own.
+
+<Screenshot src="asset:view.webp" alt="A dashboard called Study, with its description, the Change dashboard button and two sections of blocks" caption="A dashboard with two sections: one column on top and two columns under it." url="/my/" />
+
+1. The name of the dashboard, shown as the title of the page.
+2. Its description, which says what the dashboard is for.
+3. **Change dashboard**: the menu to open another dashboard.
+4. The first section, with one column.
+5. The second column of the second section.
+6. The block drawer, where Moodle keeps blocks at the side of the page.
+
+> [!NOTE]
+> The standard Dashboard of Moodle is kept. It appears in the list as **Moodle dashboard**, each person still arranges it as before, and whoever has no other dashboard keeps it. Uninstalling the plugin leaves it as it was.
+
+## Find your way
+
+Pick the route that matches what you want to do. Each one lists the pages to read, in order.
+
+<div class="d-paths">
+<Path title="I use the dashboards" icon="dashboard-rounded" time="5 min" goal="Change between your dashboards, keep the one you like and make your own." pages={['guides/use-your-dashboards', 'guides/your-own-dashboards']} />
+<Path title="I prepare dashboards for others" icon="admin-panel-settings-rounded" time="25 min" goal="Install the plugin, create a dashboard, give it blocks and a layout, and choose who sees it." pages={['getting-started/installation', 'getting-started/quick-start', 'guides/create-a-dashboard', 'guides/arrange-sections', 'guides/design', 'guides/choose-who-sees-it', 'guides/manage-the-list']} />
+<Path title="I move dashboards between sites" icon="sync-alt-rounded" time="10 min" goal="Export dashboards from one site and import them in another." pages={['guides/import-and-export', 'reference/file-format']} />
+<Path title="I build on it or review it" icon="code-rounded" time="40 min" goal="Understand how a dashboard is chosen, how its blocks are kept and how the plugin is built." pages={['concepts/who-sees-which-dashboard', 'concepts/sections-columns-and-blocks', 'reference/extend-audiences', 'reference/web-services', 'technical/index']} />
+</div>
+
+## How this documentation is organised
+
+<FeatureGrid>
+  <Feature icon="rocket-launch-rounded" title="Getting started" href="page:getting-started/installation">Install the plugin and prepare a first dashboard.</Feature>
+  <Feature icon="lightbulb-rounded" title="Concepts" href="page:concepts/who-sees-which-dashboard">Which dashboard each person sees, and how sections, columns and blocks fit together.</Feature>
+  <Feature icon="task-alt-rounded" title="Guides" href="page:guides/use-your-dashboards">One task per page, with numbered screenshots.</Feature>
+  <Feature icon="menu-book-rounded" title="Reference" href="page:reference/settings-and-capabilities">Settings, capabilities, the file format, the web services and the hook.</Feature>
+  <Feature icon="schema-rounded" title="Technical documentation" href="page:technical">The domain model, use cases, analysis, design and a map to the code.</Feature>
+</FeatureGrid>
+
+## Why it exists
+
+Moodle gives everyone the same Dashboard, and each person has to arrange it alone. A student and a teacher need different things on their first page, and a site often wants a page for a programme or a cohort. Multiple dashboards lets the site prepare those pages once, with the blocks Moodle already has, and give each one to the people it is for.
+
+## What it does
+
+<FeatureGrid>
+  <Feature icon="dashboard-customize-rounded" title="Several dashboards">As many dashboards as the site needs, each with its own blocks, name and description.</Feature>
+  <Feature icon="groups-rounded" title="Given to the right people">Everyone, some roles, some cohorts or some people by name. Other plugins can add more kinds.</Feature>
+  <Feature icon="view-column-rounded" title="Sections and columns">Up to 12 sections, each with one to four columns whose width is dragged on a grid of 12.</Feature>
+  <Feature icon="palette-rounded" title="Design">Page width, block frame, space between blocks, a colour of the theme and the block drawer.</Feature>
+  <Feature icon="swap-horiz-rounded" title="Change dashboard">A menu on the dashboard to open any other the person can see, remembered for the next time.</Feature>
+  <Feature icon="person-rounded" title="Dashboards of one's own">People who may can copy a dashboard or start their own, only for them.</Feature>
+  <Feature icon="import-export-rounded" title="Import and export">Copy dashboards with their blocks and audience to another site, with a review step.</Feature>
+  <Feature icon="home-rounded" title="Start page">The dashboards can be the start page of the site.</Feature>
+  <Feature icon="api-rounded" title="Web services">Every action of the lists, from the page or from another system.</Feature>
+</FeatureGrid>

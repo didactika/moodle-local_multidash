@@ -1,0 +1,49 @@
+---
+title: Sections, columns and blocks
+summary: How a dashboard is laid out, where its blocks live and what happens to them when the layout changes.
+order: 20
+---
+
+A dashboard is a page of Moodle blocks laid out in **sections**. Each section is a row of the page split into **columns**, and each column holds blocks one under the other.
+
+<Screenshot src="asset:columns.webp" alt="The Columns menu of a section, open, with the splits offered and the line between two columns" caption="The columns of a section are chosen from a menu or by dragging the line between them." url="/local/multidash/view.php" />
+
+1. The **Columns** menu of the section.
+2. The split the section has now.
+3. The line between two columns.
+
+## The grid
+
+| Part | Limits |
+|---|---|
+| Sections | From 1 to 12 per dashboard |
+| Columns | From 1 to 4 per section |
+| Width of a column | Measured on a grid of 12; each column takes at least 2 |
+| Splits offered | One column (12), two equal columns (6 + 6), wide and narrow (8 + 4), narrow and wide (4 + 8), three equal columns (4 + 4 + 4), wide in the middle (3 + 6 + 3), four equal columns (3 + 3 + 3 + 3) |
+
+Any other split is made by dragging the line between two columns, or by focusing it and pressing the left and right arrow keys. On narrow screens, such as a phone, the columns of every section are shown one under the other.
+
+## The page
+
+Besides its sections, each dashboard decides:
+
+- **Page width**: the whole page, a narrower page, or a custom share of the page between 40 % and 95 %, in steps of 5.
+- **Block drawer**: whether the dashboard keeps the panel at the side of the page where Moodle shows blocks. Without it, the blocks of the drawer are shown in the first column.
+
+## Where the blocks are kept
+
+The blocks are the blocks of Moodle: any block installed on the site that may be added to the Dashboard can be added to a dashboard, and each one is configured in Moodle as usual. Each dashboard keeps its own blocks; changing a block on one dashboard does not change it on another.
+
+A new dashboard starts with a **Welcome** Text block, followed by the blocks of the default Dashboard of the site (the one set at **Site administration > Appearance > Default Dashboard page**): the blocks of its content go to the first column, and the blocks of its drawer stay in the drawer. A copy starts with copies of the blocks of the original, in the same places. **Moodle dashboard** cannot be copied: Moodle already gives each person a copy of it.
+
+## When the layout changes
+
+Blocks are never deleted by changing the layout:
+
+| Change | Where the blocks go |
+|---|---|
+| A section gets fewer columns | The blocks of the columns that are gone go to the last column left |
+| A section is removed | Its blocks go to the first column of the section above, or of the section below when it was the first |
+| The block drawer is turned off | Its blocks are shown in the first column; they go back to the drawer when it is turned on |
+
+A block is deleted only when someone deletes it with the menu of the block, or when its dashboard is deleted.

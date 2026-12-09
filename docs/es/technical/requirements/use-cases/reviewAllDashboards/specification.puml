@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "reviewAllDashboards" as reviewAllDashboards {
+  state "Report" as Report
+  state "Preview" as Preview
+
+  [*] --> Report : Auditor opens All dashboards
+  Report --> Report : System filters and searches
+  Report --> Preview : Auditor selects Preview
+  Preview --> Report : Auditor goes back
+  Report --> Report : System deletes a dashboard after confirming
+  Report --> [*] : Auditor leaves
+
+  note on link
+    Auditor: reviews
+    System: lists, previews and deletes
+  end note
+}
+
+@enduml

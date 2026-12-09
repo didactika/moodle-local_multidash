@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as actor
+participant "edit/index.js" as js
+participant "save_sections" as ws
+participant "manager" as manager
+participant "layout" as layout
+participant "block_pages" as blocks
+database "local_multidash_dash" as dash
+database "block_positions" as bp
+
+actor -> js : chooses Two equal columns for Section 1
+js -> ws : id, sections [{id, widths}]
+ws -> manager : set_sections(dashboard, sections)
+manager -> layout : from_data(), relocations(new)
+manager -> dash : sections
+manager -> blocks : relocate(moves)
+blocks -> bp : region of each moved block
+ws --> js : sections as kept
+js --> actor : the sections drawn again
+
+@enduml

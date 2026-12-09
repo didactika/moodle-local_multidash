@@ -1,0 +1,13 @@
+@startsalt
+{
+  {<b>Study</b> | . | [Change dashboard v] }
+  {^ . | {
+    <b>YOUR DASHBOARDS</b>
+    Moodle dashboard
+    <b>Study</b>
+    Scholarships
+    Campus
+    [X] Open it next time
+  } }
+}
+@endsalt

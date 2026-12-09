@@ -1,0 +1,16 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "Integration" as Integration <<actor>>
+class "Hook" as Hook <<boundary>>
+class "Registry" as Registry <<control>>
+class "Audience type" as Audiencetype <<entity>>
+
+Integration --> Hook : 1: add(type)
+Registry --> Hook : 2: dispatch
+Registry --> Audiencetype : 3: keeps by name
+
+@enduml

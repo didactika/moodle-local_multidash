@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "switchDashboard" as switchDashboard {
+  state "Shown" as Shown
+  state "Menu" as Menu
+
+  [*] --> Shown : User opens a dashboard
+  Shown --> Menu : User selects Change dashboard
+  Menu --> Shown : System keeps the choice and draws the dashboard
+  Menu --> Menu : User turns Open it next time off or on
+  Shown --> [*] : User leaves
+
+  note on link
+    User: picks a dashboard
+    System: checks it and keeps the choice
+  end note
+}
+
+@enduml
