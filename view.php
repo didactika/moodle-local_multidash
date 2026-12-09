@@ -36,6 +36,7 @@ use local_multidash\output\view_page;
 use local_multidash\preferences;
 
 require_once(__DIR__ . '/../../config.php');
+require_once($CFG->dirroot . '/my/lib.php');
 
 $id = optional_param('id', 0, PARAM_INT);
 $choose = optional_param('choose', 0, PARAM_BOOL);
