@@ -3445,6 +3445,19 @@
     scroll-padding-block-start: 3rem;
 }
 
+@media (max-width: 767.98px) {
+
+    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-region=tablewrap] {
+        block-size: auto;
+        max-block-size: none;
+    }
+
+    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-region=tablewrap]:has(> [data-region=empty]) {
+        block-size: auto;
+        min-block-size: 18rem;
+    }
+}
+
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=tablewrap] .table {
     border-collapse: separate;
     border-spacing: 0;
@@ -3462,6 +3475,10 @@
     place-content: center;
     justify-items: center;
     min-block-size: 100%;
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=tablewrap]:has(> [data-region=empty]) {
+    block-size: calc(var(--lmd-table-h) + var(--lmd-foot-n, 0) * 1px);
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=tablewrap] tbody tr {

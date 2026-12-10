@@ -52,8 +52,8 @@ export const fitHeight = (box) => {
         const height = Math.max(TABLE_MIN, window.innerHeight - top - below - TABLE_ROOM);
         // On the card, so the empty state that may take the place of the table and of its pager has the same height.
         const holder = frame ?? box;
-        holder.style.setProperty('--dd-table-h', height + 'px');
-        holder.style.setProperty('--dd-foot-n', String(below));
+        holder.style.setProperty('--lmd-table-h', height + 'px');
+        holder.style.setProperty('--lmd-foot-n', String(below));
     };
     fit();
     const observer = new ResizeObserver(fit);
