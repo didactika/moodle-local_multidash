@@ -252,8 +252,9 @@ class view_page implements \renderable, \templatable {
 
     /**
      * One section: its columns, each with its width, Moodle's "Add a block" in edit mode and its blocks. Without edit mode a
-     * section with no blocks at all is left out; an empty column of a section with blocks keeps its room, so the others keep
-     * their width. In edit mode the section has every column it could have, the ones it does not use hidden.
+     * section with no blocks at all is left out, and so is an empty column of a section with blocks: the others share its room,
+     * so the section keeps the whole width. In edit mode the section has every column it could have, the ones it does not use
+     * hidden.
      *
      * @param section $section The section.
      * @param int $index Its place, counted from 0.
@@ -265,22 +266,25 @@ class view_page implements \renderable, \templatable {
         global $PAGE;
 
         $columns = [];
-        $content = false;
         $count = $editing ? section::MAX_COLUMNS : count($section->widths);
+        $filled = [];
         for ($column = 0; $column < $count; $column++) {
+            $filled[$column] = $editing || $PAGE->blocks->region_has_content($section->region($column), $output);
+        }
+        $widths = $editing ? $section->widths : $section->shown_widths($filled);
+        if (!$editing && !$widths) {
+            return null;
+        }
+        foreach (array_keys(array_filter($filled)) as $column) {
             $region = $section->region($column);
-            $content = $content || $PAGE->blocks->region_has_content($region, $output);
             $columns[] = [
                 'region' => $region,
-                'width' => $section->widths[$column] ?? section::GRID / section::MAX_COLUMNS,
+                'width' => $widths[$column] ?? section::GRID / section::MAX_COLUMNS,
                 'hidden' => !isset($section->widths[$column]),
                 'label' => get_string('column_label', 'local_multidash', ['section' => $index + 1, 'column' => $column + 1]),
                 'addblock' => $editing ? $output->addblockbutton($region) : '',
                 'blocks' => $output->custom_block_region($region),
             ];
-        }
-        if (!$editing && !$content) {
-            return null;
         }
         return [
             'spare' => false,

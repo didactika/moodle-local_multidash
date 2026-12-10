@@ -154,6 +154,34 @@ final class section {
     }
 
     /**
+     * The widths of the columns that have blocks, out of edit mode: the room of an empty column goes to the others, in the
+     * proportion they had, so the section keeps the whole width. What rounding leaves goes to the columns that lost the most
+     * to it.
+     *
+     * @param bool[] $filled Whether each column has blocks, from left to right.
+     * @return int[] The width of each column that has blocks, by its place counted from 0; none when no column has.
+     */
+    public function shown_widths(array $filled): array {
+        $kept = array_filter($this->widths, fn(int $index): bool => !empty($filled[$index]), ARRAY_FILTER_USE_KEY);
+        $total = array_sum($kept);
+        if ($total === 0 || $total === self::GRID) {
+            return $kept;
+        }
+        $widths = [];
+        $rest = [];
+        foreach ($kept as $index => $width) {
+            $share = $width * self::GRID / $total;
+            $widths[$index] = (int) floor($share);
+            $rest[$index] = $share - $widths[$index];
+        }
+        arsort($rest);
+        foreach (array_slice(array_keys($rest), 0, self::GRID - array_sum($widths)) as $index) {
+            $widths[$index]++;
+        }
+        return $widths;
+    }
+
+    /**
      * What the database keeps.
      *
      * @return array

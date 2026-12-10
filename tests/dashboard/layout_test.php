@@ -118,4 +118,19 @@ final class layout_test extends \advanced_testcase {
         $this->assertSame('2 sections · block drawer', $layout->label());
         $this->assertSame('1 section', layout::from_data(['drawer' => 0])->label());
     }
+
+    /**
+     * Out of edit mode the room of an empty column goes to the others, in the proportion they had, and adds up to the grid;
+     * each width keeps the place of its column.
+     */
+    public function test_shown_widths(): void {
+        $this->assertSame([12], (new section('a', [4, 8]))->shown_widths([true, false]));
+        $this->assertSame([1 => 12], (new section('a', [4, 8]))->shown_widths([false, true]));
+        $this->assertSame([4, 8], (new section('a', [4, 8]))->shown_widths([true, true]));
+        $this->assertSame([0 => 4, 2 => 8], (new section('a', [3, 3, 6]))->shown_widths([true, false, true]));
+        $this->assertSame([0 => 4, 1 => 4, 3 => 4], (new section('a', [3, 3, 3, 3]))->shown_widths([true, true, false, true]));
+        // The part of the grid left by rounding goes to the column that lost the most to it.
+        $this->assertSame([3, 9], (new section('a', [2, 5, 5]))->shown_widths([true, true, false]));
+        $this->assertSame([], (new section('a', [6, 6]))->shown_widths([false, false]));
+    }
 }
