@@ -3862,8 +3862,8 @@
         white-space: nowrap;
     }
 
-    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive .table th:first-child,
-    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive .table td:first-child {
+    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-scrolls] .table th:first-child,
+    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-scrolls] .table td:first-child {
         position: sticky;
         inset-inline-start: 0;
         z-index: 1;
@@ -3874,7 +3874,7 @@
         box-shadow: inset -1px 0 0 var(--lmd-hairline);
     }
 
-    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive .table thead th:first-child {
+    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-scrolls] .table thead th:first-child {
         z-index: 2;
     }
 }
@@ -4312,6 +4312,23 @@ html[data-version=v41] :is(.lmd, :is(.path-local-multidash, .path-admin-local-mu
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=row-name] {
     min-width: 0;
     max-width: min(18rem, 40vw);
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=row-name] > .d-flex {
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+}
+
+@media (max-width: 991.98px) {
+
+    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=row-name] > .d-flex > a {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=avatar] {

@@ -29,6 +29,9 @@ const TABLE_MIN = 288;
 /** The room left under the box of a table, in pixels, for the margin of the page. */
 const TABLE_ROOM = 24;
 
+/** The least width of the column of the names, in pixels (7rem): in a narrower box the table scrolls sideways. */
+const NAME_MIN = 112;
+
 /**
  * Give the box of a table what is left of the window from where it starts, less what comes under it in its card (the pager), so
  * on a computer the filters, the table and the pager fit the window without scrolling the page. It is measured again when the
@@ -67,7 +70,8 @@ export const fitHeight = (box) => {
 
 /**
  * Keep the columns of a table still: once it has rows the width the browser gives each column is kept, and measured again only
- * when the box of the table changes width.
+ * when the box of the table changes width. The column of the names, the headers of the rows, takes what the others leave, since
+ * its texts are cut with an ellipsis: the table fits its box until that column is down to its least width.
  *
  * @param {HTMLElement} box The box of the table.
  * @returns {function()} What to call when the table is drawn again.
@@ -75,17 +79,21 @@ export const fitHeight = (box) => {
 export const stableColumns = (box) => {
     let width = box.clientWidth;
     let widths = null;
+    let names = -1;
     const measure = () => {
         const table = box.querySelector('table');
         const heads = Array.from(table?.tHead?.rows[0]?.cells ?? []);
-        if (!table || !table.tBodies[0]?.rows.length) {
+        const first = table?.tBodies[0]?.rows[0];
+        if (!table || !first) {
             return;
         }
         table.style.tableLayout = '';
+        table.style.minWidth = '';
         heads.forEach((head) => {
             head.style.width = '';
         });
         widths = heads.map((head) => head.getBoundingClientRect().width);
+        names = Array.from(first.cells).findIndex((cell) => cell.matches('th[scope="row"]'));
         apply();
     };
     const apply = () => {
@@ -95,10 +103,16 @@ export const stableColumns = (box) => {
             measure();
             return;
         }
+        let others = 0;
         heads.forEach((head, index) => {
-            head.style.width = `${widths[index]}px`;
+            const kept = index !== names;
+            head.style.width = kept ? `${widths[index]}px` : '';
+            others += kept ? widths[index] : 0;
         });
+        table.style.minWidth = names < 0 ? '' : `${Math.ceil(others) + NAME_MIN}px`;
         table.style.tableLayout = 'fixed';
+        // The first column stays in sight on a phone only while the table really scrolls sideways.
+        box.toggleAttribute('data-scrolls', box.scrollWidth > box.clientWidth + 1);
     };
     new ResizeObserver(() => {
         if (Math.abs(box.clientWidth - width) > 1) {
