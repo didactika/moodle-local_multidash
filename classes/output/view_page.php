@@ -92,6 +92,20 @@ class view_page implements \renderable, \templatable {
     }
 
     /**
+     * Say who may change the blocks of the page: whoever may change the dashboard. Anyone else, such as whoever looks after
+     * every dashboard and previews one of another person, finds its blocks locked, even with the editing of Moodle on: a
+     * capability held for the whole site would otherwise let them change the blocks of someone else's own dashboard.
+     *
+     * @param \moodle_page $page The page the dashboard is drawn on.
+     */
+    public function set_up_blocks(\moodle_page $page): void {
+        $page->set_blocks_editing_capability(access::editing_capability($this->dashboard));
+        if (!access::can_edit($this->dashboard)) {
+            $page->force_lock_all_blocks();
+        }
+    }
+
+    /**
      * The block regions the page has: the columns of the sections and, in edit mode, every column the sections could have
      * and the ones of the spare sections.
      *

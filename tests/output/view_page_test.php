@@ -67,6 +67,31 @@ final class view_page_test extends \advanced_testcase {
     }
 
     /**
+     * Whoever previews the own dashboard of another person finds its blocks locked, even holding for the whole site the
+     * capability to make dashboards of their own; the owner changes them.
+     */
+    public function test_blocks_of_others_are_locked(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $owner = $generator->create_user();
+        $userrole = (int) \core\di::get(\moodle_database::class)->get_field('role', 'id', ['shortname' => 'user']);
+        assign_capability('local/multidash:manageown', CAP_ALLOW, $userrole, \context_system::instance()->id, true);
+        $dashboard = $generator->get_plugin_generator('local_multidash')->create_dashboard(['ownerid' => $owner->id]);
+        $page = static function () use ($dashboard): \moodle_page {
+            $page = new \moodle_page();
+            $page->set_context($dashboard->context());
+            (new view_page($dashboard, new resolver()))->set_up_blocks($page);
+            return $page;
+        };
+
+        $this->setAdminUser();
+        $this->assertFalse($page()->user_can_edit_blocks());
+
+        $this->setUser($owner);
+        $this->assertTrue($page()->user_can_edit_blocks());
+    }
+
+    /**
      * A width chosen by hand is a class of the page, so the title of the page keeps to it too; the widths of the theme are not.
      */
     public function test_width_class(): void {
