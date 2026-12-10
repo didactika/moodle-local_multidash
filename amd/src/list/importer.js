@@ -30,6 +30,7 @@ import Modal from 'core/modal';
 import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import {showModalForm} from '../common/modalform';
+import {escape} from '../common/text';
 
 /** The steps of an import, as the dialog shows them. */
 const STEPS = ['import_step_file', 'import_step_review', 'import_step_result'];
@@ -216,7 +217,9 @@ export const startImport = (scope, button, onImport, text) => {
         formClass: 'local_multidash\\form\\import_form',
         args: {scope},
         title: title(text),
-        lead: await Templates.render('local_multidash/list/import_steps', steps(0, text)),
+        // The steps and what to do, across the dialog as in the review, over the field of the file.
+        lead: await Templates.render('local_multidash/list/import_steps', steps(0, text))
+            + `<p class="text-muted">${escape(text('import_hint'))}</p>`,
         saveLabel: text('import_read'),
         returnFocus: button,
     }, (upload) => review(upload, scope, {
