@@ -50,8 +50,8 @@
         <tr>
             {{^isall}}<th scope="col" class="table-handle"><span class="visually-hidden sr-only">{{labels.order}}</span></th>{{/isall}}
             <th scope="col">{{labels.name}}</th>
-            {{#isall}}<th scope="col">{{labels.owner}}</th>{{/isall}}
-            <th scope="col" class="d-none d-xl-table-cell">{{labels.layout}}</th>
+            {{#isall}}<th scope="col" class="d-none d-sm-table-cell">{{labels.owner}}</th>{{/isall}}
+            {{^isall}}<th scope="col" class="d-none d-xl-table-cell">{{labels.layout}}</th>{{/isall}}
             <th scope="col" class="d-none d-xl-table-cell text-end text-right">{{labels.blocks}}</th>
             {{^isown}}
                 <th scope="col" class="d-none d-md-table-cell">{{labels.audience}}</th>
@@ -76,15 +76,21 @@
                             {{#standard}}<span class="badge badge-soft rounded-pill text-bg-info">{{standardlabel}}</span>{{/standard}}
                         </span>
                         {{#description}}<span class="small text-muted fw-normal text-truncate mw-100">{{description}}</span>{{/description}}
+                        {{#isall}}
+                            <span class="d-sm-none mt-1 mw-100">
+                                {{#site}}<span class="badge badge-soft rounded-pill text-bg-primary">{{ownersite}}</span>{{/site}}
+                                {{^site}}<span class="d-inline-flex align-items-center gap-2 small fw-normal mw-100"><span data-region="avatar" aria-hidden="true">{{initial}}</span><span class="text-truncate">{{owner}}</span></span>{{/site}}
+                            </span>
+                        {{/isall}}
                     </span>
                 </th>
                 {{#isall}}
-                    <td>
+                    <td class="d-none d-sm-table-cell">
                         {{#site}}<span class="badge badge-soft rounded-pill text-bg-primary">{{ownersite}}</span>{{/site}}
                         {{^site}}<span class="d-inline-flex align-items-center gap-2 text-nowrap"><span data-region="avatar" aria-hidden="true">{{initial}}</span>{{owner}}</span>{{/site}}
                     </td>
                 {{/isall}}
-                <td class="d-none d-xl-table-cell small">{{layoutlabel}}</td>
+                {{^isall}}<td class="d-none d-xl-table-cell small">{{layoutlabel}}</td>{{/isall}}
                 <td class="d-none d-xl-table-cell text-end text-right">{{blocks}}</td>
                 {{^isown}}
                     <td class="d-none d-md-table-cell">
