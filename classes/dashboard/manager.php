@@ -77,11 +77,16 @@ class manager {
      * @return dashboard The new dashboard.
      */
     public function create(\stdClass $data, ?int $ownerid, string $start = self::START_STANDARD): dashboard {
+        global $DB;
+
+        // The dashboard and its blocks are made together, so a failure leaves no dashboard half made.
+        $transaction = $DB->start_delegated_transaction();
         $dashboard = $this->store->create($data, $ownerid);
         if ($start === self::START_STANDARD) {
             $this->blocks->add_welcome($dashboard);
             $this->blocks->copy_standard($dashboard);
         }
+        $transaction->allow_commit();
         $this->resolver->reset();
         return $dashboard;
     }
