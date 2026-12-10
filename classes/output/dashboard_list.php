@@ -114,8 +114,8 @@ class dashboard_list {
             'canedit' => $editurl !== null,
             'candelete' => access::can_delete($dashboard),
             'canassign' => $site && !$standard && access::can_assign(),
-            'cantoggle' => $site && access::can_order($dashboard),
-            'canduplicate' => !$standard,
+            'cantoggle' => access::can_toggle($dashboard),
+            'canduplicate' => access::can_edit($dashboard),
             'viewurl' => ($standard ? $dashboard::standard_url()
                 : new \moodle_url('/local/multidash/view.php', ['id' => $dashboard->id]))->out(false),
             'editurl' => $editurl ? $editurl->out(false) : '',

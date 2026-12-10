@@ -154,7 +154,9 @@ final class dashboards_test extends \advanced_testcase {
         $rows = array_column(self::call(get_dashboards::class, ['all']), null, 'name');
         $this->assertArrayHasKey('Site', $rows);
         $this->assertFalse($rows['Theirs']['candelete']);
+        $this->assertFalse($rows['Theirs']['canduplicate']);
         $this->assertFalse($rows['Site']['candelete']);
+        $this->assertFalse($rows['Site']['canduplicate']);
         foreach ([$theirs, $site] as $dashboard) {
             try {
                 self::call(delete_dashboard::class, [$dashboard->id, 'all']);
@@ -168,6 +170,7 @@ final class dashboards_test extends \advanced_testcase {
         accesslib_clear_all_caches_for_unit_testing();
         $rows = array_column(self::call(get_dashboards::class, ['all']), null, 'name');
         $this->assertTrue($rows['Theirs']['candelete']);
+        $this->assertFalse($rows['Theirs']['canduplicate']);
         $rows = self::call(delete_dashboard::class, [$theirs->id, 'all']);
         $this->assertNotContains('Theirs', array_column($rows, 'name'));
     }
@@ -191,6 +194,28 @@ final class dashboards_test extends \advanced_testcase {
         $this->expectException(\required_capability_exception::class);
         $this->expectExceptionMessage(get_capability_string('local/multidash:viewothers'));
         self::call(delete_dashboard::class, [$theirs->id, 'all']);
+    }
+
+    /**
+     * A dashboard of one's own is always enabled: it has no switch in its list, and the web service refuses to disable it.
+     */
+    public function test_own_dashboard_is_always_enabled(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $generator->get_plugin_generator('local_multidash');
+        $person = $generator->create_user();
+        $userrole = (int) \core\di::get(\moodle_database::class)->get_field('role', 'id', ['shortname' => 'user']);
+        assign_capability('local/multidash:manageown', CAP_ALLOW, $userrole, \context_system::instance()->id, true);
+        $own = $dashboards->create_dashboard(['name' => 'Mine', 'ownerid' => $person->id]);
+        $this->setUser($person);
+
+        $rows = self::call(get_dashboards::class, ['own']);
+        $this->assertFalse($rows[0]['cantoggle']);
+        $this->assertTrue($rows[0]['canduplicate']);
+
+        $this->expectException(\invalid_parameter_exception::class);
+        self::call(set_enabled::class, [$own->id, false]);
     }
 
     /**
