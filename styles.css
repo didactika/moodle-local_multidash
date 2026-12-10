@@ -2961,6 +2961,7 @@
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-dialog-scrollable .modal-body {
+    padding-top: 1rem;
     border-block: 1px solid var(--lmd-hairline);
 }
 

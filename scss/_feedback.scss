@@ -101,7 +101,9 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-body { padding: .5rem 1.5rem 1rem; line-height: 1.55; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-footer { gap: .5rem; padding: .75rem 1.5rem 1.25rem; border-top: 0; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-footer-split { justify-content: space-between; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-dialog-scrollable .modal-body { border-block: 1px solid var(--lmd-hairline); }
+// Between two lines the body keeps the same room above as below, so what starts it, as the steps of an import, does not touch
+// the line.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-dialog-scrollable .modal-body { padding-top: 1rem; border-block: 1px solid var(--lmd-hairline); }
 
 @media (prefers-reduced-motion: reduce) {
   :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .progress-bar { transition: none; }
