@@ -32,11 +32,11 @@ extends:
 
 ## Context
 
-**All dashboards** is a report of every dashboard of the site and every personal dashboard, with its owner, for whoever holds `local/multidash:viewall`.
+**All dashboards** is a report of every dashboard of the site and every personal dashboard, with its owner, for whoever holds `local/multidash:viewothers`.
 
 ## Preconditions
 
-- The auditor holds `local/multidash:viewall`.
+- The auditor holds `local/multidash:viewothers`.
 
 ## Postconditions
 
@@ -47,7 +47,7 @@ extends:
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens **All dashboards**. | Lists every dashboard with kind tiles, owner, layout, blocks, audience, status and last change. |
+| 1 | Opens **All dashboards**. | Lists every dashboard with kind filters, owner, layout, blocks, audience, status and last change. |
 | 2 | Filters by **Site** or **Personal**, or searches by name or owner. | Narrows the list. |
 | 3 | Selects **Preview**. | Shows the dashboard with a notice, without changing the choice of the auditor. |
 
@@ -55,13 +55,13 @@ extends:
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 3 | The auditor selects **Delete** and confirms. | Deletes the dashboard, personal or of the site (RN-007, RN-009). | End |
+| A1 | 3 | The auditor, who also holds `local/multidash:managesite`, selects **Delete** and confirms. | Deletes the dashboard, personal or of the site (RN-007, RN-009). | End |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-007 | A personal dashboard is seen and changed only by its owner, and deleted by its owner or by whoever has `local/multidash:viewall`. |
+| RN-007 | A personal dashboard is changed only by its owner. Whoever has `local/multidash:viewothers` sees and previews it, and deletes it only if they also have `local/multidash:managesite`. |
 | RN-009 | Deleting a dashboard deletes its blocks, its audience and the remembered choices that point to it. |
 
 ## Specification

@@ -32,11 +32,11 @@ extends:
 
 ## Contexto
 
-**Todos los paneles** es un informe de todos los paneles del sitio y de todos los paneles personales, con su dueño, para quien tiene `local/multidash:viewall`.
+**Todos los paneles** es un informe de todos los paneles del sitio y de todos los paneles personales, con su dueño, para quien tiene `local/multidash:viewothers`.
 
 ## Precondiciones
 
-- El auditor tiene `local/multidash:viewall`.
+- El auditor tiene `local/multidash:viewothers`.
 
 ## Postcondiciones
 
@@ -47,7 +47,7 @@ extends:
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre **Todos los paneles**. | Enumera todos los paneles, con recuadros por tipo, dueño, disposición, bloques, audiencia, estado y último cambio. |
+| 1 | Abre **Todos los paneles**. | Enumera todos los paneles, con filtros por tipo, dueño, disposición, bloques, audiencia, estado y último cambio. |
 | 2 | Filtra por **Del sitio** o **Personales**, o busca por nombre o dueño. | Acota la lista. |
 | 3 | Selecciona **Vista previa**. | Muestra el panel con un aviso, sin cambiar la elección del auditor. |
 
@@ -55,13 +55,13 @@ extends:
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 3 | El auditor selecciona **Eliminar** y confirma. | Elimina el panel, personal o del sitio (RN-007, RN-009). | Fin |
+| A1 | 3 | El auditor, que también tiene `local/multidash:managesite`, selecciona **Eliminar** y confirma. | Elimina el panel, personal o del sitio (RN-007, RN-009). | Fin |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-007 | Un panel personal solo lo ve y lo cambia su dueño, y lo elimina su dueño o quien tenga `local/multidash:viewall`. |
+| RN-007 | Un panel personal solo lo cambia su dueño. Quien tiene `local/multidash:viewothers` lo ve y lo previsualiza, y solo lo elimina si además tiene `local/multidash:managesite`. |
 | RN-009 | Eliminar un panel elimina sus bloques, su audiencia y las elecciones recordadas que apuntan a él. |
 
 ## Especificación

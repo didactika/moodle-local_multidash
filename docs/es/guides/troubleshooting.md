@@ -9,7 +9,7 @@ order: 100
 | Las personas siguen viendo el Área personal estándar | **Panel de Moodle** está por encima del panel preparado para ellas en **Paneles del sitio**, el panel está desactivado, no están en su audiencia, o **Abrir estos paneles en lugar del estándar** está desactivado |
 | Alguien no ve un panel que debería ver | El panel está desactivado, o ninguno de los roles, cohortes o personas de **Quién puede verlo** coincide con esa persona. Un rol cuenta en cualquier contexto, pero solo mientras esté asignado |
 | Falta **Cambiar de panel** | La persona solo puede ver un panel, o le falta `local/multidash:switch` |
-| Falta **Hacer mi propia copia** | A la persona le falta `local/multidash:createown`, o está en **Panel de Moodle**, que no se puede copiar |
+| Falta **Hacer mi propia copia** | A la persona le falta `local/multidash:manageown`, o está en **Panel de Moodle**, que no se puede copiar |
 | No se conserva el panel elegido | **Recordar el panel elegido** está desactivado, o la persona desactivó **Abrirlo la próxima vez** |
 | Las secciones no se pueden plegar | **Las secciones se pueden plegar** está desactivado |
 | Las asas de la lista están desactivadas | Hay una búsqueda o un filtro aplicados, o la lista tiene un solo panel |

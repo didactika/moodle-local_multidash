@@ -20,6 +20,9 @@ Diseño: [README](../../../design/use-cases/switchDashboard/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `resolver::choose` | método | `classes/audience/resolver.php` | sí |
+| `resolver::remember` | método | `classes/audience/resolver.php` | sí |
+| `set_remember` | servicio web | `classes/external/set_remember.php` | sí |
+| Interruptor **Abrirlo la próxima vez** | módulo AMD | `amd/src/view/switcher.js` | sí |
 | `preferences` | clase | `classes/preferences.php` | sí |
 | `view_page::menu_html` | método | `classes/output/view_page.php` | sí |
 | Menú | Mustache | `templates/view/switcher.mustache` | sí |
@@ -32,5 +35,6 @@ Diseño: [README](../../../design/use-cases/switchDashboard/README.md)
 | El panel actual sigue la elección | flujo principal | `tests/resolver_test.php` |
 | La elección solo se recuerda cuando está permitido | A2, RN-002 | `tests/resolver_test.php` |
 | Sin `switch`, el primero | RN-002 | `tests/resolver_test.php` |
+| El interruptor guarda u olvida el panel en uso; nada que cambiar cuando el sitio no recuerda; requiere `view` | A2 | `tests/external/set_remember_test.php` |
 | Una persona conserva el que elige | flujo principal | `tests/behat/dashboards.feature` |
 | Una persona que recibe un solo panel no tiene a cuál cambiar | precondición | `tests/behat/dashboards.feature` |

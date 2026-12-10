@@ -58,7 +58,7 @@ A person who can see several dashboards opens **Change dashboard** on the dashbo
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
 | A1 | 2 | The dashboard is no longer available to the person. | Says the dashboard does not exist or is not one they can see. | End |
-| A2 | 1 | The person turns **Open it next time** off or on. | Saves the preference and, when off, forgets the remembered choice. | Step 1 |
+| A2 | 1 | The person turns **Open it next time** off or on. | Saves the preference without leaving the page, and the menu stays open. When off, forgets the remembered choice; when on, remembers the dashboard in use. | Step 1 |
 | A3 | 1 | The person picks **Moodle dashboard**. | Shows the standard Dashboard of Moodle, with the menu. | End |
 
 ## Business rules

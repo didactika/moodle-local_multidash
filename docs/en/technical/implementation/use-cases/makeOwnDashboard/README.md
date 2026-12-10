@@ -22,7 +22,7 @@ Design: [README](../../../design/use-cases/makeOwnDashboard/README.md)
 | Copy page | page | `copy.php` | yes |
 | My dashboards | page | `mine.php` | yes |
 | `manager::duplicate` | method | `classes/dashboard/manager.php` | yes |
-| `access::can_create_own` | method | `classes/access.php` | yes |
+| `access::can_manage_own` | method | `classes/access.php` | yes |
 
 ## Tests
 

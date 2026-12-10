@@ -36,7 +36,7 @@ An administrator creates a dashboard from **Site dashboards**, gives it a name a
 
 ## Preconditions
 
-- The administrator holds `local/multidash:manage`.
+- The administrator holds `local/multidash:managesite`.
 
 ## Postconditions
 

@@ -20,9 +20,12 @@ Análisis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `view.php?id=…&choose=1` | página | `view.php` |
-| `resolver::choose` | servicio | `classes/audience/resolver.php:141` |
+| `resolver::choose` | servicio | `classes/audience/resolver.php:144` |
+| `resolver::remember` | servicio | `classes/audience/resolver.php:167` |
 | `preferences::remembers` | servicio | `classes/preferences.php:62` |
-| `view_page::menu_html` | renderable | `classes/output/view_page.php:214` |
+| `view_page::menu_html` | renderable | `classes/output/view_page.php:229` |
+| `local_multidash_set_remember` | servicio web | `classes/external/set_remember.php` |
+| `local_multidash/view/switcher` | módulo AMD | `amd/src/view/switcher.js` |
 
 ## Secuencia
 
@@ -33,7 +36,8 @@ Análisis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
 | `GET /local/multidash/view.php?id&choose=1&sesskey` | el id del panel | el panel elegido | sesskey no válida, panel no disponible |
-| `GET /local/multidash/view.php?remember=0|1&sesskey` | si se recuerda la elección | el mismo panel | sesskey no válida |
+| `local_multidash_set_remember(remember)` | si se recuerda la elección | `{remember}`, sin salir de la página | el sitio no recuerda, sin `view` |
+| `GET /local/multidash/view.php?remember=0|1&sesskey` | si se recuerda la elección, sin JavaScript | el mismo panel | sesskey no válida |
 
 ## Datos que toca
 

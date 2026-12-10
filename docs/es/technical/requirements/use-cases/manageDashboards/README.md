@@ -36,7 +36,7 @@ Un administrador crea un panel desde **Paneles del sitio**, le da un nombre y un
 
 ## Precondiciones
 
-- El administrador tiene `local/multidash:manage`.
+- El administrador tiene `local/multidash:managesite`.
 
 ## Postcondiciones
 

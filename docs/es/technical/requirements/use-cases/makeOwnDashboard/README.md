@@ -36,7 +36,7 @@ Una persona autorizada a hacerse sus propios paneles selecciona **Hacer mi propi
 
 ## Precondiciones
 
-- La persona tiene `local/multidash:createown` y `local/multidash:view`.
+- La persona tiene `local/multidash:manageown` y `local/multidash:view`.
 
 ## Postcondiciones
 
@@ -64,7 +64,7 @@ Una persona autorizada a hacerse sus propios paneles selecciona **Hacer mi propi
 | ID | Regla |
 | --- | --- |
 | RN-006 | **Panel de Moodle** nunca se elimina, se copia, se exporta, recibe una audiencia ni lo edita el plugin; se ordena, se activa y se desactiva como los demás. |
-| RN-007 | Un panel personal solo lo ve y lo cambia su dueño, y lo elimina su dueño o quien tenga `local/multidash:viewall`. |
+| RN-007 | Un panel personal solo lo cambia su dueño. Quien tiene `local/multidash:viewothers` lo ve y lo previsualiza, y solo lo elimina si además tiene `local/multidash:managesite`. |
 | RN-008 | Una copia de un panel del sitio va al final de la lista, desactivada y sin audiencia; una copia personal queda activada. |
 
 ## Especificación

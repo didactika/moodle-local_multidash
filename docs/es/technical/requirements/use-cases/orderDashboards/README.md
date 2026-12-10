@@ -36,7 +36,7 @@ El orden de **Paneles del sitio** es el orden de **Cambiar de panel**, y una per
 
 ## Precondiciones
 
-- El administrador tiene `local/multidash:manage`.
+- El administrador tiene `local/multidash:managesite`.
 - Para ordenar, no hay ninguna búsqueda ni ningún filtro aplicados.
 
 ## Postcondiciones

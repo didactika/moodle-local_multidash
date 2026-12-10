@@ -36,7 +36,7 @@ extends:
 
 ## Precondiciones
 
-- El administrador tiene `local/multidash:import`, y `local/multidash:manage` para **Paneles del sitio** o `local/multidash:createown` para **Mis paneles**.
+- El administrador tiene `local/multidash:import`, y `local/multidash:managesite` para **Paneles del sitio** o `local/multidash:manageown` para **Mis paneles**.
 
 ## Postcondiciones
 

@@ -30,3 +30,4 @@ Diseño: [README](../../../design/use-cases/reviewAllDashboards/README.md)
 | --- | --- | --- |
 | Un gestor cambia la lista del sitio | flujo principal | `tests/external/dashboards_test.php` |
 | Eliminar | A1 | `tests/manager_test.php` |
+| Ver los de otros no elimina nada sin gestionar el sitio | A1, RN-007 | `tests/external/dashboards_test.php` |

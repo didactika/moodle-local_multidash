@@ -19,7 +19,7 @@ Requisitos: [README](../../../requirements/use-cases/reviewAllDashboards/README.
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Informe | frontera | Recuadros, búsqueda y filas. |
+| Informe | frontera | Búsqueda, filtros y filas. |
 | Servicios de la lista | control | Leen la lista de ámbito `all`. |
 | Gestor de paneles | control | Elimina. |
 | Panel | entidad | Cualquier panel. |

@@ -9,7 +9,7 @@ order: 100
 | People still see the standard Dashboard | **Moodle dashboard** is above the dashboard prepared for them in **Site dashboards**, the dashboard is disabled, they are not in its audience, or **Open these dashboards in place of the standard one** is off |
 | Someone does not see a dashboard they should | The dashboard is disabled, or none of the roles, cohorts or people of **Who can see it** matches them. A role counts in any context, but only while it is assigned |
 | **Change dashboard** is missing | The person can see only one dashboard, or lacks `local/multidash:switch` |
-| **Make my own copy** is missing | The person lacks `local/multidash:createown`, or is on **Moodle dashboard**, which cannot be copied |
+| **Make my own copy** is missing | The person lacks `local/multidash:manageown`, or is on **Moodle dashboard**, which cannot be copied |
 | The chosen dashboard is not kept | **Remember the dashboard chosen** is off, or the person turned off **Open it next time** |
 | Sections cannot be folded | **Sections can be folded** is off |
 | The handles of the list are disabled | A search or a filter is applied, or the list has a single dashboard |

@@ -30,3 +30,4 @@ Design: [README](../../../design/use-cases/reviewAllDashboards/README.md)
 | --- | --- | --- |
 | A manager changes the site list | main flow | `tests/external/dashboards_test.php` |
 | Delete | A1 | `tests/manager_test.php` |
+| Seeing others deletes nothing without managing the site | A1, RN-007 | `tests/external/dashboards_test.php` |

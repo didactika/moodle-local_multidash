@@ -4,16 +4,16 @@ summary: See every dashboard of the site and every personal dashboard, preview a
 order: 90
 ---
 
-**Site administration > Appearance > Multiple dashboards > All dashboards** is a report of every dashboard, for whoever has `local/multidash:viewall`. It is the only place where the personal dashboards of other people can be seen.
+**Site administration > Appearance > Multiple dashboards > All dashboards** is a report of every dashboard, for whoever has `local/multidash:viewothers`. It is the only place where the personal dashboards of other people can be seen.
 
-<Screenshot src="asset:report.webp" alt="The report All dashboards with the tiles All, Site and Personal, and a row for each dashboard" caption="Every dashboard of the site, personal ones included." url="/local/multidash/report.php" />
+<Screenshot src="asset:report.webp" alt="The report All dashboards with the filters All, Site and Personal, and a row for each dashboard" caption="Every dashboard of the site, personal ones included." url="/local/multidash/report.php" />
 
-1. The kind tiles: **All**, **Site** (prepared for other people) and **Personal** (made by people for themselves), with how many there are. Select one to show only that kind.
-2. **Search by name or owner**.
+1. **Search by name or owner**: the text is found in the name, the description or the full name of the owner.
+2. The kind filters: **All**, **Site** (prepared for other people) and **Personal** (made by people for themselves), each with how many there are. Select one to show only that kind.
 3. **Owner**: **Site** for a dashboard of the site, or the name of the person who made it.
-4. The actions: **Edit**, **Preview**, **Who can see it** (dashboards of the site only) and **Delete**.
+4. The actions: **Edit**, **Preview**, **Who can see it** (dashboards of the site only) and **Delete**. Each one appears only to whoever may use it: **Edit** and **Delete** of a dashboard of the site need `local/multidash:managesite`, and **Delete** of a personal dashboard needs it too.
 
-The report also shows the layout, the number of blocks, who can see each dashboard, its status and when it was last changed. It cannot be reordered: the order of the dashboards of the site is set in **Site dashboards**, and each person orders their own.
+The report is searched and paged by the server, so it stays quick however many dashboards people make; it shows 12, 24, 48 or 96 rows a page. It also shows the layout, the number of blocks, who can see each dashboard, its status and when it was last changed. It cannot be reordered: the order of the dashboards of the site is set in **Site dashboards**, and each person orders their own.
 
 > [!NOTE]
 > Deleting a personal dashboard deletes it for its owner too, with its blocks. This cannot be undone.

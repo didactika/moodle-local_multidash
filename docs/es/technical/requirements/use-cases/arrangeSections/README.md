@@ -36,7 +36,7 @@ En el modo edición cada sección tiene un asa, un menú **Columnas** y un botó
 
 ## Precondiciones
 
-- El editor puede cambiar el panel: `local/multidash:manage`, si es un panel del sitio, o su dueño con `local/multidash:createown`.
+- El editor puede cambiar el panel: `local/multidash:managesite`, si es un panel del sitio, o su dueño con `local/multidash:manageown`.
 - El modo edición está activado.
 
 ## Postcondiciones

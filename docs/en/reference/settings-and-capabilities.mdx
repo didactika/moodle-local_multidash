@@ -27,9 +27,9 @@ The plugin adds the option **Dashboards (the one each person is using)** to **St
 | Page | URL | Needs |
 |---|---|---|
 | A dashboard | `/local/multidash/view.php` | `local/multidash:view` |
-| Site dashboards | `/local/multidash/manage.php` | `local/multidash:manage` |
-| All dashboards | `/local/multidash/report.php` | `local/multidash:viewall` |
-| My dashboards | `/local/multidash/mine.php` | `local/multidash:createown` and `local/multidash:view` |
+| Site dashboards | `/local/multidash/manage.php` | `local/multidash:managesite` |
+| All dashboards | `/local/multidash/report.php` | `local/multidash:viewothers` |
+| My dashboards | `/local/multidash/mine.php` | `local/multidash:manageown` and `local/multidash:view` |
 
 ## Capabilities
 
@@ -39,14 +39,14 @@ All the capabilities are checked in the system context.
 |---|---|---|
 | `local/multidash:view` | Authenticated user | Use the dashboards they are given |
 | `local/multidash:switch` | Authenticated user | Change between the dashboards they can see, with **Change dashboard** |
-| `local/multidash:createown` | Manager | Create dashboards of their own, copy the one they are using, and manage them in **My dashboards** |
-| `local/multidash:manage` | Manager | Create, change, order, enable, disable, duplicate, export and delete the dashboards of the site |
+| `local/multidash:manageown` | Manager | Create dashboards of their own, copy the one they are using, and change, order, duplicate, export and delete them in **My dashboards** |
+| `local/multidash:managesite` | Manager | Create, change, order, enable, disable, duplicate, export and delete the dashboards of the site, whoever made them. With `viewothers`, also delete the personal dashboards of others |
 | `local/multidash:assign` | Manager | Choose who can see each dashboard of the site |
-| `local/multidash:import` | Manager | Import dashboards from a file, into **Site dashboards** or **My dashboards** |
-| `local/multidash:viewall` | Manager | See, preview and delete every dashboard, personal ones included, in **All dashboards** |
+| `local/multidash:import` | Manager | Import dashboards from a file into the lists they manage: **Site dashboards** with `managesite`, **My dashboards** with `manageown` |
+| `local/multidash:viewothers` | Manager | See and preview every dashboard in **All dashboards**, the personal dashboards of others included. It changes nothing by itself |
 
 > [!TIP]
-> To let every user make their own dashboards, allow `local/multidash:createown` for the role **Authenticated user**. To keep people on the first dashboard the site gives them, prevent `local/multidash:switch`.
+> To let every user make their own dashboards, allow `local/multidash:manageown` for the role **Authenticated user**. To let someone design the dashboards of the site without seeing anyone's personal dashboards, give them `local/multidash:managesite` without `local/multidash:viewothers`. To keep people on the first dashboard the site gives them, prevent `local/multidash:switch`.
 
 ## What the plugin stores
 

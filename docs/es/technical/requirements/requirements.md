@@ -12,7 +12,7 @@ sourceOfTruth: code
 | ID | Requisito | Prioridad | Origen | Casos de uso |
 | --- | --- | --- | --- | --- |
 | RF-001 | Cada persona encuentra, al abrir el Área personal, el panel pensado para ella, dibujado con sus secciones, columnas, bloques y diseño. | Debe | `classes/hook_callbacks.php`, `classes/audience/resolver.php` | UC-001 |
-| RF-002 | Una persona que puede ver varios paneles cambia entre ellos, y la elección se puede conservar para las sesiones siguientes. | Debe | `classes/audience/resolver.php`, `classes/preferences.php` | UC-002 |
+| RF-002 | Una persona que puede ver varios paneles cambia entre ellos, y la elección se puede conservar para las sesiones siguientes. | Debe | `classes/audience/resolver.php`, `classes/preferences.php`, `classes/external/set_remember.php` | UC-002 |
 | RF-003 | Un administrador crea, renombra, duplica y elimina los paneles del sitio; uno nuevo empieza con los bloques del Área personal predeterminada. | Debe | `classes/dashboard/manager.php` | UC-003 |
 | RF-004 | Un administrador ordena, activa y desactiva los paneles del sitio; el orden decide cuál se encuentra primero. | Debe | `classes/external/move_dashboard.php`, `classes/external/set_enabled.php` | UC-004 |
 | RF-005 | Un panel se dispone en hasta 12 secciones de 1 a 4 columnas, cuyas anchuras se eligen o se arrastran; los bloques siguen la disposición. | Debe | `classes/dashboard/layout.php`, `amd/src/edit/` | UC-005 |

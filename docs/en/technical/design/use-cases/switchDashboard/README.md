@@ -20,9 +20,12 @@ Analysis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `view.php?id=…&choose=1` | page | `view.php` |
-| `resolver::choose` | service | `classes/audience/resolver.php:141` |
+| `resolver::choose` | service | `classes/audience/resolver.php:144` |
+| `resolver::remember` | service | `classes/audience/resolver.php:167` |
 | `preferences::remembers` | service | `classes/preferences.php:62` |
-| `view_page::menu_html` | renderable | `classes/output/view_page.php:214` |
+| `view_page::menu_html` | renderable | `classes/output/view_page.php:229` |
+| `local_multidash_set_remember` | web service | `classes/external/set_remember.php` |
+| `local_multidash/view/switcher` | AMD module | `amd/src/view/switcher.js` |
 
 ## Sequence
 
@@ -33,7 +36,8 @@ Analysis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
 | `GET /local/multidash/view.php?id&choose=1&sesskey` | the id of the dashboard | the dashboard chosen | invalid sesskey, dashboard not available |
-| `GET /local/multidash/view.php?remember=0|1&sesskey` | whether to remember | the same dashboard | invalid sesskey |
+| `local_multidash_set_remember(remember)` | whether to remember | `{remember}`, without leaving the page | the site does not remember, no `view` |
+| `GET /local/multidash/view.php?remember=0|1&sesskey` | whether to remember, without JavaScript | the same dashboard | invalid sesskey |
 
 ## Data touched
 

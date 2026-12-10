@@ -4,7 +4,7 @@ summary: Copie un panel para cambiarlo a su gusto, o empiece uno propio, y cons�
 order: 80
 ---
 
-Las personas con la capacidad `local/multidash:createown` pueden hacer sus propios paneles. Un panel personal solo lo ve su dueño, y aparece en **Cambiar de panel** después de los paneles del sitio. Por defecto, ningún rol tiene la capacidad salvo los gestores; el sitio la concede a los roles que desee.
+Las personas con la capacidad `local/multidash:manageown` pueden hacer sus propios paneles. Un panel personal solo lo ve su dueño, y aparece en **Cambiar de panel** después de los paneles del sitio. Por defecto, ningún rol tiene la capacidad salvo los gestores; el sitio la concede a los roles que desee.
 
 ## Copiar el panel que está usando
 
@@ -42,4 +42,4 @@ Active el **Modo de edición** para cambiarla: añada, mueva y quite bloques, se
 **Exportar todos** guarda todos los paneles de la lista en un fichero, para conservarlo o para importarlo en otro sitio. Consulte [Importación y exportación](page:guides/import-and-export).
 
 > [!NOTE]
-> Sus paneles se eliminan cuando se elimina su cuenta. Quien tiene `local/multidash:viewall` puede verlos, previsualizarlos y eliminarlos en **Todos los paneles**.
+> Sus paneles se eliminan cuando se elimina su cuenta. Quien tiene `local/multidash:viewothers` puede verlos y previsualizarlos en **Todos los paneles**, y eliminarlos si además tiene `local/multidash:managesite`.

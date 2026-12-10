@@ -22,7 +22,7 @@ Diseño: [README](../../../design/use-cases/makeOwnDashboard/README.md)
 | Página de copia | página | `copy.php` | sí |
 | Mis paneles | página | `mine.php` | sí |
 | `manager::duplicate` | método | `classes/dashboard/manager.php` | sí |
-| `access::can_create_own` | método | `classes/access.php` | sí |
+| `access::can_manage_own` | método | `classes/access.php` | sí |
 
 ## Pruebas
 

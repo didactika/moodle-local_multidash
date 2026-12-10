@@ -31,5 +31,5 @@ Design: [README](../../../design/use-cases/orderDashboards/README.md)
 | --- | --- | --- |
 | Move | main flow | `tests/manager_test.php` |
 | A manager changes the site list | main flow, A2 | `tests/external/dashboards_test.php` |
-| The site list needs manage | precondition | `tests/external/dashboards_test.php` |
+| The site list needs managesite | precondition | `tests/external/dashboards_test.php` |
 | The administrator orders, disables and deletes dashboards from the list | main flow, A2 | `tests/behat/dashboards.feature` |

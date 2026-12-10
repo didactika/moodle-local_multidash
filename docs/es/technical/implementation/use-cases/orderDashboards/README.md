@@ -31,5 +31,5 @@ Diseño: [README](../../../design/use-cases/orderDashboards/README.md)
 | --- | --- | --- |
 | Mover | flujo principal | `tests/manager_test.php` |
 | Un gestor cambia la lista del sitio | flujo principal, A2 | `tests/external/dashboards_test.php` |
-| La lista del sitio necesita `manage` | precondición | `tests/external/dashboards_test.php` |
+| La lista del sitio necesita `managesite` | precondición | `tests/external/dashboards_test.php` |
 | El administrador ordena, desactiva y elimina paneles desde la lista | flujo principal, A2 | `tests/behat/dashboards.feature` |

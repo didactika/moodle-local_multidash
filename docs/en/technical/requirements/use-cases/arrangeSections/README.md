@@ -36,7 +36,7 @@ In edit mode each section has a handle, a **Columns** menu and a remove button; 
 
 ## Preconditions
 
-- The editor may change the dashboard: `local/multidash:manage` for a dashboard of the site, or its owner with `local/multidash:createown`.
+- The editor may change the dashboard: `local/multidash:managesite` for a dashboard of the site, or its owner with `local/multidash:manageown`.
 - Edit mode is on.
 
 ## Postconditions

@@ -12,7 +12,7 @@ sourceOfTruth: code
 | ID | Requirement | Priority | Origin | Use cases |
 | --- | --- | --- | --- | --- |
 | RF-001 | Each person finds, when opening Dashboard, the dashboard meant for them, drawn with its sections, columns, blocks and design. | Must | `classes/hook_callbacks.php`, `classes/audience/resolver.php` | UC-001 |
-| RF-002 | A person who can see several dashboards changes between them, and the choice can be kept for the next sessions. | Must | `classes/audience/resolver.php`, `classes/preferences.php` | UC-002 |
+| RF-002 | A person who can see several dashboards changes between them, and the choice can be kept for the next sessions. | Must | `classes/audience/resolver.php`, `classes/preferences.php`, `classes/external/set_remember.php` | UC-002 |
 | RF-003 | An administrator creates, renames, duplicates and deletes the dashboards of the site; a new one starts with the blocks of the default Dashboard. | Must | `classes/dashboard/manager.php` | UC-003 |
 | RF-004 | An administrator orders, enables and disables the dashboards of the site; the order decides which one is found first. | Must | `classes/external/move_dashboard.php`, `classes/external/set_enabled.php` | UC-004 |
 | RF-005 | A dashboard is laid out in up to 12 sections of 1 to 4 columns whose widths are chosen or dragged; blocks follow the layout. | Must | `classes/dashboard/layout.php`, `amd/src/edit/` | UC-005 |

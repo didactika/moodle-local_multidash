@@ -27,9 +27,9 @@ El plugin añade la opción **Paneles (el que usa cada persona)** a **Página de
 | Página | URL | Requiere |
 |---|---|---|
 | Un panel | `/local/multidash/view.php` | `local/multidash:view` |
-| Paneles del sitio | `/local/multidash/manage.php` | `local/multidash:manage` |
-| Todos los paneles | `/local/multidash/report.php` | `local/multidash:viewall` |
-| Mis paneles | `/local/multidash/mine.php` | `local/multidash:createown` y `local/multidash:view` |
+| Paneles del sitio | `/local/multidash/manage.php` | `local/multidash:managesite` |
+| Todos los paneles | `/local/multidash/report.php` | `local/multidash:viewothers` |
+| Mis paneles | `/local/multidash/mine.php` | `local/multidash:manageown` y `local/multidash:view` |
 
 ## Capacidades
 
@@ -39,14 +39,14 @@ Todas las capacidades se comprueban en el contexto del sistema.
 |---|---|---|
 | `local/multidash:view` | Usuario identificado | Usar los paneles que se le asignan |
 | `local/multidash:switch` | Usuario identificado | Cambiar entre los paneles que puede ver, con **Cambiar de panel** |
-| `local/multidash:createown` | Gestor | Crear paneles propios, copiar el que está usando y gestionarlos en **Mis paneles** |
-| `local/multidash:manage` | Gestor | Crear, cambiar, ordenar, activar, desactivar, duplicar, exportar y eliminar los paneles del sitio |
+| `local/multidash:manageown` | Gestor | Crear paneles propios, copiar el que está usando y cambiarlos, ordenarlos, duplicarlos, exportarlos y eliminarlos en **Mis paneles** |
+| `local/multidash:managesite` | Gestor | Crear, cambiar, ordenar, activar, desactivar, duplicar, exportar y eliminar los paneles del sitio, los haya hecho quien los haya hecho. Con `viewothers`, también eliminar los paneles personales de otras personas |
 | `local/multidash:assign` | Gestor | Elegir quién puede ver cada panel del sitio |
-| `local/multidash:import` | Gestor | Importar paneles desde un fichero, en **Paneles del sitio** o en **Mis paneles** |
-| `local/multidash:viewall` | Gestor | Ver, previsualizar y eliminar todos los paneles, también los personales, en **Todos los paneles** |
+| `local/multidash:import` | Gestor | Importar paneles desde un fichero a las listas que gestiona: **Paneles del sitio** con `managesite`, **Mis paneles** con `manageown` |
+| `local/multidash:viewothers` | Gestor | Ver y previsualizar todos los paneles en **Todos los paneles**, también los personales de otras personas. Por sí sola no cambia nada |
 
 > [!TIP]
-> Para que todos los usuarios puedan hacer sus propios paneles, permita `local/multidash:createown` al rol **Usuario identificado**. Para mantener a las personas en el primer panel que les da el sitio, prohíba `local/multidash:switch`.
+> Para que todos los usuarios puedan hacer sus propios paneles, permita `local/multidash:manageown` al rol **Usuario identificado**. Para que alguien diseñe los paneles del sitio sin ver los paneles personales de nadie, dele `local/multidash:managesite` sin `local/multidash:viewothers`. Para mantener a las personas en el primer panel que les da el sitio, prohíba `local/multidash:switch`.
 
 ## Qué almacena el plugin
 

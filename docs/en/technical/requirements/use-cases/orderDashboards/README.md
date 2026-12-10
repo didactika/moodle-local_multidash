@@ -36,7 +36,7 @@ The order of **Site dashboards** is the order of **Change dashboard**, and a per
 
 ## Preconditions
 
-- The administrator holds `local/multidash:manage`.
+- The administrator holds `local/multidash:managesite`.
 - No search or filter is applied, for ordering.
 
 ## Postconditions

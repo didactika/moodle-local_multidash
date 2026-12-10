@@ -36,7 +36,7 @@ extends:
 
 ## Preconditions
 
-- The administrator holds `local/multidash:import`, and `local/multidash:manage` for **Site dashboards** or `local/multidash:createown` for **My dashboards**.
+- The administrator holds `local/multidash:import`, and `local/multidash:managesite` for **Site dashboards** or `local/multidash:manageown` for **My dashboards**.
 
 ## Postconditions
 

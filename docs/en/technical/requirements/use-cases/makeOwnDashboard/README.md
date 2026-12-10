@@ -36,7 +36,7 @@ A person allowed to make their own dashboards selects **Make my own copy** in **
 
 ## Preconditions
 
-- The person holds `local/multidash:createown` and `local/multidash:view`.
+- The person holds `local/multidash:manageown` and `local/multidash:view`.
 
 ## Postconditions
 
@@ -64,7 +64,7 @@ A person allowed to make their own dashboards selects **Make my own copy** in **
 | ID | Rule |
 | --- | --- |
 | RN-006 | **Moodle dashboard** is never deleted, copied, exported, given an audience or edited by the plugin; it is ordered, enabled and disabled like the others. |
-| RN-007 | A personal dashboard is seen and changed only by its owner, and deleted by its owner or by whoever has `local/multidash:viewall`. |
+| RN-007 | A personal dashboard is changed only by its owner. Whoever has `local/multidash:viewothers` sees and previews it, and deletes it only if they also have `local/multidash:managesite`. |
 | RN-008 | A copy of a dashboard of the site goes to the end of the list, disabled and without audience; a personal copy is enabled. |
 
 ## Specification

@@ -19,7 +19,7 @@ Requirements: [README](../../../requirements/use-cases/reviewAllDashboards/READM
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Report | boundary | Tiles, search and rows. |
+| Report | boundary | Search, filters and rows. |
 | List services | control | Read the list of scope all. |
 | Dashboard manager | control | Deletes. |
 | Dashboard | entity | Any dashboard. |

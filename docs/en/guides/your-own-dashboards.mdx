@@ -4,7 +4,7 @@ summary: Copy a dashboard to change it as you like, or start one of your own, an
 order: 80
 ---
 
-People with the capability `local/multidash:createown` can make dashboards of their own. A personal dashboard is seen only by its owner, and it is listed in **Change dashboard** after the dashboards of the site. By default no role has the capability except managers; the site gives it to the roles it wants.
+People with the capability `local/multidash:manageown` can make dashboards of their own. A personal dashboard is seen only by its owner, and it is listed in **Change dashboard** after the dashboards of the site. By default no role has the capability except managers; the site gives it to the roles it wants.
 
 ## Copy the dashboard you are using
 
@@ -42,4 +42,4 @@ Turn **Edit mode** on to change it: add, move and remove blocks, sections and co
 **Export all** saves every dashboard of the list in one file, to keep it or to import it on another site. See [Import and export](page:guides/import-and-export).
 
 > [!NOTE]
-> Your dashboards are deleted when your account is deleted. Whoever has `local/multidash:viewall` can see, preview and delete them in **All dashboards**.
+> Your dashboards are deleted when your account is deleted. Whoever has `local/multidash:viewothers` can see and preview them in **All dashboards**, and delete them if they also have `local/multidash:managesite`.
