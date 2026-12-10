@@ -23,6 +23,7 @@
  */
 
 import ModalForm from 'core_form/modalform';
+import ModalEvents from 'core/modal_events';
 
 /**
  * Show the label of a field again when its field comes back. Moodle hides a field that depends on another together with its
@@ -50,6 +51,8 @@ const keepLabels = (root) => {
  * @param {Object} options.args Its arguments.
  * @param {string} options.title The title of the dialog.
  * @param {string} [options.saveLabel] The label of the button that saves it.
+ * @param {string} [options.lead] What goes above the form, as HTML, such as the steps of an import; it stays when the form is
+ * drawn again, as when the server finds an error in it.
  * @param {HTMLElement|null} [options.returnFocus] Where the focus goes back to.
  * @param {function(*)} onSaved What to do with the answer.
  * @returns {Promise<void>}
@@ -61,7 +64,21 @@ export const showModalForm = (options, onSaved) => {
         modalConfig: {title: options.title, ...(options.saveLabel ? {buttons: {save: options.saveLabel}} : {})},
         returnFocus: options.returnFocus ?? null,
     });
-    form.addEventListener(form.events.LOADED, () => keepLabels(form.modal.getRoot()[0]), {once: true});
+    form.addEventListener(form.events.LOADED, () => {
+        const root = form.modal.getRoot();
+        keepLabels(root[0]);
+        if (options.lead) {
+            root.on(ModalEvents.bodyRendered, () => {
+                const body = root[0].querySelector('.modal-body');
+                if (body && !body.querySelector(':scope > [data-region="lead"]')) {
+                    const lead = document.createElement('div');
+                    lead.dataset.region = 'lead';
+                    lead.innerHTML = options.lead;
+                    body.prepend(lead);
+                }
+            });
+        }
+    }, {once: true});
     form.addEventListener(form.events.FORM_SUBMITTED, (event) => onSaved(event.detail));
     return form.show();
 };

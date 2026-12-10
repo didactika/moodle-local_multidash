@@ -212,10 +212,11 @@ const review = async(upload, scope, handlers, text) => {
  * @param {function} text The texts of the page.
  */
 export const startImport = (scope, button, onImport, text) => {
-    const chooseFile = () => showModalForm({
+    const chooseFile = async() => showModalForm({
         formClass: 'local_multidash\\form\\import_form',
         args: {scope},
-        title: text('import_title'),
+        title: title(text),
+        lead: await Templates.render('local_multidash/list/import_steps', steps(0, text)),
         saveLabel: text('import_read'),
         returnFocus: button,
     }, (upload) => review(upload, scope, {
