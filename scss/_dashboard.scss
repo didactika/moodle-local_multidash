@@ -194,6 +194,11 @@ body.local-multidash-dragging {
     &[data-dragging] [data-region="local_multidash-resize-value"] {
         visibility: visible;
     }
+
+    // Below the breakpoint of col-md every column takes the whole row: there is no width to change between them.
+    @media (max-width: 767.98px) {
+        display: none;
+    }
 }
 
 // The drawing of how a section is split: a bar for each column.

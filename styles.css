@@ -4589,6 +4589,13 @@ body.local-multidash-dragging {
     visibility: visible;
 }
 
+@media (max-width: 767.98px) {
+
+    [data-region=local_multidash-resize] {
+        display: none;
+    }
+}
+
 [data-region=local_multidash-columns] {
     width: 2.5rem;
     height: 1rem;
