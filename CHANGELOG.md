@@ -18,6 +18,41 @@ when you cut that release, and start a fresh "## [Unreleased]" above it.
 
 ## [Unreleased]
 
+### Fixed
+
+- The name of a dashboard is escaped in the dialogs that delete it and choose who can see it, so a name written as HTML is shown as text and never run.
+- Whoever previews the own dashboard of another person from the report finds its blocks locked, even with the editing of Moodle on.
+- Toggling or copying a dashboard of the site from the report keeps the report on screen instead of the list of the site.
+- Only the roles a person can hold are offered to give a dashboard to: never *Authenticated user*, which is everyone, nor *Guest*.
+- An import brings only the blocks the person could add by hand, as **Add a block** decides it, and one of each block a page has only one of.
+- A new dashboard and its first blocks are made together, so a failure leaves no dashboard half made.
+- Uninstalling removes the blocks of every dashboard and the preferences of the plugin.
+- The dashboard on screen in **Change dashboard** is tinted, with its check after its name, instead of the check of Moodle drawn over the start of its name.
+- The **Duplicate** action shows only to whoever may copy the dashboard, and a dashboard of one's own can no longer be disabled through `local_multidash_set_enabled`, since it is always enabled.
+- A menu, such as **Change dashboard** or the columns of a section, opens in its place below its button instead of appearing over it and then jumping down.
+- The buttons of a dashboard in edit mode, the parts of the lists and the other groups of the screens keep the space between them on Moodle 4.5, where Bootstrap has no `gap` classes.
+- A menu item, button or link clicked with the mouse no longer stays filled or ringed as if it were chosen, nor does a dialog that opens; the ring shows when moving with the keyboard.
+- In **Who can see it**, the fields **Roles**, **Cohorts** and **People** keep their names when they show again. Moodle hid them for good when the dialog opened with **Everyone** chosen.
+- The dialogs of **Site dashboards** and **All dashboards**, such as importing or choosing who sees a dashboard, are drawn like the rest of the plugin.
+- The chosen option of each group of the **Design** panel is tinted in the main colour with its name in bold; before, it was a pale grey that was hard to tell apart.
+- **Change dashboard** stays grey when it is hovered or open, instead of a blue frame around grey text.
+- A wide icon beside a text, such as the one of **Everyone**, keeps its width, and the buttons of the header of a list stay beside its description.
+
+### Changed
+
+- The capabilities are named for what they allow: `local/multidash:manage` is now `local/multidash:managesite`, `local/multidash:createown` is now `local/multidash:manageown`, and `local/multidash:viewall` is now `local/multidash:viewothers`. Seeing the dashboards of others no longer deletes anything: deleting the personal dashboard of someone else takes `viewothers` and `managesite` together. `managesite` carries the risks of configuration, XSS, personal data and data loss, and `viewothers` is a capability to read.
+- The steps of an import are the steps of the Didactika design system, drawn with Bootstrap classes: a filled badge with a check for each step done, the current one ringed, and a line between them; the plugin's own `lmd-steps` classes are gone.
+- **Who can see it** is a choice between **Everyone** and **Only the people I choose**, instead of a box **Everyone** above a sentence that spoke of the fields under it; the fields of roles, cohorts and people, and of any other kind of audience, show only under **Only the people I choose**.
+- **Open it next time** turns over where it is and saves in the background, through the new web service `local_multidash_set_remember`; the menu stays open and the page does not load again. When saving fails, the switch turns back and says why. Without JavaScript it is still a link that saves and comes back.
+- The buttons of each row and of a dashboard in edit mode are their icon in its colour, with no tint behind it, and the buttons of a row sit closer together, as the design system draws them. The neutral ones are grey.
+- The lists filter with chips beside the search, each with how many dashboards it holds, instead of the tiles over the list. The search and the chips sit in a bar above the card of the table, which holds only the table and its pager, as the design system draws a working list with its toolbar outside the card. The texts under the tiles (`tile_hint_*`) are gone.
+- Only colours and shadows change on hover, as the design system asks of a plugin: the icon boxes have no gradient, and the tiles and icon buttons no longer rise or grow. Those touches belong to the Didactika theme.
+- The report of every dashboard is searched, filtered and paged by the server, a page of 12, 24, 48 or 96 rows at a time; `local_multidash_get_dashboards` takes `search`, `filter`, `page` and `perpage` for it, and every list answers with `total`, `page` and `counts`.
+- The dashboard a person chose for their session is kept in a cache of the session (`cachedef_current`) instead of the session itself.
+- The dashboard of Moodle reads the dashboards of the person once per visit, and no longer checks whether the site needs upgrading.
+- The permissions changed on the blocks of a dashboard are copied in one read per block.
+- The release package leaves out the sources of the styles and the script that compiles them.
+
 ## [1.0.0-m405] - 2026-12-09
 
 ### Added
