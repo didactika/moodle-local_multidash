@@ -158,6 +158,21 @@ class resolver {
     }
 
     /**
+     * Turn on or off whether the dashboard a person chooses is remembered for the next time they come back. The dashboard in
+     * use now becomes the one remembered, or stops being remembered, so the two never disagree.
+     *
+     * @param int $userid Id of the person.
+     * @param bool $on Whether to remember it.
+     */
+    public function remember(int $userid, bool $on): void {
+        set_user_preference(preferences::REMEMBER, (int) $on, $userid);
+        $current = $this->current($userid);
+        if ($current !== null) {
+            $this->choose($userid, $current);
+        }
+    }
+
+    /**
      * The dashboard a person chose: the one of this session or, when the site and the person remember it, the one they chose
      * last time.
      *

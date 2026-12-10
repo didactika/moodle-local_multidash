@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Web services of the plugin, which the lists of dashboards call from the page.
+ * Web services of the plugin, which the lists of dashboards and the menu of a dashboard call from the page.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -80,6 +80,13 @@ $functions = [
         'description' => 'Create the dashboards of a file another site exported, with the choices made when it was reviewed.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/multidash:import',
+        'capabilities' => 'local/multidash:import, local/multidash:managesite, local/multidash:manageown',
+    ],
+    'local_multidash_set_remember' => [
+        'classname' => \local_multidash\external\set_remember::class,
+        'description' => 'Whether the dashboard the person chooses opens again the next time they come back.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/multidash:view',
     ],
 ];

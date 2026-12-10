@@ -220,14 +220,23 @@ class view_page implements \renderable, \templatable {
 
     /**
      * The discreet menu of the dashboard, drawn for the header of the page, on the line of the title. It is left out in edit
-     * mode, where the bar holds what matters, and when it would have nothing in it.
+     * mode, where the bar holds what matters, and when it would have nothing in it. Its switch "Open it next time" saves
+     * without leaving the page.
      *
      * @param \renderer_base $output Renderer.
      * @return string HTML, or an empty text.
      */
     public function menu_html(\renderer_base $output): string {
+        global $PAGE;
+
         $menu = $this->menu($this->editing());
-        return $menu['hasmenu'] ? $output->render_from_template('local_multidash/view/switcher', $menu) : '';
+        if (!$menu['hasmenu']) {
+            return '';
+        }
+        if ($menu['remember'] !== null) {
+            $PAGE->requires->js_call_amd('local_multidash/view/switcher', 'init');
+        }
+        return $output->render_from_template('local_multidash/view/switcher', $menu);
     }
 
     /**
