@@ -30,7 +30,7 @@ require_once(__DIR__ . '/../../config.php');
 
 require_login(null, false);
 $context = context_system::instance();
-require_capability('local/multidash:createown', $context);
+require_capability('local/multidash:manageown', $context);
 require_capability('local/multidash:view', $context);
 
 $PAGE->set_context($context);

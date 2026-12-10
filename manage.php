@@ -30,7 +30,7 @@ require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 require_login(null, false);
-require_capability('local/multidash:manage', context_system::instance());
+require_capability('local/multidash:managesite', context_system::instance());
 admin_externalpage_setup('local_multidash_manage');
 
 echo $OUTPUT->header();

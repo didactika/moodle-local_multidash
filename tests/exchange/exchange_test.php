@@ -189,7 +189,7 @@ final class exchange_test extends \advanced_testcase {
         [$file] = $this->exported();
         $person = $this->getDataGenerator()->create_user();
         $system = \context_system::instance();
-        foreach (['local/multidash:view', 'local/multidash:createown', 'local/multidash:import'] as $capability) {
+        foreach (['local/multidash:view', 'local/multidash:manageown', 'local/multidash:import'] as $capability) {
             assign_capability($capability, CAP_ALLOW, $CFG->defaultuserroleid, $system->id, true);
         }
         $this->setUser($person);

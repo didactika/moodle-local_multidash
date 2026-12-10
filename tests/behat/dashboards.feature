@@ -77,7 +77,7 @@ Feature: Several dashboards for each person
   Scenario: A person makes their own copy of a dashboard with a text block and opens it
     Given the following "role capability" exists:
       | role                      | user  |
-      | local/multidash:createown | allow |
+      | local/multidash:manageown | allow |
     And I log in as "student1"
     And I follow "Dashboard"
     When I click on "[data-region='local_multidash-switcher'] button" "css_element"

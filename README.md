@@ -72,13 +72,13 @@ See the [guides](https://docs.didactika.org/en/plugins/local-multidash/) for eve
 |------------|---------|----------------|
 | `local/multidash:view` | Authenticated user | Use the dashboards one is given |
 | `local/multidash:switch` | Authenticated user | Change between the dashboards one can see |
-| `local/multidash:createown` | Manager | Make dashboards of one's own |
-| `local/multidash:manage` | Manager | Create, change, order and delete the dashboards of the site |
+| `local/multidash:manageown` | Manager | Create, change and delete dashboards of one's own |
+| `local/multidash:managesite` | Manager | Create, change, order and delete the dashboards of the site; with `viewothers`, also delete the personal dashboards of others |
 | `local/multidash:assign` | Manager | Choose who sees each dashboard of the site |
-| `local/multidash:import` | Manager | Import dashboards from a file |
-| `local/multidash:viewall` | Manager | See, preview and delete every dashboard, personal ones included |
+| `local/multidash:import` | Manager | Import dashboards from a file into the lists one manages |
+| `local/multidash:viewothers` | Manager | See and preview the personal dashboards of others, in All dashboards; it changes nothing by itself |
 
-Give `local/multidash:createown` to a role to let its people make their own dashboards. Every capability is checked in the system context.
+Give `local/multidash:manageown` to a role to let its people make their own dashboards. Every capability is checked in the system context.
 
 ## Configuration
 

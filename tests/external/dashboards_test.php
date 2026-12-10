@@ -87,7 +87,7 @@ final class dashboards_test extends \advanced_testcase {
         $dashboards = $generator->get_plugin_generator('local_multidash');
         $person = $generator->create_user();
         $userrole = (int) \core\di::get(\moodle_database::class)->get_field('role', 'id', ['shortname' => 'user']);
-        assign_capability('local/multidash:createown', CAP_ALLOW, $userrole, \context_system::instance()->id, true);
+        assign_capability('local/multidash:manageown', CAP_ALLOW, $userrole, \context_system::instance()->id, true);
 
         $site = $dashboards->create_dashboard(['everyone' => true]);
         $own = $dashboards->create_dashboard(['name' => 'Mine', 'ownerid' => $person->id]);
@@ -111,7 +111,7 @@ final class dashboards_test extends \advanced_testcase {
         $person = $generator->create_user();
         $other = $generator->create_user();
         $userrole = (int) \core\di::get(\moodle_database::class)->get_field('role', 'id', ['shortname' => 'user']);
-        assign_capability('local/multidash:createown', CAP_ALLOW, $userrole, \context_system::instance()->id, true);
+        assign_capability('local/multidash:manageown', CAP_ALLOW, $userrole, \context_system::instance()->id, true);
         $theirs = $dashboards->create_dashboard(['name' => 'Theirs', 'ownerid' => $other->id]);
         $this->setUser($person);
 
@@ -133,9 +133,10 @@ final class dashboards_test extends \advanced_testcase {
     }
 
     /**
-     * Whoever reviews every dashboard deletes the one of any person and gets the list of all of them back.
+     * Whoever sees the dashboards of others only looks at them: deleting the personal dashboard of someone else also takes
+     * managing the dashboards of the site, and then the list of all of them comes back.
      */
-    public function test_reviewer_deletes_any_dashboard(): void {
+    public function test_seeing_others_deletes_nothing_without_managing_the_site(): void {
         $this->resetAfterTest();
         $generator = $this->getDataGenerator();
         /** @var \local_multidash_generator $dashboards */
@@ -143,14 +144,53 @@ final class dashboards_test extends \advanced_testcase {
         $reviewer = $generator->create_user();
         $owner = $generator->create_user();
         $role = $generator->create_role();
-        assign_capability('local/multidash:viewall', CAP_ALLOW, $role, \context_system::instance()->id, true);
+        $system = \context_system::instance();
+        assign_capability('local/multidash:viewothers', CAP_ALLOW, $role, $system->id, true);
         $generator->role_assign($role, $reviewer->id);
+        $site = $dashboards->create_dashboard(['name' => 'Site']);
         $theirs = $dashboards->create_dashboard(['name' => 'Theirs', 'ownerid' => $owner->id]);
         $this->setUser($reviewer);
 
-        $this->assertContains('Theirs', array_column(self::call(get_dashboards::class, ['all']), 'name'));
+        $rows = array_column(self::call(get_dashboards::class, ['all']), null, 'name');
+        $this->assertArrayHasKey('Site', $rows);
+        $this->assertFalse($rows['Theirs']['candelete']);
+        $this->assertFalse($rows['Site']['candelete']);
+        foreach ([$theirs, $site] as $dashboard) {
+            try {
+                self::call(delete_dashboard::class, [$dashboard->id, 'all']);
+                $this->fail('Seeing the dashboards of others deleted ' . $dashboard->name);
+            } catch (\required_capability_exception $e) {
+                $this->assertStringContainsString(get_capability_string('local/multidash:managesite'), $e->getMessage());
+            }
+        }
+
+        assign_capability('local/multidash:managesite', CAP_ALLOW, $role, $system->id, true);
+        accesslib_clear_all_caches_for_unit_testing();
+        $rows = array_column(self::call(get_dashboards::class, ['all']), null, 'name');
+        $this->assertTrue($rows['Theirs']['candelete']);
         $rows = self::call(delete_dashboard::class, [$theirs->id, 'all']);
         $this->assertNotContains('Theirs', array_column($rows, 'name'));
+    }
+
+    /**
+     * Whoever manages the dashboards of the site never deletes the personal dashboard of someone else they cannot see.
+     */
+    public function test_managing_the_site_leaves_personal_dashboards_alone(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $generator->get_plugin_generator('local_multidash');
+        $designer = $generator->create_user();
+        $owner = $generator->create_user();
+        $role = $generator->create_role();
+        assign_capability('local/multidash:managesite', CAP_ALLOW, $role, \context_system::instance()->id, true);
+        $generator->role_assign($role, $designer->id);
+        $theirs = $dashboards->create_dashboard(['name' => 'Theirs', 'ownerid' => $owner->id]);
+        $this->setUser($designer);
+
+        $this->expectException(\required_capability_exception::class);
+        $this->expectExceptionMessage(get_capability_string('local/multidash:viewothers'));
+        self::call(delete_dashboard::class, [$theirs->id, 'all']);
     }
 
     /**

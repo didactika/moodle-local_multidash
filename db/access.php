@@ -15,9 +15,10 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Capabilities of the plugin: using the dashboards a person is given, switching between them, making dashboards of
- * one's own, managing and giving out the dashboards of the site, importing dashboards from files, and looking after the
- * dashboards of every person. Importing brings blocks with their settings and texts, so it has risks of its own.
+ * Capabilities of the plugin: using the dashboards a person is given, switching between them, managing dashboards of
+ * one's own, managing and giving out the dashboards of the site, importing dashboards from files, and seeing the
+ * dashboards of others. Importing brings blocks with their settings and texts, so it has risks of its own; seeing the
+ * dashboards of others changes nothing, and together with managing the dashboards of the site lets a person delete them.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -42,15 +43,15 @@ $capabilities = [
             'user' => CAP_ALLOW,
         ],
     ],
-    'local/multidash:createown' => [
+    'local/multidash:manageown' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => [
             'manager' => CAP_ALLOW,
         ],
     ],
-    'local/multidash:manage' => [
-        'riskbitmask' => RISK_CONFIG,
+    'local/multidash:managesite' => [
+        'riskbitmask' => RISK_CONFIG | RISK_XSS | RISK_PERSONAL | RISK_DATALOSS,
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => [
@@ -65,9 +66,9 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
-    'local/multidash:viewall' => [
+    'local/multidash:viewothers' => [
         'riskbitmask' => RISK_PERSONAL,
-        'captype' => 'write',
+        'captype' => 'read',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => [
             'manager' => CAP_ALLOW,
