@@ -3,25 +3,30 @@
 
 // Moodle 4.5 loads Bootstrap 4, which has none of these classes of Bootstrap 5 that the screens use. They are given here,
 // to the screens of the plugin only, with the values of Bootstrap 5, so the same markup looks the same on every release; on a
-// release with Bootstrap 5 they are the ones it already has.
+// release with Bootstrap 5 they are the ones it already has. Each one is given to the root of a screen too (.lmd.gap-1), which
+// often carries the layout of its children.
 // @copyright 2026 Didactika.org
 // @author Hector Arrechea <hectorlazaroarrechea@gmail.com>
 // @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
 /* stylelint-disable declaration-no-important */
-:is(.lmd, .path-local-multidash .modal) {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) {
+    &.gap-1,
     & .gap-1 {
         gap: 0.25rem !important;
     }
 
+    &.gap-2,
     & .gap-2 {
         gap: 0.5rem !important;
     }
 
+    &.gap-3,
     & .gap-3 {
         gap: 1rem !important;
     }
 
+    &.gap-4,
     & .gap-4 {
         gap: 1.5rem !important;
     }
@@ -31,38 +36,55 @@
         display: grid !important;
     }
 
+    // Bootstrap 4 makes small text normal weight; Bootstrap 5 keeps the weight around it, so the label of a chosen tile is
+    // as heavy as the system makes it.
+    & small,
+    &.small,
+    & .small {
+        font-weight: inherit;
+    }
+
+    &.fw-normal,
     & .fw-normal {
         font-weight: 400 !important;
     }
 
+    &.fw-semibold,
     & .fw-semibold {
         font-weight: 600 !important;
     }
 
+    &.fw-bold,
     & .fw-bold {
         font-weight: 700 !important;
     }
 
+    &.lh-sm,
     & .lh-sm {
         line-height: 1.25 !important;
     }
 
+    &.opacity-75,
     & .opacity-75 {
         opacity: 0.75 !important;
     }
 
+    &.rounded-2,
     & .rounded-2 {
         border-radius: 0.375rem !important;
     }
 
+    &.rounded-3,
     & .rounded-3 {
         border-radius: 0.5rem !important;
     }
 
+    &.font-monospace,
     & .font-monospace {
         font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
     }
 
+    &.bg-body-tertiary,
     & .bg-body-tertiary {
         background-color: var(--bs-tertiary-bg, #f8f9fa) !important;
     }
@@ -88,11 +110,13 @@
         color: #fff !important;
     }
 
+    &.dropdown-menu-end,
     & .dropdown-menu-end {
         right: 0;
         left: auto;
     }
 
+    &.vr,
     & .vr {
         display: inline-block;
         align-self: stretch;
@@ -102,10 +126,12 @@
         opacity: 0.25;
     }
 
+    &.form-label,
     & .form-label {
         margin-bottom: 0.5rem;
     }
 
+    &.form-range,
     & .form-range {
         width: 100%;
     }
@@ -115,6 +141,7 @@
         display: none !important;
     }
 
+    &.visually-hidden,
     & .visually-hidden {
         position: absolute !important;
         width: 1px !important;
@@ -128,6 +155,7 @@
     }
 
     // The grey bars that hold the place of what is loading.
+    &.placeholder,
     & .placeholder {
         display: inline-block;
         min-height: 1em;
@@ -137,10 +165,12 @@
         opacity: 0.5;
     }
 
+    &.placeholder-lg,
     & .placeholder-lg {
         min-height: 1.2em;
     }
 
+    &.placeholder-sm,
     & .placeholder-sm {
         min-height: 0.8em;
     }
@@ -151,6 +181,7 @@
     }
 
     // The panel at the side of the page.
+    &.offcanvas,
     & .offcanvas {
         position: fixed;
         bottom: 0;
@@ -163,6 +194,7 @@
         outline: 0;
     }
 
+    &.offcanvas-end,
     & .offcanvas-end {
         top: 0;
         right: 0;
@@ -174,16 +206,19 @@
         transform: none;
     }
 
+    &.offcanvas-header,
     & .offcanvas-header {
         display: flex;
         align-items: center;
     }
 
+    &.offcanvas-title,
     & .offcanvas-title {
         margin-bottom: 0;
         line-height: 1.5;
     }
 
+    &.offcanvas-body,
     & .offcanvas-body {
         flex-grow: 1;
         overflow-y: auto;

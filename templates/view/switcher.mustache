@@ -43,8 +43,8 @@
         {{#haschoices}}
             <h6 class="dropdown-header">{{#str}}switcher_choose, local_multidash{{/str}}</h6>
             {{#choices}}
-                <a class="dropdown-item d-flex align-items-center justify-content-between gap-3" href="{{url}}"{{#current}} aria-current="true"{{/current}}>
-                    <span>{{{name}}}</span>
+                <a class="dropdown-item{{#current}} active{{/current}}" href="{{url}}"{{#current}} aria-current="true"{{/current}}>
+                    <span class="me-auto">{{{name}}}</span>
                     {{#own}}<span class="badge badge-soft rounded-pill text-bg-info badge-info">{{#str}}badge_own, local_multidash{{/str}}</span>{{/own}}
                 </a>
             {{/choices}}

@@ -23,17 +23,20 @@
     {
         "stepslabel": "Steps of the import",
         "steps": [
-            {"number": 1, "label": "File", "state": "done", "current": false},
-            {"number": 2, "label": "Review", "state": "current", "current": true},
-            {"number": 3, "label": "Result", "state": "next", "current": false}
+            {"number": 1, "label": "File", "done": true, "current": false, "next": false, "last": false, "donelabel": "completed"},
+            {"number": 2, "label": "Review", "done": false, "current": true, "next": false, "last": false, "donelabel": "completed"},
+            {"number": 3, "label": "Result", "done": false, "current": false, "next": true, "last": true, "donelabel": "completed"}
         ]
     }
 }}
-<ol class="lmd-steps list-unstyled d-flex flex-wrap gap-2 mb-3" aria-label="{{stepslabel}}">
+<ol data-region="steps" class="list-unstyled d-flex align-items-center mb-3 p-0" aria-label="{{stepslabel}}">
     {{#steps}}
-        <li class="d-flex align-items-center gap-2" data-state="{{state}}"{{#current}} aria-current="step"{{/current}}>
-            <span class="lmd-step-number" aria-hidden="true">{{number}}</span>
-            <span>{{label}}</span>
+        <li class="d-flex align-items-center gap-2{{^last}} flex-grow-1{{/last}}{{#current}} fw-bold{{/current}}{{#next}} text-muted{{/next}}"{{#current}} aria-current="step"{{/current}}>
+            {{#done}}<span class="badge rounded-pill bg-primary">{{#pix}}i/checked, core{{/pix}}</span>{{/done}}
+            {{#current}}<span class="badge rounded-pill border border-primary text-primary">{{number}}</span>{{/current}}
+            {{#next}}<span class="badge rounded-pill border">{{number}}</span>{{/next}}
+            <span>{{label}}{{#done}}<span class="visually-hidden sr-only"> ({{donelabel}})</span>{{/done}}</span>
+            {{^last}}<hr class="flex-grow-1 my-0 mx-2{{#done}} border-primary opacity-100{{/done}}">{{/last}}
         </li>
     {{/steps}}
 </ol>

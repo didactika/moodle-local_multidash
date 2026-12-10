@@ -160,6 +160,7 @@ $string['import_read'] = 'Lire le fichier';
 $string['import_replace'] = 'Remplacer par {$a}';
 $string['import_review_intro'] = '{$a->file} contient {$a->count} tableaux de bord. Choisissez ceux à créer et vérifiez ce qui n\'arrivera pas à l\'identique.';
 $string['import_skip'] = 'Laisser de côté';
+$string['import_step_done'] = 'terminée';
 $string['import_step_file'] = 'Fichier';
 $string['import_step_result'] = 'Résultat';
 $string['import_step_review'] = 'Vérification';

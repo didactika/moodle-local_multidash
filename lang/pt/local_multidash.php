@@ -160,6 +160,7 @@ $string['import_read'] = 'Ler o ficheiro';
 $string['import_replace'] = 'Substituir por {$a}';
 $string['import_review_intro'] = '{$a->file} tem {$a->count} painéis. Escolha os que serão criados e reveja o que não chegará igual.';
 $string['import_skip'] = 'Deixar de fora';
+$string['import_step_done'] = 'concluído';
 $string['import_step_file'] = 'Ficheiro';
 $string['import_step_result'] = 'Resultado';
 $string['import_step_review'] = 'Revisão';

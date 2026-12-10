@@ -47,8 +47,10 @@
     {{#editbar}}
         <div class="lmd" data-region="local_multidash-edittools">{{{tools}}}</div>
         {{#nobody}}
-            <div class="lmd alert alert-info d-flex align-items-center gap-2 py-2" role="status" data-region="local_multidash-nobody">
-                {{#pix}}i/users, core{{/pix}} {{#str}}editbar_nobody, local_multidash{{/str}}
+            <div class="lmd">
+                <div class="alert alert-info d-flex align-items-center gap-2 py-2" role="status" data-region="local_multidash-nobody">
+                    {{#pix}}i/users, core{{/pix}} {{#str}}editbar_nobody, local_multidash{{/str}}
+                </div>
             </div>
         {{/nobody}}
     {{/editbar}}
