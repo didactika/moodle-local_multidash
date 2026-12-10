@@ -300,7 +300,6 @@ class block_pages {
             $this->params($fromcontext, $fromsubpage),
             'defaultweight ASC, id ASC'
         );
-        $roles = get_all_roles();
         $copies = [];
         foreach ($instances as $instance) {
             $originalid = (int) $instance->id;
@@ -318,10 +317,9 @@ class block_pages {
             if (empty($block) || !$block->instance_copy($originalid)) {
                 debugging("Could not copy the data of block instance {$originalid} ({$instance->blockname}).", DEBUG_DEVELOPER);
             }
-            foreach ($roles as $role) {
-                foreach (get_capabilities_from_role_on_context($role, $originalcontext) as $override) {
-                    role_change_permission($override->roleid, $blockcontext, $override->capability, $override->permission);
-                }
+            // The permissions changed on the block, of every role, in one read.
+            foreach ($DB->get_records('role_capabilities', ['contextid' => $originalcontext->id]) as $override) {
+                role_change_permission($override->roleid, $blockcontext, $override->capability, $override->permission);
             }
         }
 

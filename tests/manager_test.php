@@ -156,6 +156,8 @@ final class manager_test extends \advanced_testcase {
      * person is theirs and enabled.
      */
     public function test_duplicate(): void {
+        global $DB;
+
         $this->resetAfterTest();
         $this->setAdminUser();
         /** @var \local_multidash_generator $dashboards */
@@ -166,8 +168,15 @@ final class manager_test extends \advanced_testcase {
             'surface' => 'elevated',
             'everyone' => true, 'blocks' => 'html,calendar_month']);
         $manager = manager::instance();
+        // A permission changed on one of its blocks goes with the copy.
+        $studentrole = (int) $DB->get_field('role', 'id', ['shortname' => 'student']);
+        $htmlid = (int) $DB->get_field('block_instances', 'id', ['blockname' => 'html', 'subpagepattern' => $original->subpage()]);
+        role_change_permission($studentrole, \context_block::instance($htmlid), 'moodle/block:view', CAP_PROHIBIT);
 
         $copy = $manager->duplicate($original, null);
+        $copiedid = (int) $DB->get_field('block_instances', 'id', ['blockname' => 'html', 'subpagepattern' => $copy->subpage()]);
+        $this->assertEquals(CAP_PROHIBIT, $DB->get_field('role_capabilities', 'permission', ['roleid' => $studentrole,
+            'contextid' => \context_block::instance($copiedid)->id, 'capability' => 'moodle/block:view']));
         $this->assertSame(get_string('copyof', 'local_multidash', 'Study'), $copy->name);
         $this->assertSame([4, 4, 4], $copy->layout->sections[0]->widths);
         $this->assertSame('elevated', $copy->surface);
