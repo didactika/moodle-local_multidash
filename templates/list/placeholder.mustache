@@ -1,0 +1,102 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/list/placeholder
+
+    What a list shows while its module loads: the head, the bar with the search and the chips, and the rows of the first
+    page, as grey bars that glow, in the shape of the list. Every bar shrinks with its box, as the text it stands for wraps.
+
+    Context variables required for this template:
+    * create - Whether the head has the button that makes a dashboard.
+    * chips - One empty item for each chip of a filter.
+    * hasrows - Whether the list has rows on its first page; without them it shows the empty state.
+    * rows - One empty item for each row of the first page.
+    * handle - Whether the rows have a handle to drag them.
+    * audience - Whether the list says who sees each dashboard.
+
+    Example context (json):
+    {
+        "create": true,
+        "chips": [{}, {}, {}],
+        "hasrows": true,
+        "rows": [{}, {}],
+        "handle": true,
+        "audience": true
+    }
+}}
+<div class="lmd d-grid gap-3 placeholder-glow" style="grid-template-columns:minmax(0, 1fr)" aria-hidden="true">
+    <header data-region="page-header" class="d-flex flex-column gap-3 pb-3 border-bottom">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 overflow-hidden">
+                <span class="placeholder mw-100 d-inline-block flex-shrink-0 rounded-3" style="width:3.25rem;height:3.25rem"></span>
+                <span class="d-flex flex-column flex-grow-1 gap-2">
+                    <span class="placeholder mw-100 d-block" style="width:24rem"></span>
+                    <span class="placeholder mw-100 d-block" style="width:15rem"></span>
+                </span>
+            </div>
+            {{#create}}
+                <span class="placeholder mw-100 d-inline-block rounded-2" style="width:9.5rem;height:2.375rem"></span>
+            {{/create}}
+        </div>
+    </header>
+    <div class="d-flex align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2 flex-grow-1 overflow-hidden">
+            <span class="placeholder mw-100 d-inline-block rounded-pill" style="width:18rem;height:2.375rem"></span>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            {{#chips}}
+                <span class="placeholder mw-100 d-inline-block flex-shrink-0 rounded-pill" style="width:6.5rem;height:2rem"></span>
+            {{/chips}}
+            <span class="placeholder mw-100 d-inline-block flex-shrink-0 rounded-3" style="width:2.375rem;height:2.375rem"></span>
+        </div>
+    </div>
+    <div class="card">
+        {{#hasrows}}
+            <div data-region="tablewrap" class="table-responsive">
+                <table class="table">
+                    <tbody>
+                        {{#rows}}
+                            <tr>
+                                {{#handle}}
+                                    <td class="table-handle"><span class="placeholder mw-100 d-inline-block flex-shrink-0" style="width:1rem;height:1rem"></span></td>
+                                {{/handle}}
+                                <th scope="row" class="text-start">
+                                    <span class="d-flex flex-column">
+                                        <span class="placeholder mw-100" style="width:min(9rem, 30vw)"></span>
+                                        <span class="placeholder mw-100" style="width:min(14rem, 45vw)"></span>
+                                    </span>
+                                </th>
+                                {{#audience}}
+                                    <td class="d-none d-md-table-cell"><span class="placeholder mw-100 rounded-pill" style="width:6rem"></span></td>
+                                    <td class="d-none d-sm-table-cell"><span class="placeholder mw-100 rounded-pill" style="width:4.5rem"></span></td>
+                                {{/audience}}
+                                <td class="table-actions"><span></span><span class="placeholder"></span><span class="placeholder"></span><span class="placeholder"></span></td>
+                            </tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+            </div>
+        {{/hasrows}}
+        {{^hasrows}}
+            <div class="d-flex flex-column align-items-center gap-2 p-5">
+                <span class="placeholder mw-100 d-inline-block flex-shrink-0 rounded-3" style="width:3.5rem;height:3.5rem"></span>
+                <span class="placeholder mw-100 d-block" style="width:12rem"></span>
+            </div>
+        {{/hasrows}}
+    </div>
+</div>
+<span class="visually-hidden" role="status">{{#str}}loading, local_multidash{{/str}}</span>

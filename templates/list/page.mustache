@@ -17,9 +17,9 @@
 {{!
     @template local_multidash/list/page
 
-    A list of dashboards: the head of the page with its actions, a tile for each filter with how many dashboards it holds, and
-    the card with the search, the box the table is drawn in and its pager. The module local_multidash/list/index draws it and
-    fills the table and the pager.
+    A list of dashboards: the head of the page with its actions; the bar of the list, over its card, with the search, a chip
+    for each filter with how many dashboards it holds and the button that clears them; and the card, with the box the table
+    is drawn in and its pager. The module local_multidash/list/index draws it and fills the table and the pager.
 
     Example context (json):
     {
@@ -35,11 +35,11 @@
         "exportlabel": "Export all",
         "createurl": "https://example.org/local/multidash/edit.php?scope=site",
         "createlabel": "New dashboard",
-        "hastiles": true,
-        "tileslabel": "Status",
-        "tiles": [
-            {"key": "all", "value": "", "tone": "primary", "icon": "i/dashboard", "label": "All", "hint": "Every dashboard", "count": 2},
-            {"key": "enabled", "value": "enabled", "tone": "success", "icon": "t/hide", "label": "Enabled", "hint": "Seen", "count": 1}
+        "haschips": true,
+        "chipslabel": "Status",
+        "chips": [
+            {"key": "all", "value": "", "label": "All", "count": 2},
+            {"key": "enabled", "value": "enabled", "label": "Enabled", "count": 1}
         ],
         "searchlabel": "Search dashboards",
         "clearsearchlabel": "Clear",
@@ -74,28 +74,9 @@
         </div>
     </header>
 
-    {{#hastiles}}
-        <div class="row g-3" role="group" aria-label="{{tileslabel}}" data-region="tiles">
-            {{#tiles}}
-                <div class="col">
-                    <button type="button" class="card w-100 h-100 text-start" aria-pressed="false" data-filter="{{key}}" data-value="{{value}}">
-                        <span class="card-body d-flex align-items-center gap-3">
-                            <span class="icon-box d-none d-md-inline-flex text-{{tone}}">{{#pix}}{{icon}}, core{{/pix}}</span>
-                            <span class="d-flex flex-column">
-                                <span class="h4 fw-bold mb-0" data-region="tile-count">{{count}}</span>
-                                <span class="fw-semibold">{{label}}</span>
-                                <span class="small text-muted d-none d-lg-block">{{hint}}</span>
-                            </span>
-                        </span>
-                    </button>
-                </div>
-            {{/tiles}}
-        </div>
-    {{/hastiles}}
-
-    <div class="card">
-        <div class="table-toolbar" data-region="filters">
-            <div class="table-toolbar-start">
+    <div class="d-grid gap-3" data-region="list">
+        <div class="d-flex align-items-center justify-content-between gap-3" data-region="filters">
+            <div class="d-flex align-items-center gap-2 flex-grow-1">
                 <div class="position-relative" role="search">
                     {{#pix}}a/search, core{{/pix}}
                     <label class="visually-hidden sr-only" for="{{uniqid}}-search">{{searchlabel}}</label>
@@ -103,11 +84,22 @@
                     <button type="button" class="btn btn-link btn-icon btn-sm" data-action="clear-search" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{clearsearchlabel}}" aria-label="{{clearsearchlabel}}" hidden>{{#pix}}e/cancel, core{{/pix}}</button>
                 </div>
             </div>
-            <div class="table-toolbar-end">
-                <button type="button" class="btn btn-link btn-icon text-secondary" data-action="clearfilters" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{resetlabel}}" aria-label="{{resetlabel}}" disabled>{{#pix}}i/reload, core{{/pix}}</button>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                {{#haschips}}
+                    <div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="{{chipslabel}}" data-region="chips">
+                        {{#chips}}
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" aria-pressed="false" data-filter="{{key}}" data-value="{{value}}">
+                                {{label}} <span class="badge rounded-pill text-bg-primary" data-region="chip-count">{{count}}</span>
+                            </button>
+                        {{/chips}}
+                    </div>
+                {{/haschips}}
+                <button type="button" class="btn btn-link btn-icon" data-action="clearfilters" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{resetlabel}}" aria-label="{{resetlabel}}" disabled>{{#pix}}i/reload, core{{/pix}}</button>
             </div>
         </div>
-        <div class="table-responsive" data-region="tablewrap" aria-busy="false"></div>
-        <div data-region="foot" hidden></div>
+        <div class="card">
+            <div class="table-responsive" data-region="tablewrap" aria-busy="false"></div>
+            <div data-region="foot" hidden></div>
+        </div>
     </div>
 </div>

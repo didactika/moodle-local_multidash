@@ -24,15 +24,6 @@
 
 import {FILTERS} from './listing';
 
-/** The icon and the colour of the tile of each filter. */
-const TILES = {
-    '': {icon: 'i/dashboard', tone: 'primary'},
-    site: {icon: 'i/dashboard', tone: 'info'},
-    own: {icon: 'i/user', tone: 'success'},
-    enabled: {icon: 't/hide', tone: 'success'},
-    disabled: {icon: 't/show', tone: 'secondary'},
-};
-
 /** How many badges of who sees a dashboard a row shows before it counts the rest. */
 const SHOWN = 3;
 
@@ -78,15 +69,12 @@ export const page = (props, text) => {
         exportlabel: text('action_export_all'),
         createurl: urls.create ?? '',
         createlabel: text('new_dashboard'),
-        hastiles: filters.length > 0,
-        tileslabel: text(`filter_label_${scope}`),
-        tiles: ['', ...filters].map((filter) => ({
+        haschips: filters.length > 0,
+        chipslabel: text(`filter_label_${scope}`),
+        chips: ['', ...filters].map((filter) => ({
             key: filter || 'all',
             value: filter,
-            tone: TILES[filter].tone,
-            icon: TILES[filter].icon,
             label: filter ? text(`filter_${filter}`) : text('core_all'),
-            hint: text(`tile_hint_${filter || 'all'}`),
             count: 0,
         })),
         searchlabel: text(`filter_name_${scope}`),

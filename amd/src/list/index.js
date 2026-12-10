@@ -14,8 +14,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * A list of dashboards: the head of the page with its actions, a tile for each part of the list with how many dashboards it
- * holds, which shows only them when it is chosen, and the list with its search, its pager and the actions of each row. The same
+ * A list of dashboards: the head of the page with its actions, and the list with its search, a chip for each part of the list
+ * with how many dashboards it holds, which shows only them when it is chosen, its pager and the actions of each row. The same
  * page lists the dashboards of the site, for whoever manages them, the dashboards a person made for themselves, and every
  * dashboard of the site and of its people, for whoever looks after them all. The lists of the site and of one's own are
  * filtered and paged here; the list of every dashboard, which grows with the people of the site, is searched, filtered and
@@ -167,16 +167,15 @@ export const init = async(selector) => {
         if (focus) {
             wrap.querySelector(`tr[data-id="${focus.id}"] ${focus.action}`)?.focus();
         }
-        root.querySelectorAll('[data-region="tiles"] [data-filter]').forEach((tile) => {
-            const filter = tile.dataset.value;
-            tile.setAttribute('aria-pressed', state.status === filter ? 'true' : 'false');
-            tile.classList.toggle('active', state.status === filter);
-            tile.querySelector('[data-region="tile-count"]').textContent = String(countOf(filter));
+        root.querySelectorAll('[data-region="chips"] [data-filter]').forEach((chip) => {
+            const filter = chip.dataset.value;
+            chip.setAttribute('aria-pressed', state.status === filter ? 'true' : 'false');
+            chip.classList.toggle('active', state.status === filter);
+            chip.querySelector('[data-region="chip-count"]').textContent = String(countOf(filter));
         });
         const reset = root.querySelector('[data-region="filters"] [data-action="clearfilters"]');
         reset.disabled = !narrowed();
         reset.classList.toggle('text-primary', narrowed());
-        reset.classList.toggle('text-secondary', !narrowed());
         root.querySelector('[data-action="clear-search"]').hidden = state.query === '';
         const exportAll = root.querySelector('[data-action="export"]');
         if (exportAll) {
