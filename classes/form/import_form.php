@@ -59,7 +59,7 @@ class import_form extends \core_form\dynamic_form {
     }
 
     /**
-     * Check that the file is one of dashboards this plugin can read.
+     * Check that a file was chosen and that it is one of dashboards this plugin can read.
      *
      * @param array $data What was sent.
      * @param array $files The files sent.
@@ -67,6 +67,10 @@ class import_form extends \core_form\dynamic_form {
      */
     public function validation($data, $files): array {
         $errors = parent::validation($data, $files);
+        // The rule of the file picker is only checked in the browser, which a dialog does not do.
+        if (!$errors && empty(file_get_draft_area_info((int) ($data['file'] ?? 0))['filecount'])) {
+            $errors['file'] = get_string('required');
+        }
         if (!$errors) {
             try {
                 importer::from_draft((int) ($data['file'] ?? 0), $this->scope());
