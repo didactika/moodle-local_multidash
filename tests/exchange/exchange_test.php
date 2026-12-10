@@ -207,6 +207,42 @@ final class exchange_test extends \advanced_testcase {
     }
 
     /**
+     * A file brings only the blocks the person could add by hand: not a block they lack the capability for, nor a second
+     * block of a kind a page has only one of.
+     */
+    public function test_blocks_follow_the_rules_of_add_a_block(): void {
+        global $CFG;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        [$file] = $this->exported();
+        // A second calendar, of which a page has only one.
+        $file['dashboards'][0]['blocks'][] = $file['dashboards'][0]['blocks'][0];
+        $person = $this->getDataGenerator()->create_user();
+        $system = \context_system::instance();
+        foreach (['local/multidash:view', 'local/multidash:manageown', 'local/multidash:import'] as $capability) {
+            assign_capability($capability, CAP_ALLOW, $CFG->defaultuserroleid, $system->id, true);
+        }
+        assign_capability('block/html:myaddinstance', CAP_PROHIBIT, $CFG->defaultuserroleid, $system->id, true);
+        $this->setUser($person);
+
+        $importer = new importer(json_encode($file), access::SCOPE_OWN);
+        $plan = $importer->plan()['dashboards'][0];
+        $this->assertSame(1, $plan['blocks']);
+        $this->assertContains(
+            get_string('import_warn_blockdenied', 'local_multidash', get_string('pluginname', 'block_html')),
+            $plan['warnings']
+        );
+        $this->assertContains(
+            get_string('import_warn_blockonce', 'local_multidash', get_string('pluginname', 'block_calendar_month')),
+            $plan['warnings']
+        );
+
+        $created = $importer->import([0], [], false);
+        $this->assertSame(['calendar_month'], array_column(self::blocks($created[0]), 'blockname'));
+    }
+
+    /**
      * Only the dashboards chosen are created.
      */
     public function test_only_chosen_dashboards_are_created(): void {

@@ -153,6 +153,58 @@ class block_pages {
     }
 
     /**
+     * Whether a block can be put on a dashboard of this site: it is installed, turned on and made for dashboards.
+     *
+     * @param string $name The name of the block.
+     * @return bool
+     */
+    public function available(string $name): bool {
+        global $CFG, $DB;
+        require_once($CFG->libdir . '/blocklib.php');
+
+        return $DB->record_exists('block', ['name' => $name, 'visible' => 1])
+            && blocks_name_allowed_in_format($name, self::PAGETYPE);
+    }
+
+    /**
+     * Whether the person who is logged in may put a block on the dashboards of a context, as Moodle decides when it offers
+     * the block in "Add a block": the block lets itself be added, is not one of the blocks every page keeps, and the person
+     * holds the capability of the block for dashboards and may manage the blocks of a dashboard.
+     *
+     * @param \context $context The context of the dashboards: the system, or the person for their own.
+     * @param string $name The name of the block, which must be available.
+     * @return bool
+     */
+    public function can_add(\context $context, string $name): bool {
+        global $CFG;
+        require_once($CFG->libdir . '/blocklib.php');
+        require_once($CFG->dirroot . '/my/lib.php');
+
+        $block = block_instance($name);
+        if (!$block || in_array($name, \block_manager::get_undeletable_block_types(), true)) {
+            return false;
+        }
+        $page = new \moodle_page();
+        $page->set_context($context);
+        $page->set_pagetype(self::PAGETYPE);
+        return $block->can_block_be_added($page) && $block->user_can_addto($page);
+    }
+
+    /**
+     * Whether a page can have more than one block of a kind.
+     *
+     * @param string $name The name of the block.
+     * @return bool
+     */
+    public function allows_multiple(string $name): bool {
+        global $CFG;
+        require_once($CFG->libdir . '/blocklib.php');
+
+        $block = block_instance($name);
+        return $block && $block->instance_allow_multiple();
+    }
+
+    /**
      * Move the blocks of some regions of a dashboard to other regions, where they were put and where they were moved to.
      *
      * @param dashboard $dashboard The dashboard.

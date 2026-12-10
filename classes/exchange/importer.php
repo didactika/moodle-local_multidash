@@ -52,6 +52,18 @@ class importer {
     /** @var int The largest file read, in bytes. */
     public const MAX_BYTES = 4194304;
 
+    /** @var string A block of the file that can be put on a dashboard. */
+    private const BLOCK_OK = 'ok';
+
+    /** @var string A block of the file this site does not have, or not for dashboards. */
+    private const BLOCK_MISSING = 'missing';
+
+    /** @var string A block of the file the person may not add to a dashboard. */
+    private const BLOCK_DENIED = 'denied';
+
+    /** @var string[] What can be done with each block of the file, one of the BLOCK constants by name, read once. */
+    private array $blockstatus = [];
+
     /** @var array The dashboards of the file, checked. */
     private array $dashboards;
 
@@ -139,13 +151,8 @@ class importer {
             if (in_array(\core_text::strtolower($dashboard['name']), $names, true)) {
                 $warnings[] = get_string('import_warn_samename', 'local_multidash', $dashboard['name']);
             }
-            foreach ($dashboard['blocks'] as $block) {
-                if (!self::block_available($block['name'])) {
-                    $warnings[] = get_string('import_warn_block', 'local_multidash', $block['name']);
-                } else if ($block['files']) {
-                    $warnings[] = get_string('import_warn_files', 'local_multidash', self::block_label($block['name']));
-                }
-            }
+            [$blocks, $blockwarnings] = $this->blocks_to_add($dashboard);
+            $warnings = array_merge($warnings, $blockwarnings);
             foreach ($dashboard['unknown'] as $type) {
                 $warnings[] = get_string('import_warn_type', 'local_multidash', $type);
             }
@@ -160,8 +167,7 @@ class importer {
                 'name' => $dashboard['name'],
                 'description' => shorten_text(html_to_text($dashboard['description'], 0, false), 160),
                 'sections' => count($dashboard['layout']->sections),
-                'blocks' => count(array_filter($dashboard['blocks'], static fn(array $block): bool =>
-                    self::block_available($block['name']))),
+                'blocks' => count($blocks),
                 'enabled' => $dashboard['enabled'],
                 'audience' => array_values(array_unique($refs)),
                 'warnings' => array_values(array_unique($warnings)),
@@ -228,17 +234,9 @@ class importer {
                 $data->$property = $source[$property];
             }
             $dashboard = $manager->create($data, $this->scope === access::SCOPE_SITE ? null : $this->owner(), manager::START_EMPTY);
-            foreach ($source['blocks'] as $block) {
-                if (self::block_available($block['name'])) {
-                    $blocks->add(
-                        $dashboard,
-                        $block['name'],
-                        $block['region'],
-                        $block['weight'],
-                        $block['visible'],
-                        $block['config']
-                    );
-                }
+            [$added] = $this->blocks_to_add($source);
+            foreach ($added as $block) {
+                $blocks->add($dashboard, $block['name'], $block['region'], $block['weight'], $block['visible'], $block['config']);
             }
             if ($this->imports_audience()) {
                 $rules = [];
@@ -375,21 +373,55 @@ class importer {
     }
 
     /**
-     * Whether a block can be put on a dashboard of this site: it is installed, turned on and made for dashboards.
+     * The blocks of a dashboard of the file that are put on it, with the same checks as Moodle's "Add a block", and what is
+     * said about the ones that are not: a block this site does not have, one the person may not add, a second block of a
+     * kind a page has only one of, and the files a block had.
+     *
+     * @param array $dashboard A dashboard of the file, checked.
+     * @return array The blocks to add and the warnings, as a list of two lists.
+     */
+    private function blocks_to_add(array $dashboard): array {
+        $pages = new block_pages();
+        $blocks = [];
+        $warnings = [];
+        $placed = [];
+        foreach ($dashboard['blocks'] as $block) {
+            $name = $block['name'];
+            $status = $this->block_status($name);
+            if ($status === self::BLOCK_MISSING) {
+                $warnings[] = get_string('import_warn_block', 'local_multidash', $name);
+            } else if ($status === self::BLOCK_DENIED) {
+                $warnings[] = get_string('import_warn_blockdenied', 'local_multidash', self::block_label($name));
+            } else if (isset($placed[$name]) && !$pages->allows_multiple($name)) {
+                $warnings[] = get_string('import_warn_blockonce', 'local_multidash', self::block_label($name));
+            } else {
+                $placed[$name] = true;
+                $blocks[] = $block;
+                if ($block['files']) {
+                    $warnings[] = get_string('import_warn_files', 'local_multidash', self::block_label($name));
+                }
+            }
+        }
+        return [$blocks, array_values(array_unique($warnings))];
+    }
+
+    /**
+     * What can be done with a block of the file on the dashboards it goes to.
      *
      * @param string $name The name of the block.
-     * @return bool
+     * @return string One of the BLOCK constants.
      */
-    private static function block_available(string $name): bool {
-        global $CFG, $DB;
-        require_once($CFG->libdir . '/blocklib.php');
-
-        static $available = [];
-        if (!isset($available[$name])) {
-            $available[$name] = $DB->record_exists('block', ['name' => $name, 'visible' => 1])
-                && blocks_name_allowed_in_format($name, block_pages::PAGETYPE);
+    private function block_status(string $name): string {
+        if (!isset($this->blockstatus[$name])) {
+            $pages = new block_pages();
+            $context = $this->scope === access::SCOPE_SITE ? \context_system::instance() : \context_user::instance($this->owner());
+            $this->blockstatus[$name] = match (true) {
+                !$pages->available($name) => self::BLOCK_MISSING,
+                !$pages->can_add($context, $name) => self::BLOCK_DENIED,
+                default => self::BLOCK_OK,
+            };
         }
-        return $available[$name];
+        return $this->blockstatus[$name];
     }
 
     /**
