@@ -17,13 +17,17 @@
  * The menus of the screens of the plugin: a button that opens, under it, whatever its menu holds. They work the same with
  * Bootstrap 4 and 5, since neither opens them: the holder has `data-menu`, its button `data-menu-toggle` and the menu is the
  * `.dropdown-menu` next to it. Choosing an item, a click outside, Escape, scrolling the box of a table or resizing the window
- * closes it; a menu in a box that scrolls floats next to its button so the box never cuts it.
+ * closes it; a menu in a box that scrolls floats next to its button so the box never cuts it. The tooltip of the button goes
+ * away while its menu is open, so it does not cover what is around it.
  *
  * @module     local_multidash/common/menu
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
+import $ from 'jquery';
+import {dropTooltips} from './tooltips';
 
 /** @type {HTMLElement|null} The holder of the menu that is open. */
 let current = null;
@@ -96,6 +100,7 @@ const open = (holder) => {
         return;
     }
     current = holder;
+    dropTooltips(holder);
     menu.classList.add('show');
     button.setAttribute('aria-expanded', 'true');
     place(holder);
@@ -110,6 +115,8 @@ export const install = () => {
         return;
     }
     installed = true;
+    // While its menu is open, the tooltip of a button does not come back, even if the pointer goes over the button again.
+    $(document).on('show.bs.tooltip', '[data-menu-toggle][aria-expanded="true"]', (event) => event.preventDefault());
     document.addEventListener('click', (event) => {
         const target = event.target instanceof Element ? event.target : null;
         const toggle = target?.closest('[data-menu-toggle]');
