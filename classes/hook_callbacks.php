@@ -20,7 +20,6 @@ use core\hook\after_config;
 use core\hook\output\before_http_headers;
 use core_user\hook\extend_default_homepage;
 use local_multidash\audience\resolver;
-use local_multidash\dashboard\store;
 use local_multidash\output\view_page;
 
 /**
@@ -58,10 +57,11 @@ class hook_callbacks {
                 return;
             }
         }
-        if (moodle_needs_upgrading() || !get_config('local_multidash', 'version')) {
+        // Until the plugin is installed it has no tables to read.
+        if (!get_config('local_multidash', 'version')) {
             return;
         }
-        $current = (new resolver())->current((int) $USER->id);
+        $current = self::resolver()->current((int) $USER->id);
         if ($current !== null && !$current->is_standard()) {
             redirect(new \moodle_url('/local/multidash/view.php'));
         }
@@ -86,15 +86,34 @@ class hook_callbacks {
         if (!get_config('local_multidash', 'replacedashboard') || !get_config('local_multidash', 'version')) {
             return;
         }
-        $standard = (new store())->standard();
-        $resolver = new resolver();
-        if ($standard === null || !$resolver->is_available($standard, (int) $USER->id)) {
+        // The dashboard of Moodle is among the ones the person can use only while it is enabled; the dashboards were read
+        // when the page started, to know whether to take the person to another one.
+        $resolver = self::resolver();
+        $standard = null;
+        foreach ($resolver->available((int) $USER->id) as $dashboard) {
+            if ($dashboard->is_standard()) {
+                $standard = $dashboard;
+                break;
+            }
+        }
+        if ($standard === null) {
             return;
         }
         $menu = (new view_page($standard, $resolver))->menu_html($OUTPUT);
         if ($menu !== '') {
             $PAGE->add_header_action($menu);
         }
+    }
+
+    /**
+     * The dashboards of the person, read once for the request: the hooks of the dashboard of Moodle both need them.
+     *
+     * @return resolver
+     */
+    private static function resolver(): resolver {
+        static $resolver = null;
+        $resolver ??= new resolver();
+        return $resolver;
     }
 
     /**
