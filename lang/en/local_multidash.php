@@ -55,6 +55,7 @@ $string['action_section_drag'] = 'Move {$a}: drag it, or use the up and down arr
 $string['action_section_remove'] = 'Remove {$a}';
 $string['action_section_remove_confirm'] = 'Remove';
 $string['audience_all_badge'] = 'Everyone';
+$string['audience_chosen'] = 'Only the people I choose';
 $string['audience_everyone'] = 'Everyone who can use dashboards';
 $string['audience_hint'] = 'Whoever matches any of these sees the dashboard.';
 $string['audience_more'] = '+{$a}';

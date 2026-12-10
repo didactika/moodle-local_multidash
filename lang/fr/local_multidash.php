@@ -55,6 +55,7 @@ $string['action_section_drag'] = 'Déplacer {$a} : faites-la glisser ou utilisez
 $string['action_section_remove'] = 'Retirer {$a}';
 $string['action_section_remove_confirm'] = 'Retirer';
 $string['audience_all_badge'] = 'Tout le monde';
+$string['audience_chosen'] = 'Seulement les personnes que je choisis';
 $string['audience_everyone'] = 'Toutes les personnes qui peuvent utiliser les tableaux de bord';
 $string['audience_hint'] = 'Le voit quiconque correspond à l\'une de ces options.';
 $string['audience_more'] = '+{$a}';

@@ -96,7 +96,7 @@ Feature: Several dashboards for each person
     And "Design" "button" should exist in the "page-header" "region"
     And I should see "Nobody can see this dashboard yet"
     When I click on "Next: who can see it" "button"
-    And I set the field "Everyone" to "1"
+    And I click on "Everyone" "radio" in the "Who can see it" "dialogue"
     And I click on "Save changes" "button" in the "Who can see it" "dialogue"
     Then I should not see "Nobody can see this dashboard yet"
     And I navigate to "Appearance > Multiple dashboards > Site dashboards" in site administration

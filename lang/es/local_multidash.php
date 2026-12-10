@@ -55,6 +55,7 @@ $string['action_section_drag'] = 'Mover {$a}: arrástrela o use las flechas arri
 $string['action_section_remove'] = 'Quitar {$a}';
 $string['action_section_remove_confirm'] = 'Quitar';
 $string['audience_all_badge'] = 'Todos';
+$string['audience_chosen'] = 'Solo las personas que elija';
 $string['audience_everyone'] = 'Todas las personas que pueden usar paneles';
 $string['audience_hint'] = 'Lo ve quien cumpla cualquiera de estas opciones.';
 $string['audience_more'] = '+{$a}';

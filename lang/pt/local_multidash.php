@@ -55,6 +55,7 @@ $string['action_section_drag'] = 'Mover {$a}: arraste-a ou use as setas para cim
 $string['action_section_remove'] = 'Remover {$a}';
 $string['action_section_remove_confirm'] = 'Remover';
 $string['audience_all_badge'] = 'Todos';
+$string['audience_chosen'] = 'Só as pessoas que eu escolher';
 $string['audience_everyone'] = 'Todas as pessoas que podem usar painéis';
 $string['audience_hint'] = 'Vê-o quem corresponder a qualquer uma destas opções.';
 $string['audience_more'] = '+{$a}';
