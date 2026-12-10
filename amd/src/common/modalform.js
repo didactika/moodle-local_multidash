@@ -25,6 +25,24 @@
 import ModalForm from 'core_form/modalform';
 
 /**
+ * Show the label of a field again when its field comes back. Moodle hides a field that depends on another together with its
+ * label, which it finds by the for attribute; an autocomplete then points that label at its own search box, so Moodle no
+ * longer finds the label when it shows the field again, and the field comes back with no name.
+ *
+ * @param {HTMLElement} root The dialog.
+ */
+const keepLabels = (root) => {
+    new MutationObserver((changes) => changes.forEach(({target}) => {
+        if (target.classList.contains('fitem') && !target.hidden) {
+            target.querySelectorAll(':scope > .col-form-label > label[hidden]').forEach((label) => {
+                label.hidden = false;
+                label.style.display = '';
+            });
+        }
+    })).observe(root, {subtree: true, attributes: true, attributeFilter: ['hidden']});
+};
+
+/**
  * Open a form in a dialog; once it is saved, its answer is given to what asked for it.
  *
  * @param {Object} options The form, its arguments, the title, the label of its button and where the focus goes back to.
@@ -43,6 +61,7 @@ export const showModalForm = (options, onSaved) => {
         modalConfig: {title: options.title, ...(options.saveLabel ? {buttons: {save: options.saveLabel}} : {})},
         returnFocus: options.returnFocus ?? null,
     });
+    form.addEventListener(form.events.LOADED, () => keepLabels(form.modal.getRoot()[0]), {once: true});
     form.addEventListener(form.events.FORM_SUBMITTED, (event) => onSaved(event.detail));
     return form.show();
 };
