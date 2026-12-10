@@ -4677,6 +4677,10 @@ body.local-multidash-dragging {
     border: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.175));
 }
 
+[data-region=local_multidash-swatch-check] > .icon {
+    margin: 0;
+}
+
 [data-region=local_multidash-theme-swatches] {
     max-height: 9.5rem;
     padding: 0.25rem;

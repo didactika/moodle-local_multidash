@@ -285,6 +285,12 @@ body.local-multidash-dragging {
     border: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.175));
 }
 
+// The check of the chosen colour is in a span of its own, so it can be hidden, which the rules of the icon buttons do not
+// reach: without the margin Moodle gives every icon, it sits in the middle of the colour.
+[data-region="local_multidash-swatch-check"] > .icon {
+    margin: 0;
+}
+
 [data-region="local_multidash-theme-swatches"] {
     max-height: 9.5rem;
     padding: 0.25rem;
