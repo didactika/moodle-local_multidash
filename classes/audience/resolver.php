@@ -38,8 +38,11 @@ class resolver {
     /** @var string The user preference that keeps the dashboard a person chose. */
     public const PREFERENCE = preferences::CURRENT;
 
-    /** @var string Where the session keeps the dashboard a person chose, when it is not remembered. */
-    private const SESSION_KEY = 'local_multidash_current';
+    /** @var string The cache of the session that keeps the dashboard a person chose, when it is not remembered. */
+    public const SESSION_CACHE = 'current';
+
+    /** @var string The key of the dashboard chosen in that cache. */
+    private const SESSION_KEY = 'dashboard';
 
     /** @var array[] The dashboards each person can use, kept while the request lasts. */
     private array $available = [];
@@ -142,10 +145,10 @@ class resolver {
         if (!$this->is_available($dashboard, $userid)) {
             throw new \moodle_exception('error_notavailable', 'local_multidash');
         }
-        global $SESSION, $USER;
+        global $USER;
 
         if ((int) $USER->id === $userid) {
-            $SESSION->{self::SESSION_KEY} = $dashboard->id;
+            self::session()->set(self::SESSION_KEY, $dashboard->id);
         }
         if (preferences::remembers($userid)) {
             set_user_preference(self::PREFERENCE, $dashboard->id, $userid);
@@ -162,12 +165,24 @@ class resolver {
      * @return int Id of the dashboard, 0 when they chose none.
      */
     private function chosen(int $userid): int {
-        global $SESSION, $USER;
+        global $USER;
 
-        if ((int) $USER->id === $userid && !empty($SESSION->{self::SESSION_KEY})) {
-            return (int) $SESSION->{self::SESSION_KEY};
+        if ((int) $USER->id === $userid) {
+            $chosen = (int) self::session()->get(self::SESSION_KEY);
+            if ($chosen > 0) {
+                return $chosen;
+            }
         }
         return preferences::remembers($userid) ? (int) get_user_preferences(self::PREFERENCE, 0, $userid) : 0;
+    }
+
+    /**
+     * The cache that keeps the dashboard the person who is logged in chose, while their session lasts.
+     *
+     * @return \cache_session
+     */
+    private static function session(): \cache_session {
+        return \cache::make('local_multidash', self::SESSION_CACHE);
     }
 
     /**

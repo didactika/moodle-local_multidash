@@ -115,19 +115,24 @@ final class resolver_test extends \advanced_testcase {
         $second = $dashboards->create_dashboard(['everyone' => true]);
         $resolver = new resolver();
 
+        $session = \cache::make('local_multidash', resolver::SESSION_CACHE);
+
         set_config('remembercurrent', 1, 'local_multidash');
         set_user_preference(preferences::REMEMBER, 0);
         $resolver->choose((int) $person->id, $second);
         $this->assertSame($second->id, $resolver->current((int) $person->id)->id);
         $this->assertNull(get_user_preferences(resolver::PREFERENCE));
+        // The choice of the session is kept in a cache of the session, not in the session itself.
+        $this->assertSame($second->id, $session->get('dashboard'));
+        $this->assertObjectNotHasProperty('local_multidash_current', $GLOBALS['SESSION']);
 
         // A new session starts with the first dashboard again.
-        unset($GLOBALS['SESSION']->local_multidash_current);
+        $session->purge();
         $this->assertSame($first->id, $resolver->current((int) $person->id)->id);
 
         set_user_preference(preferences::REMEMBER, 1);
         $resolver->choose((int) $person->id, $second);
-        unset($GLOBALS['SESSION']->local_multidash_current);
+        $session->purge();
         $this->assertSame($second->id, $resolver->current((int) $person->id)->id);
 
         // When the site stops remembering, what was kept is ignored.
