@@ -4464,6 +4464,19 @@ html[data-version=v41] :is(.lmd, :is(.path-local-multidash, .path-admin-local-mu
     margin-bottom: 0;
 }
 
+@media (max-width: 767.98px) {
+
+    [data-region=local_multidash-dashboard]:not([data-editing]) [data-region=local_multidash-section-row] {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    [data-region=local_multidash-dashboard]:not([data-editing]) [data-region=local_multidash-column] {
+        padding-right: 0;
+        padding-left: 0;
+    }
+}
+
 [data-region=local_multidash-section-handle] {
     cursor: grab;
     touch-action: none;
