@@ -37,6 +37,15 @@ when you cut that release, and start a fresh "## [Unreleased]" above it.
 - The chosen option of each group of the **Design** panel is tinted in the main colour with its name in bold; before, it was a pale grey that was hard to tell apart.
 - **Change dashboard** stays grey when it is hovered or open, instead of a blue frame around grey text.
 - A wide icon beside a text, such as the one of **Everyone**, keeps its width, and the buttons of the header of a list stay beside its description.
+- The table of a list takes the room the window leaves it, as it was meant to: the script set a variable the styles no longer read, so the table was always 34rem high. On a phone the page scrolls instead of the table.
+- **Site dashboards** and **All dashboards** keep the navigation of **Site administration** and their breadcrumb when the address holds the search, the filter or the page of the list, as it does after reloading.
+- A column whose width is changed, by dragging the line between columns or with the arrow keys, goes back to its saved width when saving fails.
+- On a phone in edit mode the lines between columns are hidden: the columns are one under the other there, and the lines made the page wider than the screen.
+- Reading an import with no file chosen asks for the file instead of saying that it cannot be read as a file of dashboards.
+- The review of an import no longer says *1 dashboards*, and the count of roles, cohorts and people found on the site leaves out **Everyone**.
+- The page of a new dashboard of the site keeps the navigation of **Site administration**, with its breadcrumb; the page of a new dashboard of one's own marks **Dashboard** in the menu, has **My dashboards** in its breadcrumb and shows its title once.
+- The tooltip of a button no longer stays on screen while a row or a section is dragged.
+- The check of the chosen colour in the **Design** panel is in the middle of the colour.
 
 ### Changed
 
@@ -52,6 +61,11 @@ when you cut that release, and start a fresh "## [Unreleased]" above it.
 - The dashboard of Moodle reads the dashboards of the person once per visit, and no longer checks whether the site needs upgrading.
 - The permissions changed on the blocks of a dashboard are copied in one read per block.
 - The release package leaves out the sources of the styles and the script that compiles them.
+- Out of edit mode, a column with no blocks is left out and the other columns of its section share its room, in the proportion they had. In edit mode every column keeps its width.
+- **All the colours of the theme** in the **Design** panel offers each colour once, and leaves out the colours of the first row and the ones too light to show on the page, such as white; the colour chosen is always offered. Every colour has a fine edge.
+- **All dashboards** no longer has the **Layout** column, so its actions fit a narrower screen; the layout is in **Site dashboards** and **My dashboards**. On a phone it shows the owner under the name instead of in a column of its own.
+- The first step of an import has the title with its icon and the steps, as the other two, and keeps the steps when the server sends the form back with an error.
+- In edit mode, **Design** is a brush and **Name and description** a pencil, and the way out is a button with its name, **Done** or **Next: who can see it**, instead of a check alone.
 
 ## [1.0.0-m405] - 2026-12-09
 
