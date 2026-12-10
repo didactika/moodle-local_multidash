@@ -27,6 +27,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use core\output\notification;
 use local_multidash\access;
 use local_multidash\audience\resolver;
 use local_multidash\dashboard\block_pages;
@@ -63,7 +64,8 @@ if ($id) {
     $dashboard = (new store())->find($id);
     $usable = $dashboard !== null && $resolver->is_available($dashboard, (int) $USER->id);
     if ($dashboard === null || (!$usable && !access::can_preview($dashboard))) {
-        throw new moodle_exception('error_notavailable', 'local_multidash', $home);
+        // A link to a dashboard that is gone or not for this person, as an old bookmark, leads to the dashboard they have.
+        redirect($home, get_string('error_notavailable', 'local_multidash'), null, notification::NOTIFY_WARNING);
     }
     if ($choose) {
         require_sesskey();
