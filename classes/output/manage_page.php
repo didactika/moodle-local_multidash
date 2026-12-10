@@ -50,15 +50,25 @@ class manage_page {
     private ?array $rows = null;
 
     /**
-     * The rows of the list, read once for the module and its placeholder.
+     * The rows of the list, read once for the module and its placeholder. The list of every dashboard is paged by the
+     * server, so the module asks for the page the address names and the page has none.
      *
      * @return array[]
      */
     private function rows(): array {
         global $USER;
 
-        $this->rows ??= (new dashboard_list())->rows($this->scope, (int) $USER->id);
+        $this->rows ??= $this->paged() ? [] : (new dashboard_list())->rows($this->scope, (int) $USER->id);
         return $this->rows;
+    }
+
+    /**
+     * Whether the server searches, filters and pages the list: the list of every dashboard, which grows with the people.
+     *
+     * @return bool
+     */
+    private function paged(): bool {
+        return $this->scope === access::SCOPE_ALL;
     }
 
     /**
@@ -71,7 +81,7 @@ class manage_page {
     public function skeleton(): array {
         return [
             'tiles' => [access::SCOPE_SITE => 3, access::SCOPE_OWN => 0, access::SCOPE_ALL => 3][$this->scope] ?? 0,
-            'rows' => min(count($this->rows()), self::PERPAGE_OPTIONS[0]),
+            'rows' => $this->paged() ? dashboard_list::PAGE_SIZES[0] : min(count($this->rows()), self::PERPAGE_OPTIONS[0]),
             'handle' => $this->scope !== access::SCOPE_ALL,
             'audience' => $this->scope !== access::SCOPE_OWN,
             'create' => $this->scope !== access::SCOPE_ALL,
@@ -97,8 +107,9 @@ class manage_page {
             'canimport' => access::can_import($this->scope),
             'strings' => page_text::strings(),
             'rows' => $this->rows(),
+            'paged' => $this->paged(),
             'urls' => (object) $urls,
-            'perpageoptions' => self::PERPAGE_OPTIONS,
+            'perpageoptions' => $this->paged() ? dashboard_list::PAGE_SIZES : self::PERPAGE_OPTIONS,
         ];
     }
 

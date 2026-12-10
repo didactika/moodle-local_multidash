@@ -101,15 +101,19 @@ class assignment_store {
     }
 
     /**
-     * Who can see each dashboard of the site, in one read.
+     * Who can see each of some dashboards, in one read.
      *
+     * @param int[] $dashboardids Ids of the dashboards.
      * @return audience[] By id of the dashboard; a dashboard nobody can see is not in the list.
      */
-    public function all(): array {
+    public function for_dashboards(array $dashboardids): array {
         global $DB;
 
+        if (!$dashboardids) {
+            return [];
+        }
         $grouped = [];
-        foreach ($DB->get_records(self::TABLE, null, 'id ASC') as $record) {
+        foreach ($DB->get_records_list(self::TABLE, 'dashboardid', $dashboardids, 'id ASC') as $record) {
             $grouped[(int) $record->dashboardid][$record->targettype][] = (int) $record->targetid;
         }
         return array_map(static fn(array $rules): audience => new audience($rules), $grouped);

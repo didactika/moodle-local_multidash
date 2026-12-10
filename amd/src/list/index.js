@@ -17,8 +17,10 @@
  * A list of dashboards: the head of the page with its actions, a tile for each part of the list with how many dashboards it
  * holds, which shows only them when it is chosen, and the list with its search, its pager and the actions of each row. The same
  * page lists the dashboards of the site, for whoever manages them, the dashboards a person made for themselves, and every
- * dashboard of the site and of its people, for whoever looks after them all. Everything is filtered and paged here and kept in
- * the address; a change is asked of the server, which answers with the list as it is now.
+ * dashboard of the site and of its people, for whoever looks after them all. The lists of the site and of one's own are
+ * filtered and paged here; the list of every dashboard, which grows with the people of the site, is searched, filtered and
+ * paged by the server, a page at a time. What the list asks for is kept in the address; a change is asked of the server, and
+ * the list is drawn again as it is now.
  *
  * @module     local_multidash/list/index
  * @copyright  2026 Didactika.org
@@ -45,6 +47,9 @@ import * as View from './view';
 /** How long the address waits for the search to stop changing before it follows it, in milliseconds. */
 const ADDRESS_DELAY = 300;
 
+/** How long a list the server searches waits for the typing to stop before it asks, in milliseconds. */
+const SEARCH_DELAY = 300;
+
 /**
  * Take over the element a list is drawn in.
  *
@@ -61,7 +66,13 @@ export const init = async(selector) => {
     const {scope} = props;
     const text = createText(props.strings);
     const perpage = props.perpageoptions[0];
+    // A list the server pages (every dashboard) holds only the page on screen, with how many rows match and how many match
+    // each filter; any other list holds every row and works them out itself.
+    const paged = Boolean(props.paged);
     let rows = props.rows;
+    let total = 0;
+    let counts = {};
+    let searchTimer = 0;
     let state = parseState(window.location.search, perpage, props.perpageoptions);
     let busy = false;
     let dragging = false;
@@ -106,27 +117,51 @@ export const init = async(selector) => {
     };
 
     /**
+     * Ask the server for the page of a list it pages, as the list asks for it now.
+     *
+     * @returns {Promise<void>}
+     */
+    const fetchPage = async() => {
+        const result = await Services.getPage(scope, {search: state.query, filter: state.status, page: state.page,
+            perpage: state.perpage});
+        rows = result.rows;
+        total = result.total;
+        state.page = result.page;
+        counts = Object.fromEntries(result.counts.map((item) => [item.filter, item.count]));
+    };
+
+    /**
+     * How many rows answer to a filter with the search of now.
+     *
+     * @param {string} filter The filter, or an empty text for every row.
+     * @returns {number}
+     */
+    const countOf = (filter) => (paged ? counts[filter] ?? 0
+        : rows.filter((row) => matches(row, {...state, status: filter})).length);
+
+    /**
      * Draw the list as it is asked for now.
      *
      * @returns {Promise<void>}
      */
     const draw = async() => {
-        const found = rows.filter((row) => matches(row, state));
-        const paged = paginate(found, state.page, state.perpage);
-        state.page = paged.page;
+        const shown = paged ? {rows, page: state.page, total}
+            : paginate(rows.filter((row) => matches(row, state)), state.page, state.perpage);
+        state.page = shown.page;
         const focus = focusOf() ?? keptFocus;
         keptFocus = null;
         const [body, foot] = await Promise.all([
-            paged.total === 0
+            shown.total === 0
                 ? Templates.renderForPromise('local_multidash/list/empty', View.empty(scope, narrowed(), text))
-                : Templates.renderForPromise('local_multidash/list/table', View.table(props, paged.rows,
+                : Templates.renderForPromise('local_multidash/list/table', View.table(props, shown.rows,
                     {sortable: !narrowed() && scope !== 'all', busy}, text)),
-            Templates.renderForPromise('local_multidash/list/pager', View.pager(paged.page, state.perpage, paged.total, text)),
+            Templates.renderForPromise('local_multidash/list/pager', View.pager(shown.page, state.perpage, shown.total, text,
+                props.perpageoptions)),
         ]);
         dropTooltips(wrap);
         Templates.replaceNodeContents(wrap, body.html, body.js);
         Templates.replaceNode(root.querySelector('[data-region="foot"]'), foot.html, foot.js);
-        if (paged.total > 0) {
+        if (shown.total > 0) {
             keepColumns();
         }
         if (focus) {
@@ -136,8 +171,7 @@ export const init = async(selector) => {
             const filter = tile.dataset.value;
             tile.setAttribute('aria-pressed', state.status === filter ? 'true' : 'false');
             tile.classList.toggle('active', state.status === filter);
-            tile.querySelector('[data-region="tile-count"]').textContent =
-                String(rows.filter((row) => matches(row, {...state, status: filter})).length);
+            tile.querySelector('[data-region="tile-count"]').textContent = String(countOf(filter));
         });
         const reset = root.querySelector('[data-region="filters"] [data-action="clearfilters"]');
         reset.disabled = !narrowed();
@@ -156,12 +190,17 @@ export const init = async(selector) => {
     };
 
     /**
-     * Draw the list again, after any drawing that is on its way.
+     * Draw the list again, after any drawing that is on its way; a list the server pages asks for its page first.
      *
      * @returns {Promise<void>}
      */
     const redraw = () => {
-        drawing = drawing.then(draw).catch(Notification.exception);
+        drawing = drawing.then(async() => {
+            if (paged) {
+                await fetchPage();
+            }
+            return draw();
+        }).catch(Notification.exception);
         return drawing;
     };
 
@@ -196,7 +235,7 @@ export const init = async(selector) => {
     };
 
     /**
-     * Ask the server for a change and draw the list it answers with.
+     * Ask the server for a change and draw the list it answers with; a list the server pages asks for its page again.
      *
      * @param {Promise<Array>} change The change, which resolves to the rows of the list.
      * @param {string} [done] What says it was done, when it is worth saying.
@@ -207,7 +246,10 @@ export const init = async(selector) => {
         keptFocus = focusOf() ?? keptFocus;
         setBusy(true);
         try {
-            rows = await change;
+            const changed = await change;
+            if (!paged) {
+                rows = changed;
+            }
             setBusy(false);
             await redraw();
             if (done) {
@@ -281,7 +323,15 @@ export const init = async(selector) => {
         }, event);
     };
 
-    search.addEventListener('input', () => set({query: search.value.trim()}));
+    search.addEventListener('input', () => {
+        window.clearTimeout(searchTimer);
+        if (paged) {
+            // The server is asked once the typing stops, not at every key.
+            searchTimer = window.setTimeout(() => set({query: search.value.trim()}), SEARCH_DELAY);
+        } else {
+            set({query: search.value.trim()});
+        }
+    });
     search.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') {
             event.preventDefault();
@@ -300,11 +350,13 @@ export const init = async(selector) => {
         const row = rowOf(target);
         switch (target.dataset.action) {
             case 'clear-search':
+                window.clearTimeout(searchTimer);
                 search.value = '';
                 set({query: ''});
                 search.focus();
                 break;
             case 'clearfilters':
+                window.clearTimeout(searchTimer);
                 search.value = '';
                 set({query: '', status: ''});
                 break;
@@ -339,7 +391,7 @@ export const init = async(selector) => {
                         args: {id: row.id},
                         title: text('audience_title', escape(row.name)),
                         returnFocus: target,
-                    }, () => run(Services.getDashboards(scope), text('toast_saved')));
+                    }, () => run(paged ? Promise.resolve(rows) : Services.getDashboards(scope), text('toast_saved')));
                 }
                 break;
             case 'toggle':

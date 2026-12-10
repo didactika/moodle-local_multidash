@@ -52,6 +52,15 @@ const rows = async(methodname, args) => (await call(methodname, args)).rows;
 export const getDashboards = (scope) => rows('local_multidash_get_dashboards', {scope});
 
 /**
+ * A page of a list the server searches, filters and pages: the list of every dashboard.
+ *
+ * @param {string} scope The list.
+ * @param {{search: string, filter: string, page: number, perpage: number}} listing What the list asks for.
+ * @returns {Promise<{rows: Array, total: number, page: number, counts: Array<{filter: string, count: number}>}>}
+ */
+export const getPage = (scope, listing) => call('local_multidash_get_dashboards', {scope, ...listing});
+
+/**
  * Enable or disable a dashboard.
  *
  * @param {number} id Id of the dashboard.

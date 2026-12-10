@@ -84,16 +84,63 @@ class store {
     }
 
     /**
-     * Every dashboard: the ones of the site in their order, then the ones of each person, newest first.
+     * A page of every dashboard that matches a search: the ones of the site in their order, then the ones of each person,
+     * newest first. The search is found, without regard to case, in the name, in the description or in the full name of the
+     * person a dashboard belongs to.
      *
+     * @param string $search The text searched for; empty for every dashboard.
+     * @param bool $site Whether the dashboards of the site are wanted.
+     * @param bool $own Whether the dashboards people made are wanted.
+     * @param int $offset How many dashboards are skipped.
+     * @param int $limit How many dashboards are read at most.
      * @return dashboard[] By id.
      */
-    public function all(): array {
+    public function matching(string $search, bool $site, bool $own, int $offset, int $limit): array {
         global $DB;
 
-        return $this->from_records($DB->get_records_sql(
-            'SELECT * FROM {' . self::TABLE . '} ORDER BY CASE WHEN ownerid IS NULL THEN 0 ELSE 1 END, sortorder ASC, id DESC'
-        ));
+        $sql = 'SELECT d.*
+                  FROM {' . self::TABLE . '} d
+             LEFT JOIN {user} u ON u.id = d.ownerid
+                 WHERE ((:site = 1 AND d.ownerid IS NULL) OR (:own = 1 AND d.ownerid IS NOT NULL))
+                   AND (' . $DB->sql_like('d.name', ':name', false, false) . '
+                        OR ' . $DB->sql_like('d.description', ':description', false, false) . '
+                        OR ' . $DB->sql_like($DB->sql_fullname('u.firstname', 'u.lastname'), ':owner', false, false) . ')
+              ORDER BY CASE WHEN d.ownerid IS NULL THEN 0 ELSE 1 END, d.sortorder ASC, d.id DESC';
+        $params = ['site' => (int) $site, 'own' => (int) $own] + self::search_params($search);
+        return $this->from_records($DB->get_records_sql($sql, $params, $offset, $limit));
+    }
+
+    /**
+     * How many dashboards of the site and of people match a search, as {@see self::matching()} finds them.
+     *
+     * @param string $search The text searched for; empty for every dashboard.
+     * @return int[] site and own.
+     */
+    public function count_matching(string $search): array {
+        global $DB;
+
+        $sql = 'SELECT COALESCE(SUM(CASE WHEN d.ownerid IS NULL THEN 1 ELSE 0 END), 0) AS site,
+                       COALESCE(SUM(CASE WHEN d.ownerid IS NULL THEN 0 ELSE 1 END), 0) AS own
+                  FROM {' . self::TABLE . '} d
+             LEFT JOIN {user} u ON u.id = d.ownerid
+                 WHERE ' . $DB->sql_like('d.name', ':name', false, false) . '
+                    OR ' . $DB->sql_like('d.description', ':description', false, false) . '
+                    OR ' . $DB->sql_like($DB->sql_fullname('u.firstname', 'u.lastname'), ':owner', false, false);
+        $counts = $DB->get_record_sql($sql, self::search_params($search));
+        return ['site' => (int) $counts->site, 'own' => (int) $counts->own];
+    }
+
+    /**
+     * The values of the search in the queries of {@see self::matching()}: the text anywhere in each field.
+     *
+     * @param string $search The text searched for.
+     * @return string[]
+     */
+    private static function search_params(string $search): array {
+        global $DB;
+
+        $pattern = '%' . $DB->sql_like_escape(trim($search)) . '%';
+        return ['name' => $pattern, 'description' => $pattern, 'owner' => $pattern];
     }
 
     /**

@@ -219,6 +219,55 @@ final class dashboards_test extends \advanced_testcase {
     }
 
     /**
+     * The list of every dashboard is searched, filtered and paged by the server, which never answers with more than a page.
+     */
+    public function test_every_dashboard_is_paged(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $generator->get_plugin_generator('local_multidash');
+        $dashboards->remove_standard();
+        $this->setAdminUser();
+        $dashboards->create_dashboard(['name' => 'Example site one']);
+        $dashboards->create_dashboard(['name' => 'Example site two', 'description' => 'For the example tutors']);
+        $owner = $generator->create_user(['firstname' => 'Example', 'lastname' => 'Owner']);
+        for ($i = 1; $i <= 13; $i++) {
+            $dashboards->create_dashboard(['name' => "Own $i", 'ownerid' => $owner->id]);
+        }
+        $page = static fn(array $args): array => external_api::clean_returnvalue(
+            get_dashboards::execute_returns(),
+            get_dashboards::execute(...$args)
+        );
+
+        $first = $page(['all', '', '', 0, 12]);
+        $this->assertCount(12, $first['rows']);
+        $this->assertSame(15, $first['total']);
+        $this->assertSame(['Example site one', 'Example site two'], array_slice(array_column($first['rows'], 'name'), 0, 2));
+        $this->assertSame(['' => 15, 'site' => 2, 'own' => 13], array_column($first['counts'], 'count', 'filter'));
+
+        $second = $page(['all', '', '', 1, 12]);
+        $this->assertCount(3, $second['rows']);
+        $this->assertSame(1, $second['page']);
+
+        // A page past the last gives the last, and a size that is not offered gives the first one.
+        $this->assertSame(1, $page(['all', '', '', 9, 12])['page']);
+        $this->assertCount(12, $page(['all', '', '', 0, 100000])['rows']);
+
+        $own = $page(['all', '', 'own', 0, 24]);
+        $this->assertSame(13, $own['total']);
+        $this->assertNotContains('Example site one', array_column($own['rows'], 'name'));
+
+        // The search is found in the name, in the description and in the name of the owner.
+        $this->assertSame(['Example site two'], array_column($page(['all', 'TUTORS', '', 0, 12])['rows'], 'name'));
+        $this->assertSame(13, $page(['all', 'example owner', '', 0, 12])['total']);
+        // Own 1 and Own 10 to Own 13.
+        $this->assertSame(
+            ['' => 5, 'site' => 0, 'own' => 5],
+            array_column($page(['all', 'Own 1', '', 0, 12])['counts'], 'count', 'filter')
+        );
+    }
+
+    /**
      * Nobody else lists the dashboards of the site.
      */
     public function test_site_list_needs_manage(): void {

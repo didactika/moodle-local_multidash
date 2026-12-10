@@ -19,6 +19,7 @@ namespace local_multidash\external;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
+use local_multidash\access;
 use local_multidash\output\dashboard_list;
 
 /**
@@ -32,7 +33,7 @@ use local_multidash\output\dashboard_list;
  */
 class list_result {
     /**
-     * The rows of a list.
+     * The rows of a list: the whole list of the site or of the person's own, or the first page of every dashboard.
      *
      * @param string $scope One of the scopes of {@see access}.
      * @return array The answer of the web service.
@@ -40,7 +41,24 @@ class list_result {
     public static function for_scope(string $scope): array {
         global $USER;
 
-        return ['rows' => (new dashboard_list())->rows($scope, (int) $USER->id)];
+        if ($scope === access::SCOPE_ALL) {
+            return self::page('', '', 0, 0);
+        }
+        $rows = (new dashboard_list())->rows($scope, (int) $USER->id);
+        return ['rows' => $rows, 'total' => count($rows), 'page' => 0, 'counts' => []];
+    }
+
+    /**
+     * A page of the list of every dashboard, searched and filtered.
+     *
+     * @param string $search The text searched for.
+     * @param string $filter site, own, or an empty text for every dashboard.
+     * @param int $page The page, counted from 0.
+     * @param int $perpage The size of the page.
+     * @return array The answer of the web service.
+     */
+    public static function page(string $search, string $filter, int $page, int $perpage): array {
+        return (new dashboard_list())->page($search, $filter, $page, $perpage);
     }
 
     /**
@@ -76,6 +94,12 @@ class list_result {
                 'viewurl' => new external_value(PARAM_URL, 'Where it is shown'),
                 'editurl' => new external_value(PARAM_URL, 'Where it is changed, empty when the person may not'),
             ]), 'The dashboards of the list, in their order'),
+            'total' => new external_value(PARAM_INT, 'How many dashboards the list has; for every dashboard, how many match'),
+            'page' => new external_value(PARAM_INT, 'The page of the rows, counted from 0; 0 for a list that is whole'),
+            'counts' => new external_multiple_structure(new external_single_structure([
+                'filter' => new external_value(PARAM_ALPHA, 'site, own, or empty for every dashboard'),
+                'count' => new external_value(PARAM_INT, 'How many dashboards match the search with that filter'),
+            ]), 'For every dashboard, how many match each filter; empty for a list that is whole'),
         ]);
     }
 }

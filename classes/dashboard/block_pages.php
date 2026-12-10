@@ -257,20 +257,41 @@ class block_pages {
     }
 
     /**
-     * How many blocks each dashboard has, in one read.
+     * How many blocks each of some dashboards has, in one read.
      *
+     * @param dashboard[] $dashboards The dashboards.
      * @return int[] By subpage of the dashboard; a dashboard without blocks is not in the list.
      */
-    public function counts(): array {
+    public function counts(array $dashboards): array {
         global $DB;
 
-        $sql = "SELECT subpagepattern, COUNT(1) AS blocks
-                  FROM {block_instances}
-                 WHERE pagetypepattern = :pagetype AND " . $DB->sql_like('subpagepattern', ':subpage') . "
-              GROUP BY subpagepattern";
-        $counts = $DB->get_records_sql_menu($sql, ['pagetype' => self::PAGETYPE,
-            'subpage' => $DB->sql_like_escape(dashboard::SUBPAGE_PREFIX) . '%']);
-        return array_map('intval', $counts);
+        $wanted = [];
+        foreach ($dashboards as $dashboard) {
+            $wanted[$dashboard->context()->id . '/' . $dashboard->subpage()] = $dashboard->subpage();
+        }
+        if (!$wanted) {
+            return [];
+        }
+        // The blocks are read by their context, which the table has an index for, and told apart by their page here.
+        $contextids = array_values(array_unique(array_map(
+            static fn(dashboard $dashboard): int => $dashboard->context()->id,
+            $dashboards
+        )));
+        $blocks = $DB->get_records_list(
+            'block_instances',
+            'parentcontextid',
+            $contextids,
+            '',
+            'id, parentcontextid, pagetypepattern, subpagepattern'
+        );
+        $counts = [];
+        foreach ($blocks as $block) {
+            $subpage = $wanted[$block->parentcontextid . '/' . $block->subpagepattern] ?? null;
+            if ($subpage !== null && $block->pagetypepattern === self::PAGETYPE) {
+                $counts[$subpage] = ($counts[$subpage] ?? 0) + 1;
+            }
+        }
+        return $counts;
     }
 
     /**

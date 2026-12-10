@@ -24,9 +24,6 @@
 
 import {FILTERS} from './listing';
 
-/** The sizes of page a list offers, 0 being every row. */
-const PAGE_SIZES = [12, 24, 48, 96, 0];
-
 /** The icon and the colour of the tile of each filter. */
 const TILES = {
     '': {icon: 'i/dashboard', tone: 'primary'},
@@ -184,18 +181,21 @@ export const table = (props, rows, flags, text) => {
  * @param {number} perpage Rows on a page, 0 for all of them.
  * @param {number} total How many rows answer to the list.
  * @param {function} text The texts of the page.
+ * @param {number[]} options The sizes of page the list offers, 0 being every row; a list the server pages has no 0.
  * @returns {Object}
  */
-export const pager = (at, perpage, total, text) => {
+export const pager = (at, perpage, total, text, options) => {
     const size = perpage > 0 ? perpage : Math.max(total, 1);
-    // Only the sizes smaller than the list are offered, besides all of it, and the select always shows one of them.
-    const shown = perpage > 0 && perpage < total ? perpage : 0;
+    const hasall = options.includes(0);
+    // Only the sizes smaller than the list are offered, besides all of it, and the select always shows one of them. A list
+    // without all of it offers every size and shows the one it has.
+    const shown = hasall && (perpage === 0 || perpage >= total) ? 0 : perpage;
     const last = perpage > 0 ? Math.max(0, Math.ceil(total / perpage) - 1) : 0;
     return {
         empty: total === 0,
         perpagelabel: text('pagination_per_page'),
         shownlabel: shown ? String(shown) : text('pagination_all'),
-        sizes: PAGE_SIZES.filter((option) => option === 0 || option < total).map((option) => ({
+        sizes: options.filter((option) => !hasall || option === 0 || option < total).map((option) => ({
             value: option,
             label: option ? String(option) : text('pagination_all'),
             active: option === shown,
