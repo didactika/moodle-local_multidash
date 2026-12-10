@@ -279,8 +279,9 @@ body.local-multidash-dragging {
     }
 }
 
-// The colours of the Design panel: rounded squares in the colour, with a ring around the one chosen.
-[data-region="local_multidash-swatch"] {
+// The colours of the Design panel: rounded squares in the colour, with a ring around the one chosen. A fine line darker than
+// the colour draws the edge, which the buttons of the theme leave clear, so a light colour still shows on the panel.
+.lmd .btn[data-region="local_multidash-swatch"] {
     border: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.175));
 }
 

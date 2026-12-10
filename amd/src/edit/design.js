@@ -19,7 +19,7 @@
  * title and the block drawer are drawn by the theme, so they change once the design is saved.
  *
  * The width can be a share of the page chosen with a slider, and the colour any colour the theme of the site declares, found
- * by name in a list under the colours of Bootstrap.
+ * by name in a list under the colours of Bootstrap; the list leaves out the colours of Bootstrap and the ones too light to see.
  *
  * @module     local_multidash/edit/design
  * @copyright  2026 Didactika.org
@@ -28,7 +28,7 @@
  */
 
 import Templates from 'core/templates';
-import {VARIABLE_PREFIX, colourLabel, searchColours, themeColours, variableOf} from './themecolours';
+import {VARIABLE_PREFIX, colourLabel, offeredColours, searchColours, themeColours, variableOf} from './themecolours';
 
 /** A width that is a share of the page, in percent. */
 const SHARE = /^\d+$/;
@@ -64,8 +64,8 @@ export const openDesign = async({saved, design, options, percent, text, onChange
     let current = {...design};
     let busy = false;
     let lastShare = SHARE.test(current.width) ? Number(current.width) : 80;
-    const colours = themeColours();
     const chosen = variableOf(current.accent);
+    const colours = offeredColours(themeColours(), options.accent.map(({value}) => value), chosen);
     const shared = SHARE.test(current.width);
 
     const {html, js} = await Templates.renderForPromise('local_multidash/edit/design_panel', {

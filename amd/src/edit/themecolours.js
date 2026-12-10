@@ -120,3 +120,63 @@ export const variableOf = (accent) => {
  * @returns {string}
  */
 export const colourLabel = (name) => name.replace(/^--(bs-)?/, '').replace(/-/g, ' ');
+
+/** The least contrast with white a colour needs to be offered: a lighter one would not show on the page. */
+const MIN_CONTRAST = 1.5;
+
+/** A colour as the browser draws it: rgb() or rgba(), with its numbers. */
+const DRAWN = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)$/;
+
+/**
+ * The contrast with white of a colour as the browser draws it, laid on white when it can be seen through.
+ *
+ * @param {string} drawn The colour, as rgb() or rgba().
+ * @returns {number} From 1, white, to 21, black; 21 for a colour written in another way, so it is kept.
+ */
+const contrastWithWhite = (drawn) => {
+    const match = drawn.match(DRAWN);
+    if (!match) {
+        return 21;
+    }
+    const alpha = match[4] === undefined ? 1 : Number(match[4]) / (match[5] ? 100 : 1);
+    const [red, green, blue] = match.slice(1, 4).map((channel) => {
+        const value = (Number(channel) * alpha + 255 * (1 - alpha)) / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return 1.05 / (0.2126 * red + 0.7152 * green + 0.0722 * blue + 0.05);
+};
+
+/**
+ * The colours of the theme worth offering under the colours of Bootstrap: each colour once, under its first name, none that is
+ * one of the colours of Bootstrap again and none too light to show on the page. The chosen colour is always offered.
+ *
+ * @param {Array<{name: string, value: string}>} colours The colours of the theme.
+ * @param {string[]} accents The colours of Bootstrap offered above, such as primary.
+ * @param {string|null} chosen The custom property chosen, if any.
+ * @returns {Array<{name: string, value: string}>}
+ */
+export const offeredColours = (colours, accents, chosen) => {
+    // The colours are compared as the browser draws them, in the scope of the plugin, where the colours of Bootstrap are set.
+    const holder = document.createElement('div');
+    holder.className = 'lmd';
+    holder.hidden = true;
+    const probe = document.createElement('span');
+    const tiles = accents.map((accent) => {
+        const tile = document.createElement('span');
+        tile.className = `text-bg-${accent}`;
+        return tile;
+    });
+    holder.append(probe, ...tiles);
+    document.body.append(holder);
+    const seen = new Set(tiles.map((tile) => window.getComputedStyle(tile).backgroundColor));
+    const offered = colours.filter(({name, value}) => {
+        probe.style.color = '';
+        probe.style.color = value;
+        const drawn = window.getComputedStyle(probe).color;
+        const keep = name === chosen || (!seen.has(drawn) && contrastWithWhite(drawn) >= MIN_CONTRAST);
+        seen.add(drawn);
+        return keep;
+    });
+    holder.remove();
+    return offered;
+};
