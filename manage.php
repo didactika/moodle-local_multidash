@@ -32,6 +32,8 @@ require_once($CFG->libdir . '/adminlib.php');
 require_login(null, false);
 require_capability('local/multidash:managesite', context_system::instance());
 admin_externalpage_setup('local_multidash_manage');
+// The list keeps its search, filter and page in the address: the menu and the breadcrumb are found by the page without them.
+navigation_node::override_active_url($PAGE->url);
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('manage_title', 'local_multidash'));
