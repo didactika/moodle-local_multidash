@@ -24,6 +24,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import {dropTooltips} from './tooltips';
+
 /** How close to the top or the bottom of the window the pointer scrolls the page, in pixels. */
 const EDGE = 72;
 
@@ -70,6 +72,9 @@ export const startDrag = (options, start) => {
     const before = options.ids();
     const grab = Math.max(0, start.clientY - node.getBoundingClientRect().top);
     node.dataset.dragging = '1';
+    // The tooltip of the handle would stay where the drag started; no other one shows until the thing is let go.
+    dropTooltips(node);
+    document.documentElement.dataset.lmdDragging = '1';
     options.onStart?.();
     // What started the drag may have made things smaller: the page scrolls so the thing stays under the pointer.
     window.scrollBy(0, layoutTop(node) - (start.clientY - Math.min(grab, node.offsetHeight / 2)));
@@ -139,6 +144,7 @@ export const startDrag = (options, start) => {
         const shift = node.style.transform;
         node.style.transform = '';
         delete node.dataset.dragging;
+        delete document.documentElement.dataset.lmdDragging;
         options.onEnd?.();
         if (options.settle !== false && shift && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             node.animate([{transform: shift}, {transform: 'none'}], {duration: 160, easing: 'cubic-bezier(.2, 0, 0, 1)'});
