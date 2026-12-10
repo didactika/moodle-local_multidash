@@ -26,16 +26,37 @@
 /** The least height of the box of a table, in pixels (18rem), however short the window is. */
 const TABLE_MIN = 288;
 
-/** The room left under the box of a table, in pixels, for the margin of the page. */
-const TABLE_ROOM = 24;
-
 /** The least width of the column of the names, in pixels (7rem): in a narrower box the table scrolls sideways. */
 const NAME_MIN = 112;
 
 /**
- * Give the box of a table what is left of the window from where it starts, less what comes under it in its card (the pager), so
- * on a computer the filters, the table and the pager fit the window without scrolling the page. It is measured again when the
- * window changes size or what is above it moves it.
+ * The room the page keeps under a card, down to its end, in pixels: the margin of the card, the bottom padding, border and margin
+ * of each box around it, and what comes after each of them. A card that ends that far above the bottom of the window leaves the
+ * page nothing to scroll.
+ *
+ * @param {HTMLElement} card The card.
+ * @returns {number}
+ */
+const roomUnder = (card) => {
+    const size = (value) => parseFloat(value) || 0;
+    let room = 0;
+    for (let node = card; node && node !== document.body; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        room += size(style.marginBottom) + (node === card ? 0 : size(style.paddingBottom) + size(style.borderBottomWidth));
+        for (let next = node.nextElementSibling; next; next = next.nextElementSibling) {
+            const after = getComputedStyle(next);
+            if (after.display !== 'none' && after.float === 'none' && !['absolute', 'fixed'].includes(after.position)) {
+                room += next.getBoundingClientRect().height + size(after.marginTop) + size(after.marginBottom);
+            }
+        }
+    }
+    return room;
+};
+
+/**
+ * Give the box of a table what is left of the window from where it starts, less what comes under it in its card (the pager) and
+ * the room the page keeps under the card, so on a computer the filters, the table and the pager fit the window without scrolling
+ * the page. It is measured again when the window changes size or what is above it moves it.
  *
  * @param {HTMLElement} box The box of the table.
  */
@@ -52,7 +73,7 @@ export const fitHeight = (box) => {
         // The line of the card stays under the empty state, so it is not part of what the empty state takes the place of.
         const line = frame ? parseFloat(getComputedStyle(frame).borderBottomWidth) || 0 : 0;
         const below = card ? Math.max(0, card.bottom - rect.bottom - line) : 0;
-        const height = Math.max(TABLE_MIN, window.innerHeight - top - below - TABLE_ROOM);
+        const height = Math.max(TABLE_MIN, window.innerHeight - top - below - line - roomUnder(frame ?? box));
         // On the card, so the empty state that may take the place of the table and of its pager has the same height.
         const holder = frame ?? box;
         holder.style.setProperty('--lmd-table-h', height + 'px');
