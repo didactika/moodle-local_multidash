@@ -531,7 +531,9 @@ export const init = (selector) => {
             if (cancelled) {
                 showWidths(section.id, from.widths);
             } else if (last[index] !== from.widths[index]) {
-                keep(sections.map((item) => (item.id === section.id ? {...item, widths: last} : item)));
+                // The sections already show the new widths: what goes back if they cannot be kept is the start.
+                keep(sections.map((item) => (item.id === section.id ? {...item, widths: last} : item)),
+                    {before: sections.map((item) => (item.id === section.id ? {...item, widths: from.widths} : item))});
             }
         };
         const up = () => stop(false);
@@ -707,8 +709,9 @@ export const init = (selector) => {
             const index = Number(target.dataset.index);
             const next = shift(section.widths, index, step * (rtl ? -1 : 1), limits.width);
             if (next[index] !== section.widths[index]) {
+                const before = sections;
                 showWidths(section.id, next);
-                keep(sections);
+                keep(sections, {before});
             }
         }
     });
