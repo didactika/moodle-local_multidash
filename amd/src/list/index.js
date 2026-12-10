@@ -234,7 +234,8 @@ export const init = async(selector) => {
     };
 
     /**
-     * Ask the server for a change and draw the list it answers with; a list the server pages asks for its page again.
+     * Ask the server for a change and draw the list it answers with; a list the server pages asks for its page again. If the
+     * change fails, the list is drawn again as the server last gave it.
      *
      * @param {Promise<Array>} change The change, which resolves to the rows of the list.
      * @param {string} [done] What says it was done, when it is worth saying.
@@ -257,6 +258,9 @@ export const init = async(selector) => {
         } catch (error) {
             setBusy(false);
             addToast(text('toast_error'), {type: 'danger'});
+            // What the page changed before the answer, as the place of a dragged row, goes back to what the server has.
+            drawing = drawing.then(draw).catch(Notification.exception);
+            await drawing;
         }
     };
 
