@@ -139,7 +139,7 @@ const review = async(upload, scope, handlers, text) => {
         if (block) {
             block.hidden = shown === 0;
         }
-        const matched = plan.targets.filter((target) => target.found && used.has(target.ref)).length;
+        const matched = plan.targets.filter((target) => target.type !== 'all' && target.found && used.has(target.ref)).length;
         const line = root.querySelector('[data-region="import-matched"]');
         line.hidden = matched === 0;
         line.querySelector('[data-region="import-matched-text"]').textContent = text('import_matched', matched);
