@@ -63,10 +63,8 @@ class role extends audience_type {
      */
     public function add_picker(\MoodleQuickForm $mform, string $field): void {
         $roles = [];
-        foreach (role_fix_names(get_all_roles(), \context_system::instance(), ROLENAME_ORIGINAL) as $role) {
-            if ($role->archetype !== 'guest') {
-                $roles[$role->id] = $role->localname;
-            }
+        foreach ($this->offered() as $role) {
+            $roles[$role->id] = $role->localname;
         }
         $mform->addElement('autocomplete', $field, get_string('audience_pick_role', 'local_multidash'), $roles, [
             'multiple' => true,
@@ -122,22 +120,50 @@ class role extends audience_type {
      * @return int|null
      */
     public function find_target(string $key): ?int {
-        global $DB;
-
-        $id = $DB->get_field('role', 'id', ['shortname' => $key]);
-        return $id === false ? null : (int) $id;
+        foreach ($this->offered() as $role) {
+            if ($role->shortname === $key) {
+                return (int) $role->id;
+            }
+        }
+        // A role nobody can hold here, such as the one of every authenticated user, is replaced or left out.
+        return null;
     }
 
     /**
-     * Any role of the site but the one of guests.
+     * The roles a dashboard can be given to.
      *
      * @return string[]
      */
     public function replacement_choices(): array {
         $roles = [];
+        foreach ($this->offered() as $role) {
+            $roles[(int) $role->id] = self::plain($role->localname);
+        }
+        return $roles;
+    }
+
+    /**
+     * The roles a dashboard can be given to: the ones a person can hold, assigned somewhere in the site. The role every
+     * authenticated user has and the one of guests are never assigned, so a rule with them would match nobody; giving a
+     * dashboard to everyone is done with the kind everyone instead. A role that can be assigned in no context and has never
+     * been assigned is left out for the same reason.
+     *
+     * @return \stdClass[] The roles, with their names for this site in localname, by id.
+     */
+    private function offered(): array {
+        global $CFG, $DB;
+
+        $sql = "SELECT r.id
+                  FROM {role} r
+                 WHERE EXISTS (SELECT 1 FROM {role_context_levels} rcl WHERE rcl.roleid = r.id)
+                    OR EXISTS (SELECT 1 FROM {role_assignments} ra WHERE ra.roleid = r.id)";
+        $held = array_flip(array_map('intval', $DB->get_fieldset_sql($sql)));
+        $never = [(int) ($CFG->defaultuserroleid ?? 0), (int) ($CFG->guestroleid ?? 0)];
+        $roles = [];
         foreach (role_fix_names(get_all_roles(), \context_system::instance(), ROLENAME_ORIGINAL) as $role) {
-            if ($role->archetype !== 'guest') {
-                $roles[(int) $role->id] = self::plain($role->localname);
+            $id = (int) $role->id;
+            if (isset($held[$id]) && !in_array($id, $never, true) && $role->archetype !== 'guest') {
+                $roles[$id] = $role;
             }
         }
         return $roles;
