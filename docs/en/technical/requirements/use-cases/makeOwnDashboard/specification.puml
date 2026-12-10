@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "makeOwnDashboard" as makeOwnDashboard {
+  state "Shown" as Shown
+  state "Copy" as Copy
+  state "Editing" as Editing
+
+  [*] --> Shown : User opens a dashboard
+  Shown --> Copy : User selects Make my own copy
+  Copy --> Editing : System opens the copy as the current dashboard
+  Editing --> [*] : User selects Done
+
+  note on link
+    User: copies a dashboard
+    System: creates and opens their own one
+  end note
+}
+
+@enduml

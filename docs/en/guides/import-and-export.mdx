@@ -1,0 +1,68 @@
+---
+title: Import and export
+summary: Copy dashboards, with their blocks, design and audience, from one site to another.
+order: 70
+---
+
+A file of dashboards holds everything needed to create them again: the name, the description, the sections and columns, the design, the blocks with their settings and, for the dashboards of the site, who can see them. It is a JSON file; see [File format](page:reference/file-format).
+
+## Export
+
+- **Export all**, on top of **Site dashboards** or **My dashboards**, saves every dashboard of that list.
+- **Export**, in **More actions** of a row, saves one dashboard.
+
+The file is called after the dashboard, or *dashboards* when it holds several, followed by the date, such as `study-20261209.json`. **Moodle dashboard** is never exported: Moodle keeps it.
+
+> [!NOTE]
+> Files used by blocks, such as the images of a Text block, cannot travel in the file. The import says which blocks had files, so that they are added again.
+
+## Import
+
+**Import** is on top of **Site dashboards** for whoever has `local/multidash:import`, and on top of **My dashboards** for whoever may also make their own. It opens a dialog in three steps.
+
+<Steps>
+1. **File**: choose the file and select **Read the file**.
+2. **Review**: choose the dashboards to create and decide what replaces what this site does not have.
+3. **Result**: the dashboards created.
+</Steps>
+
+### 1. File
+
+<Screenshot src="asset:import-file.webp" alt="The first step of the import, with the file field and the button Read the file" caption="Choose a file of dashboards." url="/local/multidash/manage.php" />
+
+1. **File**: a file of dashboards exported from this site or another one, up to 4 MB and up to 50 dashboards.
+2. **Read the file**: nothing is created yet; the next step shows what the file holds.
+
+### 2. Review
+
+<Screenshot src="asset:import-review.webp" alt="The review step of the import, with one dashboard of the file, a warning, a cohort not found and the switch to enable the dashboards" caption="Check what will not come across as it was." url="/local/multidash/manage.php" />
+
+1. A dashboard of the file: its name, its description, how many sections and blocks it has, and who could see it. Uncheck it to leave it out.
+2. A warning about this dashboard. A block that is not installed on this site is left out, and so is a block you could not add by hand, as **Add a block** decides it: one you lack the capability for, or a second one of a block a page has only one of; a block that had files needs them added again; a dashboard with the same name as one of this site is kept next to it.
+3. **Not found on this site**: a role, a cohort or a person of the file that this site does not have. Choose what replaces it, such as **Replace with** another cohort, or **Leave out**.
+4. **Enable the dashboards now**: off, the dashboards are created disabled and nobody sees them until you enable them in the list.
+5. **Import**, with the number of dashboards chosen.
+
+Roles are found by their short name, cohorts by their ID (or their name when they have none) and people by their username. A dashboard left without anyone is created, but nobody sees it until you choose who can. **Choose another file** goes back to the first step.
+
+### 3. Result
+
+<Screenshot src="asset:import-result.webp" alt="The result of the import, with the dashboard created" caption="The dashboards created." url="/local/multidash/manage.php" />
+
+1. How many dashboards were created, their names, and whether they are disabled.
+
+The new dashboards go to the end of the list.
+
+## What is left out
+
+| In the file | On import |
+|---|---|
+| A block not installed on this site | Left out, with a warning |
+| A block you may not add to a dashboard, or a second one of a block a page has only one of | Left out, with a warning |
+| The files of a block | Not in the file; add them again |
+| A role, cohort or person this site does not have | Replaced or left out, as you choose |
+| A kind of audience no plugin of this site offers | Left out, with a warning |
+| Who could see a personal dashboard | Personal dashboards are only for whoever imports them |
+| Who can see, when you may not choose it | Left empty: someone with `local/multidash:assign` chooses it later |
+
+A file exported by a newer version of the plugin is refused: update this site first.

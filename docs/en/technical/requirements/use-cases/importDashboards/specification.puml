@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "importDashboards" as importDashboards {
+  state "File" as File
+  state "Review" as Review
+  state "Result" as Result
+
+  [*] --> File : Administrator selects Import
+  File --> File : System refuses the file
+  File --> Review : System reads the file
+  Review --> File : Administrator chooses another file
+  Review --> Result : System creates the dashboards chosen
+  Result --> [*] : Administrator closes
+
+  note on link
+    Administrator: reviews the file
+    System: creates only what was chosen
+  end note
+}
+
+@enduml

@@ -1,0 +1,35 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/edit/resize_handle
+
+    The handle between two columns of a section. Dragging it, or pressing the arrows while it has the focus, gives one column
+    the width the other loses, a twelfth of the row at a time. The script sets the aria values once the handle is on the page.
+
+    Example context (json):
+    {
+        "section": "main",
+        "index": 0,
+        "label": "Width of columns 1 and 2",
+        "tabindex": 0,
+        "left": 8,
+        "right": 4
+    }
+}}
+<div role="separator" tabindex="{{tabindex}}" aria-orientation="vertical" aria-label="{{label}}" data-region="local_multidash-resize" data-section="{{section}}" data-index="{{index}}" data-focus="resize-{{index}}">
+    <span class="badge text-bg-dark badge-dark" data-region="local_multidash-resize-value" aria-hidden="true">{{left}} · {{right}}</span>
+</div>

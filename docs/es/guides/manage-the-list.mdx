@@ -1,0 +1,43 @@
+---
+title: Gestionar la lista de paneles
+summary: Ordene, busque, active, desactive, duplique, exporte y elimine los paneles del sitio.
+order: 60
+---
+
+**Administración del sitio > Apariencia > Varios paneles > Paneles del sitio** enumera los paneles del sitio, para quien tiene `local/multidash:managesite`.
+
+<Screenshot src="asset:manage.webp" alt="La página Paneles del sitio con cinco paneles, su disposición, sus bloques, su audiencia y su estado" caption="Los paneles del sitio." url="/local/multidash/manage.php" />
+
+1. **Importar**: crear paneles a partir de un fichero. Consulte [Importación y exportación](page:guides/import-and-export).
+2. **Exportar todos**: guardar todos los paneles de la lista en un fichero.
+3. **Nuevo panel**. Consulte [Crear un panel](page:guides/create-a-dashboard).
+4. **Buscar paneles** por su nombre.
+5. Los filtros de estado: **Todos**, **Activados** y **Desactivados**, cada uno con cuántos hay. Seleccione uno para mostrar solo esos paneles; el botón de al lado borra la búsqueda y el filtro.
+6. El asa de la fila: arrástrela, o ponga el foco en ella y pulse las teclas de flecha arriba y abajo, para cambiar el orden.
+7. **Disposición**: cuántas secciones tiene el panel y si conserva el cajón de bloques.
+8. **Quién puede verlo**: la audiencia del panel.
+9. **Estado**: **Activado** o **Desactivado**.
+10. Las acciones de la fila: **Editar**, **Vista previa**, **Quién puede verlo** y **Más acciones**.
+
+## El orden
+
+El orden de la lista es el orden de **Cambiar de panel**, y **quien puede ver varios paneles empieza por el primero**. Coloque primero los paneles que deban encontrarse primero. **Panel de Moodle** tiene un lugar en el orden como cualquier otro.
+
+Mientras haya una búsqueda o un filtro aplicados, las asas están desactivadas: bórrelos para ordenar la lista.
+
+## Más acciones
+
+<Screenshot src="asset:row-menu.webp" alt="El menú Más acciones de una fila, abierto, con Desactivar, Duplicar, Exportar y Eliminar" caption="Las acciones que no se usan a diario." url="/local/multidash/manage.php" />
+
+1. **Desactivar** o **Activar**: nadie ve un panel desactivado, pero conserva sus bloques y su audiencia.
+2. **Duplicar**: una copia al final de la lista, desactivada y sin nadie que la vea.
+3. **Exportar**: guardar este panel en un fichero.
+4. **Eliminar**: eliminar el panel y sus bloques, tras confirmarlo. Las personas que lo usaban vuelven a otro panel que puedan ver, o al estándar. No se puede deshacer.
+
+## Panel de Moodle
+
+La fila **Panel de Moodle**, con la insignia **Moodle**, es el Área personal estándar de Moodle. Se puede mover, activar y desactivar, pero no duplicar, exportar ni eliminar, y su audiencia son todos. **Editar** abre **Área personal predeterminada** de Moodle, para quien pueda cambiarla. Cuando está desactivado, nadie lo encuentra en **Cambiar de panel**; quien no tiene ningún otro panel sigue recibiendo el Área personal estándar.
+
+## Filas por página
+
+**Filas por página**, al pie de la lista, elige cuántos paneles se muestran a la vez; las flechas que hay a su lado pasan de una página a otra.

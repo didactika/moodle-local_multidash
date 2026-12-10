@@ -1,0 +1,43 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/edit/insert_section
+
+    The place under a section where a new one goes: a line with a button that opens the splits the new section can start
+    with. Choosing one adds the section.
+
+    Example context (json):
+    {
+        "label": "Add a section",
+        "buttonlabel": "Add a section",
+        "disabled": false,
+        "title": "Add a section with",
+        "pressable": false,
+        "presets": [{"key": "12", "widths": [12], "label": "One column", "active": false}]
+    }
+}}
+<div class="d-flex align-items-center gap-3 my-2" data-region="local_multidash-insert-line">
+    <hr class="flex-grow-1 my-0">
+    <div class="dropdown d-inline-flex" data-menu="insert">
+        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" data-menu-toggle data-focus="insert" aria-label="{{label}}" aria-haspopup="true" aria-expanded="false"{{#disabled}} disabled{{/disabled}}>{{#pix}}t/add, core{{/pix}}<span>{{buttonlabel}}</span></button>
+        <div class="dropdown-menu" role="group" aria-label="{{label}}">
+            <h6 class="dropdown-header">{{title}}</h6>
+            {{> local_multidash/edit/split_items }}
+        </div>
+    </div>
+    <hr class="flex-grow-1 my-0">
+</div>

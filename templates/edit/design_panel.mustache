@@ -1,0 +1,159 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/edit/design_panel
+
+    The Design panel of a dashboard: a panel at the side of the page, which leaves the dashboard in sight, where every choice is a
+    tile, a switch or a colour, and the dashboard shows it at once. Cancel puts the dashboard back as it was; Save keeps it. The
+    title and the block drawer are drawn by the theme, so they change once the design is saved.
+
+    Example context (json):
+    {
+        "uniqid": "lmdabc123",
+        "title": "Design",
+        "closelabel": "Close",
+        "onsave": "Shown once the design is saved.",
+        "header": "Header",
+        "showtitle": true,
+        "showtitlelabel": "Show the title",
+        "showdescription": true,
+        "showdescriptionlabel": "Show the description",
+        "showdescriptionhint": "Under the title.",
+        "page": "Page",
+        "widths": [{"value": "full", "label": "Full width", "active": true}, {"value": "custom", "label": "Share of the page", "active": false}],
+        "shared": false,
+        "sharelabel": "80% of the page",
+        "share": 80,
+        "minpercent": 40,
+        "maxpercent": 100,
+        "drawer": false,
+        "drawerlabel": "Show the block drawer",
+        "drawerhint": "The drawer at the side of the page.",
+        "blocks": "Blocks",
+        "blockshint": "How the blocks are drawn.",
+        "surfaces": [{"value": "card", "label": "Card", "active": true}],
+        "spacing": "Spacing",
+        "densities": [{"value": "comfortable", "label": "Comfortable", "active": true}],
+        "colour": "Colour",
+        "colourhint": "The colour of the dashboard.",
+        "accents": [{"value": "primary", "label": "Primary", "active": true}],
+        "themelabel": "Colours of the theme",
+        "searchlabel": "Search a colour",
+        "nonelabel": "No colour has that name.",
+        "hascolours": true,
+        "colours": [{"name": "--example-blue", "label": "example blue", "active": false}],
+        "cancellabel": "Cancel",
+        "savelabel": "Save changes"
+    }
+}}
+<div class="lmd" data-region="local_multidash-design-holder">
+    <div class="offcanvas offcanvas-end show" tabindex="-1" role="dialog" aria-labelledby="{{uniqid}}-title" data-region="local_multidash-design">
+        <div class="offcanvas-header border-bottom gap-3">
+            <span class="icon-box text-info">{{#pix}}e/text_color, core{{/pix}}</span>
+            <h5 class="offcanvas-title me-auto mr-auto" id="{{uniqid}}-title">{{title}}</h5>
+            <button type="button" class="btn btn-link btn-icon btn-sm" data-action="design-cancel" data-close aria-label="{{closelabel}}">{{#pix}}e/cancel, core{{/pix}}</button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column gap-4">
+            <fieldset class="d-flex flex-column gap-2">
+                <legend class="h6 fw-bold mb-0">{{header}}</legend>
+                <div class="form-check form-switch mb-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="{{uniqid}}-showtitle" data-action="design-switch" data-key="showtitle"{{#showtitle}} checked{{/showtitle}}>
+                    <label class="form-check-label" for="{{uniqid}}-showtitle">{{showtitlelabel}}</label>
+                    <div class="small text-info" role="status" data-note="showtitle" hidden>{{onsave}}</div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="{{uniqid}}-showdescription" data-action="design-switch" data-key="showdescription"{{#showdescription}} checked{{/showdescription}}>
+                    <label class="form-check-label" for="{{uniqid}}-showdescription">{{showdescriptionlabel}}</label>
+                    <div class="small text-muted">{{showdescriptionhint}}</div>
+                </div>
+            </fieldset>
+            <fieldset class="d-flex flex-column gap-2">
+                <legend class="h6 fw-bold mb-0">{{page}}</legend>
+                <div class="row g-2">
+                    {{#widths}}
+                        <div class="col-4">
+                            <button type="button" class="btn btn-outline-secondary w-100 h-100 d-flex flex-column align-items-stretch gap-2 p-2{{#active}} active{{/active}}" data-action="design-tile" data-key="width" data-value="{{value}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}">
+                                <span class="d-flex justify-content-center" data-region="local_multidash-sample" data-width="{{value}}" aria-hidden="true"><span></span></span>
+                                <span class="small text-wrap text-break lh-sm">{{label}}</span>
+                            </button>
+                        </div>
+                    {{/widths}}
+                </div>
+                <div data-region="local_multidash-share"{{^shared}} hidden{{/shared}}>
+                    <label class="form-label small mb-1" for="{{uniqid}}-share" data-region="local_multidash-share-label">{{sharelabel}}</label>
+                    <input id="{{uniqid}}-share" type="range" class="form-range custom-range" min="{{minpercent}}" max="{{maxpercent}}" step="5" value="{{share}}" data-action="design-share">
+                </div>
+                <div class="form-check form-switch mb-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="{{uniqid}}-drawer" data-action="design-switch" data-key="drawer"{{#drawer}} checked{{/drawer}}>
+                    <label class="form-check-label" for="{{uniqid}}-drawer">{{drawerlabel}}</label>
+                    <div class="small text-muted">{{drawerhint}}</div>
+                    <div class="small text-info" role="status" data-note="drawer" hidden>{{onsave}}</div>
+                </div>
+            </fieldset>
+            <fieldset class="d-flex flex-column gap-2">
+                <legend class="h6 fw-bold mb-0">{{blocks}}</legend>
+                <p class="small text-muted mb-0">{{blockshint}}</p>
+                <div class="row g-2">
+                    {{#surfaces}}
+                        <div class="col-4">
+                            <button type="button" class="btn btn-outline-secondary w-100 h-100 d-flex flex-column align-items-stretch gap-2 p-2{{#active}} active{{/active}}" data-action="design-tile" data-key="surface" data-value="{{value}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}">
+                                <span class="d-flex" data-region="local_multidash-sample" data-surface="{{value}}" aria-hidden="true"><span></span></span>
+                                <span class="small text-wrap text-break lh-sm">{{label}}</span>
+                            </button>
+                        </div>
+                    {{/surfaces}}
+                </div>
+            </fieldset>
+            <fieldset class="d-flex flex-column gap-2">
+                <legend class="h6 fw-bold mb-0">{{spacing}}</legend>
+                <div class="row g-2">
+                    {{#densities}}
+                        <div class="col-6">
+                            <button type="button" class="btn btn-outline-secondary w-100 h-100 d-flex flex-column align-items-stretch gap-2 p-2{{#active}} active{{/active}}" data-action="design-tile" data-key="density" data-value="{{value}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}">
+                                <span class="d-flex flex-column" data-region="local_multidash-sample" data-density="{{value}}" aria-hidden="true"><span></span><span></span></span>
+                                <span class="small text-wrap text-break lh-sm">{{label}}</span>
+                            </button>
+                        </div>
+                    {{/densities}}
+                </div>
+            </fieldset>
+            <fieldset class="d-flex flex-column gap-2">
+                <legend class="h6 fw-bold mb-0">{{colour}}</legend>
+                <p class="small text-muted mb-0">{{colourhint}}</p>
+                <div class="d-flex flex-wrap gap-2">
+                    {{#accents}}
+                        <button type="button" class="btn btn-icon text-bg-{{value}}" data-action="design-accent" data-value="{{value}}" data-region="local_multidash-swatch" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{label}}" aria-label="{{label}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}"><span class="d-inline-flex" data-region="local_multidash-swatch-check"{{^active}} hidden{{/active}}>{{#pix}}t/check, core{{/pix}}</span></button>
+                    {{/accents}}
+                </div>
+                <div class="d-flex flex-column gap-2" data-region="local_multidash-theme-colours">
+                    <label class="small fw-semibold mb-0" for="{{uniqid}}-colours">{{themelabel}}</label>
+                    <input id="{{uniqid}}-colours" type="search" class="form-control form-control-sm" placeholder="{{searchlabel}}" autocomplete="off" data-action="design-colour-search">
+                    <p class="small text-muted mb-0" role="status" data-region="local_multidash-theme-none"{{#hascolours}} hidden{{/hascolours}}>{{nonelabel}}</p>
+                    <div class="d-flex flex-wrap gap-2" data-region="local_multidash-theme-swatches">
+                        {{#colours}}
+                            <button type="button" class="btn btn-icon btn-sm" style="background-color: var({{name}});" data-action="design-colour" data-value="{{name}}" data-region="local_multidash-swatch" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{label}}" aria-label="{{label}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}"></button>
+                        {{/colours}}
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="d-flex justify-content-end gap-2 border-top p-3">
+            <button type="button" class="btn btn-secondary" data-action="design-cancel">{{cancellabel}}</button>
+            <button type="button" class="btn btn-primary" data-action="design-save" disabled>{{savelabel}}</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+@startsalt
+{
+  <b>New dashboard</b>
+  Give the dashboard a name.
+  Name        | "Library            "
+  Description | "                   "
+  Status      | [X] Enabled
+  [Create and add blocks] | [Cancel]
+}
+@endsalt

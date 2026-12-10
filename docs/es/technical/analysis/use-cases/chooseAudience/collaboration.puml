@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "Administrator" as Administrator <<actor>>
+class "Audience dialog" as Audiencedialog <<boundary>>
+class "Audience form" as Audienceform <<control>>
+class "Audience types" as Audiencetypes <<control>>
+class "Assignment store" as Assignmentstore <<control>>
+class "Audience rule" as Audiencerule <<entity>>
+
+Administrator --> Audiencedialog : 1: chooses
+Audiencedialog --> Audienceform : 2: submit
+Audienceform --> Audiencetypes : 3: add_picker, target_names
+Audienceform --> Assignmentstore : 4: set(dashboard, audience)
+Assignmentstore --> Audiencerule : 5: replaces
+
+@enduml

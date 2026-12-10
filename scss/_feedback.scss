@@ -1,0 +1,136 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// Alerts, badges, toasts, spinners and placeholders. Every rule restyles a class of Bootstrap or Moodle under the root of the screens of the plugin
+// and its dialogs, at a specificity a theme can still override.
+// @copyright 2026 Didactika.org
+// @author Hector Arrechea <hectorlazaroarrechea@gmail.com>
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* stylelint-disable declaration-no-important, csstree/validator, max-line-length */
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert {
+  position: relative;
+  margin-bottom: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--lmd-c-line);
+  border-radius: var(--lmd-radius-lg);
+  background-color: var(--lmd-c-soft);
+  box-shadow: none;
+  color: var(--lmd-c-ink);
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-light { border-color: var(--lmd-hairline); background-color: var(--lmd-surface-2); box-shadow: none; color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-secondary { background-color: color-mix(in srgb, var(--lmd-c) 13%, var(--lmd-surface)); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-dark { border-color: var(--lmd-ink); background-color: var(--lmd-ink); box-shadow: none; color: var(--lmd-surface); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-dark .alert-link, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-dark .alert-heading { color: var(--lmd-surface); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-solid { border-color: var(--lmd-c); background-color: var(--lmd-c); box-shadow: none; color: #fff; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-solid .alert-link, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-solid .alert-heading { color: #fff; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-outline { background-color: transparent; border-color: var(--lmd-c); box-shadow: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-flat { box-shadow: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-heading { margin-bottom: .25rem; color: inherit; font-size: 1rem; font-weight: 700; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert .alert-link { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert .icon { color: inherit !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-dismissible { padding-right: 3.5rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-dismissible .btn-close, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-dismissible .close { position: absolute; top: .75rem; right: .75rem; z-index: 2; padding: 0; color: inherit; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-dark .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+[data-bs-theme="dark"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert { color: color-mix(in srgb, var(--lmd-c) 28%, var(--lmd-ink)); }
+[data-bs-theme="dark"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-light { color: var(--lmd-ink); }
+[data-bs-theme="dark"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert-dark { color: var(--lmd-surface); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge { display: inline-flex; align-items: center; gap: .3rem; padding: .35em .7em; border-radius: .5rem; font-size: .75rem; font-weight: 600; line-height: 1.2; letter-spacing: .01em; vertical-align: middle; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge.rounded-pill, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-pill { padding: .35em .8em; border-radius: 999px; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge .icon { font-size: .85em; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-sm { padding: .22em .55em; font-size: .6875rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-lg { padding: .5em 1em; font-size: .875rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-soft { background-color: var(--lmd-c-soft-2) !important; color: var(--lmd-c-ink) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-outline { background-color: transparent !important; box-shadow: inset 0 0 0 1px var(--lmd-c); color: var(--lmd-c-ink) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-dot::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background-color: var(--lmd-c); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-soft.badge-dot::before, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-outline.badge-dot::before { background-color: var(--lmd-c); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-float { position: absolute; top: -.375rem; right: -.375rem; z-index: 1; min-width: 1.25rem; justify-content: center; border: 2px solid var(--lmd-surface); line-height: 1; pointer-events: none; }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn .badge-float, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon .badge-float { position: absolute; top: -.25rem; right: auto; left: calc(100% - .875rem); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon.btn-sm .badge-float { top: -.4375rem; left: calc(100% - .75rem); }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-float:empty { display: inline-flex; min-width: 0; width: .8125rem; height: .8125rem; padding: 0; top: .0625rem; right: .0625rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon .badge-float:empty { top: .0625rem; left: calc(100% - .75rem); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-float.rounded-pill { padding: .25em .45em; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .progress { height: .625rem; border-radius: 999px; background-color: var(--lmd-hairline); box-shadow: none; font-size: .6875rem; overflow: hidden; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .progress-bar { border-radius: 0; background-color: var(--lmd-c); font-weight: 600; transition: width .6s cubic-bezier(.2, 0, 0, 1), background-color var(--lmd-ease); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .progress-bar:last-child { border-radius: 0 999px 999px 0; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .spinner-border { border-width: .18em; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast { max-width: 100%; border: 1px solid var(--lmd-hairline); border-radius: var(--lmd-radius-lg); background-color: var(--lmd-surface); box-shadow: var(--lmd-shadow-md); color: var(--lmd-ink); font-size: .9375rem; backdrop-filter: none; overflow: hidden; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast[class*="toast-"]:not(.toast-header):not(.toast-body):not(.toast-container) { border-color: var(--lmd-c-line); box-shadow: var(--lmd-shadow-md); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast-solid { border-color: var(--lmd-c); background-color: var(--lmd-c); box-shadow: var(--lmd-shadow-md); color: #fff; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast-solid .toast-header, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast-solid .btn-link { color: #fff; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast-solid .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast[class*="toast-"] .toast-body::before { content: none; display: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast-header { display: flex; align-items: center; gap: .5rem; padding: .75rem .75rem .25rem 1rem; border-bottom: 0; background-color: transparent; color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast-header strong { font-weight: 700; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast-body { padding: .5rem 1rem .875rem; line-height: 1.5; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast .progress { height: .25rem; border-radius: 0; background-color: transparent; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast .progress .progress-bar { border-radius: 0; background-color: var(--lmd-c); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .tooltip { --bs-tooltip-bg: var(--lmd-ink); --bs-tooltip-color: var(--lmd-surface); --bs-tooltip-opacity: 1; opacity: 1; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .tooltip-inner { padding: .4rem .75rem; border-radius: .5rem; background-color: var(--lmd-ink); box-shadow: var(--lmd-shadow-sm); color: var(--lmd-surface); font-size: .8125rem; font-weight: 500; line-height: 1.4; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .bs-tooltip-top .arrow::before, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .bs-tooltip-top .tooltip-arrow::before { border-top-color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .bs-tooltip-bottom .arrow::before, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .bs-tooltip-bottom .tooltip-arrow::before { border-bottom-color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .bs-tooltip-left .arrow::before, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .bs-tooltip-start .tooltip-arrow::before { border-left-color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .bs-tooltip-right .arrow::before, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .bs-tooltip-end .tooltip-arrow::before { border-right-color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .popover { --bs-popover-bg: var(--lmd-surface); --bs-popover-border-color: var(--lmd-hairline); max-width: 18rem; border: 1px solid var(--lmd-hairline); border-radius: var(--lmd-radius); background-color: var(--lmd-surface); box-shadow: var(--lmd-shadow-md); font-size: .9375rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .popover-header { padding: .875rem 1rem .25rem; border-bottom: 0; background-color: transparent; color: var(--lmd-ink); font-size: 1rem; font-weight: 700; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .popover-body { padding: .25rem 1rem .875rem; color: var(--lmd-ink); line-height: 1.5; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-content { border: 1px solid var(--lmd-hairline); border-radius: var(--lmd-radius-xl); background-color: var(--lmd-surface); box-shadow: var(--lmd-shadow-lg); color: var(--lmd-ink); }
+// Moodle rings the whole dialog when it takes the focus on opening; after a click, as with buttons, the ring is for the keyboard only.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-dialog[tabindex="0"]:focus:not(:focus-visible) .modal-content { box-shadow: var(--lmd-shadow-lg); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-header { align-items: flex-start; gap: .75rem; padding: 1.25rem 1.25rem .5rem 1.5rem; border-bottom: 0; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-title { font-size: 1.25rem; font-weight: 700; line-height: 1.3; letter-spacing: -.011em; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-header .icon-box + .modal-title { align-self: center; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-body { padding: .5rem 1.5rem 1rem; line-height: 1.55; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-footer { gap: .5rem; padding: .75rem 1.5rem 1.25rem; border-top: 0; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-footer-split { justify-content: space-between; }
+// Between two lines the body keeps the same room above as below, so what starts it, as the steps of an import, does not touch
+// the line.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal-dialog-scrollable .modal-body { padding-top: 1rem; border-block: 1px solid var(--lmd-hairline); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .progress-bar { transition: none; }
+}
+
+
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert + .alert, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert + .progress { margin-top: .75rem; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .icon-box { display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 2.25rem; height: 2.25rem; padding: .5rem; border-radius: .75rem; background-color: var(--lmd-c-soft-2, var(--lmd-primary-soft-2)); color: var(--lmd-c-ink, var(--lmd-primary-ink)) !important; font-size: 1.0625rem; line-height: 1; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .icon-box.p-3 { width: 3rem; height: 3rem; border-radius: 1rem; font-size: 1.375rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .icon-box.p-1 { width: 1.75rem; height: 1.75rem; border-radius: .5rem; font-size: .9375rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .icon-box > .icon { color: inherit !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="page-header"] .icon-box { align-self: center; background-color: var(--primary-light, var(--lmd-primary-soft-2)); background-image: none; color: var(--bs-primary, var(--primary)) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .icon-box.rounded-circle { border-radius: 50% !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .icon-box[class*="bg-"] { background-color: var(--lmd-c, var(--lmd-primary)) !important; color: #fff !important; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .d-flex > .progress { flex: 1 1 auto; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal.position-static { height: auto; overflow: visible; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal.position-static .modal-dialog { margin: 0 auto; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal.position-static .modal-dialog-scrollable { height: auto; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .modal.position-static .modal-dialog-scrollable .modal-content { max-height: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar .nav-link .badge-float { right: 0; }
+
+/* stylelint-enable declaration-no-important, csstree/validator, max-line-length */

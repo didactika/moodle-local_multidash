@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "User" as actor
+participant "/my/index.php" as my
+participant "hook_callbacks" as hook
+participant "resolver" as resolver
+database "local_multidash_dash\nlocal_multidash_assign" as tables
+participant "view.php" as view
+participant "view_page" as page
+
+actor -> my : opens Dashboard
+my -> hook : after_config
+hook -> resolver : current(userid)
+resolver -> tables : enabled dashboards whose rules match, and own ones
+tables --> resolver : dashboards in order
+resolver --> hook : the dashboard to find
+hook --> actor : redirect to view.php
+actor -> view : GET
+view -> page : export_for_template()
+page --> actor : sections, columns, blocks and menu
+
+@enduml

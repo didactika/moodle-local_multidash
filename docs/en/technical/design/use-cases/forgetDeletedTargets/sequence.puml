@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+participant "Moodle" as moodle
+participant "observer" as observer
+participant "assignment_store" as store
+participant "manager" as manager
+database "local_multidash_assign" as assign
+database "local_multidash_dash" as dash
+
+moodle -> observer : user_deleted(id)
+observer -> store : delete_target(user, id)
+store -> assign : delete rules of that person
+observer -> manager : delete_owned_by(id)
+manager -> dash : delete personal dashboards and their blocks
+
+@enduml

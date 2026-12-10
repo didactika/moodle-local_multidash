@@ -1,0 +1,361 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// Buttons, fields, selects, checks and switches of Bootstrap on the screens of the plugin. Every rule restyles a class of Bootstrap or Moodle under the root of the screens of the plugin
+// and its dialogs, at a specificity a theme can still override.
+// @copyright 2026 Didactika.org
+// @author Hector Arrechea <hectorlazaroarrechea@gmail.com>
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* stylelint-disable declaration-no-important, csstree/validator, max-line-length */
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4375rem;
+  min-height: var(--lmd-h);
+  padding: .3125rem 1rem;
+  border-radius: var(--lmd-radius-btn);
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .005em;
+  white-space: nowrap;
+  transition: background-color var(--lmd-ease), border-color var(--lmd-ease), color var(--lmd-ease), box-shadow var(--lmd-ease);
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-sm { min-height: var(--lmd-h-sm); padding: .1875rem .75rem; border-radius: var(--lmd-radius-btn); font-size: .8125rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-lg { min-height: var(--lmd-h-lg); padding: .375rem 1.5rem; border-radius: var(--lmd-radius-btn); font-size: 1.0625rem; }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--lmd-h); height: var(--lmd-h); min-height: 0; padding: 0; border-radius: var(--lmd-radius-icon); line-height: 1; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon.btn-sm { width: var(--lmd-h-sm); height: var(--lmd-h-sm); border-radius: var(--lmd-radius-icon-sm); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon.btn-lg { width: var(--lmd-h-lg); height: var(--lmd-h-lg); border-radius: var(--lmd-radius-icon-lg); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-primary, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-secondary, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-success, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-danger,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-warning, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-info, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-light, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-dark { box-shadow: 0 1px 2px rgb(15 23 42 / 14%); }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn { --lmd-ring-c: color-mix(in srgb, var(--lmd-c) 38%, transparent); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn:focus,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn:focus-visible,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-check:focus-visible + .btn { outline: 0; box-shadow: 0 0 0 3px var(--lmd-ring-c); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.disabled { opacity: .55; box-shadow: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-block { display: flex; width: 100%; }
+
+
+// A link button takes the primary colour unless a text colour gives it the tone of what it does.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link:not([class*="text-"]) { --lmd-c: var(--lmd-primary); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link { min-height: 0; padding: .25rem .75rem; color: var(--lmd-c-ink); font-weight: 600; text-decoration: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"] { background-color: transparent; border-color: var(--lmd-c); color: var(--lmd-c-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"]:hover,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:hover { background-color: var(--lmd-c-soft); border-color: var(--lmd-c); color: var(--lmd-c-ink); text-decoration: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"]:focus { color: var(--lmd-c-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn[class*="btn-outline-"]:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link:disabled { background-color: transparent; color: var(--lmd-c-ink); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-group > .btn { border-radius: 0; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-group > .btn:first-of-type { border-top-left-radius: var(--lmd-radius-btn); border-bottom-left-radius: var(--lmd-radius-btn); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-group > .btn:last-of-type, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-group > .dropdown-toggle-split { border-top-right-radius: var(--lmd-radius-btn); border-bottom-right-radius: var(--lmd-radius-btn); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-group > .btn:only-of-type { border-radius: var(--lmd-radius-btn); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-group > .btn.dropdown-toggle-split { padding-inline: .75rem .875rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-group-vertical > .btn { border-radius: var(--lmd-radius-btn); }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group .btn { border-radius: 0; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group > .btn:first-child, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group > .input-group-prepend:first-child > .btn:first-child { border-top-left-radius: var(--lmd-radius-btn); border-bottom-left-radius: var(--lmd-radius-btn); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group > .btn:last-child, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group > .dropdown-toggle:nth-last-child(2), :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group > .input-group-append:last-child > .btn:last-child { border-top-right-radius: var(--lmd-radius-btn); border-bottom-right-radius: var(--lmd-radius-btn); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-label, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .col-form-label {
+  margin-bottom: .375rem;
+  color: var(--lmd-ink);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-text { margin-top: .375rem; color: var(--lmd-muted); font-size: .8125rem; line-height: 1.4; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select {
+  height: auto;
+  min-height: var(--lmd-h);
+  padding: .4375rem .75rem;
+  border: 1px solid var(--lmd-line);
+  border-radius: var(--lmd-radius-sm);
+  background-color: var(--lmd-surface);
+  box-shadow: none;
+  color: var(--lmd-ink);
+  font-size: .9375rem;
+  line-height: 1.5;
+  transition: border-color var(--lmd-ease), box-shadow var(--lmd-ease), background-color var(--lmd-ease);
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select { padding-right: 2.5rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) textarea.form-control { min-height: 5rem; resize: vertical; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control-sm, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select-sm, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select-sm { min-height: var(--lmd-h-sm); padding: .25rem .625rem; border-radius: .4rem; font-size: .8125rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select-sm, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select-sm { padding-right: 2.25rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control-lg, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select-lg, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select-lg { min-height: var(--lmd-h-lg); padding: .625rem 1rem; border-radius: var(--lmd-radius); font-size: 1.0625rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select-lg, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select-lg { padding-right: 2.75rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select[multiple], :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select[size]:not([size="1"]), :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select[multiple], :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select[size]:not([size="1"]) { min-height: 0; padding: .375rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control::placeholder { color: var(--lmd-muted); opacity: 1; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control[type="file"] { padding: .375rem .625rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control::file-selector-button { margin: -.375rem .75rem -.375rem -.625rem; padding: .5rem .875rem; border-radius: calc(var(--lmd-radius-sm) - 1px) 0 0 calc(var(--lmd-radius-sm) - 1px); font-weight: 600; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control:hover:not(:disabled):not([readonly]),
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select:hover:not(:disabled),
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select:hover:not(:disabled) { border-color: var(--lmd-line-hover); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control:focus,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select:focus,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select:focus { border-color: var(--lmd-primary); outline: 0; background-color: var(--lmd-surface); box-shadow: 0 0 0 3px var(--lmd-ring); color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control[readonly], :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select:disabled {
+  border-color: var(--lmd-hairline);
+  background-color: var(--lmd-surface-2);
+  color: var(--lmd-muted);
+  opacity: 1;
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control-plaintext { color: var(--lmd-ink); font-size: .9375rem; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] { position: absolute; z-index: 1060; display: block; min-width: 10rem; max-height: 17rem; margin: 0; overflow: auto; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] .dropdown-item { justify-content: space-between; width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] .dropdown-item[aria-selected="true"] { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); font-weight: 600; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] .dropdown-item[aria-selected="true"]::after { content: ""; flex: none; width: .3rem; height: .6rem; margin-right: .25rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-1px); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] .dropdown-item:focus, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] .dropdown-item.is-active { background-color: var(--lmd-surface-2); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] .dropdown-item[aria-selected="true"]:focus, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] .dropdown-item[aria-selected="true"].is-active { background-color: var(--lmd-primary-soft-2); }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] .dropdown-item[aria-selected="true"]::before { content: none; display: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select[aria-expanded="true"], :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select[aria-expanded="true"] { border-color: var(--lmd-primary); box-shadow: none; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: .1875rem;
+  border: 1.5px solid var(--lmd-line);
+  border-radius: .3rem;
+  background-color: var(--lmd-surface);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color var(--lmd-ease), border-color var(--lmd-ease), box-shadow var(--lmd-ease);
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input[type="radio"] { border-radius: 50%; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check:not(.form-check-inline):not(.form-switch) { padding-left: 1.75rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check:not(.form-check-inline):not(.form-switch) .form-check-input { margin-left: -1.75rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-inline .form-check-input { margin-right: .5rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-label { color: var(--lmd-ink); font-size: .9375rem; line-height: 1.5; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input:hover:not(:disabled) { border-color: var(--lmd-line-hover); }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input[type]:focus { border-color: var(--lmd-primary); outline: 0; box-shadow: 0 0 0 3px var(--lmd-ring); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input:checked { border-color: var(--lmd-primary); background-color: var(--lmd-primary); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check:not(.form-switch) .form-check-input:checked[type="checkbox"] { background-image: var(--lmd-check); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check .form-check-input:checked[type="radio"] { background-image: var(--lmd-dot); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input:disabled ~ .form-check-label { opacity: .5; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input.is-invalid { border-color: var(--lmd-danger); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input.is-invalid ~ .form-check-label { color: var(--lmd-danger); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input[type].is-invalid:focus { box-shadow: 0 0 0 3px var(--lmd-ring-danger); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-switch { padding-left: 3.5rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-switch .form-check-input, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-switch .form-check-input:focus {
+  width: 2.5rem;
+  height: 1.375rem;
+  margin-left: -3.5rem;
+  border-radius: 2rem;
+  background-image: radial-gradient(circle closest-side, var(--lmd-line) 0 62%, transparent 66%);
+  background-position: left center;
+  background-size: 1.375rem 1.375rem;
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-switch .form-check-input:checked, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-switch .form-check-input:checked:focus {
+  background-image: radial-gradient(circle closest-side, #fff 0 62%, transparent 66%);
+  background-position: right center;
+}
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-switch { padding-left: 3.5rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-switch .custom-control-label::before { top: .0625rem; left: -3.5rem; width: 2.5rem; height: 1.375rem; border: 1.5px solid var(--lmd-line); border-radius: 2rem; background-color: var(--lmd-surface); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-switch .custom-control-label::after { top: calc(.0625rem + 3px + 1.5px); left: calc(-3.5rem + 3px + 1.5px); width: 1rem; height: 1rem; border-radius: 50%; background-color: var(--lmd-line); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-switch .custom-control-input:checked ~ .custom-control-label::before { border-color: var(--lmd-primary); background-color: var(--lmd-primary); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-switch .custom-control-input:checked ~ .custom-control-label::after { background-color: #fff; transform: translateX(1.125rem); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-switch .custom-control-input:focus ~ .custom-control-label::before { box-shadow: 0 0 0 3px var(--lmd-ring); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-range, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-range { height: 1.5rem; padding: 0; background: transparent; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-range::-webkit-slider-runnable-track, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-range::-webkit-slider-runnable-track { height: .375rem; border-radius: 1rem; background-color: var(--lmd-hairline); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-range::-moz-range-track, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-range::-moz-range-track { height: .375rem; border-radius: 1rem; background-color: var(--lmd-hairline); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-range::-webkit-slider-thumb, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-range::-webkit-slider-thumb { width: 1.25rem; height: 1.25rem; margin-top: calc((.375rem - 1.25rem) / 2); border: 2px solid var(--lmd-surface); border-radius: 50%; background-color: var(--lmd-primary); box-shadow: 0 1px 3px rgb(15 23 42 / 35%); transition: box-shadow var(--lmd-ease); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-range::-moz-range-thumb, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-range::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border: 2px solid var(--lmd-surface); border-radius: 50%; background-color: var(--lmd-primary); box-shadow: 0 1px 3px rgb(15 23 42 / 35%); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-range:focus, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-range:focus { outline: 0; box-shadow: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-range:focus::-webkit-slider-thumb,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--lmd-ring), 0 1px 3px rgb(15 23 42 / 35%); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-range:focus::-moz-range-thumb, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-range:focus::-moz-range-thumb { box-shadow: 0 0 0 4px var(--lmd-ring), 0 1px 3px rgb(15 23 42 / 35%); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-range:disabled::-webkit-slider-thumb, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-range:disabled::-webkit-slider-thumb { background-color: var(--lmd-line); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-range:disabled::-moz-range-thumb, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-range:disabled::-moz-range-thumb { background-color: var(--lmd-line); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group-text {
+  min-height: var(--lmd-h);
+  padding: .5rem .875rem;
+  border: 1px solid var(--lmd-line);
+  border-radius: var(--lmd-radius-sm);
+  background-color: var(--lmd-surface-2);
+  color: var(--lmd-muted);
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group-sm > .input-group-text, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group-sm .input-group-text { min-height: var(--lmd-h-sm); padding: .25rem .625rem; font-size: .8125rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group-lg > .input-group-text, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group-lg .input-group-text { min-height: var(--lmd-h-lg); padding: .625rem 1rem; font-size: 1.0625rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group > .btn, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group-append > .btn, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group-prepend > .btn { box-shadow: none; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control.is-invalid, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select.is-invalid, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select.is-invalid, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .was-validated .form-control:invalid { border-color: var(--lmd-danger); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control.is-valid, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select.is-valid, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select.is-valid, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .was-validated .form-control:valid { border-color: var(--lmd-success); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control.is-invalid:focus, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select.is-invalid:focus, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select.is-invalid:focus { box-shadow: 0 0 0 3px var(--lmd-ring-danger); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control.is-valid:focus, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select.is-valid:focus, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select.is-valid:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--lmd-success) 28%, transparent); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .invalid-feedback, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .valid-feedback { margin-top: .375rem; font-size: .8125rem; font-weight: 500; line-height: 1.4; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .invalid-feedback { color: var(--lmd-danger); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .valid-feedback { color: var(--lmd-success); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-floating > .form-control, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-floating > .form-select { padding-inline: .875rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-floating > .form-select { padding-right: 2.5rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-floating > label { padding-inline: .875rem; color: var(--lmd-muted); font-size: .9375rem; font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-control, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-select, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .custom-select, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-check-input { transition: none; }
+}
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal { border-color: transparent; background-color: var(--lmd-c-soft); box-shadow: none; color: var(--lmd-c-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:hover { background-color: var(--lmd-c-soft-2); color: var(--lmd-c-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal.disabled { background-color: var(--lmd-c-soft); color: var(--lmd-c-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon { color: var(--lmd-muted); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon:hover { background-color: var(--lmd-surface-3); color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon:is(:active, .active, [aria-expanded="true"], [data-dragging]):not(:disabled):not(.disabled) { background-color: var(--lmd-primary-soft-2); color: var(--lmd-primary-ink); }
+// A coloured icon button is its icon in that colour, with no tint behind it, as the design system draws it; a neutral one
+// has no colour class and is grey. The grey of an icon box, such as the one of Disable in the menu of a row, is as strong
+// as the colours of the others, and a grey link button, such as the menu that changes dashboard, keeps its grey when it is
+// hovered or open instead of turning blue.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .icon-box.text-secondary,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link.text-muted { --lmd-c: var(--lmd-muted); --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 12%, var(--lmd-surface)); --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 22%, var(--lmd-surface)); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:hover { border-color: var(--lmd-c-strong); background-color: var(--lmd-c-strong); color: #fff; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:active { background-color: var(--lmd-c-deep); color: #fff; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] .form-control { padding-right: 2.75rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] .form-control::-webkit-search-cancel-button { display: none; appearance: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] > [data-action="clear-search"] { position: absolute; top: 0; right: .375rem; bottom: 0; margin: auto 0; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"] { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; min-height: var(--lmd-h); padding: .25rem 2.5rem .25rem .5rem; border: 1px solid var(--lmd-line); border-radius: var(--lmd-radius-sm); background-color: var(--lmd-surface); color: var(--lmd-ink); font-size: .9375rem; line-height: 1.4; cursor: text; transition: border-color var(--lmd-ease), box-shadow var(--lmd-ease); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"]:hover { border-color: var(--lmd-line-hover); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"][aria-expanded="true"], :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"]:focus-within { border-color: var(--lmd-primary); box-shadow: none; outline: 0; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"]:focus-visible { box-shadow: 0 0 0 3px var(--lmd-ring); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"]::after { content: ""; position: absolute; right: 1rem; top: 50%; width: .5rem; height: .5rem; border-right: 2px solid var(--lmd-muted); border-bottom: 2px solid var(--lmd-muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"][aria-expanded="true"]::after { transform: translateY(-30%) rotate(225deg); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"] .badge { display: inline-flex; align-items: center; gap: .25rem; max-width: 100%; padding: .125rem .25rem .125rem .625rem; border-radius: 999px; background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); font-size: .8125rem; font-weight: 600; line-height: 1.5; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"] .badge > .btn-link { position: relative; flex: none; width: 1.25rem; height: 1.25rem; padding: 0; border: 0; border-radius: .375rem; background: none; color: inherit; cursor: pointer; opacity: .75; transition: background-color var(--lmd-ease), opacity var(--lmd-ease); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"] .badge > .btn-link::before, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"] .badge > .btn-link::after { content: ""; position: absolute; top: 50%; left: 50%; width: .5625rem; height: 2px; border-radius: 2px; background: currentColor; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"] .badge > .btn-link::before { transform: translate(-50%, -50%) rotate(45deg); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"] .badge > .btn-link::after { transform: translate(-50%, -50%) rotate(-45deg); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"] .badge > .btn-link:hover, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tags"] .badge > .btn-link:focus-visible { background-color: color-mix(in srgb, currentColor 16%, transparent); opacity: 1; outline: 0; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"][aria-multiselectable="true"] .dropdown-item::before { content: ""; flex: none; order: -1; width: 1.125rem; height: 1.125rem; border: 1.5px solid var(--lmd-line); border-radius: .3rem; background-color: var(--lmd-surface); background-position: center; background-repeat: no-repeat; background-size: contain; transition: background-color var(--lmd-ease), border-color var(--lmd-ease); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"][aria-multiselectable="true"] .dropdown-item[aria-selected="true"]::before { border-color: var(--lmd-primary); background-color: var(--lmd-primary); background-image: var(--lmd-check); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"][aria-multiselectable="true"] .dropdown-item[aria-selected="true"]::after { display: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"][aria-multiselectable="true"] .dropdown-item { justify-content: flex-start; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"][aria-multiselectable="true"] .dropdown-item::before, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"][aria-multiselectable="true"] .dropdown-item[aria-selected="true"]::before { content: ""; display: block; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"][aria-multiselectable="true"] .dropdown-item::before, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"][aria-multiselectable="true"] .dropdown-item[aria-selected="true"]::before { position: static; inset: auto; margin: 0; transform: none; width: 1.125rem; height: 1.125rem; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group { border-radius: var(--lmd-radius-sm); transition: box-shadow var(--lmd-ease); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group:focus-within { box-shadow: 0 0 0 1px var(--lmd-primary), 0 0 0 4px var(--lmd-ring); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group > .form-control:focus, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group > .form-select:focus { border-color: var(--lmd-line); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group > .form-control:focus,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .input-group > .form-select:focus { box-shadow: none; }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] .dropdown-item:focus, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-menu"] .dropdown-item:focus-visible { outline: 0; box-shadow: none; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn:is([class*="btn-outline-"]):is(.active, [aria-pressed="true"]), :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-check:checked + .btn[class*="btn-outline-"] { border-color: var(--lmd-c); background-color: var(--lmd-c-soft-2); box-shadow: none; color: var(--lmd-c-ink); font-weight: 700; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.rounded-pill[aria-pressed] > .badge { --lmd-c: var(--lmd-primary); background-color: var(--lmd-c-soft-2) !important; color: var(--lmd-c-ink) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn.btn.rounded-pill[aria-pressed]:is(.active, [aria-pressed="true"]):not(:disabled) {
+  --lmd-c: var(--lmd-primary);
+  --lmd-c-soft: var(--lmd-primary-soft);
+  --lmd-c-soft-2: var(--lmd-primary-soft-2);
+  --lmd-c-ink: var(--lmd-primary-ink);
+  border-color: var(--lmd-c-soft-2);
+  background-color: var(--lmd-c-soft-2);
+  box-shadow: none;
+  color: var(--lmd-c-ink);
+  font-weight: 700;
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn.rounded-pill[aria-pressed]:is(.active, [aria-pressed="true"]) > .badge {
+  --lmd-c: var(--lmd-secondary);
+  --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 36%, var(--lmd-surface));
+  --lmd-c-ink: color-mix(in srgb, var(--lmd-c) 18%, var(--lmd-ink));
+}
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="filters"]:has([role="group"] > .btn.rounded-pill) { flex-wrap: wrap; row-gap: .75rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :first-child { flex: 1 1 14rem; min-width: 0; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :last-child:not(:first-child) { margin-inline-start: auto; }
+@media (max-width: 575.98px) {
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :first-child { flex: 1 1 100%; }
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="filters"]:has([role="group"] > .btn.rounded-pill) > :last-child:not(:first-child) { flex: 1 1 100%; flex-wrap: nowrap; justify-content: space-between; min-width: 0; }
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="filters"]:has([role="group"] > .btn.rounded-pill) [data-action="clearfilters"] { align-self: flex-start; }
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="filters"] [role="group"]:has(> .btn.rounded-pill) { flex: 1 1 auto; flex-wrap: wrap; min-width: 0; }
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="filters"] div[role="search"] { max-width: none; }
+}
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] { position: relative; flex: 1 1 12rem; max-width: 22rem; }
+@media (max-width: 400px) { :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-toolbar-start > div[role="search"] { min-width: 7rem; } }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] > .icon, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] > i { position: absolute; top: 50%; left: .875rem; margin: 0; color: var(--lmd-muted); transform: translateY(-50%); pointer-events: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] .form-control { min-height: var(--lmd-h); padding-left: 2.25rem; border-radius: 999px; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.table-toolbar, [data-region="select-filter"], [data-region="filters"], [data-region="pager"]) :is(.form-select, .custom-select) { width: auto; min-width: 10rem; max-width: 20rem; min-height: var(--lmd-h); padding-left: 1rem; border-radius: 999px; text-align: left; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="pager"] :is(.form-select, .custom-select) { min-width: 4.75rem; min-height: var(--lmd-h-sm); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] :is(.form-select, .custom-select).border-primary { border-color: var(--lmd-primary); background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); font-weight: 600; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] { position: relative; display: inline-flex; max-width: 100%; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] :is(.form-select, .custom-select):has(+ [data-menu-clear]) { padding-right: 2.5rem; background-image: none; }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] button:is(.form-select, .custom-select) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear] { position: absolute; top: 50%; right: .5rem; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--lmd-radius-icon-sm); background-color: transparent; color: var(--lmd-primary-ink); transform: translateY(-50%); transition: background-color var(--lmd-ease); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear] .icon, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear] i { width: .875rem; height: .875rem; margin: 0; font-size: .875rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear]:hover { background-color: color-mix(in srgb, var(--lmd-primary) 14%, transparent); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear]:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--lmd-ring); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-input { min-width: 18rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-input > .form-control { width: 100%; padding-right: 2.5rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-downarrow { top: 50%; right: .75rem; width: 1.5rem; height: 1.5rem; padding: 0 !important; color: transparent; font-size: 0; transform: translateY(-50%); cursor: pointer; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-downarrow::after { content: ""; position: absolute; top: 50%; left: 50%; width: .5rem; height: .5rem; border-right: 2px solid var(--lmd-muted); border-bottom: 2px solid var(--lmd-muted); transform: translate(-50%, -70%) rotate(45deg); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-suggestions { z-index: 1000; min-width: 18rem; max-height: 18rem; margin-top: .125rem; padding: .375rem; border: 1px solid transparent; border-radius: var(--lmd-radius); background-color: var(--lmd-surface); box-shadow: var(--lmd-shadow-md); color: var(--lmd-ink); font-size: .9375rem; overflow-y: auto; list-style: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-suggestions:focus { outline: 0; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-suggestions:focus-visible { box-shadow: var(--lmd-shadow-md), 0 0 0 3px var(--lmd-ring); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-suggestions li { padding: .5rem .75rem; border-radius: var(--lmd-radius-sm); background: none; color: var(--lmd-ink); cursor: pointer; transition: background-color var(--lmd-ease); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-suggestions li + li { margin-top: 2px; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-suggestions li:hover { background-color: var(--lmd-primary-soft); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-suggestions li[aria-selected="true"] { background-color: var(--lmd-primary-soft); box-shadow: inset 0 0 0 2px var(--lmd-primary); color: var(--lmd-primary-ink); font-weight: 600; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-selection { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; min-height: 0; margin-bottom: .5rem; color: var(--lmd-muted); font-size: .875rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-selection > span:not([role="option"]) { margin: 0 !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-selection > [role="option"] { display: inline-flex; align-items: center; gap: .375rem; margin: 0 !important; padding: .25rem .625rem; border: 0; border-radius: 999px; background-color: var(--lmd-primary-soft) !important; color: var(--lmd-primary-ink) !important; font-size: .8125rem; font-weight: 600; line-height: 1.5; cursor: pointer; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-selection > [role="option"]:hover { background-color: var(--lmd-primary-soft-2) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .form-autocomplete-selection > [role="option"][data-active-selection="true"] { box-shadow: 0 0 0 2px var(--lmd-primary); }
+
+/* stylelint-enable declaration-no-important, csstree/validator, max-line-length */
+
+// The switch drawn inside a menu item that is a link, where a form control may not go: the same shape as the switch of a form.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .lmd-switch {
+  display: inline-block; flex: none; width: 2.5rem; height: 1.375rem; border: 1px solid var(--lmd-line); border-radius: 2rem;
+  background-color: var(--lmd-surface); background-image: radial-gradient(circle closest-side, var(--lmd-line) 0 62%, transparent 66%);
+  background-position: left center; background-repeat: no-repeat; background-size: 1.375rem 1.375rem;
+  transition: background-position .15s ease-in-out;
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [aria-checked="true"] > .lmd-switch {
+  border-color: var(--lmd-primary); background-color: var(--lmd-primary);
+  background-image: radial-gradient(circle closest-side, #fff 0 62%, transparent 66%); background-position: right center;
+}

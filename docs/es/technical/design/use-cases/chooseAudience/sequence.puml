@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as actor
+participant "modalform.js" as js
+participant "audience_form" as form
+participant "registry" as registry
+participant "manager" as manager
+database "local_multidash_assign" as assign
+
+actor -> js : Who can see it
+js -> form : set_data_for_dynamic_submission()
+form -> registry : types()
+registry --> form : everyone, role, cohort, user, ...
+actor -> js : Roles: Student, Save changes
+js -> form : process_dynamic_submission()
+form -> manager : assign(dashboard, audience)
+manager -> assign : delete old rules, insert new ones
+js --> actor : the row with its audience
+
+@enduml

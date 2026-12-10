@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as actor
+participant "edit.php" as edit
+participant "dashboard_form" as form
+participant "manager" as manager
+participant "block_pages" as blocks
+database "local_multidash_dash" as dash
+database "block_instances" as bi
+
+actor -> edit : New dashboard
+edit -> form : display
+actor -> form : Create and add blocks
+form -> manager : create(data, null)
+manager -> dash : insert, last in order
+manager -> blocks : add_welcome(), copy_standard()
+blocks -> bi : Welcome + blocks of the default Dashboard
+edit --> actor : redirect to view.php?edit=1
+
+@enduml

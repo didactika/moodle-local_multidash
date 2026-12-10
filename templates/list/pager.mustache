@@ -1,0 +1,66 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/list/pager
+
+    The foot of a list: the size of the page in a menu with the shape of a select, the rows shown and the four arrows (first,
+    previous, next and last page). The arrows that lead nowhere are drawn disabled, so the row never changes width. An empty
+    list has no pages: its empty state says so.
+
+    Example context (json):
+    {
+        "empty": false,
+        "perpagelabel": "Rows per page",
+        "shownlabel": "12",
+        "sizes": [{"value": 12, "label": "12", "active": true}, {"value": 0, "label": "All", "active": false}],
+        "from": 1,
+        "to": 12,
+        "oflabel": "of 20",
+        "pageslabel": "Pages of the list",
+        "arrows": [
+            {"icon": "t/angles-left", "label": "First page", "to": 0, "off": true},
+            {"icon": "i/previous", "label": "Previous page", "to": -1, "off": true},
+            {"icon": "i/next", "label": "Next page", "to": 1, "off": false},
+            {"icon": "t/angles-right", "label": "Last page", "to": 1, "off": false}
+        ]
+    }
+}}
+<div class="table-foot" data-region="foot"{{#empty}} hidden{{/empty}}>
+    {{^empty}}
+        <div data-region="pager" class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-2">
+                <span aria-hidden="true">{{perpagelabel}}</span>
+                <span class="dropup d-inline-flex" data-menu="perpage">
+                    <button type="button" class="form-select form-select-sm custom-select custom-select-sm" data-menu-toggle aria-label="{{perpagelabel}}" aria-haspopup="true" aria-expanded="false">{{shownlabel}}</button>
+                    <span class="dropdown-menu" role="group" aria-label="{{perpagelabel}}">
+                        {{#sizes}}
+                            <button type="button" class="dropdown-item{{#active}} active{{/active}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}" data-action="perpage" data-value="{{value}}">{{label}}</button>
+                        {{/sizes}}
+                    </span>
+                </span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <span class="text-nowrap" role="status" data-region="range"><b>{{from}}–{{to}}</b> {{oflabel}}</span>
+                <div class="btn-group" role="group" aria-label="{{pageslabel}}">
+                    {{#arrows}}
+                        <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="page" data-page="{{to}}" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{label}}" aria-label="{{label}}"{{#off}} disabled{{/off}}>{{#pix}}{{icon}}, core{{/pix}}</button>
+                    {{/arrows}}
+                </div>
+            </div>
+        </div>
+    {{/empty}}
+</div>

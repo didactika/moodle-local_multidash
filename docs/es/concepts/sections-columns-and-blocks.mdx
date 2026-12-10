@@ -1,0 +1,51 @@
+---
+title: Secciones, columnas y bloques
+summary: Cómo se dispone un panel, dónde se guardan sus bloques y qué les ocurre cuando cambia la disposición.
+order: 20
+---
+
+Un panel es una página de bloques de Moodle dispuestos en **secciones**. Cada sección es una fila de la página dividida en **columnas**, y cada columna contiene bloques, uno debajo de otro.
+
+<Screenshot src="asset:columns.webp" alt="El menú Columnas de una sección, abierto, con las divisiones disponibles y la línea entre dos columnas" caption="Las columnas de una sección se eligen en un menú o arrastrando la línea que las separa." url="/local/multidash/view.php" />
+
+1. El menú **Columnas** de la sección.
+2. La división que tiene ahora la sección.
+3. La línea entre dos columnas.
+
+## La cuadrícula
+
+| Parte | Límites |
+|---|---|
+| Secciones | De 1 a 12 por panel |
+| Columnas | De 1 a 4 por sección |
+| Ancho de una columna | Se mide sobre una cuadrícula de 12; cada columna ocupa al menos 2 |
+| Divisiones disponibles | Una columna (12), dos columnas iguales (6 + 6), ancha y estrecha (8 + 4), estrecha y ancha (4 + 8), tres columnas iguales (4 + 4 + 4), ancha en el centro (3 + 6 + 3), cuatro columnas iguales (3 + 3 + 3 + 3) |
+
+Cualquier otra división se consigue arrastrando la línea entre dos columnas, o poniendo el foco en ella y pulsando las teclas de flecha izquierda y derecha. En pantallas estrechas, como la de un teléfono, las columnas de cada sección se muestran una debajo de otra.
+
+Fuera del modo de edición, una columna sin bloques no se muestra y las demás columnas de su sección se reparten su espacio, en la proporción que tenían: una sección dividida 4 + 8 con bloques solo a la izquierda los muestra a todo el ancho. Una sección sin ningún bloque no se muestra. En el modo de edición cada columna conserva su ancho, para poder añadirle bloques.
+
+## La página
+
+Además de sus secciones, cada panel decide:
+
+- **Ancho de la página**: toda la página, una página más estrecha o una proporción de la página a medida, entre el 40 % y el 95 %, de 5 en 5.
+- **Cajón de bloques**: si el panel conserva la zona lateral de la página donde Moodle muestra bloques. Sin él, los bloques del cajón se muestran en la primera columna.
+
+## Dónde se guardan los bloques
+
+Los bloques son los bloques de Moodle: cualquier bloque instalado en el sitio que pueda añadirse al Área personal puede añadirse a un panel, y cada uno se configura en Moodle como de costumbre. Cada panel guarda sus propios bloques; cambiar un bloque en un panel no lo cambia en otro.
+
+Un panel nuevo empieza con un bloque Texto de **Bienvenida**, seguido de los bloques del Área personal por defecto del sitio (la que se establece en **Administración del sitio > Apariencia > Área personal predeterminada**): los bloques de su contenido van a la primera columna y los bloques de su cajón se quedan en el cajón. Una copia empieza con copias de los bloques del original, en los mismos lugares. **Panel de Moodle** no se puede copiar: Moodle ya da a cada persona una copia de él.
+
+## Cuando cambia la disposición
+
+Cambiar la disposición nunca elimina bloques:
+
+| Cambio | Adónde van los bloques |
+|---|---|
+| Una sección pasa a tener menos columnas | Los bloques de las columnas que desaparecen van a la última columna que queda |
+| Se quita una sección | Sus bloques van a la primera columna de la sección de arriba, o de la sección de abajo cuando era la primera |
+| Se desactiva el cajón de bloques | Sus bloques se muestran en la primera columna; vuelven al cajón cuando se activa |
+
+Un bloque solo se elimina cuando alguien lo elimina con el menú del bloque, o cuando se elimina su panel.

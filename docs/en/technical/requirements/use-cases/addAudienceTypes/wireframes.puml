@@ -1,0 +1,10 @@
+@startsalt
+{
+  <b>Who can see it</b>
+  [ ] Everyone
+  Roles   | "Search"
+  Cohorts | "Search"
+  People  | "Search"
+  <b>Teams</b> | "Search"
+}
+@endsalt

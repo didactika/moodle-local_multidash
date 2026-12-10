@@ -1,0 +1,97 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// Text, links and focus on the screens of the plugin. Every rule restyles a class of Bootstrap or Moodle under the root of the screens of the plugin
+// and its dialogs, at a specificity a theme can still override.
+// @copyright 2026 Didactika.org
+// @author Hector Arrechea <hectorlazaroarrechea@gmail.com>
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* stylelint-disable declaration-no-important, csstree/validator, max-line-length */
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h1, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h2, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h3, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h4, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h5, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h6,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h1, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h2, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h3, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h4, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h5, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h6 { margin-top: 0; margin-bottom: .5rem; padding: 0; color: var(--lmd-ink); font-weight: 700; line-height: 1.25; letter-spacing: -.011em; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h1, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h1 { font-size: 2rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h2, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h2 { font-size: 1.625rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h3, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h3 { font-size: 1.375rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h4, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h4 { font-size: 1.1875rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h5, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h5 { font-size: 1.0625rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) h6, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .h6 { font-size: .9375rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) p { margin-bottom: 1rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .lead { font-size: 1.1875rem; font-weight: 400; line-height: 1.55; color: var(--lmd-muted); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) small, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .small { font-size: .8125rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .text-muted, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .text-body-secondary { color: var(--lmd-muted) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) hr { border-color: var(--lmd-hairline); opacity: 1; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) a:where(:not(.btn, .nav-link, .dropdown-item, .page-link, .list-group-item, .navbar-brand, .carousel-control-prev, .carousel-control-next, .alert-link, .close, .mds-nav-pill, [class*="mds-"])) {
+  color: var(--lmd-primary-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: color var(--lmd-ease), text-decoration-color var(--lmd-ease);
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) a:where(:not(.btn, .nav-link, .dropdown-item, .page-link, .list-group-item, .navbar-brand, .carousel-control-prev, .carousel-control-next, .alert-link, .close, .mds-nav-pill, [class*="mds-"])):hover { color: var(--lmd-primary); text-decoration-thickness: 2px; }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) a:where(:not(.btn, .nav-link, .dropdown-item, .page-link, .list-group-item, .navbar-brand, .carousel-control-prev, .carousel-control-next, .alert-link, .close, .mds-nav-pill, [class*="mds-"])):focus { background-color: transparent; box-shadow: none; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :where(a, button, summary, [tabindex], input, select, textarea):focus { box-shadow: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) a:focus-visible, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [role="button"]:focus-visible, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) summary:focus-visible { outline: 3px solid var(--lmd-ring); outline-offset: 2px; box-shadow: none; border-radius: .375rem; }
+// After a click a control keeps no ring and no tint of focus: only the keyboard (:focus-visible) draws it. Filled buttons keep
+// the thin shadow they have at rest.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) a:focus:not(:focus-visible) { box-shadow: none; outline: 0; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.btn, .nav-link, .page-link, .dropdown-item, .dropdown-toggle, .list-group-item-action, .accordion-button, .btn-close, .close, .form-check-input, .table-sort, .nav-search-toggle):focus:not(:focus-visible) { outline: 0; box-shadow: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.btn-primary, .btn-secondary, .btn-success, .btn-danger, .btn-warning, .btn-info, .btn-light, .btn-dark):focus:not(:focus-visible) { box-shadow: 0 1px 2px rgba(15, 23, 42, .14); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-close, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lmd-radius-icon-sm);
+  background-color: transparent;
+  background-position: center;
+  background-size: .8125rem;
+  opacity: .6;
+  font-size: 1.5rem;
+  line-height: 1;
+  text-shadow: none;
+  transition: background-color var(--lmd-ease), opacity var(--lmd-ease), box-shadow var(--lmd-ease);
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-close:hover,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .close:hover { background-color: var(--lmd-surface-2); opacity: 1; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-close:focus,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-close:focus-visible,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .close:focus { outline: 0; opacity: 1; box-shadow: 0 0 0 3px var(--lmd-ring); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.icon-box, .btn-icon, .nav-search-toggle, .table-actions .btn, [data-region="search"] form, .navbar .nav-link:has(> .icon:only-child)) > .icon {
+  width: 1em; height: 1em; margin: 0 !important; line-height: 1; text-align: center; vertical-align: 0;
+}
+// A glyph wider than its box, such as a crossed eye, is centred on it instead of spilling to the right.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.icon-box, .btn-icon, .nav-search-toggle) > .icon { display: inline-flex; align-items: center; justify-content: center; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.icon-box, .btn-icon, .nav-search-toggle) > .icon::before { display: block; flex: none; line-height: 1; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="search"] form > .icon { flex: none; }
+
+
+// The icon is as wide as its glyph, and at least as wide as it is tall: some glyphs of Font Awesome 6, such as the group of
+// people, are wider than 1em and would spill into the gap beside them.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.btn, .dropdown-item, .badge, .table-sort, .page-link, .nav-link, [data-region="search"] .list-group-item-action) > .icon {
+  width: auto; min-width: 1em; height: 1em; margin: 0 !important; flex: none; line-height: 1; text-align: center;
+}
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.btn, .page-link, .nav-link, .table-sort) { gap: .4375rem; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(td, th, p, label, h1, h2, h3, h4, h5, h6, .card-title, .modal-title, .list-group-item, .alert) > .icon,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(td, th, p, label, h1, h2, h3, h4, h5, h6, .card-title, .modal-title, .list-group-item, .alert) > i.fa { width: 1em; height: 1em; line-height: 1; vertical-align: -.125em; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .breadcrumb-item > a:has(> .icon) { display: inline-flex; align-items: center; gap: .375rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .breadcrumb-item > a > .icon { width: 1em; height: 1em; margin: 0 !important; flex: none; line-height: 1; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn > .icon:first-child:not(:only-child) { margin-inline-start: -.125rem !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn > .icon:last-child:not(:only-child) { margin-inline-end: -.125rem !important; }
+
+/* stylelint-enable declaration-no-important, csstree/validator, max-line-length */

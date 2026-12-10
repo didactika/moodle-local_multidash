@@ -1,0 +1,51 @@
+---
+title: Which dashboard each person sees
+summary: The dashboards a person can see, the one they find when they open Dashboard, and what is remembered.
+order: 10
+---
+
+## Three kinds of dashboard
+
+| Kind | Who prepares it | Who sees it |
+|---|---|---|
+| **Moodle dashboard** | Each person, as in Moodle | Everyone who may use dashboards, while it is enabled |
+| Dashboard of the site | Whoever has `local/multidash:managesite` | The people chosen in **Who can see it**, while it is enabled |
+| Personal dashboard | Its owner, who needs `local/multidash:manageown` | Only its owner |
+
+A dashboard of the site that is disabled, or that nobody has been chosen for, is seen by nobody. Its managers can still open it, edit it and preview it.
+
+## The dashboards a person can see
+
+A person can see:
+
+1. the dashboards of the site that are enabled and whose audience includes them, in the order of **Site dashboards**, with **Moodle dashboard** at its place in that order;
+2. after them, their own dashboards, in the order of **My dashboards**.
+
+The audience of a dashboard is a list of rules: **Everyone**, some **Roles**, some **Cohorts** or some **People**. Matching any rule is enough. A role counts wherever the person has it: in the whole site, in a category or in a course. See [Choose who sees a dashboard](page:guides/choose-who-sees-it).
+
+Nobody sees anything of the plugin without `local/multidash:view`. Whoever lacks it keeps the standard Dashboard of Moodle.
+
+## The dashboard a person finds
+
+When a person opens **Dashboard**:
+
+1. If they changed to a dashboard during this session, they find it again.
+2. Otherwise, if the dashboard they chose last time is remembered and they can still see it, they find that one.
+3. Otherwise they find the first dashboard they can see.
+
+Someone without `local/multidash:switch` always finds the first one, and does not see **Change dashboard**.
+
+> [!IMPORTANT]
+> **Moodle dashboard** is the first of the list after installing the plugin, and it is enabled for everyone. Move the dashboards you prepare above it, or disable it, so that people find yours first.
+
+## Remembering the choice
+
+With **Remember the dashboard chosen** on (the default), the dashboard a person changes to is the one they find the next time they log in. Each person can turn this off with **Open it next time** in the menu of the dashboard; then the choice lasts only until they log out. With the setting off, nothing is remembered between sessions for anyone. See [Settings](page:reference/settings-and-capabilities#settings).
+
+## Where Dashboard leads
+
+With **Open these dashboards in place of the standard one** on (the default), opening **Dashboard** (`/my/`) takes the person to the dashboard they should find, unless it is **Moodle dashboard**. Turning edit mode on in `/my/`, or resetting the page, always works on the standard dashboard. With the setting off, `/my/` is the standard dashboard again, and the dashboards of the plugin are reached only at `/local/multidash/view.php` or through the start page.
+
+## When a dashboard goes away
+
+When a dashboard is deleted or disabled, or a person stops being in its audience, the person finds the next dashboard they can see; the remembered choice of a deleted dashboard is forgotten. When a role, a cohort or a user is deleted from the site, the rules that named them are deleted too.

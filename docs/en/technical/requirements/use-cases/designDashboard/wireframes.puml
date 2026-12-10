@@ -1,0 +1,14 @@
+@startsalt
+{
+  <b>Design of the dashboard</b>
+  [X] Show the name as the title of the page
+  [X] Show the description
+  Page | (o) Whole page | ( ) Narrower | ( ) Custom
+  Width: 80 % of the page
+  [X] Block drawer
+  Blocks | ( ) As the site draws them | (o) Thin outline
+  Space between blocks | (o) Comfortable | ( ) Compact
+  Colour | "Search by name"
+  [Cancel] | [Save changes]
+}
+@endsalt

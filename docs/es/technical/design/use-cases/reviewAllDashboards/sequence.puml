@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Auditor" as actor
+participant "list/index.js" as js
+participant "get_dashboards" as get
+participant "dashboard_list" as list
+participant "delete_dashboard" as del
+database "local_multidash_dash" as dash
+
+actor -> js : opens All dashboards
+js -> get : scope = all
+get -> list : rows of every dashboard
+list -> dash : read
+get --> js : rows, tiles
+actor -> js : Delete, confirms
+js -> del : id, scope = all
+del --> js : the list after the deletion
+
+@enduml

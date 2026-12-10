@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/multidash/db" VERSION="20261206" COMMENT="XMLDB file for Moodle local/multidash"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_multidash_dash" COMMENT="The dashboards: the ones of the site, which are given to people, and the ones a person made for themselves.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="description" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="descriptionformat" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+        <FIELD NAME="standard" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Whether it stands for the dashboard of Moodle itself, which Moodle draws and edits; there is one, made when the plugin is installed."/>
+        <FIELD NAME="ownerid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="The person the dashboard belongs to; empty for a dashboard of the site."/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false"/>
+        <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The place among the dashboards of the site or of the person; the first one a person can use is the one they start with."/>
+        <FIELD NAME="sections" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="The sections of the dashboard from top to bottom, as JSON: each one with its id and the widths of its columns on a grid of 12."/>
+        <FIELD NAME="drawer" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Whether the page has the block drawer of the theme."/>
+        <FIELD NAME="showtitle" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Whether the page shows the name as its title."/>
+        <FIELD NAME="showdescription" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Whether the page shows the description under its title."/>
+        <FIELD NAME="surface" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="theme" SEQUENCE="false"/>
+        <FIELD NAME="density" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="comfortable" SEQUENCE="false"/>
+        <FIELD NAME="accent" TYPE="char" LENGTH="80" NOTNULL="true" DEFAULT="primary" SEQUENCE="false" COMMENT="A colour of Bootstrap by its name, or var: and the custom property of a colour of the theme."/>
+        <FIELD NAME="width" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="full" SEQUENCE="false" COMMENT="full, limited, or the share of the page the dashboard takes, in percent."/>
+        <FIELD NAME="usermodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="ownerid" TYPE="foreign" FIELDS="ownerid" REFTABLE="user" REFFIELDS="id"/>
+        <KEY NAME="usermodified" TYPE="foreign" FIELDS="usermodified" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="enabled-sortorder" UNIQUE="false" FIELDS="enabled, sortorder"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_multidash_assign" COMMENT="Who gets each dashboard of the site: everyone, the people with a role, the members of a cohort or one person.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="dashboardid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="targettype" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false" COMMENT="The name of an audience type: all, role, cohort, user or one that another plugin adds."/>
+        <FIELD NAME="targetid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The id of the role, the cohort or the person; 0 for everyone."/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="dashboardid" TYPE="foreign" FIELDS="dashboardid" REFTABLE="local_multidash_dash" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="dashboardid-targettype-targetid" UNIQUE="true" FIELDS="dashboardid, targettype, targetid"/>
+        <INDEX NAME="targettype-targetid" UNIQUE="false" FIELDS="targettype, targetid"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

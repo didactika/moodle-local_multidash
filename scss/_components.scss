@@ -1,0 +1,125 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// The parts of the lists: toolbar, filters, row actions and the foot of the table. Every rule restyles a class of Bootstrap or Moodle under the root of the screens of the plugin
+// and its dialogs, at a specificity a theme can still override.
+// @copyright 2026 Didactika.org
+// @author Hector Arrechea <hectorlazaroarrechea@gmail.com>
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* stylelint-disable declaration-no-important, csstree/validator, max-line-length */
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="empty"] { padding: 2.5rem 1.5rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="empty"] > p { max-width: 28rem; font-size: .9375rem; line-height: 1.5; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="empty"].border { border-style: dashed !important; border-width: 1.5px !important; border-color: var(--lmd-line) !important; border-radius: var(--lmd-radius-lg) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="empty"].flex-row { padding: 1rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="empty"].flex-row > span:last-child { min-width: 0; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"] > li { font-size: .875rem; font-weight: 500; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"] .badge { display: inline-grid; flex: none; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border-radius: 50%; font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"] .badge:not([class*="bg-"]):not(.text-primary) { background-color: var(--lmd-surface); color: var(--lmd-muted); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"] .badge.text-primary { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink) !important; box-shadow: 0 0 0 3px var(--lmd-ring); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"] .badge[class*="bg-"] { color: #fff; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"] .badge > .icon { width: .875rem; height: .875rem; margin: 0; color: inherit !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"] > li > hr { height: 2px; border: 0; background-color: var(--lmd-hairline); opacity: 1; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"] > li > hr.border-primary { background-color: var(--lmd-primary); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"].flex-column > li:not(:last-child)::after { content: ""; position: absolute; top: 2.125rem; bottom: .375rem; left: .8125rem; width: 2px; border-radius: 2px; background-color: var(--lmd-hairline); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"].flex-column > li:not(:last-child) > .badge[class*="bg-"] ~ * { min-width: 0; }
+
+
+@media (max-width: 576px) {
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"]:not(.flex-column) > li:not([aria-current]) > span:not(.badge) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="steps"]:not(.flex-column) > li { gap: .375rem !important; }
+}
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="timeline"] > li > .badge { display: block; position: absolute; top: .3125rem; left: .1875rem; width: .75rem; height: .75rem; padding: 0; border-radius: 50%; background-color: var(--lmd-surface); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="timeline"] > li > .badge[class*="bg-"] { background-color: var(--lmd-c) !important; border: 2px solid var(--lmd-c); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="timeline"] > li > .badge.border { border-width: 2px !important; border-color: var(--lmd-primary) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="timeline"] > li:not(:last-child)::after { content: ""; position: absolute; top: 1.25rem; bottom: .25rem; left: .5rem; width: 2px; border-radius: 2px; background-color: var(--lmd-hairline); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="dropzone"] { padding: 2rem 1.5rem; border-style: dashed !important; border-width: 1.5px !important; border-color: var(--lmd-line) !important; border-radius: var(--lmd-radius-lg) !important; background-color: var(--lmd-surface); transition: border-color var(--lmd-ease), background-color var(--lmd-ease); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="dropzone"]:hover { border-color: var(--lmd-primary) !important; background-color: var(--lmd-primary-soft); }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="page-header"] { border-color: var(--lmd-hairline) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="page-header"] h1 { letter-spacing: -.015em; line-height: 1.2; }
+// The title and its description give up width before the actions do, so on a wide screen the actions stay beside them and a
+// long description goes on to a second line.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="page-header"] > .justify-content-between > :first-child { flex: 1 1 20rem; min-width: 0; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="avatars"] .userinitials { box-sizing: content-box; margin-right: 0; border: 2px solid var(--lmd-surface); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="avatars"] .userinitials + .userinitials { margin-left: -.5rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="avatars"] .userinitials.bg-light { background-color: var(--lmd-primary-soft) !important; color: var(--lmd-primary-ink) !important; font-size: .75rem; }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="floatbar"] { position: fixed; bottom: 1.5rem; left: 50%; z-index: 1040; max-width: calc(100vw - 2rem); padding-left: 1.25rem !important; border-radius: 1rem; box-shadow: var(--lmd-shadow-lg) !important; transform: translateX(-50%); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="floatbar"].position-static { position: static; transform: none; }
+@media (max-width: 576px) { :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="floatbar"] { flex-wrap: wrap; justify-content: center; border-radius: var(--lmd-radius-lg); } }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .d-grid { display: grid !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .gap-1 { gap: .25rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .gap-2 { gap: .5rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .gap-3 { gap: 1rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .gap-4 { gap: 1.5rem; }
+
+
+.tooltip[data-region="tip"] { position: fixed; z-index: 2000; max-width: 18rem; margin: 0; padding: 0; opacity: 0; transform: translateY(2px); transition: opacity .12s ease, transform .12s ease; pointer-events: none; }
+.tooltip[data-region="tip"].is-visible { opacity: 1; transform: none; }
+.tooltip[data-region="tip"] .tooltip-inner { padding: .375rem .625rem; border-radius: .5rem; background: var(--lmd-tip-bg, #1e293b); color: #fff; font: 500 .8125rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 8px 20px -6px rgb(15 23 42 / 45%); }
+.tooltip[data-region="tip"] .tooltip-arrow, .tooltip[data-region="tip"] .arrow { position: absolute; left: var(--lmd-tip-arrow, 50%); width: .5rem; height: .5rem; background: var(--lmd-tip-bg, #1e293b); transform: translateX(-50%) rotate(45deg); }
+.tooltip[data-region="tip"][data-place="top"] .tooltip-arrow, .tooltip[data-region="tip"][data-place="top"] .arrow { bottom: -.25rem; top: auto; }
+.tooltip[data-region="tip"][data-place="bottom"] .tooltip-arrow, .tooltip[data-region="tip"][data-place="bottom"] .arrow { top: -.25rem; bottom: auto; }
+.tooltip[data-region="tip"] .tooltip-arrow::before, .tooltip[data-region="tip"] .arrow::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .tooltip[data-region="tip"] { transition: none; } }
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge.text-bg-primary:has(> .btn-link) { background-color: var(--lmd-primary-soft) !important; color: var(--lmd-primary-ink) !important; font-weight: 600; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge > .btn-link { color: inherit; }
+
+
+html:is([data-version="v53"], [data-version="v45"]) :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer { box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; max-width: 3.25rem; max-height: 3.25rem; padding: .625rem; border-radius: 1rem; background-color: color-mix(in srgb, var(--lmd-act, var(--lmd-primary)) 12%, var(--lmd-surface)); }
+html:is([data-version="v53"], [data-version="v45"]) :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.small { width: 2.625rem; height: 2.625rem; max-width: 2.625rem; max-height: 2.625rem; padding: .5rem; border-radius: .75rem; }
+html:is([data-version="v53"], [data-version="v45"]) :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.smaller { width: 2rem; height: 2rem; max-width: 2rem; max-height: 2rem; padding: .375rem; border-radius: .5rem; }
+html:is([data-version="v53"], [data-version="v45"]) :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer > :is(.activityicon, .icon) { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0 !important; font-size: 1.5rem; line-height: 1; text-align: center; vertical-align: 0; object-fit: contain; }
+html:is([data-version="v53"], [data-version="v45"]) :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer > .icon::before { display: block; line-height: 1; }
+html:is([data-version="v53"], [data-version="v45"]) :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.small > :is(.activityicon, .icon) { font-size: 1.25rem; }
+html:is([data-version="v53"], [data-version="v45"]) :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.smaller > :is(.activityicon, .icon) { font-size: 1rem; }
+html:is([data-version="v53"], [data-version="v45"]) :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.isbranded { background-color: var(--lmd-surface-2); }
+html:is([data-version="v53"], [data-version="v45"]) [data-bs-theme="dark"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer:not(.isbranded) { background-color: color-mix(in srgb, var(--lmd-act, var(--lmd-primary)) 22%, var(--lmd-surface)); }
+html[data-version="v53"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.administration { --lmd-act: var(--activityadministration); }
+html[data-version="v53"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.assessment { --lmd-act: var(--activityassessment); }
+html[data-version="v53"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.collaboration { --lmd-act: var(--activitycollaboration); }
+html[data-version="v53"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.communication { --lmd-act: var(--activitycommunication); }
+html[data-version="v53"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.content { --lmd-act: var(--activitycontent); }
+html[data-version="v53"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.interactivecontent { --lmd-act: var(--activityinteractivecontent); }
+html[data-version="v45"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.administration { --lmd-act: var(--lmd-secondary); }
+html[data-version="v45"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.assessment { --lmd-act: var(--lmd-danger); }
+html[data-version="v45"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.collaboration { --lmd-act: var(--lmd-primary); }
+html[data-version="v45"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.communication { --lmd-act: var(--lmd-warning); }
+html[data-version="v45"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.content { --lmd-act: var(--lmd-info); }
+html[data-version="v45"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.interactivecontent { --lmd-act: var(--lmd-warning); }
+html[data-version="v41"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer { border-radius: 1rem; }
+html[data-version="v41"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .activityiconcontainer.small { border-radius: .75rem; }
+
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="row-name"] { min-width: 0; max-width: min(18rem, 40vw); }
+// When the name and the chip of the standard dashboard do not fit side by side, the chip goes under the name, so the name keeps the
+// width of the column.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="row-name"] > .d-flex { flex-wrap: wrap; column-gap: .5rem; }
+// On a narrow screen, where the column of the names is the one that gives way, a name takes two lines before it is cut.
+@media (max-width: 991.98px) { :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="row-name"] > .d-flex > a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; } }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="avatar"] { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background-color: var(--lmd-primary-soft-2); color: var(--lmd-primary-ink); font-size: .75rem; font-weight: 700; }
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table :is(th, td).table-handle { width: 1%; padding-inline: .5rem; text-align: center; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="row-handle"] { cursor: grab; touch-action: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table tr[data-dragging] { position: relative; z-index: 3; box-shadow: var(--lmd-shadow-md); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table tr[data-dragging] > * { background-color: var(--lmd-surface); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table tr[data-dragging] [data-region="row-handle"] { cursor: grabbing; }
+
+/* stylelint-enable declaration-no-important, csstree/validator, max-line-length */

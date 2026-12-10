@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "User" as User <<actor>>
+class "Dashboard hook" as Dashboardhook <<control>>
+class "Resolver" as Resolver <<control>>
+class "Audience types" as Audiencetypes <<control>>
+class "Audience rule" as Audiencerule <<entity>>
+class "Dashboard" as Dashboard <<entity>>
+class "Dashboard page" as Dashboardpage <<boundary>>
+
+User --> Dashboardhook : 1: opens /my/
+Dashboardhook --> Resolver : 2: current(user)
+Resolver --> Audiencetypes : 3: rules the person matches
+Resolver --> Audiencerule : 4: reads
+Resolver --> Dashboard : 5: reads
+Dashboardhook --> Dashboardpage : 6: redirect
+Dashboardpage --> Dashboard : 7: layout, design, blocks
+
+@enduml

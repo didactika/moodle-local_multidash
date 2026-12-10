@@ -1,0 +1,365 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// What a dashboard changes on the cards of Bootstrap its blocks are drawn in, read from the data attributes of the
+// dashboard: how the blocks are framed, how close they sit and, in edit mode, the outline of every region. The layout itself is
+// the grid of Bootstrap, so nothing here places a region.
+// @copyright 2026 Didactika.org
+// @author Hector Arrechea <hectorlazaroarrechea@gmail.com>
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+[data-region="local_multidash-dashboard"] {
+    --lmd-accent: var(--bs-primary, var(--primary));
+
+    & [data-region="local_multidash-section"] {
+        margin-bottom: 1rem;
+    }
+
+    & [data-region="local_multidash-section-bar"] {
+        margin-bottom: 0.5rem;
+    }
+
+    & [data-region="local_multidash-section-head"] {
+        margin-bottom: 0.25rem;
+    }
+
+    @each $accent in secondary, success, info, warning, danger {
+        &[data-accent="#{$accent}"] {
+            --lmd-accent: var(--bs-#{$accent}, var(--#{$accent}));
+        }
+    }
+
+    & [data-region="local_multidash-column"] > [data-blockregion] > .card {
+        border-radius: var(--bs-border-radius-lg, 0.5rem);
+    }
+
+    &[data-surface="outlined"] [data-region="local_multidash-column"] > [data-blockregion] > .card {
+        box-shadow: none;
+    }
+
+    &[data-surface="elevated"] [data-region="local_multidash-column"] > [data-blockregion] > .card {
+        border-color: transparent;
+        box-shadow: var(--bs-box-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));
+    }
+
+    &[data-surface="flat"] [data-region="local_multidash-column"] > [data-blockregion] > .card {
+        border-color: transparent;
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    &[data-surface="accent"] [data-region="local_multidash-column"] > [data-blockregion] > .card {
+        border-top: 3px solid var(--lmd-accent);
+    }
+
+    &[data-density="compact"] [data-region="local_multidash-column"] > [data-blockregion] > .card {
+        margin-bottom: 0.5rem;
+    }
+
+    &[data-density="compact"] [data-blockregion] > .card > .card-body {
+        padding: 0.75rem;
+    }
+
+    // In edit mode every column is outlined, so an empty one can still receive a block, and holds the handle that changes
+    // its width at its right edge, in the gutter of the grid.
+    &[data-editing] [data-region="local_multidash-column"] {
+        position: relative;
+        min-height: 8rem;
+        margin-bottom: 1rem;
+        padding: 0.75rem 1.25rem;
+        outline: 1px dashed var(--bs-border-color, var(--gray-400));
+        outline-offset: -1px;
+        border-radius: var(--bs-border-radius-lg, 0.5rem);
+    }
+
+    &[data-editing] [data-region="local_multidash-section"] {
+        position: relative;
+        padding: 0.75rem;
+        border: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.175));
+        border-radius: var(--bs-border-radius-lg, 0.5rem);
+        background-color: var(--bs-tertiary-bg, var(--light));
+        transition: box-shadow 0.15s ease-in-out, border-color 0.15s ease-in-out;
+    }
+
+    // The section being dragged rises over the others, framed in the primary colour.
+    &[data-editing] [data-region="local_multidash-section"][data-dragging] {
+        z-index: 5;
+        border-color: var(--bs-primary, var(--primary));
+        background-color: var(--bs-body-bg, var(--white));
+        box-shadow: var(--bs-box-shadow-lg, 0 1rem 3rem rgba(0, 0, 0, 0.175));
+        cursor: grabbing;
+    }
+
+    // While a section is dragged, every section shows only its bar, so all of them fit the window.
+    &[data-sorting] [data-region="local_multidash-section-row"],
+    &[data-sorting] [data-region="local_multidash-insert"] {
+        display: none;
+    }
+
+    &[data-sorting] [data-region="local_multidash-section"] {
+        margin-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    &[data-sorting] [data-region="local_multidash-section-bar"] {
+        margin-bottom: 0;
+    }
+
+    // On a phone the columns of a section stack, so its row needs no gutter. Moodle leaves no room there for the negative
+    // margins of the row, which would make the page wider than the screen.
+    @media (max-width: 767.98px) {
+        &:not([data-editing]) [data-region="local_multidash-section-row"] {
+            margin-right: 0;
+            margin-left: 0;
+        }
+
+        &:not([data-editing]) [data-region="local_multidash-column"] {
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
+}
+
+// The handle that moves a section: it is grabbed, and the page does not select text or scroll by touch while it is dragged.
+[data-region="local_multidash-section-handle"] {
+    cursor: grab;
+    touch-action: none;
+
+    &[data-dragging] {
+        cursor: grabbing;
+    }
+}
+
+// A width chosen by hand is a share of the page, kept by the title and the tools of the header as much as by the dashboard, the
+// way the theme keeps its narrower width; a narrow window uses all of it. The theme sets the width through the id of the page, which
+// no class outweighs, so the share is important.
+/* stylelint-disable declaration-no-important */
+@media (min-width: 768px) {
+    @for $step from 8 through 19 {
+        .path-local-multidash.local-multidash-width-#{$step * 5} .main-inner {
+            max-width: #{$step * 5}#{"%"} !important;
+        }
+    }
+}
+/* stylelint-enable declaration-no-important */
+
+body.local-multidash-dragging {
+    cursor: grabbing;
+    user-select: none;
+}
+
+// While a row or a section is dragged, no tooltip shows: the pointer passes over the handles of the others.
+/* stylelint-disable declaration-no-important */
+[data-lmd-dragging] .tooltip {
+    display: none !important;
+}
+/* stylelint-enable declaration-no-important */
+
+// The button of the columns of a section shows their drawing next to its name.
+[data-menu="split"] > .btn,
+[data-menu="insert"] > .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+// The handle between two columns: a thin line in the gutter that grows into a bar while it is hovered, focused or dragged,
+// with the widths of both columns over it.
+[data-region="local_multidash-resize"] {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    // The edge between two columns of the grid is the middle of the gap between them.
+    right: -0.5rem;
+    bottom: 0;
+    display: flex;
+    width: 1rem;
+    align-items: center;
+    justify-content: center;
+    cursor: col-resize;
+    touch-action: none;
+
+    &::before {
+        position: absolute;
+        top: 0.5rem;
+        bottom: 0.5rem;
+        left: calc(50% - 1px);
+        width: 2px;
+        border-radius: 1px;
+        background-color: var(--bs-border-color, var(--gray-400));
+        content: "";
+        transition: background-color 0.15s ease-in-out, width 0.15s ease-in-out, left 0.15s ease-in-out;
+    }
+
+    &:hover::before,
+    &:focus-visible::before,
+    &[data-dragging]::before {
+        left: calc(50% - 2px);
+        width: 4px;
+        background-color: var(--bs-primary, var(--primary));
+    }
+
+    &:focus-visible {
+        outline: 0;
+    }
+
+    & [data-region="local_multidash-resize-value"] {
+        position: relative;
+        visibility: hidden;
+        white-space: nowrap;
+    }
+
+    &:hover [data-region="local_multidash-resize-value"],
+    &:focus-visible [data-region="local_multidash-resize-value"],
+    &[data-dragging] [data-region="local_multidash-resize-value"] {
+        visibility: visible;
+    }
+
+    // Below the breakpoint of col-md every column takes the whole row: there is no width to change between them.
+    @media (max-width: 767.98px) {
+        display: none;
+    }
+}
+
+// The drawing of how a section is split: a bar for each column.
+[data-region="local_multidash-columns"] {
+    width: 2.5rem;
+    height: 1rem;
+
+    & > span {
+        border-radius: 2px;
+        background-color: currentcolor;
+        opacity: 0.45;
+    }
+
+    &[data-size="large"] {
+        width: 100%;
+        height: 2.5rem;
+    }
+}
+
+.active > [data-region="local_multidash-columns"] > span {
+    opacity: 0.9;
+}
+
+// While the Design panel is open on a wide screen, the page makes room for it as it does for the drawers of Moodle, with the same
+// easing, so the whole dashboard stays in sight next to the panel.
+@media (min-width: 992px) {
+    body.lmd-design-open #page.drawers {
+        margin-right: 400px;
+        padding-right: 1rem;
+    }
+}
+
+// The drawings of the tiles of the Design panel.
+[data-region="local_multidash-sample"] {
+    height: 2.5rem;
+    padding: 0.25rem;
+    border-radius: var(--bs-border-radius, 0.375rem);
+    background-color: var(--bs-tertiary-bg, var(--light));
+
+    & > span {
+        flex: 1 1 auto;
+        border: 1px solid var(--bs-border-color, var(--gray-400));
+        border-radius: var(--bs-border-radius-sm, 0.25rem);
+        background-color: var(--bs-body-bg, var(--white));
+    }
+
+    &[data-width="limited"] > span {
+        flex: 0 0 60%;
+    }
+
+    &[data-width="custom"] > span {
+        flex: 0 0 80%;
+        border-style: dashed;
+    }
+
+    &[data-surface="elevated"] > span {
+        border-color: transparent;
+        box-shadow: var(--bs-box-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));
+    }
+
+    &[data-surface="flat"] > span {
+        border-color: transparent;
+        background-color: transparent;
+    }
+
+    &[data-surface="accent"] > span {
+        border-top: 3px solid var(--bs-primary, var(--primary));
+    }
+
+    &[data-surface="outlined"] > span {
+        border-color: var(--bs-secondary-color, var(--gray-600));
+    }
+
+    &[data-density] {
+        gap: 0.375rem;
+    }
+
+    &[data-density="compact"] {
+        gap: 0.125rem;
+    }
+}
+
+// The colours of the Design panel: rounded squares in the colour, with a ring around the one chosen. A fine line darker than
+// the colour draws the edge, which the buttons of the theme leave clear, so a light colour still shows on the panel.
+.lmd .btn[data-region="local_multidash-swatch"] {
+    border: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.175));
+}
+
+// The check of the chosen colour is in a span of its own, so it can be hidden, which the rules of the icon buttons do not
+// reach: without the margin Moodle gives every icon, it sits in the middle of the colour.
+[data-region="local_multidash-swatch-check"] > .icon {
+    margin: 0;
+}
+
+[data-region="local_multidash-theme-swatches"] {
+    max-height: 9.5rem;
+    padding: 0.25rem;
+    overflow-y: auto;
+}
+
+[data-region="local_multidash-swatch"][aria-pressed="true"] {
+    box-shadow: 0 0 0 2px var(--bs-body-bg, var(--white)), 0 0 0 4px var(--bs-emphasis-color, var(--dark));
+}
+
+// The Design panel leaves the dashboard in sight and keeps its buttons at its foot.
+[data-region="local_multidash-design"] {
+    display: flex;
+    flex-direction: column;
+}
+
+// The chosen tile of the Design panel takes the primary colour, as a chosen chip does: the tint of the grey of the theme is
+// too pale beside a drawing to tell which tile is chosen.
+.lmd [data-region="local_multidash-design"] [data-action="design-tile"]:is(.active, [aria-pressed="true"]) {
+    --lmd-c: var(--lmd-primary);
+    --lmd-c-soft: var(--lmd-primary-soft);
+    --lmd-c-soft-2: var(--lmd-primary-soft-2);
+    --lmd-c-ink: var(--lmd-primary-ink);
+}
+
+// A section that can be folded has a line over it with its name; the arrow turns while it is folded.
+[data-action="local_multidash-fold"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-left: 0;
+    color: var(--bs-secondary-color, var(--gray-600));
+    font-weight: 600;
+    text-decoration: none;
+
+    & .icon {
+        margin: 0;
+        transition: transform 0.15s ease-in-out;
+    }
+
+    &[aria-expanded="false"] .icon {
+        transform: rotate(-90deg);
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: var(--bs-emphasis-color, var(--dark));
+    }
+}

@@ -1,0 +1,50 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+
+package "Moodle" {
+  [Hooks API] as hooks
+  [Blocks API] as blocksapi
+  [Events] as events
+  [External API] as external
+  [Forms API] as forms
+  [User preferences] as prefs
+  database "Moodle database" as db
+}
+
+package "local_multidash" {
+  [Pages\nview, manage, mine, report, edit, copy, export] as pages
+  [AMD modules\nlist, edit, view, common] as amd
+  [Web services\nclasses/external] as ws
+  [Dynamic forms\nclasses/form] as dforms
+  [Dashboards\nclasses/dashboard] as dash
+  [Audience\nclasses/audience] as aud
+  [Exchange\nclasses/exchange] as exch
+  [Hook callbacks and observer] as cb
+  [Hook audience_types] as hook
+}
+
+[Another plugin] as other
+
+pages --> dash
+pages --> aud
+amd --> ws
+amd --> dforms
+ws --> external
+ws --> dash
+ws --> exch
+dforms --> forms
+dforms --> aud
+dash --> blocksapi
+dash --> db
+aud --> db
+aud --> prefs
+exch --> dash
+exch --> aud
+cb --> hooks
+cb --> events
+cb --> aud
+aud --> hook
+other --> hook
+
+@enduml

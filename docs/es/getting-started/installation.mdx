@@ -1,0 +1,40 @@
+---
+title: Instalación
+summary: Requisitos y cómo instalar el plugin desde una versión publicada o desde Git.
+order: 10
+---
+
+**Requisitos:** Moodle 4.5 a 5.2, con la versión de PHP que requiera su versión de Moodle, y un tema basado en Boost. Moodle 5.3 tiene una línea propia con las mismas funciones.
+
+| Moodle | Rama | Versiones |
+|---|---|---|
+| 4.5 a 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
+| 5.3 | `main` | `X.Y.Z-m503` |
+
+<Tabs>
+  <TabItem label="Desde una versión publicada">
+    Descargue el ZIP de la última versión, vaya a **Administración del sitio > Extensiones > Instalar extensiones**, suba el fichero y siga las indicaciones.
+  </TabItem>
+  <TabItem label="Desde Git">
+```bash
+cd /path/to/moodle
+# Moodle 4.5 and 5.0
+git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_multidash.git local/multidash
+# Moodle 5.1 and 5.2
+git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_multidash.git public/local/multidash
+php admin/cli/upgrade.php
+```
+  </TabItem>
+</Tabs>
+
+## Qué hace la instalación
+
+- Añade la categoría **Administración del sitio > Apariencia > Varios paneles**, con las páginas **Paneles del sitio**, **Todos los paneles** y **Ajustes**.
+- Incluye en la lista el Área personal estándar de Moodle como **Panel de Moodle**, activado para todos. No cambia nada para nadie hasta que se activa un panel del sitio y se asigna a algunas personas.
+- Concede las capacidades a los roles de la tabla de [Ajustes y capacidades](page:reference/settings-and-capabilities#capacidades): todo usuario identificado puede usar los paneles que se le asignan y cambiar entre ellos; los gestores pueden prepararlos.
+
+El siguiente paso es [preparar un primer panel](page:getting-started/quick-start).
+
+## Desinstalación
+
+La desinstalación elimina los paneles del plugin, sus bloques, quién podía verlos y lo que eligió cada persona, como el panel que usaba y las secciones que plegó. El Área personal estándar de Moodle, y lo que cada persona puso en ella, se quedan como estaban.

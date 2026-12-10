@@ -1,0 +1,105 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+left to right direction
+
+package dashboard {
+  class manager {
+    +create(data, ownerid, start): dashboard
+    +update(dashboard, data): dashboard
+    +set_sections(dashboard, sections): dashboard
+    +assign(dashboard, audience)
+    +set_enabled(dashboard, enabled): dashboard
+    +move(dashboard, places)
+    +duplicate(dashboard, ownerid): dashboard
+    +delete(dashboard)
+    +delete_owned_by(userid)
+  }
+  class store
+  class block_pages {
+    +copy(from, to)
+    +copy_standard(to)
+    +relocate(dashboard, moves)
+    +delete_all(dashboard)
+  }
+  class dashboard {
+    +id
+    +name
+    +ownerid
+    +enabled
+    +layout: layout
+    +is_site(): bool
+    +is_standard(): bool
+  }
+  class layout {
+    +sections: section[]
+    +drawer: bool
+    +width: string
+    +relocations(to): array
+  }
+  class section {
+    +id
+    +widths: int[]
+    +region(index): string
+  }
+  class style
+}
+
+package audience {
+  class resolver {
+    +available(userid): dashboard[]
+    +current(userid): dashboard
+    +choose(userid, dashboard)
+    +forget(dashboardid)
+  }
+  class assignment_store
+  class audience
+  abstract class audience_type {
+    +name(): string
+    +match_sql(field, userid): array
+    +export_target(id): array
+    +find_target(key): int
+  }
+  class registry
+  class everyone
+  class role
+  class cohort
+  class user
+}
+
+package exchange {
+  class exporter
+  class importer
+}
+
+class access
+class preferences
+class hook_callbacks
+class observer
+
+manager --> store
+manager --> block_pages
+manager --> assignment_store
+manager --> resolver
+store --> dashboard
+dashboard *-- layout
+layout *-- section
+dashboard ..> style
+resolver --> registry
+resolver --> preferences
+registry --> audience_type
+audience_type <|-- everyone
+audience_type <|-- role
+audience_type <|-- cohort
+audience_type <|-- user
+assignment_store --> audience
+exporter --> registry
+importer --> manager
+importer --> registry
+hook_callbacks --> resolver
+observer --> assignment_store
+observer --> manager
+manager ..> access
+
+@enduml

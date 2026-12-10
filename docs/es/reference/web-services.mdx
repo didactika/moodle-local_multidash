@@ -1,0 +1,47 @@
+---
+title: Servicios web
+summary: Las funciones que hay detrás de las listas, del modo de edición y del menú de un panel, que otro sistema también puede llamar.
+order: 40
+---
+
+Cada acción de las listas y del modo de edición, y el interruptor **Abrirlo la próxima vez** del menú de un panel, pasan por una función de servicio web, de modo que las páginas y cualquier otro sistema hacen las mismas comprobaciones. Las funciones están disponibles para AJAX y se pueden añadir a un servicio externo del sitio. Cada una comprueba las capacidades del usuario que la llama, como lo haría la página.
+
+| Función | Tipo | Qué hace | Capacidades |
+|---|---|---|---|
+| `local_multidash_get_dashboards` | Lectura | Los paneles de una lista, con su disposición, sus bloques, su audiencia y su estado | `managesite` para `site`, `manageown` para `own`, `viewothers` para `all` |
+| `local_multidash_set_enabled` | Escritura | Activar o desactivar un panel del sitio; un panel propio siempre está activado | `managesite` |
+| `local_multidash_move_dashboard` | Escritura | Mover un panel algunas posiciones hacia arriba o hacia abajo en su lista | `managesite`, o `manageown` para los propios |
+| `local_multidash_duplicate_dashboard` | Escritura | Copiar un panel, con sus bloques, en su lista | `managesite`, o `manageown` para los propios |
+| `local_multidash_delete_dashboard` | Escritura | Eliminar un panel, con sus bloques | `managesite`, `manageown` para los propios, o `viewothers` y `managesite` para el panel personal de otra persona |
+| `local_multidash_save_sections` | Escritura | Volver a disponer un panel: sus secciones y el ancho de sus columnas. Los bloques de las columnas que desaparecen se mueven | `managesite`, o `manageown` para los propios |
+| `local_multidash_save_design` | Escritura | Cambiar el diseño: título, descripción, ancho, cajón de bloques, marco, espaciado y color | `managesite`, o `manageown` para los propios |
+| `local_multidash_import_dashboards` | Escritura | Crear los paneles de un fichero subido a un área de borrador, con las elecciones de la revisión | `import`, y `managesite` o `manageown` para la lista |
+| `local_multidash_set_remember` | Escritura | Activar o desactivar **Abrirlo la próxima vez** para el usuario que la llama. El panel en uso pasa a ser el recordado, o deja de serlo. Solo mientras el sitio recuerda el panel elegido | `view` |
+
+## Parámetros
+
+| Función | Parámetros |
+|---|---|
+| `get_dashboards` | `scope`: `site`, `own` o `all`. Solo para `all`, que el servidor pagina: `search` (se busca en el nombre, la descripción o el nombre del dueño), `filter` (`site`, `own` o vacío), `page` (desde 0) y `perpage` (12, 24, 48 o 96) |
+| `set_enabled` | `id`, `enabled` |
+| `move_dashboard` | `id`, `direction`: negativo para subir, positivo para bajar |
+| `duplicate_dashboard` | `id` |
+| `delete_dashboard` | `id`, `scope`: la lista con la que responder |
+| `save_sections` | `id`, `sections`: una lista de `{id, widths}` de arriba abajo; `id` vacío para una sección nueva |
+| `save_design` | `id`, `showtitle`, `showdescription`, `width`, `drawer`, `surface`, `density`, `accent` (valores como en el [formato del fichero](page:reference/file-format)) |
+| `import_dashboards` | `scope`: `site` u `own`; `draftid`; `include`: las posiciones en el fichero de los paneles que se crearán; `replacements`: una lista de `{ref, id}`, donde `id` 0 deja fuera el destinatario; `enable` |
+| `set_remember` | `remember` |
+
+Las funciones de escritura que cambian una lista responden con la lista tal como queda después del cambio, de modo que la página la vuelve a dibujar sin otra llamada. Toda respuesta tiene `rows`, `total`, `page` y `counts`. Las listas `site` y `own` llegan enteras, con `page` 0 y sin `counts`; la lista `all` llega de página en página, con `total` los paneles que coinciden y `counts` cuántos coinciden con cada filtro (`site`, `own`, y vacío para los dos). `set_remember` responde con `remember`, si el panel elegido vuelve a abrirse la próxima vez.
+
+## Ejemplo
+
+```bash
+curl -s https://moodle.example.org/webservice/rest/server.php \
+  -d wstoken=0123456789abcdef0123456789abcdef \
+  -d wsfunction=local_multidash_set_enabled \
+  -d moodlewsrestformat=json \
+  -d id=12 -d enabled=1
+```
+
+Quién puede ver un panel se elige con el formulario del diálogo, y no tiene función propia.

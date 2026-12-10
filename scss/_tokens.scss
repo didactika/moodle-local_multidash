@@ -1,0 +1,103 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// The colours, radii and shadows every part of the screens is drawn with, all taken from the theme. Every rule restyles a class of Bootstrap or Moodle under the root of the screens of the plugin
+// and its dialogs, at a specificity a theme can still override.
+// @copyright 2026 Didactika.org
+// @author Hector Arrechea <hectorlazaroarrechea@gmail.com>
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* stylelint-disable function-url-scheme-disallowed-list, csstree/validator, max-line-length */
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) {
+  --lmd-primary: var(--bs-primary, var(--primary, #0f766e));
+  --lmd-secondary: var(--bs-secondary, var(--secondary, #475569));
+  --lmd-success: var(--bs-success, var(--success, #15803d));
+  --lmd-info: var(--bs-info, var(--info, #0e7490));
+  --lmd-warning: var(--bs-warning, var(--warning, #b45309));
+  --lmd-danger: var(--bs-danger, var(--danger, #b91c1c));
+  --lmd-light: var(--bs-light, var(--light, #f1f5f9));
+  --lmd-dark: var(--bs-dark, var(--dark, #0f172a));
+
+  --lmd-ink: #0f172a;
+  --lmd-muted: #566579;
+  --lmd-line: #7f8da3;
+  --lmd-line-hover: #5a6980;
+  --lmd-hairline: #d3dae5;
+  --lmd-surface: #fff;
+  --lmd-surface-2: #f1f4f8;
+  --lmd-surface-3: #e6ebf2;
+
+  --lmd-ring: color-mix(in srgb, var(--lmd-primary) 30%, transparent);
+  --lmd-ring-danger: color-mix(in srgb, var(--lmd-danger) 28%, transparent);
+  --lmd-radius: .625rem;
+  --lmd-radius-sm: .5rem;
+  --lmd-radius-lg: .75rem;
+  --lmd-radius-xl: 1.25rem;
+  --lmd-radius-btn: .5rem;
+  --lmd-radius-icon: .625rem;
+  --lmd-radius-icon-sm: .5rem;
+  --lmd-radius-icon-lg: .75rem;
+  --lmd-h: 2.25rem;
+  --lmd-h-sm: 1.75rem;
+  --lmd-h-lg: 2.75rem;
+  --lmd-ease: 140ms cubic-bezier(.2, 0, 0, 1);
+
+  --lmd-shadow-sm: 0 1px 2px rgb(15 23 42 / 6%), 0 1px 3px rgb(15 23 42 / 8%);
+  --lmd-shadow-md: 0 14px 34px -12px rgb(15 23 42 / 30%), 0 2px 6px rgb(15 23 42 / 8%);
+  --lmd-shadow-lg: 0 28px 64px -18px rgb(15 23 42 / 40%), 0 4px 12px rgb(15 23 42 / 10%);
+
+
+  --lmd-primary-strong: color-mix(in srgb, var(--lmd-primary) 82%, #000);
+  --lmd-primary-soft: color-mix(in srgb, var(--lmd-primary) 10%, var(--lmd-surface));
+  --lmd-primary-soft-2: color-mix(in srgb, var(--lmd-primary) 18%, var(--lmd-surface));
+  --lmd-primary-ink: color-mix(in srgb, var(--lmd-primary) 78%, var(--lmd-ink));
+  --lmd-tint: var(--lmd-primary-soft);
+
+  --lmd-check: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  --lmd-dot: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
+  line-height: 1.6;
+}
+[data-bs-theme="dark"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) {
+  --lmd-ink: #e6eaf0;
+  --lmd-muted: #9aa7b8;
+  --lmd-line: #6f7c8f;
+  --lmd-line-hover: #9aa7b8;
+  --lmd-hairline: #3a424d;
+  --lmd-surface: #1e2125;
+  --lmd-surface-2: #2a2f36;
+  --lmd-surface-3: #343a43;
+  --lmd-shadow-md: 0 14px 34px -12px rgb(0 0 0 / 70%), 0 2px 6px rgb(0 0 0 / 40%);
+  --lmd-shadow-lg: 0 28px 64px -18px rgb(0 0 0 / 80%);
+  --lmd-primary-ink: color-mix(in srgb, var(--lmd-primary) 55%, var(--lmd-ink));
+}
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .progress-bar { --lmd-c: var(--lmd-primary); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-primary"] { --lmd-c: var(--lmd-primary); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-secondary"] { --lmd-c: var(--lmd-secondary); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-success"] { --lmd-c: var(--lmd-success); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-info"] { --lmd-c: var(--lmd-info); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-warning"] { --lmd-c: var(--lmd-warning); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-danger"] { --lmd-c: var(--lmd-danger); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-light"] { --lmd-c: var(--lmd-line); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-dark"] { --lmd-c: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .progress-bar,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is([class*="-primary"], [class*="-secondary"], [class*="-success"], [class*="-info"], [class*="-warning"], [class*="-danger"], [class*="-light"], [class*="-dark"]) {
+  --lmd-c-strong: color-mix(in srgb, var(--lmd-c) 82%, #000);
+  --lmd-c-deep: color-mix(in srgb, var(--lmd-c) 66%, #000);
+  --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 10%, var(--lmd-surface));
+  --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 18%, var(--lmd-surface));
+  --lmd-c-line: color-mix(in srgb, var(--lmd-c) 32%, var(--lmd-surface));
+  --lmd-c-ink: color-mix(in srgb, var(--lmd-c) 55%, var(--lmd-ink));
+}
+
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is([class*="-secondary"], [class*="-light"]) {
+  --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 24%, var(--lmd-surface));
+  --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 36%, var(--lmd-surface));
+  --lmd-c-line: color-mix(in srgb, var(--lmd-c) 60%, var(--lmd-surface));
+  --lmd-c-ink: color-mix(in srgb, var(--lmd-c) 18%, var(--lmd-ink));
+}
+
+/* stylelint-enable function-url-scheme-disallowed-list, csstree/validator, max-line-length */

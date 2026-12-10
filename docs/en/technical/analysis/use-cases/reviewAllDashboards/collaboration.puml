@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "Auditor" as Auditor <<actor>>
+class "Report" as Report <<boundary>>
+class "List services" as Listservices <<control>>
+class "Dashboard manager" as Dashboardmanager <<control>>
+class "Dashboard" as Dashboard <<entity>>
+
+Auditor --> Report : 1: opens
+Report --> Listservices : 2: get_dashboards(all)
+Report --> Dashboardmanager : 3: delete(id)
+Dashboardmanager --> Dashboard : 4: deletes
+
+@enduml

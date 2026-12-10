@@ -1,0 +1,13 @@
+@startsalt
+{
+  <b>Import dashboards</b>
+  (1) File > (2) <b>Review</b> > (3) Result
+  [X] <b>Example campus</b>
+  1 sections and 1 blocks | Who can see it: Cohort: Example alumni
+  ! The block example_missing is not installed on this site and is left out.
+  <b>Not found on this site</b>
+  Cohort: Example alumni | ^Leave out^
+  [ ] Enable the dashboards now
+  [Cancel] | [Choose another file] | [Import 1]
+}
+@endsalt

@@ -1,0 +1,60 @@
+---
+title: Settings and capabilities
+summary: The settings of the plugin, the start page, the capabilities and what the plugin stores.
+order: 10
+---
+
+## Settings
+
+**Site administration > Appearance > Multiple dashboards > Settings**.
+
+<Screenshot src="asset:settings.webp" alt="The settings page of the plugin with its three settings" caption="The settings of the plugin." url="/admin/settings.php?section=local_multidash_settings" />
+
+1. **Open these dashboards in place of the standard one** (`local_multidash/replacedashboard`, on by default). A person who can see a dashboard of the plugin goes to it when they open the Dashboard of the site. Whoever has none keeps the standard dashboard.
+2. **Remember the dashboard chosen** (`local_multidash/remembercurrent`, on by default). The dashboard someone changes to is the one they find the next time they come back. Each person can turn this off with **Open it next time**. When it is off, a choice lasts until the person logs out.
+3. **Sections can be folded** (`local_multidash/collapsiblesections`, off by default). Each section gets a line with its name that folds it or opens it, and each person's dashboards stay as they left them. When it is off, every section is open and nothing is remembered.
+
+## Start page
+
+The plugin adds the option **Dashboards (the one each person is using)** to **Start page for users**, at **Site administration > Appearance > Navigation**. With it, people land on their dashboard after logging in.
+
+<Screenshot src="asset:start-page.webp" alt="The setting Start page for users of Moodle" caption="Where the start page of the site is chosen." url="/admin/settings.php?section=navigation" />
+
+1. **Start page for users** (`defaulthomepage`): choose **Dashboards (the one each person is using)**.
+
+## Pages
+
+| Page | URL | Needs |
+|---|---|---|
+| A dashboard | `/local/multidash/view.php` | `local/multidash:view` |
+| Site dashboards | `/local/multidash/manage.php` | `local/multidash:managesite` |
+| All dashboards | `/local/multidash/report.php` | `local/multidash:viewothers` |
+| My dashboards | `/local/multidash/mine.php` | `local/multidash:manageown` and `local/multidash:view` |
+
+## Capabilities
+
+All the capabilities are checked in the system context.
+
+| Capability | Default roles | Allows the user to |
+|---|---|---|
+| `local/multidash:view` | Authenticated user | Use the dashboards they are given |
+| `local/multidash:switch` | Authenticated user | Change between the dashboards they can see, with **Change dashboard** |
+| `local/multidash:manageown` | Manager | Create dashboards of their own, copy the one they are using, and change, order, duplicate, export and delete them in **My dashboards** |
+| `local/multidash:managesite` | Manager | Create, change, order, enable, disable, duplicate, export and delete the dashboards of the site, whoever made them. With `viewothers`, also delete the personal dashboards of others |
+| `local/multidash:assign` | Manager | Choose who can see each dashboard of the site |
+| `local/multidash:import` | Manager | Import dashboards from a file into the lists they manage: **Site dashboards** with `managesite`, **My dashboards** with `manageown` |
+| `local/multidash:viewothers` | Manager | See and preview every dashboard in **All dashboards**, the personal dashboards of others included. It changes nothing by itself |
+
+> [!TIP]
+> To let every user make their own dashboards, allow `local/multidash:manageown` for the role **Authenticated user**. To let someone design the dashboards of the site without seeing anyone's personal dashboards, give them `local/multidash:managesite` without `local/multidash:viewothers`. To keep people on the first dashboard the site gives them, prevent `local/multidash:switch`.
+
+## What the plugin stores
+
+| Where | What |
+|---|---|
+| Table `local_multidash_dash` | Each dashboard: name, description, owner (empty for the site), status, order, layout and design |
+| Table `local_multidash_assign` | Who can see each dashboard of the site: the kind of audience and the role, cohort or person |
+| Blocks of Moodle | The blocks of each dashboard, as block instances of the system context (dashboards of the site) or of the user context of the owner (personal dashboards) |
+| User preferences | `local_multidash_current` (the dashboard chosen), `local_multidash_remember` (**Open it next time**) and `local_multidash_collapsed` (the folded sections) |
+
+When a role, a cohort or a user is deleted, the rules that named them are deleted; when a user is deleted, so are their personal dashboards. The plugin implements the Privacy API: it exports and deletes the personal dashboards of a person, the dashboards given to them by name and their preferences.

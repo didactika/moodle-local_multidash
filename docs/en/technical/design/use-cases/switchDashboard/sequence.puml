@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "User" as actor
+participant "switcher.mustache" as menu
+participant "view.php" as view
+participant "resolver" as resolver
+participant "preferences" as prefs
+database "user_preferences" as table
+
+actor -> menu : picks a dashboard
+menu -> view : GET id, choose=1, sesskey
+view -> resolver : choose(userid, dashboard)
+resolver -> prefs : remembers(userid)
+alt remembered
+  resolver -> table : set local_multidash_current
+else not remembered
+  resolver -> table : unset local_multidash_current
+end
+view --> actor : the chosen dashboard
+
+@enduml

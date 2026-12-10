@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "User" as User <<actor>>
+class "Dashboard menu" as Dashboardmenu <<boundary>>
+class "Dashboard manager" as Dashboardmanager <<control>>
+class "Dashboard" as Dashboard <<entity>>
+class "Resolver" as Resolver <<control>>
+
+User --> Dashboardmenu : 1: Make my own copy
+Dashboardmenu --> Dashboardmanager : 2: duplicate(dashboard, owner)
+Dashboardmanager --> Dashboard : 3: stores the copy
+Dashboardmenu --> Resolver : 4: choose(copy)
+
+@enduml
