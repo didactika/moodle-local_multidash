@@ -57,7 +57,7 @@ Una persona que puede ver varios paneles abre **Cambiar de panel** en el panel y
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | El panel ya no está disponible para la persona. | Indica que el panel no existe o que no es uno de los que puede ver. | Fin |
+| A1 | 2 | El panel ya no está disponible para la persona. | Vuelve al panel actual, con un aviso de que el panel no existe o no es uno de los que puede ver. | Fin |
 | A2 | 1 | La persona desactiva o activa **Abrirlo la próxima vez**. | Guarda la preferencia sin salir de la página, y el menú sigue abierto. Si queda desactivada, olvida la elección recordada; si queda activada, recuerda el panel en uso. | Paso 1 |
 | A3 | 1 | La persona elige **Panel de Moodle**. | Muestra el Área personal estándar de Moodle, con el menú. | Fin |
 

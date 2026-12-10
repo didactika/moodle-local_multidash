@@ -32,7 +32,7 @@ extends:
 
 ## Context
 
-In edit mode, **Design** opens a panel at the side of the page. The dashboard shows most choices as they are made; nothing is kept until **Save changes**.
+In edit mode, **Design** opens a panel at the side of the page; on a wide screen the page makes room for it, as it does for the drawers of Moodle. The dashboard shows most choices as they are made; nothing is kept until **Save changes**.
 
 ## Preconditions
 

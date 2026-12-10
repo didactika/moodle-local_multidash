@@ -32,7 +32,7 @@ extends:
 
 ## Contexto
 
-En el modo edición, **Diseño** abre un panel lateral en la página. El panel muestra la mayoría de las opciones a medida que se eligen; no se guarda nada hasta **Guardar cambios**.
+En el modo edición, **Diseño** abre un panel lateral en la página; en una pantalla ancha la página le deja sitio, como a los cajones de Moodle. El panel muestra la mayoría de las opciones a medida que se eligen; no se guarda nada hasta **Guardar cambios**.
 
 ## Precondiciones
 

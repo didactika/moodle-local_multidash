@@ -60,6 +60,7 @@ A logged-in person opens **Dashboard** (`/my/`), or the start page leads them to
 | A1 | 1 | The person can see no dashboard, or only **Moodle dashboard**. | Leaves the standard Dashboard of Moodle, with the menu when it applies. | End |
 | A2 | 2 | **Open these dashboards in place of the standard one** is off. | Leaves `/my/` alone; the dashboards are reached at their own URL or through the start page. | End |
 | A3 | 3 | **Sections can be folded** is on. | Draws each section with a line that folds it, folded as the person left it. | Step 4 |
+| A4 | 3 | The address names a dashboard that does not exist or is not one the person can see, such as an old bookmark. | Shows the dashboard the person should find, with a warning that the dashboard does not exist or is not one they can see. | End |
 
 ## Business rules
 

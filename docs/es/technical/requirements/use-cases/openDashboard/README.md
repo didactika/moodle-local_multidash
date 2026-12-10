@@ -60,6 +60,7 @@ Una persona con sesión iniciada abre el **Área personal** (`/my/`), o la pági
 | A1 | 1 | La persona no puede ver ningún panel, o solo **Panel de Moodle**. | Deja el Área personal estándar de Moodle, con el menú cuando corresponde. | Fin |
 | A2 | 2 | **Abrir estos paneles en lugar del estándar** está desactivado. | Deja `/my/` como está; a los paneles se llega por su propia URL o mediante la página de inicio. | Fin |
 | A3 | 3 | **Las secciones se pueden plegar** está activado. | Dibuja cada sección con una línea que la pliega, plegada como la dejó la persona. | Paso 4 |
+| A4 | 3 | La dirección nombra un panel que no existe o que la persona no puede ver, como un marcador antiguo. | Muestra el panel que la persona debe encontrar, con un aviso de que el panel no existe o no es uno de los que puede ver. | Fin |
 
 ## Reglas de negocio
 
