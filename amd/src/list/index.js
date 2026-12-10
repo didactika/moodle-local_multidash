@@ -31,7 +31,7 @@ import Notification from 'core/notification';
 import ModalDeleteCancel from 'core/modal_delete_cancel';
 import ModalEvents from 'core/modal_events';
 import {add as addToast} from 'core/toast';
-import {createText} from '../common/text';
+import {createText, escape} from '../common/text';
 import {install as installMenus} from '../common/menu';
 import {startDrag} from '../common/dragsort';
 import {fitHeight, stableColumns} from '../common/table';
@@ -239,7 +239,8 @@ export const init = async(selector) => {
         const modal = await ModalDeleteCancel.create({
             title: `<span class="d-inline-flex align-items-center gap-2"><span class="icon-box text-danger">${
                 text('pix:i/risk_xss')}</span><span>${text('delete_title')}</span></span>`,
-            body: `<p class="mb-0">${text(row.site ? 'delete_confirm' : 'delete_confirm_own', row.name)}</p>`,
+            // The name is the text people typed, so it is escaped before it goes into the HTML of the dialog.
+            body: `<p class="mb-0">${text(row.site ? 'delete_confirm' : 'delete_confirm_own', escape(row.name))}</p>`,
             removeOnClose: true,
         });
         modal.getRoot()[0].classList.add('lmd');
@@ -336,7 +337,7 @@ export const init = async(selector) => {
                     showModalForm({
                         formClass: 'local_multidash\\form\\audience_form',
                         args: {id: row.id},
-                        title: text('audience_title', row.name),
+                        title: text('audience_title', escape(row.name)),
                         returnFocus: target,
                     }, () => run(Services.getDashboards(scope), text('toast_saved')));
                 }
