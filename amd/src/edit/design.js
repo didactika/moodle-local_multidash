@@ -16,7 +16,8 @@
 /**
  * The Design panel of a dashboard: a panel at the side of the page, which leaves the dashboard in sight, where every choice is a
  * tile, a switch or a colour, and the dashboard shows it at once. Cancel puts the dashboard back as it was; Save keeps it. The
- * title and the block drawer are drawn by the theme, so they change once the design is saved.
+ * title and the block drawer are drawn by the theme, so they change once the design is saved. On a wide screen the page makes room
+ * for the panel, as it does for the drawers of Moodle, so the whole dashboard stays in sight while it is designed.
  *
  * The width can be a share of the page chosen with a slider, and the colour any colour the theme of the site declares, found
  * by name in a list under the colours of Bootstrap; the list leaves out the colours of Bootstrap and the ones too light to see.
@@ -115,6 +116,7 @@ export const openDesign = async({saved, design, options, percent, text, onChange
     const top = Math.max(0, document.querySelector('.navbar.fixed-top')?.getBoundingClientRect().bottom ?? 0);
     panel.style.top = `${top}px`;
     panel.style.height = `calc(100% - ${top}px)`;
+    document.body.classList.add('lmd-design-open');
 
     /**
      * Show the choices made: the tiles, the share of the page, the notes of what changes on saving and the colours.
@@ -208,6 +210,7 @@ export const openDesign = async({saved, design, options, percent, text, onChange
     return {
         close: () => {
             wrapper.remove();
+            document.body.classList.remove('lmd-design-open');
             previous?.focus();
         },
         setBusy: (value) => {

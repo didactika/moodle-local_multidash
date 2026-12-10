@@ -4655,6 +4655,14 @@ body.local-multidash-dragging {
     opacity: 0.9;
 }
 
+@media (min-width: 992px) {
+
+    body.lmd-design-open #page.drawers {
+        margin-right: 400px;
+        padding-right: 1rem;
+    }
+}
+
 [data-region=local_multidash-sample] {
     height: 2.5rem;
     padding: 0.25rem;
