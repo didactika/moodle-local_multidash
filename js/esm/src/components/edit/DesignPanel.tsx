@@ -170,7 +170,7 @@ export default function DesignPanel({saved, design, options, percent, busy, onCh
             style={{top, height: `calc(100% - ${top}px)`}}
             data-region="local_multidash-design" onKeyDown={(event) => event.key === 'Escape' && onCancel()}>
             <div className="offcanvas-header border-bottom gap-3">
-                <span className="icon-box text-info"><Icon name="i/marker" text={text} /></span>
+                <span className="icon-box text-info"><Icon name="e/text_color" text={text} /></span>
                 <h5 className="offcanvas-title me-auto" id={titleId}>{text('design_title')}</h5>
                 <button type="button" className="btn-close" aria-label={text('core_closebuttontitle')} onClick={onCancel} />
             </div>
