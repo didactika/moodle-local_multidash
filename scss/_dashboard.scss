@@ -105,6 +105,20 @@
     &[data-sorting] [data-region="local_multidash-section-bar"] {
         margin-bottom: 0;
     }
+
+    // On a phone the columns of a section stack, so its row needs no gutter. Moodle leaves no room there for the negative
+    // margins of the row, which would make the page wider than the screen.
+    @media (max-width: 767.98px) {
+        &:not([data-editing]) [data-region="local_multidash-section-row"] {
+            margin-right: 0;
+            margin-left: 0;
+        }
+
+        &:not([data-editing]) [data-region="local_multidash-column"] {
+            padding-right: 0;
+            padding-left: 0;
+        }
+    }
 }
 
 // The handle that moves a section: it is grabbed, and the page does not select text or scroll by touch while it is dragged.
