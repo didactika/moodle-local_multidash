@@ -45,7 +45,11 @@ const tooltip = /* @__PURE__ */ __name((element) => {
     void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.dispose());
   };
 }, "tooltip");
+const dropTooltips = /* @__PURE__ */ __name((root) => {
+  void loading?.then((Tooltip) => [root, ...Array.from(root.querySelectorAll("[aria-label]"))].forEach((element) => Tooltip?.getInstance(element)?.hide()));
+}, "dropTooltips");
 export {
+  dropTooltips,
   tooltip
 };
 //# sourceMappingURL=tooltip.dev.js.map

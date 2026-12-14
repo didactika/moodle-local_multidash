@@ -4307,6 +4307,14 @@ body.local-multidash-dragging {
     user-select: none;
 }
 
+/* stylelint-disable declaration-no-important */
+
+[data-lmd-dragging] .tooltip {
+    display: none !important;
+}
+
+/* stylelint-enable declaration-no-important */
+
 [data-menu=split] > .btn,
 [data-menu=insert] > .btn {
     display: inline-flex;

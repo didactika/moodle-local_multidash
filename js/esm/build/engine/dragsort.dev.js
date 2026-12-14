@@ -13,6 +13,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+import { dropTooltips } from "./tooltip";
 const EDGE = 72;
 const STEP = 14;
 const layoutTop = /* @__PURE__ */ __name((element) => {
@@ -27,6 +28,8 @@ const startDrag = /* @__PURE__ */ __name((options, start) => {
   const before = options.ids();
   const grab = Math.max(0, start.clientY - node.getBoundingClientRect().top);
   node.dataset.dragging = "1";
+  dropTooltips(node);
+  document.documentElement.dataset.lmdDragging = "1";
   options.onStart?.();
   window.scrollBy(0, layoutTop(node) - (start.clientY - Math.min(grab, node.offsetHeight / 2)));
   const hold = Math.min(grab, node.offsetHeight / 2);
@@ -85,6 +88,7 @@ const startDrag = /* @__PURE__ */ __name((options, start) => {
     const shift = node.style.transform;
     node.style.transform = "";
     delete node.dataset.dragging;
+    delete document.documentElement.dataset.lmdDragging;
     options.onEnd?.();
     if (options.settle !== false && shift && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       node.animate([{ transform: shift }, { transform: "none" }], { duration: 160, easing: "cubic-bezier(.2, 0, 0, 1)" });

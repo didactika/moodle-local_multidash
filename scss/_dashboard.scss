@@ -135,6 +135,13 @@ body.local-multidash-dragging {
     user-select: none;
 }
 
+// While a row or a section is dragged, no tooltip shows: the pointer passes over the handles of the others.
+/* stylelint-disable declaration-no-important */
+[data-lmd-dragging] .tooltip {
+    display: none !important;
+}
+/* stylelint-enable declaration-no-important */
+
 // The button of the columns of a section shows their drawing next to its name.
 [data-menu="split"] > .btn,
 [data-menu="insert"] > .btn {

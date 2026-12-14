@@ -66,3 +66,13 @@ export const tooltip = (element: HTMLElement | null): (() => void) | undefined =
         void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.dispose());
     };
 };
+
+/**
+ * Hide the tooltips of the elements inside another, as the one of a handle when the thing it moves starts to be dragged.
+ *
+ * @param root The element.
+ */
+export const dropTooltips = (root: Element): void => {
+    void loading?.then((Tooltip) => [root, ...Array.from(root.querySelectorAll('[aria-label]'))]
+        .forEach((element) => Tooltip?.getInstance(element)?.hide()));
+};
