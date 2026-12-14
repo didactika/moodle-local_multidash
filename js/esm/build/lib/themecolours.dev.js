@@ -64,9 +64,48 @@ const variableOf = /* @__PURE__ */ __name((accent) => {
   return VARIABLE.test(name) ? name : null;
 }, "variableOf");
 const colourLabel = /* @__PURE__ */ __name((name) => name.replace(/^--(bs-)?/, "").replace(/-/g, " "), "colourLabel");
+const MIN_CONTRAST = 1.5;
+const DRAWN = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)$/;
+const contrastWithWhite = /* @__PURE__ */ __name((drawn) => {
+  const match = drawn.match(DRAWN);
+  if (!match) {
+    return 21;
+  }
+  const alpha = match[4] === void 0 ? 1 : Number(match[4]) / (match[5] ? 100 : 1);
+  const [red, green, blue] = match.slice(1, 4).map((channel) => {
+    const value = (Number(channel) * alpha + 255 * (1 - alpha)) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 1.05 / (0.2126 * red + 0.7152 * green + 0.0722 * blue + 0.05);
+}, "contrastWithWhite");
+const offeredColours = /* @__PURE__ */ __name((colours, accents, chosen) => {
+  const holder = document.createElement("div");
+  holder.className = "lmd";
+  holder.hidden = true;
+  const probe = document.createElement("span");
+  const tiles = accents.map((accent) => {
+    const tile = document.createElement("span");
+    tile.className = `text-bg-${accent}`;
+    return tile;
+  });
+  holder.append(probe, ...tiles);
+  document.body.append(holder);
+  const seen = new Set(tiles.map((tile) => window.getComputedStyle(tile).backgroundColor));
+  const offered = colours.filter(({ name, value }) => {
+    probe.style.color = "";
+    probe.style.color = value;
+    const drawn = window.getComputedStyle(probe).color;
+    const keep = name === chosen || !seen.has(drawn) && contrastWithWhite(drawn) >= MIN_CONTRAST;
+    seen.add(drawn);
+    return keep;
+  });
+  holder.remove();
+  return offered;
+}, "offeredColours");
 export {
   VARIABLE_PREFIX,
   colourLabel,
+  offeredColours,
   searchColours,
   themeColours,
   variableOf

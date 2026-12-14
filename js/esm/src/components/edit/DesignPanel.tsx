@@ -19,7 +19,7 @@ import type {ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {Icon} from '../common/ui';
 import {tooltip} from '../../engine/tooltip';
-import {VARIABLE_PREFIX, colourLabel, searchColours, themeColours, variableOf} from '../../lib/themecolours';
+import {VARIABLE_PREFIX, colourLabel, offeredColours, searchColours, themeColours, variableOf} from '../../lib/themecolours';
 import type {Design, Option, Text} from '../../types';
 
 /**
@@ -89,16 +89,23 @@ function Tiles({options, value, drawing, columns = 2, onChange}: {
 }
 
 /**
- * Every colour the theme declares, to find one by its name and choose it.
+ * The colours the theme declares, to find one by its name and choose it: each colour once, leaving out the colours of
+ * Bootstrap offered above and the ones too light to see.
  *
- * @param props The colour chosen, what to do with a choice and the texts.
+ * @param props The colour chosen, the colours of Bootstrap offered above, what to do with a choice and the texts.
  * @returns The list.
  */
-function ThemeColours({accent, onChange, text}: {accent: string; onChange: (accent: string) => void; text: Text}) {
+function ThemeColours({accent, accents, onChange, text}: {
+    accent: string;
+    accents: string[];
+    onChange: (accent: string) => void;
+    text: Text;
+}) {
     const [query, setQuery] = useState('');
-    const colours = useMemo(() => themeColours(), []);
-    const found = useMemo(() => searchColours(colours, query), [colours, query]);
     const chosen = variableOf(accent);
+    // Worked out once, when the panel opens: the colour chosen then stays on offer while others are tried.
+    const colours = useMemo(() => offeredColours(themeColours(), accents, chosen), []);
+    const found = useMemo(() => searchColours(colours, query), [colours, query]);
     const id = useId();
 
     return <div className="d-flex flex-column gap-2" data-region="local_multidash-theme-colours">
@@ -217,7 +224,8 @@ export default function DesignPanel({saved, design, options, percent, busy, onCh
                             {option.value === design.accent && <Icon name="t/check" text={text} />}
                         </button>)}
                     </div>
-                    <ThemeColours accent={design.accent} onChange={(value) => set('accent', value)} text={text} />
+                    <ThemeColours accent={design.accent} accents={options.accent.map(({value}) => value)}
+                        onChange={(value) => set('accent', value)} text={text} />
                 </Group>
             </div>
             <div className="d-flex justify-content-end gap-2 border-top p-3">
