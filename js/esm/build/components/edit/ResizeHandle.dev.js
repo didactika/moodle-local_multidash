@@ -72,7 +72,7 @@ function ResizeHandle({ widths, index, least, grid, disabled, onMove, onDone, te
         start.current = null;
         setDragging(false);
         if (from && last.current[index] !== from.widths[index]) {
-          onDone(last.current);
+          onDone(last.current, from.widths);
         }
       },
       onPointerCancel: () => {
@@ -92,7 +92,7 @@ function ResizeHandle({ widths, index, least, grid, disabled, onMove, onDone, te
         const next = shift(widths, index, steps[event.key] * (rtl ? -1 : 1), least);
         if (next[index] !== widths[index]) {
           onMove(next);
-          onDone(next);
+          onDone(next, widths);
         }
       },
       children: /* @__PURE__ */ jsxDEV("span", { className: "badge text-bg-dark", "data-region": "local_multidash-resize-value", "aria-hidden": "true", children: [
@@ -101,7 +101,7 @@ function ResizeHandle({ widths, index, least, grid, disabled, onMove, onDone, te
         widths[index + 1]
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/components/edit/ResizeHandle.tsx",
-        lineNumber: 131,
+        lineNumber: 132,
         columnNumber: 9
       }, this)
     },
@@ -109,7 +109,7 @@ function ResizeHandle({ widths, index, least, grid, disabled, onMove, onDone, te
     false,
     {
       fileName: "public/local/multidash/js/esm/src/components/edit/ResizeHandle.tsx",
-      lineNumber: 65,
+      lineNumber: 66,
       columnNumber: 12
     },
     this

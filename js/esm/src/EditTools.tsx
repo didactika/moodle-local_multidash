@@ -330,7 +330,12 @@ const EditTools = ({id, name, sections: initial, spares: initialSpares, presets,
                 disabled={busy}
                 text={text}
                 onMove={(widths) => setSections((list) => list.map((item) => item.id === section.id ? {...item, widths} : item))}
-                onDone={(widths) => void keep(current.current.sections.map((item) => item.id === section.id ? {...item, widths} : item))}
+                onDone={(widths, before) => {
+                    // The sections already show the new widths: what goes back if they cannot be kept is the start.
+                    const sectionsWith = (value: number[]): Section[] =>
+                        current.current.sections.map((item) => item.id === section.id ? {...item, widths: value} : item);
+                    void keep(sectionsWith(widths), {before: sectionsWith(before)});
+                }}
             />, element, `${section.id}-${column}`);
         });
         return [

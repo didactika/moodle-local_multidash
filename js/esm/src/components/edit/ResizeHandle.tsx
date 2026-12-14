@@ -53,7 +53,8 @@ export default function ResizeHandle({widths, index, least, grid, disabled, onMo
     grid: number;
     disabled: boolean;
     onMove: (widths: number[]) => void;
-    onDone: (widths: number[]) => void;
+    /** Keep the widths; the second ones are where they started, which come back if they cannot be kept. */
+    onDone: (widths: number[], before: number[]) => void;
     text: Text;
 }) {
     const start = useRef<Start | null>(null);
@@ -104,7 +105,7 @@ export default function ResizeHandle({widths, index, least, grid, disabled, onMo
             start.current = null;
             setDragging(false);
             if (from && last.current[index] !== from.widths[index]) {
-                onDone(last.current);
+                onDone(last.current, from.widths);
             }
         }}
         onPointerCancel={() => {
@@ -124,7 +125,7 @@ export default function ResizeHandle({widths, index, least, grid, disabled, onMo
             const next = shift(widths, index, steps[event.key] * (rtl ? -1 : 1), least);
             if (next[index] !== widths[index]) {
                 onMove(next);
-                onDone(next);
+                onDone(next, widths);
             }
         }}
     >
