@@ -52,14 +52,6 @@
         border-top: 3px solid var(--lmd-accent);
     }
 
-    &[data-density="compact"] [data-region="local_multidash-column"] > [data-blockregion] > .card {
-        margin-bottom: 0.5rem;
-    }
-
-    &[data-density="compact"] [data-blockregion] > .card > .card-body {
-        padding: 0.75rem;
-    }
-
     // In edit mode every column is outlined, so an empty one can still receive a block, and holds the handle that changes
     // its width at its right edge, in the gutter of the grid.
     &[data-editing] [data-region="local_multidash-column"] {
@@ -120,6 +112,20 @@
         }
     }
 }
+
+// Moodle spaces every block with utilities that carry !important (mb-3 on the block, p-3 on its body), so the compact spacing
+// has to carry it too.
+/* stylelint-disable declaration-no-important */
+[data-region="local_multidash-dashboard"][data-density="compact"] {
+    & [data-region="local_multidash-column"] > [data-blockregion] > .card {
+        margin-bottom: 0.5rem !important;
+    }
+
+    & [data-blockregion] > .card > .card-body {
+        padding: 0.75rem !important;
+    }
+}
+/* stylelint-enable declaration-no-important */
 
 // The handle that moves a section: it is grabbed, and the page does not select text or scroll by touch while it is dragged.
 [data-region="local_multidash-section-handle"] {
