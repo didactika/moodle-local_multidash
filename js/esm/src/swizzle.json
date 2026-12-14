@@ -50,5 +50,9 @@
   "SelectMenus": {
     "eject": "risky",
     "wrap": "risky"
+  },
+  "Switcher": {
+    "eject": "risky",
+    "wrap": "risky"
   }
 }

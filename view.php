@@ -53,13 +53,9 @@ $resolver = new resolver();
 $home = new moodle_url('/local/multidash/view.php');
 
 if ($remember !== null && preferences::site_remembers()) {
+    // The switch of the menu saves without leaving the page; this is its way without JavaScript.
     require_sesskey();
-    set_user_preference(preferences::REMEMBER, (int) $remember);
-    $current = $resolver->current((int) $USER->id);
-    if ($current !== null) {
-        // The dashboard in use now is the one remembered, or no longer is.
-        $resolver->choose((int) $USER->id, $current);
-    }
+    $resolver->remember((int) $USER->id, (bool) $remember);
     redirect(new moodle_url($home, $id ? ['id' => $id] : []));
 }
 
