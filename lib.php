@@ -32,3 +32,12 @@
 function local_multidash_user_preferences(): array {
     return \local_multidash\preferences::definitions();
 }
+
+/**
+ * The icons of the plugin in the icon font of Moodle: the brush of the Design panel, which Moodle no longer has among its own.
+ *
+ * @return string[] The class of each icon in the font, by its name.
+ */
+function local_multidash_get_fontawesome_icon_map(): array {
+    return ['local_multidash:design' => 'fa-paintbrush'];
+}

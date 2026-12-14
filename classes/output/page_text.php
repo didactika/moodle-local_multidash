@@ -40,11 +40,14 @@ class page_text {
 
     /** @var string[] The icons of Moodle the components draw, by id, so they follow the icons of the theme. */
     private const ICONS = [
-        'a/search', 'e/cancel', 'e/text_color', 'help', 'i/assignroles', 'i/checked', 'i/cohort', 'i/dashboard',
+        'a/search', 'e/cancel', 'help', 'i/assignroles', 'i/checked', 'i/cohort', 'i/dashboard',
         'i/dragdrop', 'i/export', 'i/import', 'i/info', 'i/invalid', 'i/moremenu', 'i/next', 'i/previous', 'i/reload',
         'i/report', 'i/risk_xss', 'i/user', 'i/users', 'i/valid', 'i/warning', 't/add', 't/angles-left', 't/angles-right',
         't/check', 't/copy', 't/delete', 't/down', 't/download', 't/edit', 't/hide', 't/preview', 't/show', 't/up',
     ];
+
+    /** @var string[] The icons of the plugin the components draw, by id, mapped to the icon font in lib.php. */
+    private const OWN_ICONS = ['design'];
 
     /**
      * Every string of the plugin, in the language of the person, with the places of the values written the way the script
@@ -52,7 +55,7 @@ class page_text {
      *
      * A value that stands alone is written {n} and the fields of an object {name}, so the script has one way to put them
      * in. The few strings of Moodle itself that the components use go in under the same names, with a core_ prefix, and
-     * the icons under pix:id, drawn by the theme.
+     * the icons under pix:id, drawn by the theme, those of the plugin under pix:local_multidash/id.
      *
      * @return string[] Texts by name.
      */
@@ -68,6 +71,9 @@ class page_text {
         }
         foreach (self::ICONS as $icon) {
             $strings['pix:' . $icon] = $OUTPUT->pix_icon($icon, '', 'core');
+        }
+        foreach (self::OWN_ICONS as $icon) {
+            $strings['pix:local_multidash/' . $icon] = $OUTPUT->pix_icon($icon, '', 'local_multidash');
         }
         return $strings;
     }
