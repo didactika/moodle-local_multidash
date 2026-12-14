@@ -78,6 +78,7 @@ $string['audience_type_user_desc'] = 'As pessoas que escolher pelo nome.';
 $string['back_to_dashboard'] = 'Voltar ao meu painel';
 $string['badge_own'] = 'Meu';
 $string['badge_standard'] = 'Moodle';
+$string['cachedef_current'] = 'O painel que cada pessoa escolheu, enquanto dura a sua sessão';
 $string['col_audience'] = 'Quem pode vê-lo';
 $string['col_blocks'] = 'Blocos';
 $string['col_layout'] = 'Disposição';

@@ -78,6 +78,7 @@ $string['audience_type_user_desc'] = 'Les personnes que vous choisissez par leur
 $string['back_to_dashboard'] = 'Retour à mon tableau de bord';
 $string['badge_own'] = 'À moi';
 $string['badge_standard'] = 'Moodle';
+$string['cachedef_current'] = 'Le tableau de bord choisi par chaque personne, le temps de sa session';
 $string['col_audience'] = 'Qui peut le voir';
 $string['col_blocks'] = 'Blocs';
 $string['col_layout'] = 'Disposition';
