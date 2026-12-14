@@ -129,7 +129,10 @@ const ImportReview = ({upload, scope, onImport, onAgain, onClose, text}: {
                             <label className="form-check-label fw-bold text-break" htmlFor={box}>{dashboard.name}</label>
                         </div>
                         {dashboard.description !== '' && <p className="small text-muted mb-0 text-break">{dashboard.description}</p>}
-                        <p className="small mb-0">{text('import_contents', {sections: dashboard.sections, blocks: dashboard.blocks})}</p>
+                        <p className="small mb-0">{text('import_contents', {
+                            sections: text(dashboard.sections === 1 ? 'layout_sections_one' : 'layout_sections_many', dashboard.sections),
+                            blocks: text(dashboard.blocks === 1 ? 'import_blocks_one' : 'import_blocks_many', dashboard.blocks),
+                        })}</p>
                         {dashboard.audience.length > 0 && <p className="small mb-0 d-flex flex-wrap gap-1 align-items-center">
                             <span className="text-muted">{text('col_audience')}:</span>
                             {dashboard.audience.map((ref) => {

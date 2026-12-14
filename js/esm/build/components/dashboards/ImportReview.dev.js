@@ -249,7 +249,10 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
           lineNumber: 131,
           columnNumber: 58
         }),
-        /* @__PURE__ */ jsxDEV("p", { className: "small mb-0", children: text("import_contents", { sections: dashboard.sections, blocks: dashboard.blocks }) }, void 0, false, {
+        /* @__PURE__ */ jsxDEV("p", { className: "small mb-0", children: text("import_contents", {
+          sections: text(dashboard.sections === 1 ? "layout_sections_one" : "layout_sections_many", dashboard.sections),
+          blocks: text(dashboard.blocks === 1 ? "import_blocks_one" : "import_blocks_many", dashboard.blocks)
+        }) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
           lineNumber: 132,
           columnNumber: 25
@@ -260,7 +263,7 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
             ":"
           ] }, void 0, true, {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-            lineNumber: 134,
+            lineNumber: 137,
             columnNumber: 29
           }),
           dashboard.audience.map((ref) => {
@@ -275,38 +278,38 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
               false,
               {
                 fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-                lineNumber: 137,
+                lineNumber: 140,
                 columnNumber: 50
               }
             );
           })
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-          lineNumber: 133,
+          lineNumber: 136,
           columnNumber: 59
         }),
         dashboard.warnings.length > 0 && /* @__PURE__ */ jsxDEV("ul", { className: "list-unstyled small mb-0 d-grid gap-1", "data-region": "import-warnings", children: dashboard.warnings.map((warning) => /* @__PURE__ */ jsxDEV("li", { className: "d-flex gap-2 align-items-start", children: [
           /* @__PURE__ */ jsxDEV("span", { className: "text-warning", children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/warning", text }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-            lineNumber: 145,
+            lineNumber: 148,
             columnNumber: 64
           }) }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-            lineNumber: 145,
+            lineNumber: 148,
             columnNumber: 33
           }),
           /* @__PURE__ */ jsxDEV("span", { children: warning }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-            lineNumber: 146,
+            lineNumber: 149,
             columnNumber: 33
           })
         ] }, warning, true, {
           fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-          lineNumber: 144,
+          lineNumber: 147,
           columnNumber: 66
         })) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-          lineNumber: 143,
+          lineNumber: 146,
           columnNumber: 59
         })
       ] }, void 0, true, {
@@ -326,12 +329,12 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
     missing.length > 0 && /* @__PURE__ */ jsxDEV(Fragment, { children: [
       /* @__PURE__ */ jsxDEV("h6", { children: text("import_missing") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-        lineNumber: 155,
+        lineNumber: 158,
         columnNumber: 13
       }),
       /* @__PURE__ */ jsxDEV("p", { className: "small text-muted", children: text("import_missing_hint") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-        lineNumber: 156,
+        lineNumber: 159,
         columnNumber: 13
       }),
       /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-2 mb-3", "data-region": "import-missing", children: missing.map((target) => {
@@ -340,11 +343,11 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
           /* @__PURE__ */ jsxDEV("label", { className: "col-sm-5 col-form-label text-break", htmlFor: select, children: [
             /* @__PURE__ */ jsxDEV("span", { className: "text-warning", children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/invalid", text }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-              lineNumber: 162,
+              lineNumber: 165,
               columnNumber: 60
             }) }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-              lineNumber: 162,
+              lineNumber: 165,
               columnNumber: 29
             }),
             " ",
@@ -352,12 +355,12 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
             ": ",
             /* @__PURE__ */ jsxDEV("strong", { children: target.label }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-              lineNumber: 163,
+              lineNumber: 166,
               columnNumber: 49
             })
           ] }, void 0, true, {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-            lineNumber: 161,
+            lineNumber: 164,
             columnNumber: 25
           }),
           /* @__PURE__ */ jsxDEV("div", { className: "col-sm-7", children: /* @__PURE__ */ jsxDEV(
@@ -370,12 +373,12 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
               children: [
                 /* @__PURE__ */ jsxDEV("option", { value: 0, children: text("import_skip") }, void 0, false, {
                   fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-                  lineNumber: 168,
+                  lineNumber: 171,
                   columnNumber: 33
                 }),
                 target.choices.map((choice) => /* @__PURE__ */ jsxDEV("option", { value: choice.id, children: text("import_replace", choice.label) }, choice.id, false, {
                   fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-                  lineNumber: 169,
+                  lineNumber: 172,
                   columnNumber: 65
                 }))
               ]
@@ -384,47 +387,47 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
             true,
             {
               fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-              lineNumber: 166,
+              lineNumber: 169,
               columnNumber: 29
             }
           ) }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-            lineNumber: 165,
+            lineNumber: 168,
             columnNumber: 25
           })
         ] }, target.ref, true, {
           fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-          lineNumber: 160,
+          lineNumber: 163,
           columnNumber: 28
         });
       }) }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-        lineNumber: 157,
+        lineNumber: 160,
         columnNumber: 13
       })
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-      lineNumber: 154,
+      lineNumber: 157,
       columnNumber: 32
     }),
     matched.length > 0 && /* @__PURE__ */ jsxDEV("p", { className: "small mb-3 d-flex flex-wrap gap-1 align-items-center", "data-region": "import-matched", children: [
       /* @__PURE__ */ jsxDEV("span", { className: "text-success", children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/valid", text }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-        lineNumber: 180,
+        lineNumber: 183,
         columnNumber: 44
       }) }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-        lineNumber: 180,
+        lineNumber: 183,
         columnNumber: 13
       }),
       /* @__PURE__ */ jsxDEV("span", { children: text("import_matched", matched.length) }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-        lineNumber: 181,
+        lineNumber: 184,
         columnNumber: 13
       })
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-      lineNumber: 179,
+      lineNumber: 182,
       columnNumber: 32
     }),
     scope === "site" && /* @__PURE__ */ jsxDEV("div", { className: "form-check form-switch mb-0", children: [
@@ -442,18 +445,18 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
         false,
         {
           fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-          lineNumber: 185,
+          lineNumber: 188,
           columnNumber: 13
         }
       ),
       /* @__PURE__ */ jsxDEV("label", { className: "form-check-label", htmlFor: `${id}-enable`, children: text("import_enable") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-        lineNumber: 187,
+        lineNumber: 190,
         columnNumber: 13
       })
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
-      lineNumber: 184,
+      lineNumber: 187,
       columnNumber: 30
     })
   ] }, void 0, true, {
