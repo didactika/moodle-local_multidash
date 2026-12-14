@@ -169,7 +169,7 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                         ? <RowButton shown={row.canDelete} icon="t/delete" tone="danger" label={text('action_delete')} name={row.name} busy={busy}
                             onClick={() => actions.remove(row)} text={text} />
                         : <Menu button={<Icon name="i/moremenu" text={text} />} label={`${text('row_more')}: ${row.name}`}
-                            place="end" icon buttonClass="btn btn-link btn-icon btn-sm text-secondary">
+                            place="end" icon buttonClass="btn btn-link btn-icon btn-sm">
                             {(close) => <>
                                 {row.canToggle && <button type="button" className="dropdown-item" disabled={busy}
                                     onClick={() => {

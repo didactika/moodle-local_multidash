@@ -288,6 +288,15 @@ body.local-multidash-dragging {
     flex-direction: column;
 }
 
+// The chosen tile of the Design panel takes the primary colour, as a chosen chip does: the tint of the grey of the theme is
+// too pale beside a drawing to tell which tile is chosen.
+.lmd [data-region="local_multidash-design"] [data-action="design-tile"]:is(.active, [aria-pressed="true"]) {
+    --lmd-c: var(--lmd-primary);
+    --lmd-c-soft: var(--lmd-primary-soft);
+    --lmd-c-soft-2: var(--lmd-primary-soft-2);
+    --lmd-c-ink: var(--lmd-primary-ink);
+}
+
 // A section that can be folded has a line over it with its name; the arrow turns while it is folded.
 [data-action="local_multidash-fold"] {
     display: inline-flex;

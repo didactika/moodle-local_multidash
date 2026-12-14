@@ -9,7 +9,7 @@
 
 /* stylelint-disable function-url-scheme-disallowed-list, csstree/validator, max-line-length */
 
-:is(.lmd, .path-local-multidash .modal) {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) {
   --lmd-primary: var(--bs-primary, var(--primary, #0f766e));
   --lmd-secondary: var(--bs-secondary, var(--secondary, #475569));
   --lmd-success: var(--bs-success, var(--success, #15803d));
@@ -58,7 +58,7 @@
   --lmd-dot: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
   line-height: 1.6;
 }
-[data-bs-theme="dark"] :is(.lmd, .path-local-multidash .modal) {
+[data-bs-theme="dark"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) {
   --lmd-ink: #e6eaf0;
   --lmd-muted: #9aa7b8;
   --lmd-line: #6f7c8f;
@@ -73,17 +73,17 @@
 }
 
 
-:is(.lmd, .path-local-multidash .modal) .btn, :is(.lmd, .path-local-multidash .modal) .badge, :is(.lmd, .path-local-multidash .modal) .alert, :is(.lmd, .path-local-multidash .modal) .toast, :is(.lmd, .path-local-multidash .modal) .progress-bar { --lmd-c: var(--lmd-primary); }
-:is(.lmd, .path-local-multidash .modal) [class*="-primary"] { --lmd-c: var(--lmd-primary); }
-:is(.lmd, .path-local-multidash .modal) [class*="-secondary"] { --lmd-c: var(--lmd-secondary); }
-:is(.lmd, .path-local-multidash .modal) [class*="-success"] { --lmd-c: var(--lmd-success); }
-:is(.lmd, .path-local-multidash .modal) [class*="-info"] { --lmd-c: var(--lmd-info); }
-:is(.lmd, .path-local-multidash .modal) [class*="-warning"] { --lmd-c: var(--lmd-warning); }
-:is(.lmd, .path-local-multidash .modal) [class*="-danger"] { --lmd-c: var(--lmd-danger); }
-:is(.lmd, .path-local-multidash .modal) [class*="-light"] { --lmd-c: var(--lmd-line); }
-:is(.lmd, .path-local-multidash .modal) [class*="-dark"] { --lmd-c: var(--lmd-ink); }
-:is(.lmd, .path-local-multidash .modal) .btn, :is(.lmd, .path-local-multidash .modal) .badge, :is(.lmd, .path-local-multidash .modal) .alert, :is(.lmd, .path-local-multidash .modal) .toast, :is(.lmd, .path-local-multidash .modal) .progress-bar,
-:is(.lmd, .path-local-multidash .modal) :is([class*="-primary"], [class*="-secondary"], [class*="-success"], [class*="-info"], [class*="-warning"], [class*="-danger"], [class*="-light"], [class*="-dark"]) {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .progress-bar { --lmd-c: var(--lmd-primary); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-primary"] { --lmd-c: var(--lmd-primary); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-secondary"] { --lmd-c: var(--lmd-secondary); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-success"] { --lmd-c: var(--lmd-success); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-info"] { --lmd-c: var(--lmd-info); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-warning"] { --lmd-c: var(--lmd-warning); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-danger"] { --lmd-c: var(--lmd-danger); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-light"] { --lmd-c: var(--lmd-line); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [class*="-dark"] { --lmd-c: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .alert, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .toast, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .progress-bar,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is([class*="-primary"], [class*="-secondary"], [class*="-success"], [class*="-info"], [class*="-warning"], [class*="-danger"], [class*="-light"], [class*="-dark"]) {
   --lmd-c-strong: color-mix(in srgb, var(--lmd-c) 82%, #000);
   --lmd-c-deep: color-mix(in srgb, var(--lmd-c) 66%, #000);
   --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 10%, var(--lmd-surface));
@@ -93,7 +93,7 @@
 }
 
 
-:is(.lmd, .path-local-multidash .modal) :is([class*="-secondary"], [class*="-light"]) {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is([class*="-secondary"], [class*="-light"]) {
   --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 24%, var(--lmd-surface));
   --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 36%, var(--lmd-surface));
   --lmd-c-line: color-mix(in srgb, var(--lmd-c) 60%, var(--lmd-surface));

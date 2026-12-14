@@ -366,7 +366,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, sortable, dragging
             label: `${text("row_more")}: ${row.name}`,
             place: "end",
             icon: true,
-            buttonClass: "btn btn-link btn-icon btn-sm text-secondary",
+            buttonClass: "btn btn-link btn-icon btn-sm",
             children: (close) => /* @__PURE__ */ jsxDEV(Fragment, { children: [
               row.canToggle && /* @__PURE__ */ jsxDEV(
                 "button",

@@ -160,6 +160,7 @@ $string['import_read'] = 'Leggi il file';
 $string['import_replace'] = 'Sostituisci con {$a}';
 $string['import_review_intro'] = '{$a->file} contiene {$a->count} dashboard. Scegli quelle da creare e controlla ciò che non arriverà uguale.';
 $string['import_skip'] = 'Lascia fuori';
+$string['import_step_done'] = 'completato';
 $string['import_step_file'] = 'File';
 $string['import_step_result'] = 'Risultato';
 $string['import_step_review'] = 'Revisione';

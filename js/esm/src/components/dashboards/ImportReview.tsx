@@ -20,19 +20,26 @@ import type {ImportUpload, Scope, Text} from '../../types';
 const STEPS = ['import_step_file', 'import_step_review', 'import_step_result'];
 
 /**
- * Where the import is: the steps done, the one shown and the ones still to come.
+ * Where the import is: the steps done, the one shown and the ones still to come, as the steps of the design system draw them.
  *
  * @param props The step shown, from 0, and the texts.
  * @returns The steps.
  */
-const Steps = ({current, text}: {current: number; text: Text}) =>
-    <ol className="lmd-steps list-unstyled d-flex flex-wrap gap-2 mb-3" aria-label={text('import_steps')}>
-        {STEPS.map((step, index) => <li key={step} className="d-flex align-items-center gap-2"
-            data-state={index < current ? 'done' : index === current ? 'current' : 'next'}
-            aria-current={index === current ? 'step' : undefined}>
-            <span className="lmd-step-number" aria-hidden="true">{index + 1}</span>
-            <span>{text(step)}</span>
-        </li>)}
+export const Steps = ({current, text}: {current: number; text: Text}) =>
+    <ol data-region="steps" className="list-unstyled d-flex align-items-center mb-3 p-0" aria-label={text('import_steps')}>
+        {STEPS.map((step, index) => {
+            const done = index < current;
+            const last = index === STEPS.length - 1;
+            const state = index === current ? ' fw-bold' : index > current ? ' text-muted' : '';
+            return <li key={step} className={`d-flex align-items-center gap-2${last ? '' : ' flex-grow-1'}${state}`}
+                aria-current={index === current ? 'step' : undefined}>
+                {done && <span className="badge rounded-pill bg-primary"><Icon name="i/checked" text={text} /></span>}
+                {index === current && <span className="badge rounded-pill border border-primary text-primary">{index + 1}</span>}
+                {index > current && <span className="badge rounded-pill border">{index + 1}</span>}
+                <span>{text(step)}{done && <span className="visually-hidden"> ({text('import_step_done')})</span>}</span>
+                {!last && <hr className={`flex-grow-1 my-0 mx-2${done ? ' border-primary opacity-100' : ''}`} />}
+            </li>;
+        })}
     </ol>;
 
 /**
