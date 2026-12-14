@@ -32,6 +32,24 @@ export interface RowActions {
     exportUrl: (row: DashboardRow) => string;
 }
 
+/**
+ * Whose a dashboard is: the site, or the person who made it, with the first letter of their name in an avatar.
+ *
+ * @param props The dashboard, whether it goes under its name, as on a phone, and the texts.
+ * @returns The owner.
+ */
+const Owner = ({row, under, text}: {row: DashboardRow; under: boolean; text: Text}) => {
+    if (row.site) {
+        return <span className="badge badge-soft rounded-pill text-bg-primary">{text('owner_site')}</span>;
+    }
+    const avatar = <span data-region="avatar" aria-hidden="true">{row.owner.trim().charAt(0).toUpperCase()}</span>;
+    return under
+        ? <span className="d-inline-flex align-items-center gap-2 small fw-normal mw-100">
+            {avatar}<span className="text-truncate">{row.owner}</span>
+        </span>
+        : <span className="d-inline-flex align-items-center gap-2 text-nowrap">{avatar}{row.owner}</span>;
+};
+
 /** The place an action leaves when the row cannot take it, so the buttons of every row line up. */
 const Gap = ({className = ''}: {className?: string}) =>
     <span className={`btn btn-icon btn-sm invisible${className ? ` ${className}` : ''}`} aria-hidden="true" />;
@@ -106,8 +124,8 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
             <tr>
                 {!all && <th scope="col" className="table-handle"><span className="visually-hidden">{text('col_order')}</span></th>}
                 <th scope="col">{text('core_name')}</th>
-                {all && <th scope="col">{text('col_owner')}</th>}
-                <th scope="col" className="d-none d-xl-table-cell">{text('col_layout')}</th>
+                {all && <th scope="col" className="d-none d-sm-table-cell">{text('col_owner')}</th>}
+                {!all && <th scope="col" className="d-none d-xl-table-cell">{text('col_layout')}</th>}
                 <th scope="col" className="d-none d-xl-table-cell text-end">{text('col_blocks')}</th>
                 {!own && <th scope="col" className="d-none d-md-table-cell">{text('col_audience')}</th>}
                 {!own && <th scope="col" className="d-none d-sm-table-cell">{text('core_status')}</th>}
@@ -140,14 +158,11 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                             {row.standard && <span className="badge badge-soft rounded-pill text-bg-info">{text('badge_standard')}</span>}
                         </span>
                         {row.description !== '' && <span className="small text-muted fw-normal text-truncate mw-100">{row.description}</span>}
+                        {all && <span className="d-sm-none mt-1 mw-100"><Owner row={row} under text={text} /></span>}
                     </span>
                 </th>
-                {all && <td>{row.site
-                    ? <span className="badge badge-soft rounded-pill text-bg-primary">{text('owner_site')}</span>
-                    : <span className="d-inline-flex align-items-center gap-2 text-nowrap">
-                        <span data-region="avatar" aria-hidden="true">{row.owner.trim().charAt(0).toUpperCase()}</span>{row.owner}
-                    </span>}</td>}
-                <td className="d-none d-xl-table-cell small">{row.layoutLabel}</td>
+                {all && <td className="d-none d-sm-table-cell"><Owner row={row} under={false} text={text} /></td>}
+                {!all && <td className="d-none d-xl-table-cell small">{row.layoutLabel}</td>}
                 <td className="d-none d-xl-table-cell text-end">{row.blocks}</td>
                 {!own && <td className="d-none d-md-table-cell">{row.site ? <Audience row={row} text={text} /> : <span className="small text-muted">
                     {text('audience_owner_only')}</span>}</td>}
