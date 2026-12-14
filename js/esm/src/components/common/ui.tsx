@@ -17,7 +17,7 @@ import {createPortal} from 'react-dom';
 import {fitPageSizes, lastPage, pageRange} from '../../lib/paging';
 import type {Text} from '../../types';
 import {place as float} from '../../lib/float';
-import {tooltip} from '../../engine/tooltip';
+import {dropTooltips, tooltip} from '../../engine/tooltip';
 
 /** The icons already read from the markup the server wrote, by that markup. */
 const ICONS = new Map<string, {tag: string; className: string; src: string}>();
@@ -120,6 +120,19 @@ export function Menu({button, label, name, active = false, small = false, place 
         if (root.current) {
             float(root.current);
         }
+    }, [open]);
+
+    // The tooltip of the button goes away while its menu is open, and does not come back even if the pointer goes over the button
+    // again, so it does not cover the menu.
+    useEffect(() => {
+        const button = toggle.current;
+        if (!open || !button) {
+            return undefined;
+        }
+        dropTooltips(button);
+        const still = (event: Event): void => event.preventDefault();
+        button.addEventListener('show.bs.tooltip', still);
+        return () => button.removeEventListener('show.bs.tooltip', still);
     }, [open]);
 
     useEffect(() => {
