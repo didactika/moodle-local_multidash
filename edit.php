@@ -45,12 +45,20 @@ $site = $scope === access::SCOPE_SITE;
 $listurl = new moodle_url($site ? '/local/multidash/manage.php' : '/local/multidash/mine.php');
 $title = get_string('edit_title_new', 'local_multidash');
 
-$PAGE->set_context($context);
-$PAGE->set_url(new moodle_url('/local/multidash/edit.php', ['scope' => $scope]));
-$PAGE->set_pagelayout($site ? 'admin' : 'standard');
+if ($site) {
+    // A page of the dashboards of the site, in the administration as their list is: its tabs, its heading, its breadcrumb.
+    require_once($CFG->libdir . '/adminlib.php');
+    admin_externalpage_setup('local_multidash_manage', '', ['scope' => $scope], new moodle_url('/local/multidash/edit.php'));
+    navigation_node::override_active_url($listurl);
+} else {
+    $PAGE->set_context($context);
+    $PAGE->set_url(new moodle_url('/local/multidash/edit.php', ['scope' => $scope]));
+    $PAGE->set_pagelayout('standard');
+    $PAGE->set_primary_active_tab('myhome');
+    $PAGE->set_heading($title);
+    $PAGE->navbar->add(get_string('mine_title', 'local_multidash'), $listurl);
+}
 $PAGE->set_title($title);
-$PAGE->set_heading($site ? get_string('manage_title', 'local_multidash') : get_string('mine_title', 'local_multidash'));
-$PAGE->navbar->add(get_string($site ? 'manage_title' : 'mine_title', 'local_multidash'), $listurl);
 $PAGE->navbar->add($title);
 
 $form = new dashboard_form($PAGE->url->out(false), ['scope' => $scope]);
@@ -78,7 +86,10 @@ if ($data = $form->get_data()) {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading($title);
+if ($site) {
+    // The heading of a page of the administration is the name of the site; the one of a person's own page is the title.
+    echo $OUTPUT->heading($title);
+}
 echo html_writer::tag('p', get_string('edit_intro_new', 'local_multidash'), ['class' => 'text-muted']);
 echo html_writer::start_div('lmd');
 $form->display();
