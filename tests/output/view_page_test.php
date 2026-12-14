@@ -17,6 +17,7 @@
 namespace local_multidash\output;
 
 use local_multidash\audience\resolver;
+use local_multidash\dashboard\block_pages;
 use local_multidash\dashboard\layout;
 use local_multidash\dashboard\section;
 
@@ -64,6 +65,55 @@ final class view_page_test extends \advanced_testcase {
         $this->assertCount(layout::MAX_SECTIONS * section::MAX_COLUMNS, $regions);
         $this->assertContains('md-top-d', $regions);
         $this->assertContains($spares[0]->region(3), $regions);
+    }
+
+    /**
+     * Out of edit mode an empty column gives its room to the others, unless its section keeps its gaps.
+     *
+     * @dataProvider keepgaps_provider
+     * @param bool $keepgaps Whether the section keeps its gaps.
+     * @param int[] $widths The widths of the columns shown.
+     */
+    public function test_keepgaps(bool $keepgaps, array $widths): void {
+        global $PAGE, $DB;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $dashboard = $this->getDataGenerator()->get_plugin_generator('local_multidash')->create_dashboard([
+            'name' => 'Example',
+            'sections' => json_encode([['id' => 'mid', 'widths' => [3, 6, 3], 'keepgaps' => $keepgaps]]),
+        ]);
+        $DB->insert_record('block_instances', (object) [
+            'blockname' => 'html', 'parentcontextid' => $dashboard->context()->id, 'showinsubcontexts' => 0,
+            'pagetypepattern' => block_pages::PAGETYPE, 'subpagepattern' => $dashboard->subpage(), 'defaultregion' => 'md-mid-b',
+            'defaultweight' => 0, 'timecreated' => time(), 'timemodified' => time(),
+            'configdata' => base64_encode(serialize((object) ['title' => 'Note', 'text' => 'Hello', 'format' => FORMAT_HTML])),
+        ]);
+        $PAGE->set_url('/local/multidash/view.php', ['id' => $dashboard->id]);
+        $PAGE->set_context($dashboard->context());
+        $PAGE->set_pagelayout('mydashboard');
+        $PAGE->set_pagetype(block_pages::PAGETYPE);
+        $PAGE->set_subpage($dashboard->subpage());
+        $view = new view_page($dashboard, new resolver());
+        foreach ($view->regions() as $region) {
+            $PAGE->blocks->add_region($region);
+        }
+        $PAGE->blocks->load_blocks();
+
+        $columns = $view->export_for_template($PAGE->get_renderer('core'))['sections'][0]['columns'];
+        $this->assertSame($widths, array_column($columns, 'width'));
+    }
+
+    /**
+     * Sections that keep their gaps and sections that do not.
+     *
+     * @return array
+     */
+    public static function keepgaps_provider(): array {
+        return [
+            'the others take the room' => [false, [12]],
+            'the gaps are kept' => [true, [3, 6, 3]],
+        ];
     }
 
     /**

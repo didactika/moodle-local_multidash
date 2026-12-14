@@ -18,8 +18,8 @@
     @template local_multidash/edit/section_tools
 
     The tools of one section in edit mode, drawn over it: the handle that moves it (dragged, or with the arrow keys while it
-    has the focus), its name, the menu with the splits it can take and the button that removes it. Any other split is made by
-    dragging the handles between its columns.
+    has the focus), its name, the menu with the splits it can take and whether an empty column keeps its room, with its help
+    in a tooltip, and the button that removes it. Any other split is made by dragging the handles between its columns.
 
     Example context (json):
     {
@@ -36,6 +36,10 @@
         "pressable": true,
         "presets": [{"key": "8-4", "widths": [8, 4], "label": "Two thirds and one third", "active": true}],
         "splithint": "Drag the handle between two columns to give them other widths.",
+        "keepgaps": false,
+        "keepgapslabel": "Keep empty columns",
+        "keepgapshelplabel": "Help with Keep empty columns",
+        "keepgapshelp": "Out of edit mode, an empty column keeps its room.",
         "removelabel": "Remove Section 1",
         "removedisabled": false
     }
@@ -53,6 +57,14 @@
                 <h6 class="dropdown-header">{{splittitle}}</h6>
                 {{> local_multidash/edit/split_items }}
                 <p class="small text-muted px-3 pt-2 mb-0" data-region="local_multidash-split-hint">{{splithint}}</p>
+                <div class="dropdown-divider"></div>
+                <div class="d-flex align-items-center pe-2 pr-2">
+                    <button type="button" class="dropdown-item d-flex align-items-center gap-2" data-action="section-keepgaps" aria-pressed="{{#keepgaps}}true{{/keepgaps}}{{^keepgaps}}false{{/keepgaps}}">
+                        <span class="lmd-check" aria-hidden="true"></span>
+                        {{keepgapslabel}}
+                    </button>
+                    <button type="button" class="btn btn-link btn-icon btn-sm" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{keepgapshelp}}" aria-label="{{keepgapshelplabel}}">{{#pix}}help, core{{/pix}}</button>
+                </div>
             </div>
         </div>
         <button type="button" class="btn btn-link btn-icon btn-sm text-danger" data-action="section-remove" data-focus="remove" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{removelabel}}" aria-label="{{removelabel}}"{{#removedisabled}} disabled{{/removedisabled}}>{{#pix}}t/delete, core{{/pix}}</button>

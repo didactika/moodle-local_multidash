@@ -32,6 +32,7 @@ class page_text {
         'cancel' => 'moodle',
         'closebuttontitle' => 'moodle',
         'delete' => 'moodle',
+        'helpprefix2' => 'moodle',
         'name' => 'moodle',
         'savechanges' => 'moodle',
         'status' => 'moodle',
@@ -59,11 +60,11 @@ class page_text {
         global $OUTPUT;
 
         $strings = get_string_manager()->load_component_strings('local_multidash', current_language());
+        foreach (self::CORE as $name => $component) {
+            $strings['core_' . $name] = get_string_manager()->get_string($name, $component);
+        }
         foreach ($strings as $name => $value) {
             $strings[$name] = preg_replace(['/\{\$a->([a-z_]+)\}/', '/\{\$a\}/'], ['{$1}', '{n}'], $value);
-        }
-        foreach (self::CORE as $name => $component) {
-            $strings['core_' . $name] = get_string($name, $component);
         }
         foreach (self::ICONS as $icon) {
             $strings['pix:' . $icon] = $OUTPUT->pix_icon($icon, '', 'core');

@@ -94,7 +94,7 @@ final class layout {
     /**
      * The sections a list describes, at most MAX_SECTIONS of them, each with an id of its own.
      *
-     * @param mixed $value A JSON text or a list of sections, each an array or an object with id and widths.
+     * @param mixed $value A JSON text or a list of sections, each an array or an object with id, widths and keepgaps.
      * @return section[]
      */
     private static function parse_sections(mixed $value): array {

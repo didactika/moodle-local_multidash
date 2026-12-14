@@ -278,6 +278,10 @@ export const init = (selector) => {
                     pressable: true,
                     presets: splitItems(section.widths),
                     splithint: text('split_custom_help'),
+                    keepgaps: Boolean(section.keepgaps),
+                    keepgapslabel: text('section_keepgaps'),
+                    keepgapshelplabel: text('core_helpprefix2', text('section_keepgaps')),
+                    keepgapshelp: text('section_keepgaps_help'),
                     removelabel: text('action_section_remove', label),
                     removedisabled: busy || still,
                 }),
@@ -360,7 +364,8 @@ export const init = (selector) => {
         busy = true;
         redraw();
         try {
-            const kept = await saveSections(id, next.map((section) => ({id: section.id, widths: section.widths})));
+            const kept = await saveSections(id, next.map((section) => ({id: section.id, widths: section.widths,
+                keepgaps: Boolean(section.keepgaps)})));
             if (!sameOrder(kept, next)) {
                 window.location.reload();
                 return;
@@ -637,7 +642,8 @@ export const init = (selector) => {
             return;
         }
         // The tools of the sections.
-        const tool = target.closest('[data-action="split-choose"], [data-action="section-remove"]');
+        const tool = target.closest('[data-action="split-choose"], [data-action="section-remove"], '
+            + '[data-action="section-keepgaps"]');
         const place = tool?.closest(`${TOOLS}, ${INSERT}`);
         if (!tool || !place) {
             return;
@@ -659,6 +665,11 @@ export const init = (selector) => {
             } else {
                 remove(index);
             }
+            return;
+        }
+        if (tool.dataset.action === 'section-keepgaps') {
+            pendingFocus = `${TOOLS}[data-section="${sections[index].id}"] [data-focus="split"]`;
+            keep(sections.map((item, at) => (at === index ? {...item, keepgaps: !item.keepgaps} : item)));
             return;
         }
         const widths = tool.dataset.widths.split('-').map(Number);
