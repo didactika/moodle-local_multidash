@@ -243,6 +243,15 @@ body.local-multidash-dragging {
     opacity: 0.9;
 }
 
+// While the Design panel is open on a wide screen, the page makes room for it as it does for the drawers of Moodle, with the same
+// easing, so the whole dashboard stays in sight next to the panel.
+@media (min-width: 992px) {
+    body.lmd-design-open #page.drawers {
+        margin-right: 400px;
+        padding-right: 1rem;
+    }
+}
+
 // The drawings of the tiles of the Design panel.
 [data-region="local_multidash-sample"] {
     height: 2.5rem;

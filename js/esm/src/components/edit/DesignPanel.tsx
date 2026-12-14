@@ -162,7 +162,13 @@ export default function DesignPanel({saved, design, options, percent, busy, onCh
     useEffect(() => {
         const previous = document.activeElement as HTMLElement | null;
         root.current?.querySelector<HTMLElement>('.btn-close')?.focus();
-        return () => previous?.focus();
+        // On a wide screen the page makes room for the panel, as it does for the drawers of Moodle, so the whole dashboard stays
+        // in sight while it is designed.
+        document.body.classList.add('lmd-design-open');
+        return () => {
+            document.body.classList.remove('lmd-design-open');
+            previous?.focus();
+        };
     }, []);
 
     return createPortal(<div className="lmd">
