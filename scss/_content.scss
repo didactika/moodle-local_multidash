@@ -122,9 +122,17 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) { --lmd-table-h: 34rem; --lmd-table-min: 48rem; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-region="tablewrap"], :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tablewrap"] { block-size: var(--lmd-table-h); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scroll-padding-block-start: 3rem; }
 
+// On a phone the page scrolls, not the table: the box is as tall as its rows, and the empty state keeps a room of its own.
+@media (max-width: 767.98px) {
+    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-region="tablewrap"] { block-size: auto; max-block-size: none; }
+    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-region="tablewrap"]:has(> [data-region="empty"]) { block-size: auto; min-block-size: 18rem; }
+}
+
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tablewrap"] .table { border-collapse: separate; border-spacing: 0; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tablewrap"] thead th { position: sticky; inset-block-start: 0; z-index: 1; background-color: var(--lmd-surface); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tablewrap"] > [data-region="empty"] { display: grid; place-content: center; justify-items: center; min-block-size: 100%; }
+// The empty state takes the place of the rows and of the pager, so the card keeps its height.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tablewrap"]:has(> [data-region="empty"]) { block-size: calc(var(--lmd-table-h) + var(--lmd-foot-n, 0) * 1px); }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tablewrap"] tbody tr { transition: opacity var(--lmd-ease); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tablewrap"][aria-busy="true"] tbody tr:not([aria-hidden="true"]) { opacity: .6; }

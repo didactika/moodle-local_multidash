@@ -385,8 +385,8 @@ function useFitHeight(box) {
       const below = card2 ? Math.max(0, card2.bottom - rect.bottom - line) : 0;
       const height = Math.max(TABLE_MIN, window.innerHeight - top - below - TABLE_ROOM);
       const holder = frame ?? element;
-      holder.style.setProperty("--dd-table-h", height + "px");
-      holder.style.setProperty("--dd-foot-n", String(below));
+      holder.style.setProperty("--lmd-table-h", height + "px");
+      holder.style.setProperty("--lmd-foot-n", String(below));
     }, "fit");
     fit();
     const observer = new ResizeObserver(() => fit());
