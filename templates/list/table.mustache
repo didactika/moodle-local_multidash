@@ -117,19 +117,19 @@
                     {{#editurl}}
                         <a class="btn btn-link btn-icon btn-sm text-primary" href="{{editurl}}" data-action="t/edit" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{editlabel}}" aria-label="{{editlabel}}">{{#pix}}t/edit, core{{/pix}}</a>
                     {{/editurl}}
-                    {{^editurl}}<span class="btn btn-icon btn-sm invisible" aria-hidden="true"></span>{{/editurl}}
+                    {{^editurl}}<button type="button" class="btn btn-link btn-icon btn-sm text-primary" disabled aria-label="{{editlabel}}">{{#pix}}t/edit, core{{/pix}}</button>{{/editurl}}
                     <a class="btn btn-link btn-icon btn-sm text-info d-none d-sm-inline-flex" href="{{viewurl}}" data-action="t/preview" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{previewlabel}}" aria-label="{{previewlabel}}">{{#pix}}t/preview, core{{/pix}}</a>
                     {{^isown}}
                         {{#canaudience}}
                             <button type="button" class="btn btn-link btn-icon btn-sm text-success" data-action="audience" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{audiencelabel}}" aria-label="{{audiencelabel}}">{{#pix}}i/users, core{{/pix}}</button>
                         {{/canaudience}}
-                        {{^canaudience}}<span class="btn btn-icon btn-sm invisible" aria-hidden="true"></span>{{/canaudience}}
+                        {{^canaudience}}<button type="button" class="btn btn-link btn-icon btn-sm text-success" disabled aria-label="{{audiencelabel}}">{{#pix}}i/users, core{{/pix}}</button>{{/canaudience}}
                     {{/isown}}
                     {{#isall}}
                         {{#candelete}}
                             <button type="button" class="btn btn-link btn-icon btn-sm text-danger" data-action="delete" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{deletelabel}}" aria-label="{{deletelabel}}">{{#pix}}t/delete, core{{/pix}}</button>
                         {{/candelete}}
-                        {{^candelete}}<span class="btn btn-icon btn-sm invisible" aria-hidden="true"></span>{{/candelete}}
+                        {{^candelete}}<button type="button" class="btn btn-link btn-icon btn-sm text-danger" disabled aria-label="{{deletelabel}}">{{#pix}}t/delete, core{{/pix}}</button>{{/candelete}}
                     {{/isall}}
                     {{^isall}}
                         <span class="dropdown d-inline-flex" data-menu="row">
