@@ -220,7 +220,7 @@ class view_page implements \renderable, \templatable {
 
     /**
      * The discreet menu of the dashboard, drawn for the header of the page, on the line of the title. It is left out in edit
-     * mode, where the bar holds what matters, and when it would have nothing in it. Its switch "Open it next time" saves
+     * mode, where the bar holds what matters, and when it would have nothing in it. Its check "Remember my choice" saves
      * without leaving the page.
      *
      * @param \renderer_base $output Renderer.
@@ -233,7 +233,7 @@ class view_page implements \renderable, \templatable {
         }
         $html = $output->render_from_template('local_multidash/view/switcher', $menu);
         if ($menu['remember'] !== null) {
-            // The component local_multidash/Switcher turns the switch where it is; it draws nothing, so its place is hidden.
+            // The component local_multidash/Switcher turns the check where it is; it draws nothing, so its place is hidden.
             $html .= \html_writer::div('', 'd-none', [
                 'data-react-component' => '@moodle/lms/local_multidash/Switcher',
                 'data-react-props' => '{}',
@@ -343,8 +343,9 @@ class view_page implements \renderable, \templatable {
     }
 
     /**
-     * The discreet menu of the dashboard: the dashboards the person can change to and the places where dashboards are kept.
-     * It is left out in edit mode, where the bar holds what matters.
+     * The discreet menu of the dashboard. In it are the dashboards the person can change to, those of the site apart from their
+     * own, what can be done with this dashboard, the places where dashboards are managed and, at its foot, whether the choice is
+     * kept for next time. It is left out in edit mode, where the bar holds what matters.
      *
      * @param bool $editing Whether the dashboard is being edited.
      * @return array
@@ -352,40 +353,53 @@ class view_page implements \renderable, \templatable {
     private function menu(bool $editing): array {
         global $USER;
 
-        $choices = [];
+        $site = [];
+        $own = [];
         $available = access::can_switch() ? $this->resolver->available((int) $USER->id) : [];
         if (count($available) > 1) {
             foreach ($available as $choice) {
-                $choices[] = [
+                $item = [
                     'name' => $choice->display_name(),
                     'current' => $choice->id === $this->dashboard->id,
-                    'own' => !$choice->is_site(),
                     'url' => (new \moodle_url('/local/multidash/view.php', ['id' => $choice->id, 'choose' => 1,
                         'sesskey' => sesskey()]))->out(false),
                 ];
+                if ($choice->is_site()) {
+                    $site[] = $item;
+                } else {
+                    $own[] = $item;
+                }
             }
         }
-        $links = [];
+        $choices = array_merge($site, $own);
+        // The two kinds of dashboards are told apart only when the person has both.
+        $groups = $site && $own ? [
+            ['label' => get_string('switcher_group_site', 'local_multidash'), 'choices' => $site],
+            ['label' => get_string('switcher_group_own', 'local_multidash'), 'choices' => $own],
+        ] : ($choices ? [['label' => get_string('switcher_choose', 'local_multidash'), 'choices' => $choices]] : []);
+
+        $actions = [];
         if (access::can_edit($this->dashboard)) {
-            $links[] = ['label' => get_string('action_edit_dashboard', 'local_multidash'), 'icon' => 't/edit',
+            $actions[] = ['label' => get_string('action_edit_dashboard', 'local_multidash'), 'icon' => 't/edit',
                 'url' => (new \moodle_url('/local/multidash/view.php', ['id' => $this->dashboard->id, 'edit' => 1,
                     'sesskey' => sesskey()]))->out(false)];
         }
         if ($this->dashboard->is_site() && !$this->dashboard->is_standard() && $this->usable && access::can_manage_own()) {
-            $links[] = ['label' => get_string('action_copytomine', 'local_multidash'), 'icon' => 't/copy',
+            $actions[] = ['label' => get_string('action_copytomine', 'local_multidash'), 'icon' => 't/copy',
                 'url' => (new \moodle_url('/local/multidash/copy.php', ['id' => $this->dashboard->id,
                     'sesskey' => sesskey()]))->out(false)];
         }
+        $places = [];
         if (access::can_manage_own()) {
-            $links[] = ['label' => get_string('mine_title', 'local_multidash'), 'icon' => 'i/dashboard',
+            $places[] = ['label' => get_string('mine_title', 'local_multidash'), 'icon' => 'i/user',
                 'url' => (new \moodle_url('/local/multidash/mine.php'))->out(false)];
         }
         if (access::can_manage_site()) {
-            $links[] = ['label' => get_string('manage_title', 'local_multidash'), 'icon' => 'i/settings',
+            $places[] = ['label' => get_string('manage_title', 'local_multidash'), 'icon' => 'i/settings',
                 'url' => (new \moodle_url('/local/multidash/manage.php'))->out(false)];
         }
         if (access::can_view_others()) {
-            $links[] = ['label' => get_string('report_title', 'local_multidash'), 'icon' => 'i/report',
+            $places[] = ['label' => get_string('report_title', 'local_multidash'), 'icon' => 'i/report',
                 'url' => (new \moodle_url('/local/multidash/report.php'))->out(false)];
         }
         $remember = null;
@@ -395,18 +409,20 @@ class view_page implements \renderable, \templatable {
                 'on' => $remembers,
                 'url' => (new \moodle_url('/local/multidash/view.php', ['id' => $this->dashboard->id,
                     'remember' => (int) !$remembers, 'sesskey' => sesskey()]))->out(false),
+                'help' => get_string('switcher_remember_help', 'local_multidash'),
+                'helplabel' => get_string('helpprefix2', 'moodle', get_string('switcher_remember', 'local_multidash')),
             ];
         }
-        $hasmenu = !$editing && ($choices || $links);
         return [
-            'remember' => $remember,
-            'choices' => $choices,
             'haschoices' => (bool) $choices,
-            'current' => $this->dashboard->display_name(),
-            'links' => $links,
-            'haslinks' => (bool) $links,
-            'hasmenu' => $hasmenu,
-            'divider' => $choices && $links,
+            'groups' => $groups,
+            'actions' => $actions,
+            'actionsdivider' => $choices && $actions,
+            'places' => $places,
+            'hasplaces' => (bool) $places,
+            'placesdivider' => ($choices || $actions) && $places,
+            'remember' => $remember,
+            'hasmenu' => !$editing && ($choices || $actions || $places),
         ];
     }
 }

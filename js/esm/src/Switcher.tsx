@@ -2,8 +2,9 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * The switch "Open it next time" of the menu of a dashboard. The server draws it as a link that saves and comes back to the
- * page; here it turns over in place and saves in the background, and the menu stays open. When saving fails it turns back.
+ * The check "Remember my choice" at the foot of the menu of a dashboard. The server draws it as a link that saves and
+ * comes back to the page; here it turns over in place and saves in the background, and the menu stays open. When saving fails it
+ * turns back.
  *
  * @module     local_multidash/Switcher
  * @copyright  2026 Didactika.org
@@ -29,9 +30,9 @@ const report = async(error: unknown): Promise<void> => {
 };
 
 /**
- * Show the switch on or off, with its link turning it the other way, for whoever opens it in a new tab.
+ * Show the check on or off, with its link turning it the other way, for whoever opens it in a new tab.
  *
- * @param item The switch.
+ * @param item The check.
  * @param on Whether it is on.
  */
 const show = (item: HTMLAnchorElement, on: boolean): void => {
@@ -42,9 +43,9 @@ const show = (item: HTMLAnchorElement, on: boolean): void => {
 };
 
 /**
- * Turn the switch over and save it. A click while it saves is let go: the switch already shows what will be saved.
+ * Turn the check over and save it. A click while it saves is let go: the check already shows what will be saved.
  *
- * @param item The switch.
+ * @param item The check.
  */
 const turn = async(item: HTMLAnchorElement): Promise<void> => {
     if (item.getAttribute('aria-busy') === 'true') {
@@ -65,28 +66,43 @@ const turn = async(item: HTMLAnchorElement): Promise<void> => {
 };
 
 /**
- * The switch of an event, if the event happened on one.
+ * The part of the menu an event happened on, if it is one of those named.
  *
  * @param event The event.
- * @returns The switch, or nothing.
+ * @param action What the part does: remember, or remember-help.
+ * @returns The part, or nothing.
  */
-const switchOf = (event: Event): HTMLAnchorElement | null => (event.target instanceof Element
-    ? event.target.closest<HTMLAnchorElement>('[data-region="local_multidash-switcher"] [data-action="remember"]') : null);
+const partOf = <T extends Element>(event: Event, action: string): T | null => (event.target instanceof Element
+    ? event.target.closest<T>(`[data-region="local_multidash-switcher"] [data-action="${action}"]`) : null);
+
+/**
+ * The check of an event, if the event happened on one.
+ *
+ * @param event The event.
+ * @returns The check, or nothing.
+ */
+const checkOf = (event: Event): HTMLAnchorElement | null => partOf<HTMLAnchorElement>(event, 'remember');
 
 const Switcher = () => {
     useEffect(() => {
         // The events are caught on the way down, before they reach the menu, where Bootstrap would close it.
         const click = (event: MouseEvent): void => {
-            const item = switchOf(event);
+            // The help of the check is read in its tooltip, and the menu stays open.
+            if (partOf(event, 'remember-help')) {
+                event.preventDefault();
+                event.stopPropagation();
+                return;
+            }
+            const item = checkOf(event);
             if (item) {
                 event.preventDefault();
                 event.stopPropagation();
                 void turn(item);
             }
         };
-        // A switch turns with the space bar too, which on a link would scroll the page and close the menu.
+        // A check turns with the space bar too, which on a link would scroll the page and close the menu.
         const key = (event: KeyboardEvent): void => {
-            const item = switchOf(event);
+            const item = checkOf(event);
             if (item && event.key === ' ') {
                 event.preventDefault();
                 event.stopPropagation();

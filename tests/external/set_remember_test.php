@@ -21,7 +21,7 @@ use local_multidash\audience\resolver;
 use local_multidash\preferences;
 
 /**
- * The switch "Open it next time" of the menu of a dashboard, which saves through a web service.
+ * The check "Remember my choice" of the menu of a dashboard, which saves through a web service.
  *
  * @package    local_multidash
  * @category   test

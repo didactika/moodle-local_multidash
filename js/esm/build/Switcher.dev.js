@@ -4,8 +4,9 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * The switch "Open it next time" of the menu of a dashboard. The server draws it as a link that saves and comes back to the
- * page; here it turns over in place and saves in the background, and the menu stays open. When saving fails it turns back.
+ * The check "Remember my choice" at the foot of the menu of a dashboard. The server draws it as a link that saves and
+ * comes back to the page; here it turns over in place and saves in the background, and the menu stays open. When saving fails it
+ * turns back.
  *
  * @module     local_multidash/Switcher
  * @copyright  2026 Didactika.org
@@ -42,11 +43,17 @@ const turn = /* @__PURE__ */ __name(async (item) => {
     item.removeAttribute("aria-busy");
   }
 }, "turn");
-const switchOf = /* @__PURE__ */ __name((event) => event.target instanceof Element ? event.target.closest('[data-region="local_multidash-switcher"] [data-action="remember"]') : null, "switchOf");
+const partOf = /* @__PURE__ */ __name((event, action) => event.target instanceof Element ? event.target.closest(`[data-region="local_multidash-switcher"] [data-action="${action}"]`) : null, "partOf");
+const checkOf = /* @__PURE__ */ __name((event) => partOf(event, "remember"), "checkOf");
 const Switcher = /* @__PURE__ */ __name(() => {
   useEffect(() => {
     const click = /* @__PURE__ */ __name((event) => {
-      const item = switchOf(event);
+      if (partOf(event, "remember-help")) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      const item = checkOf(event);
       if (item) {
         event.preventDefault();
         event.stopPropagation();
@@ -54,7 +61,7 @@ const Switcher = /* @__PURE__ */ __name(() => {
       }
     }, "click");
     const key = /* @__PURE__ */ __name((event) => {
-      const item = switchOf(event);
+      const item = checkOf(event);
       if (item && event.key === " ") {
         event.preventDefault();
         event.stopPropagation();
