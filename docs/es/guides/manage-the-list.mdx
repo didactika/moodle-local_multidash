@@ -6,18 +6,44 @@ order: 60
 
 **Administración del sitio > Apariencia > Varios paneles > Paneles del sitio** enumera los paneles del sitio, para quien tiene `local/multidash:managesite`.
 
-<Screenshot src="asset:manage.webp" alt="La página Paneles del sitio con cinco paneles, su disposición, sus bloques, su audiencia y su estado" caption="Los paneles del sitio." url="/local/multidash/manage.php" />
+<Screenshot src="asset:manage-marked.webp" alt="La página Paneles del sitio, con sus partes numeradas: los botones Importar, Exportar todos y Nuevo panel, la búsqueda, los filtros de estado y la lista" caption="Los paneles del sitio, con las partes de la página numeradas." url="/local/multidash/manage.php" />
 
-1. **Importar**: crear paneles a partir de un fichero. Consulte [Importación y exportación](page:guides/import-and-export).
-2. **Exportar todos**: guardar todos los paneles de la lista en un fichero.
-3. **Nuevo panel**. Consulte [Crear un panel](page:guides/create-a-dashboard).
-4. **Buscar paneles** por su nombre.
-5. Los filtros de estado: **Todos**, **Activados** y **Desactivados**, cada uno con cuántos hay. Seleccione uno para mostrar solo esos paneles; el botón de al lado borra la búsqueda y el filtro.
-6. El asa de la fila: arrástrela, o ponga el foco en ella y pulse las teclas de flecha arriba y abajo, para cambiar el orden.
-7. **Disposición**: cuántas secciones tiene el panel y si conserva el cajón de bloques.
-8. **Quién puede verlo**: la audiencia del panel.
-9. **Estado**: **Activado** o **Desactivado**.
-10. Las acciones de la fila: **Editar**, **Vista previa**, **Quién puede verlo** y **Más acciones**.
+| # | Parte | Para qué sirve |
+|---|---|---|
+| 1 | [Las acciones de la página](#1-las-acciones-de-la-página) | Importar, exportar todos los paneles y crear uno. |
+| 2 | [Búsqueda](#2-búsqueda) | Encontrar un panel por su nombre. |
+| 3 | [Los filtros de estado](#3-los-filtros-de-estado) | Mostrar solo los paneles activados o los desactivados. |
+| 4 | [La lista](#4-la-lista) | Los paneles, en su orden, con lo que es cada uno y sus acciones. |
+
+## 1. Las acciones de la página
+
+| Botón | Qué hace |
+|---|---|
+| **Importar** | Crear paneles a partir de un fichero. Consulte [Importación y exportación](page:guides/import-and-export). |
+| **Exportar todos** | Guardar todos los paneles de la lista en un fichero. |
+| **Nuevo panel** | Consulte [Crear un panel](page:guides/create-a-dashboard). |
+
+## 2. Búsqueda
+
+**Buscar paneles** acota la lista a medida que escribe, por su nombre.
+
+## 3. Los filtros de estado
+
+**Todos**, **Activados** y **Desactivados**, cada uno con cuántos hay. Seleccione uno para mostrar solo esos paneles; el botón de al lado borra la búsqueda y el filtro.
+
+## 4. La lista
+
+Cada fila es un panel:
+
+- **El asa**, al principio: arrástrela, o ponga el foco en ella y pulse las teclas de flecha arriba y abajo, para cambiar el orden.
+- **Nombre**, con la descripción debajo.
+- **Disposición**: cuántas secciones tiene el panel y si conserva el cajón de bloques.
+- **Bloques**: cuántos bloques tiene.
+- **Quién puede verlo**: la audiencia del panel, en etiquetas. Un panel para el que no se ha elegido a nadie muestra la etiqueta de aviso **Nadie todavía**.
+- **Estado**: **Activado** o **Desactivado**.
+- Las acciones: **Editar**, **Vista previa**, **Quién puede verlo** y **Más acciones**. Una acción que una fila no puede realizar, como **Quién puede verlo** del **Panel de Moodle**, se muestra desactivada.
+
+La lista cabe en la ventana: en un ordenador se desplaza dentro de su tarjeta, y **Filas por página**, debajo, elige cuántas filas muestra.
 
 ## El orden
 
@@ -27,12 +53,12 @@ Mientras haya una búsqueda o un filtro aplicados, las asas están desactivadas:
 
 ## Más acciones
 
-<Screenshot src="asset:row-menu.webp" alt="El menú Más acciones de una fila, abierto, con Desactivar, Duplicar, Exportar y Eliminar" caption="Las acciones que no se usan a diario." url="/local/multidash/manage.php" />
+<Screenshot src="asset:row-menu.webp" alt="El menú Más acciones de la fila Study, abierto, con Desactivar, Duplicar, Exportar y Eliminar" caption="Las acciones que no se usan a diario." url="/local/multidash/manage.php" />
 
-1. **Desactivar** o **Activar**: nadie ve un panel desactivado, pero conserva sus bloques y su audiencia.
-2. **Duplicar**: una copia al final de la lista, desactivada y sin nadie que la vea.
-3. **Exportar**: guardar este panel en un fichero.
-4. **Eliminar**: eliminar el panel y sus bloques, tras confirmarlo. Las personas que lo usaban vuelven a otro panel que puedan ver, o al estándar. No se puede deshacer.
+- **Desactivar** o **Activar**: nadie ve un panel desactivado, pero conserva sus bloques y su audiencia.
+- **Duplicar**: una copia al final de la lista, desactivada y sin nadie que la vea.
+- **Exportar**: guardar este panel en un fichero.
+- **Eliminar**: eliminar el panel y sus bloques, tras confirmarlo. Las personas que lo usaban vuelven a otro panel que puedan ver, o al estándar. No se puede deshacer.
 
 ## Panel de Moodle
 

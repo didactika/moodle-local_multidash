@@ -6,18 +6,44 @@ order: 60
 
 **Site administration > Appearance > Multiple dashboards > Site dashboards** lists the dashboards of the site, for whoever has `local/multidash:managesite`.
 
-<Screenshot src="asset:manage.webp" alt="The page Site dashboards with five dashboards, their layout, blocks, audience and status" caption="The dashboards of the site." url="/local/multidash/manage.php" />
+<Screenshot src="asset:manage-marked.webp" alt="The page Site dashboards, with its parts numbered: the buttons Import, Export all and New dashboard, the search, the status filters and the list" caption="The dashboards of the site, with the parts of the page numbered." url="/local/multidash/manage.php" />
 
-1. **Import**: create dashboards from a file. See [Import and export](page:guides/import-and-export).
-2. **Export all**: save every dashboard of the list in one file.
-3. **New dashboard**. See [Create a dashboard](page:guides/create-a-dashboard).
-4. **Search dashboards** by name.
-5. The status filters: **All**, **Enabled** and **Disabled**, each with how many there are. Select one to show only those dashboards; the button beside them clears the search and the filter.
-6. The handle of the row: drag it, or focus it and press the up and down arrow keys, to change the order.
-7. **Layout**: how many sections the dashboard has and whether it keeps the block drawer.
-8. **Who can see it**: the audience of the dashboard.
-9. **Status**: **Enabled** or **Disabled**.
-10. The actions of the row: **Edit**, **Preview**, **Who can see it** and **More actions**.
+| # | Part | What it is for |
+|---|---|---|
+| 1 | [The actions of the page](#1-the-actions-of-the-page) | Import, export every dashboard and create one. |
+| 2 | [Search](#2-search) | Find a dashboard by its name. |
+| 3 | [The status filters](#3-the-status-filters) | Show only the enabled or the disabled dashboards. |
+| 4 | [The list](#4-the-list) | The dashboards, in their order, with what each one is and the actions of each. |
+
+## 1. The actions of the page
+
+| Button | What it does |
+|---|---|
+| **Import** | Create dashboards from a file. See [Import and export](page:guides/import-and-export). |
+| **Export all** | Save every dashboard of the list in one file. |
+| **New dashboard** | See [Create a dashboard](page:guides/create-a-dashboard). |
+
+## 2. Search
+
+**Search dashboards** narrows the list as you type, by name.
+
+## 3. The status filters
+
+**All**, **Enabled** and **Disabled**, each with how many there are. Select one to show only those dashboards; the button beside them clears the search and the filter.
+
+## 4. The list
+
+Each row is a dashboard:
+
+- **The handle**, at the start: drag it, or focus it and press the up and down arrow keys, to change the order.
+- **Name**, with the description under it.
+- **Layout**: how many sections the dashboard has and whether it keeps the block drawer.
+- **Blocks**: how many blocks it has.
+- **Who can see it**: the audience of the dashboard, in chips. A dashboard nobody has been chosen for shows the warning chip **Nobody yet**.
+- **Status**: **Enabled** or **Disabled**.
+- The actions: **Edit**, **Preview**, **Who can see it** and **More actions**. An action a row cannot take, such as **Who can see it** of **Moodle dashboard**, is shown disabled.
+
+The list fits the window: on a computer it scrolls inside its card, and **Rows per page**, under it, chooses how many rows it shows.
 
 ## The order
 
@@ -27,12 +53,12 @@ While a search or a filter is applied the handles are disabled: clear them to or
 
 ## More actions
 
-<Screenshot src="asset:row-menu.webp" alt="The menu More actions of a row, open, with Disable, Duplicate, Export and Delete" caption="The actions that are not used every day." url="/local/multidash/manage.php" />
+<Screenshot src="asset:row-menu.webp" alt="The menu More actions of the row Study, open, with Disable, Duplicate, Export and Delete" caption="The actions that are not used every day." url="/local/multidash/manage.php" />
 
-1. **Disable** or **Enable**: a disabled dashboard is seen by nobody, but keeps its blocks and its audience.
-2. **Duplicate**: a copy at the end of the list, disabled and seen by nobody.
-3. **Export**: save this dashboard in a file.
-4. **Delete**: delete the dashboard and its blocks, after confirming. The people who were using it go back to another dashboard they can see, or to the standard one. This cannot be undone.
+- **Disable** or **Enable**: a disabled dashboard is seen by nobody, but keeps its blocks and its audience.
+- **Duplicate**: a copy at the end of the list, disabled and seen by nobody.
+- **Export**: save this dashboard in a file.
+- **Delete**: delete the dashboard and its blocks, after confirming. The people who were using it go back to another dashboard they can see, or to the standard one. This cannot be undone.
 
 ## Moodle dashboard
 

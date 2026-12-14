@@ -17,6 +17,8 @@
 
 Multiple dashboards (`local_multidash`) replaces the single Moodle dashboard with as many dashboards as a site needs. Administrators design dashboards and give them to everyone, to roles, to cohorts or to individual users; people who are allowed to can also make dashboards of their own. Whoever gets more than one changes between them, and the one they choose can be kept for the next time.
 
+![The dashboard Study, with two sections of blocks and the Change dashboard button](https://raw.githubusercontent.com/didactika/moodle-local_multidash/MOODLE_405_STABLE/docs/_assets/view.webp)
+
 The full documentation, in English and Spanish, with annotated screenshots and the technical documentation, is at **[docs.didactika.org](https://docs.didactika.org/en/plugins/local-multidash/)**.
 
 > [!NOTE]

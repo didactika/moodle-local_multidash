@@ -6,14 +6,29 @@ order: 90
 
 **Administración del sitio > Apariencia > Varios paneles > Todos los paneles** es un informe de todos los paneles, para quien tiene `local/multidash:viewothers`. Es el único lugar donde se pueden ver los paneles personales de otras personas.
 
-<Screenshot src="asset:report.webp" alt="El informe Todos los paneles con los filtros Todos, Del sitio y Personales, y una fila por cada panel" caption="Todos los paneles del sitio, también los personales." url="/local/multidash/report.php" />
+<Screenshot src="asset:report-marked.webp" alt="El informe Todos los paneles, con sus partes numeradas: la búsqueda, los filtros Todos, Del sitio y Personales, y la lista" caption="Todos los paneles del sitio, también los personales, con las partes de la página numeradas." url="/local/multidash/report.php" />
 
-1. **Buscar por nombre o dueño**: el texto se busca en el nombre, la descripción o el nombre completo del dueño.
-2. Los filtros de tipo: **Todos**, **Del sitio** (preparados para otras personas) y **Personales** (hechos por cada persona para sí), cada uno con cuántos hay. Seleccione uno para mostrar solo ese tipo.
-3. **Dueño**: **Sitio** para un panel del sitio, o el nombre de la persona que lo hizo. En una pantalla estrecha, como una tableta o un teléfono, se muestra debajo del nombre.
-4. Las acciones: **Editar**, **Vista previa**, **Quién puede verlo** (solo en los paneles del sitio) y **Eliminar**. Cada una aparece solo a quien puede usarla: **Editar** y **Eliminar** un panel del sitio necesitan `local/multidash:managesite`, y **Eliminar** un panel personal también.
+| # | Parte | Para qué sirve |
+|---|---|---|
+| 1 | [Búsqueda](#1-búsqueda) | Encontrar un panel por su nombre o su dueño. |
+| 2 | [Los filtros de tipo](#2-los-filtros-de-tipo) | Mostrar solo los paneles del sitio, o solo los personales. |
+| 3 | [La lista](#3-la-lista) | Todos los paneles, con su dueño y las acciones que puede realizar. |
 
-El servidor busca y pagina el informe, de modo que sigue siendo rápido por muchos paneles que haga la gente; muestra 12, 24, 48 o 96 filas por página. También muestra el número de bloques, quién puede ver cada panel, su estado y cuándo se cambió por última vez; la disposición está en **Paneles del sitio** y **Mis paneles**. No se puede reordenar: el orden de los paneles del sitio se establece en **Paneles del sitio**, y cada persona ordena los suyos.
+## 1. Búsqueda
+
+**Buscar por nombre o dueño**: el texto se busca en el nombre, la descripción o el nombre completo del dueño.
+
+## 2. Los filtros de tipo
+
+**Todos**, **Del sitio** (preparados para otras personas) y **Personales** (hechos por cada persona para sí), cada uno con cuántos hay. Seleccione uno para mostrar solo ese tipo.
+
+## 3. La lista
+
+- **Dueño**: **Sitio** para un panel del sitio, o el nombre de la persona que lo hizo. En una pantalla estrecha, como una tableta o un teléfono, se muestra debajo del nombre.
+- **Bloques**, **Quién puede verlo**, **Estado** y **Último cambio**.
+- Las acciones: **Editar**, **Vista previa**, **Quién puede verlo** (solo en los paneles del sitio) y **Eliminar**. Una acción que usted no puede realizar se muestra desactivada: **Editar** y **Eliminar** un panel del sitio necesitan `local/multidash:managesite`, y **Eliminar** un panel personal también.
+
+El servidor busca y pagina el informe, de modo que sigue siendo rápido por muchos paneles que haga la gente; muestra 12, 24, 48 o 96 filas por página. La disposición está en **Paneles del sitio** y **Mis paneles**. No se puede reordenar: el orden de los paneles del sitio se establece en **Paneles del sitio**, y cada persona ordena los suyos.
 
 > [!NOTE]
 > Eliminar un panel personal también lo elimina para su dueño, con sus bloques. No se puede deshacer.

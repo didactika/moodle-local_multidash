@@ -28,28 +28,27 @@ El fichero recibe el nombre del panel, o *paneles* cuando contiene varios, segui
 
 ### 1. Fichero
 
-<Screenshot src="asset:import-file.webp" alt="El primer paso de la importación, con el campo del fichero y el botón Leer el fichero" caption="Elija un fichero de paneles." url="/local/multidash/manage.php" />
+<Screenshot src="asset:import-file.webp" alt="El primer paso de la importación, con el fichero dashboards-example.json elegido y el botón Leer el fichero" caption="Elija un fichero de paneles." url="/local/multidash/manage.php" />
 
-1. **Fichero**: un fichero de paneles exportado desde este sitio o desde otro, de hasta 4 MB y con hasta 50 paneles.
-2. **Leer el fichero**: todavía no se crea nada; el siguiente paso muestra lo que contiene el fichero.
+**Fichero** admite un fichero de paneles exportado desde este sitio o desde otro, de hasta 4 MB y con hasta 50 paneles. **Leer el fichero** todavía no crea nada: el siguiente paso muestra lo que contiene el fichero.
 
 ### 2. Revisión
 
-<Screenshot src="asset:import-review.webp" alt="El paso de revisión de la importación, con un panel del fichero, una advertencia, una cohorte no encontrada y el interruptor para activar los paneles" caption="Revise lo que no llegará igual." url="/local/multidash/manage.php" />
+<Screenshot src="asset:import-review.webp" alt="El paso de revisión de la importación, con los paneles Library y Exams, una advertencia por un bloque que no está instalado, la cohorte Alumni no encontrada y el interruptor para activar los paneles" caption="Revise lo que no llegará igual." url="/local/multidash/manage.php" />
 
-1. Un panel del fichero: su nombre, su descripción, cuántas secciones y bloques tiene, y quién podía verlo. Desmárquelo para dejarlo fuera.
-2. Una advertencia sobre este panel. Un bloque que no está instalado en este sitio se deja fuera, igual que un bloque que usted no podría añadir a mano, como lo decide **Agregar un bloque**: uno para el que no tiene el permiso, o un segundo de un bloque del que una página solo admite uno; a un bloque que tenía ficheros hay que volver a añadírselos; un panel con el mismo nombre que uno de este sitio se conserva junto a él.
-3. **No encontrados en este sitio**: un rol, una cohorte o una persona del fichero que este sitio no tiene. Elija qué lo reemplaza, como **Reemplazar por** otra cohorte, o **Dejar fuera**.
-4. **Activar los paneles ahora**: si está desactivado, los paneles se crean desactivados y nadie los ve hasta que los active en la lista.
-5. **Importar**, con el número de paneles elegidos.
+- Un panel del fichero: su nombre, su descripción, cuántas secciones y bloques tiene, y quién podía verlo. Desmárquelo para dejarlo fuera.
+- Una advertencia sobre el panel. Un bloque que no está instalado en este sitio se deja fuera, igual que un bloque que usted no podría añadir a mano, como lo decide **Agregar un bloque**: uno para el que no tiene el permiso, o un segundo de un bloque del que una página solo admite uno; a un bloque que tenía ficheros hay que volver a añadírselos; un panel con el mismo nombre que uno de este sitio se conserva junto a él.
+- **No encontrados en este sitio**: un rol, una cohorte o una persona del fichero que este sitio no tiene. Elija qué lo reemplaza, como **Reemplazar por** otra cohorte, o **Dejar fuera**.
+- **Activar los paneles ahora**: si está desactivado, los paneles se crean desactivados y nadie los ve hasta que los active en la lista.
+- **Importar**, con el número de paneles elegidos.
 
 Los roles se buscan por su nombre corto, las cohortes por su ID (o por su nombre cuando no lo tienen) y las personas por su nombre de usuario. Un panel que se quede sin nadie se crea, pero nadie lo ve hasta que elija quién puede. **Elegir otro fichero** vuelve al primer paso.
 
 ### 3. Resultado
 
-<Screenshot src="asset:import-result.webp" alt="El resultado de la importación, con el panel creado" caption="Los paneles creados." url="/local/multidash/manage.php" />
+<Screenshot src="asset:import-result.webp" alt="El resultado de la importación, con los paneles Library y Exams creados y desactivados" caption="Los paneles creados." url="/local/multidash/manage.php" />
 
-1. Cuántos paneles se han creado, sus nombres y si están desactivados.
+El último paso indica cuántos paneles se han creado, sus nombres y si están desactivados.
 
 Los paneles nuevos se colocan al final de la lista.
 

@@ -6,50 +6,52 @@ order: 30
 
 A dashboard is arranged in edit mode. Open it and turn **Edit mode** on, or select **Edit** in its row of the list. Read [Sections, columns and blocks](page:concepts/sections-columns-and-blocks) first for the limits and for what happens to the blocks.
 
-<Screenshot src="asset:edit-mode.webp" alt="A dashboard in edit mode, with the bar of tools on top and the tools of each section" caption="Edit mode: the bar of the dashboard and the tools of each section." url="/local/multidash/view.php" />
+<Screenshot src="asset:edit-mode-marked.webp" alt="The dashboard Study in edit mode, with its parts numbered: the bar of the dashboard, the tools of a section, Add a block, Add a section and the line between two columns" caption="Edit mode, with its parts numbered." url="/local/multidash/view.php" />
 
-1. **Design**: open the design panel. See [Design a dashboard](page:guides/design).
-2. **Name and description**.
-3. **Who can see it**: only on dashboards of the site, for whoever has `local/multidash:assign`.
-4. **Done**: leave edit mode. While nobody can see the dashboard, it is called **Next: who can see it** and asks first.
-5. The handle of the section: drag it, or focus it and press the up and down arrow keys, to move the section.
-6. **Columns**: choose how the section is split.
-7. **Remove section**: disabled while the dashboard has only one section.
-8. **Add a block**: add a block of Moodle to this column.
-9. **Add a section**: insert a section here, between two sections or at the end.
-10. The line between two columns: drag it to change their width.
+| # | Part | What it is for |
+|---|---|---|
+| 1 | [The bar of the dashboard](#1-the-bar-of-the-dashboard) | Design, name and description, who can see it, and leaving edit mode. |
+| 2 | [The tools of a section](#2-the-tools-of-a-section) | Move the section, change its columns or remove it. |
+| 3 | [Add a block](#3-add-a-block) | Put a block of Moodle in a column, and move blocks around. |
+| 4 | [Add a section](#4-add-a-section) | Insert a section between two sections or at the end. |
+| 5 | [The line between two columns](#5-the-line-between-two-columns) | Change the width of two columns. |
 
 Every change to sections and columns is saved at once.
 
-## Add a section
+## 1. The bar of the dashboard
 
-<Screenshot src="asset:insert.webp" alt="The menu of Add a section, open, with the splits a new section can have" caption="A new section starts with the columns you choose." url="/local/multidash/view.php" />
+Next to the title of the dashboard:
 
-1. **Add a section**, at the place where the new section should go.
-2. The splits offered: one column, two equal columns, wide and narrow, narrow and wide, three equal columns, wide in the middle and four equal columns.
+| Button | What it does |
+|---|---|
+| **Design** | Opens the design panel. See [Design a dashboard](page:guides/design). |
+| **Name and description** | Changes the name and the description. |
+| **Who can see it** | Only on dashboards of the site, for whoever has `local/multidash:assign`. See [Choose who sees a dashboard](page:guides/choose-who-sees-it). |
+| **Done** | Leaves edit mode. While nobody can see the dashboard, it is called **Next: who can see it** and asks first. |
 
-A dashboard has at most 12 sections; when it is full, the button is disabled and says so.
+## 2. The tools of a section
 
-## Change the columns of a section
+Each section has a line of tools on top:
 
-<Screenshot src="asset:columns.webp" alt="The Columns menu of a section, open, and the line between two columns" caption="Choose a split, or drag the line between two columns." url="/local/multidash/view.php" />
+- **The handle**, at the start: drag it, or focus it and press the up and down arrow keys, to move the section.
+- **Columns**: choose how the section is split.
+- **Remove section**: disabled while the dashboard has only one section.
 
-1. **Columns**: open the menu of the section.
-2. The split the section has now, marked.
-3. The line between two columns. Drag it to give one column more width and the other less, or focus it and press the left and right arrow keys. Each column keeps at least two twelfths of the section.
+### Change the columns of a section
 
-When a section gets fewer columns, the blocks of the columns that are gone move to the last column left.
+<Screenshot src="asset:columns.webp" alt="The Columns menu of Section 2, open, with the splits offered, Wide and narrow marked, the hint about the line between columns and the check Keep empty columns" caption="Choose a split, and whether empty columns keep their room." url="/local/multidash/view.php" />
+
+The menu offers the splits a section can have, with the one it has now marked. When a section gets fewer columns, the blocks of the columns that are gone move to the last column left.
 
 **Keep empty columns**, at the foot of the menu, makes a column with no blocks keep its room out of edit mode, instead of giving it to the other columns. Its **?** says so in a tooltip. See [Sections, columns and blocks](page:concepts/sections-columns-and-blocks).
 
-## Remove a section
+### Remove a section
 
-<Screenshot src="asset:remove-section.webp" alt="The dialog that asks to confirm removing Section 1, and says where its blocks go" caption="Removing a section never deletes its blocks." url="/local/multidash/view.php" />
+<Screenshot src="asset:remove-section.webp" alt="The dialog Remove Section 1?, which says its blocks move to the section below, with the buttons Cancel and Remove" caption="Removing a section never deletes its blocks." url="/local/multidash/view.php" />
 
-1. Where the blocks of the section go: to the section above, or to the section below when it is the first one.
-2. **Remove**: remove the section.
+The dialog says where the blocks of the section go: to the section above, or to the section below when it is the first one. **Remove** removes the section.
 
-## Place the blocks
+## 3. Add a block
 
 Blocks are added and moved as in any page of Moodle:
 
@@ -58,10 +60,22 @@ Blocks are added and moved as in any page of Moodle:
 - Configure, hide or delete a block with its own menu.
 - With the block drawer on, blocks can also go to the drawer. See [Design a dashboard](page:guides/design).
 
+## 4. Add a section
+
+**Add a section** is under each section: the new section goes there, between two sections or at the end.
+
+<Screenshot src="asset:insert.webp" alt="The menu of Add a section, open, with the splits a new section can have" caption="A new section starts with the columns you choose." url="/local/multidash/view.php" />
+
+The splits offered are one column, two equal columns, wide and narrow, narrow and wide, three equal columns, wide in the middle and four equal columns. A dashboard has at most 12 sections; when it is full, the button is disabled and says so.
+
+## 5. The line between two columns
+
+Drag the line between two columns to give one more width and the other less, or focus it and press the left and right arrow keys. While you drag, it shows the widths in twelfths, such as **8 · 4**. Each column keeps at least two twelfths of the section.
+
 ## Preview the result
 
 Select **Done** to see the dashboard as people see it. From the list, **Preview** shows any dashboard as it looks without changing which dashboard you use.
 
-<Screenshot src="asset:preview.webp" alt="A dashboard shown as a preview, with a notice on top" caption="A preview of a dashboard." url="/local/multidash/view.php" />
+<Screenshot src="asset:preview.webp" alt="The dashboard Scholarships shown as a preview, with a notice on top that says it is not one of the dashboards you use" caption="A preview of a dashboard." url="/local/multidash/view.php" />
 
-1. The notice of the preview: what you see is how the dashboard looks, but it is not one of the dashboards you use.
+The notice on top says that what you see is how the dashboard looks, but that it is not one of the dashboards you use.
