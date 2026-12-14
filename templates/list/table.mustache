@@ -97,7 +97,7 @@
                         {{#site}}
                             {{#everyone}}<span class="badge badge-soft rounded-pill text-bg-primary">{{#pix}}i/users, core{{/pix}} {{alllabel}}</span>{{/everyone}}
                             {{^everyone}}
-                                {{#nobody}}<span class="small text-muted">{{nobodylabel}}</span>{{/nobody}}
+                                {{#nobody}}<span class="badge badge-soft rounded-pill text-bg-warning">{{#pix}}i/warning, core{{/pix}} {{nobodylabel}}</span>{{/nobody}}
                                 {{^nobody}}
                                     <span class="d-flex flex-wrap gap-1">
                                         {{#badges}}<span class="badge badge-soft rounded-pill text-bg-{{tone}}" title="{{typelabel}}">{{#pix}}{{icon}}, core{{/pix}} {{label}}</span>{{/badges}}
@@ -106,7 +106,7 @@
                                 {{/nobody}}
                             {{/everyone}}
                         {{/site}}
-                        {{^site}}<span class="small text-muted">{{owneronly}}</span>{{/site}}
+                        {{^site}}<span class="badge badge-soft rounded-pill text-bg-secondary">{{#pix}}i/user, core{{/pix}} {{owneronly}}</span>{{/site}}
                     </td>
                     <td class="d-none d-sm-table-cell">
                         <span class="badge badge-soft rounded-pill text-bg-{{statustone}}">{{statuslabel}}</span>

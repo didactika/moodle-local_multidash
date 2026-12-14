@@ -46,6 +46,8 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-sm { padding: .22em .55em; font-size: .6875rem; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-lg { padding: .5em 1em; font-size: .875rem; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-soft { background-color: var(--lmd-c-soft-2) !important; color: var(--lmd-c-ink) !important; }
+// An icon of Moodle may bring its own colour, as the warning does; in a soft badge it takes the colour of the text.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-soft > .icon { color: inherit !important; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-outline { background-color: transparent !important; box-shadow: inset 0 0 0 1px var(--lmd-c); color: var(--lmd-c-ink) !important; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-dot::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background-color: var(--lmd-c); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-soft.badge-dot::before, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-outline.badge-dot::before { background-color: var(--lmd-c); }

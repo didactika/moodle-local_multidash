@@ -1781,33 +1781,42 @@
 
 /* stylelint-enable declaration-no-important, csstree/validator, max-line-length */
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .lmd-switch {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .lmd-check {
+    position: relative;
     display: inline-block;
     flex: none;
-    width: 2.5rem;
-    height: 1.375rem;
+    width: 1rem;
+    height: 1rem;
     border: 1px solid var(--lmd-line);
-    border-radius: 2rem;
+    border-radius: 0.25rem;
     background-color: var(--lmd-surface);
-    background-image: radial-gradient(circle closest-side, var(--lmd-line) 0 62%, transparent 66%);
-    background-position: left center;
-    background-repeat: no-repeat;
-    background-size: 1.375rem 1.375rem;
-    transition: background-position 0.15s ease-in-out;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .lmd-switch {
+    :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .lmd-check {
         transition: none;
     }
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [aria-checked=true] > .lmd-switch {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [aria-checked=true] > .lmd-check,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [aria-pressed=true] > .lmd-check {
     border-color: var(--lmd-primary);
     background-color: var(--lmd-primary);
-    background-image: radial-gradient(circle closest-side, #fff 0 62%, transparent 66%);
-    background-position: right center;
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [aria-checked=true] > .lmd-check::after,
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [aria-pressed=true] > .lmd-check::after {
+    content: "";
+    position: absolute;
+    top: 0.125rem;
+    left: 0.3125rem;
+    width: 0.3125rem;
+    height: 0.5625rem;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
 }
 
 /* stylelint-disable declaration-no-important, csstree/validator, max-line-length */
@@ -2221,6 +2230,9 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:active {
     background-color: var(--lmd-primary-soft);
     color: var(--lmd-primary-ink);
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active {
     font-weight: 600;
 }
 
@@ -2231,17 +2243,6 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item[aria-current=true]::before {
     content: none;
     display: none;
-}
-
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item[aria-current=true]::after {
-    content: "";
-    flex: none;
-    width: 0.3rem;
-    height: 0.6rem;
-    margin-right: 0.25rem;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg) translateY(-1px);
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.disabled,
@@ -2279,6 +2280,19 @@
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-toggle-split::after {
     margin-left: 0;
+}
+
+.lmd[data-region=local_multidash-switcher] > .btn.btn-link.dropdown-toggle {
+    --lmd-c: var(--lmd-muted);
+    --lmd-c-ink: var(--lmd-ink);
+    --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 12%, var(--lmd-surface));
+    --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 22%, var(--lmd-surface));
+    color: var(--lmd-ink);
+}
+
+.lmd[data-region=local_multidash-switcher] .dropdown-item[data-action=remember] {
+    color: var(--lmd-muted);
+    font-size: 0.875rem;
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar {
@@ -2693,6 +2707,10 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-soft {
     background-color: var(--lmd-c-soft-2) !important;
     color: var(--lmd-c-ink) !important;
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-soft > .icon {
+    color: inherit !important;
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-outline {
@@ -4432,14 +4450,6 @@ html[data-version=v41] :is(.lmd, :is(.path-local-multidash, .path-admin-local-mu
     border-top: 3px solid var(--lmd-accent);
 }
 
-[data-region=local_multidash-dashboard][data-density=compact] [data-region=local_multidash-column] > [data-blockregion] > .card {
-    margin-bottom: 0.5rem;
-}
-
-[data-region=local_multidash-dashboard][data-density=compact] [data-blockregion] > .card > .card-body {
-    padding: 0.75rem;
-}
-
 [data-region=local_multidash-dashboard][data-editing] [data-region=local_multidash-column] {
     position: relative;
     min-height: 8rem;
@@ -4494,6 +4504,18 @@ html[data-version=v41] :is(.lmd, :is(.path-local-multidash, .path-admin-local-mu
         padding-left: 0;
     }
 }
+
+/* stylelint-disable declaration-no-important */
+
+[data-region=local_multidash-dashboard][data-density=compact] [data-region=local_multidash-column] > [data-blockregion] > .card {
+    margin-bottom: 0.5rem !important;
+}
+
+[data-region=local_multidash-dashboard][data-density=compact] [data-blockregion] > .card > .card-body {
+    padding: 0.75rem !important;
+}
+
+/* stylelint-enable declaration-no-important */
 
 [data-region=local_multidash-section-handle] {
     cursor: grab;
@@ -4733,6 +4755,54 @@ body.local-multidash-dragging {
 [data-region=local_multidash-design] {
     display: flex;
     flex-direction: column;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas > .offcanvas-header {
+    padding: 1rem 1.25rem 1rem 1.5rem;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas > .offcanvas-body {
+    gap: 2rem;
+    padding-top: 1.5rem;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas > .offcanvas-body > fieldset {
+    gap: 0.75rem;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas > .offcanvas-body > fieldset > legend {
+    margin-bottom: 0.75rem;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas > .offcanvas-body > fieldset > legend:has(+ p) {
+    margin-bottom: 0.25rem;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas .form-switch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    padding-left: 0;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas .form-switch > .form-check-input {
+    position: static;
+    grid-area: 1/2;
+    align-self: start;
+    float: none;
+    margin: 0.0625rem 0 0;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas .form-switch > :not(.form-check-input) {
+    grid-column: 1;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas .form-switch > .form-check-label {
+    grid-row: 1;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas [data-region=local_multidash-theme-colours] {
+    margin-top: 0.5rem;
 }
 
 .lmd [data-region=local_multidash-design] [data-action=design-tile]:is(.active, [aria-pressed=true]) {
