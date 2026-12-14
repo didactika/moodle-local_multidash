@@ -192,7 +192,11 @@ const Dashboards = (props: DashboardsProps) => {
             // The title of a dialog of Moodle is HTML: the icon of the import goes with it, as in the other two steps.
             title: `<span class="d-inline-flex align-items-center gap-2"><span class="icon-box text-success">${
                 text('pix:i/import')}</span><span>${text('import_title')}</span></span>`,
-            lead: (container) => createRoot(container).render(<Steps current={0} text={text} />),
+            // The steps and what to do, across the dialog as in the review, over the field of the file.
+            lead: (container) => createRoot(container).render(<>
+                <Steps current={0} text={text} />
+                <p className="text-muted">{text('import_hint')}</p>
+            </>),
             saveLabel: text('import_read'),
             returnFocus: importButton.current,
         }, (result) => setUpload(result));

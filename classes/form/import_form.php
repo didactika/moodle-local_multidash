@@ -47,10 +47,6 @@ class import_form extends \core_form\dynamic_form {
         $mform = $this->_form;
         $mform->addElement('hidden', 'scope');
         $mform->setType('scope', PARAM_ALPHA);
-        $mform->addElement('static', 'hint', '', \html_writer::span(
-            get_string('import_hint', 'local_multidash'),
-            'text-muted'
-        ));
         $mform->addElement('filepicker', 'file', get_string('import_file', 'local_multidash'), null, [
             'accepted_types' => ['.json'],
             'maxbytes' => importer::MAX_BYTES,
