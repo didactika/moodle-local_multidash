@@ -52,10 +52,11 @@ const themeColours = /* @__PURE__ */ __name(() => {
   }
   return catalogue;
 }, "themeColours");
+const comparable = /* @__PURE__ */ __name((value) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/-/g, " "), "comparable");
 const searchColours = /* @__PURE__ */ __name((colours, query) => {
-  const words = query.toLowerCase().replace(/-/g, " ").split(/\s+/).filter(Boolean);
-  return colours.filter(({ name, value }) => {
-    const haystack = `${name.replace(/-/g, " ")} ${value}`.toLowerCase();
+  const words = comparable(query).split(/\s+/).filter(Boolean);
+  return colours.filter(({ name, value, label }) => {
+    const haystack = comparable(`${name} ${label ?? ""} ${value}`);
     return words.every((word) => haystack.includes(word));
   });
 }, "searchColours");
@@ -63,7 +64,16 @@ const variableOf = /* @__PURE__ */ __name((accent) => {
   const name = accent.startsWith(VARIABLE_PREFIX) ? accent.slice(VARIABLE_PREFIX.length) : "";
   return VARIABLE.test(name) ? name : null;
 }, "variableOf");
-const colourLabel = /* @__PURE__ */ __name((name) => name.replace(/^--(bs-)?/, "").replace(/-/g, " "), "colourLabel");
+const colourLabel = /* @__PURE__ */ __name((name, text) => {
+  const bare = name.replace(/^--(bs-)?/, "");
+  const key = bare.replace(/-/g, "");
+  const known = /^[a-z0-9]+$/.test(key) ? text(`themecolour_${key}`) || text(`accent_${key}`) : "";
+  if (known) {
+    return known;
+  }
+  const words = bare.replace(/-/g, " ").trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}, "colourLabel");
 const MIN_CONTRAST = 1.5;
 const DRAWN = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)$/;
 const contrastWithWhite = /* @__PURE__ */ __name((drawn) => {

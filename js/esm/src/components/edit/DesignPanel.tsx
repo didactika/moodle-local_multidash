@@ -105,7 +105,8 @@ function ThemeColours({accent, accents, onChange, text}: {
     const [query, setQuery] = useState('');
     const chosen = variableOf(accent);
     // Worked out once, when the panel opens: the colour chosen then stays on offer while others are tried.
-    const colours = useMemo(() => offeredColours(themeColours(), accents, chosen), []);
+    const colours = useMemo(() => offeredColours(themeColours(), accents, chosen)
+        .map((colour) => ({...colour, label: colourLabel(colour.name, text)})), []);
     const found = useMemo(() => searchColours(colours, query), [colours, query]);
     const id = useId();
 
@@ -122,7 +123,7 @@ function ThemeColours({accent, accents, onChange, text}: {
                     className="btn btn-icon btn-sm"
                     style={{backgroundColor: `var(${colour.name})`}}
                     aria-pressed={colour.name === chosen}
-                    aria-label={colourLabel(colour.name)}
+                    aria-label={colour.label}
                     ref={tooltip}
                     data-region="local_multidash-swatch"
                     onClick={() => onChange(VARIABLE_PREFIX + colour.name)}

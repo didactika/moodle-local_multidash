@@ -17,6 +17,8 @@ export interface ThemeColour {
     name: string;
     /** Its value, as the page computes it. */
     value: string;
+    /** What people call it, in their language. */
+    label?: string;
 }
 
 /** What a colour kept by its custom property starts with. */
@@ -80,16 +82,25 @@ export const themeColours = (): ThemeColour[] => {
 };
 
 /**
- * The colours whose name or value has every word typed, ignoring case and the dashes of the name.
+ * A text to compare in a search: in small letters, without accents and with spaces for dashes.
+ *
+ * @param value The text.
+ * @returns The text to compare.
+ */
+const comparable = (value: string): string => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/-/g, ' ');
+
+/**
+ * The colours whose name, label or value has every word typed, ignoring case, accents and the dashes of the name.
  *
  * @param colours The colours.
  * @param query What was typed.
  * @returns The colours that match.
  */
 export const searchColours = (colours: ThemeColour[], query: string): ThemeColour[] => {
-    const words = query.toLowerCase().replace(/-/g, ' ').split(/\s+/).filter(Boolean);
-    return colours.filter(({name, value}) => {
-        const haystack = `${name.replace(/-/g, ' ')} ${value}`.toLowerCase();
+    const words = comparable(query).split(/\s+/).filter(Boolean);
+    return colours.filter(({name, value, label}) => {
+        const haystack = comparable(`${name} ${label ?? ''} ${value}`);
         return words.every((word) => haystack.includes(word));
     });
 };
@@ -106,12 +117,23 @@ export const variableOf = (accent: string): string | null => {
 };
 
 /**
- * What people call a colour of the theme: the name of its property without the dashes.
+ * What a colour of the theme is called: the name in the language of the person of a colour every theme of Bootstrap has, such
+ * as --gray or --bs-teal, and otherwise the name the theme gave it, with a capital.
  *
  * @param name The custom property.
+ * @param text The texts of the plugin, empty for one it has not.
  * @returns The name.
  */
-export const colourLabel = (name: string): string => name.replace(/^--(bs-)?/, '').replace(/-/g, ' ');
+export const colourLabel = (name: string, text: (key: string) => string): string => {
+    const bare = name.replace(/^--(bs-)?/, '');
+    const key = bare.replace(/-/g, '');
+    const known = /^[a-z0-9]+$/.test(key) ? text(`themecolour_${key}`) || text(`accent_${key}`) : '';
+    if (known) {
+        return known;
+    }
+    const words = bare.replace(/-/g, ' ').trim();
+    return words.charAt(0).toUpperCase() + words.slice(1);
+};
 
 /** The least contrast with white a colour needs to be offered: a lighter one would not show on the page. */
 const MIN_CONTRAST = 1.5;
