@@ -260,7 +260,7 @@ $string['split_custom_help'] = 'Arrastre la línea entre dos columnas para cambi
 $string['split_label'] = 'Columnas de {$a->section}';
 $string['split_title'] = 'Columnas de esta sección';
 $string['standard_description'] = 'El panel de Moodle, tal como cada persona lo organiza. Se edita en Moodle y se mantiene si se desinstala el plugin.';
-$string['standard_editown'] = 'Estás editando tu propia copia de este panel. <a href="{$a}">Edita el panel por defecto</a> para cambiarlo para todos.';
+$string['standard_editown'] = 'Está editando su propia copia de este panel. <a href="{$a}">Edite el panel por defecto</a> para cambiarlo para todos.';
 $string['standard_name'] = 'Panel de Moodle';
 $string['status_disabled'] = 'Desactivado';
 $string['status_enabled'] = 'Activado';
@@ -276,7 +276,7 @@ $string['switcher_group_site'] = 'Del sitio';
 $string['switcher_manage'] = 'Gestionar';
 $string['switcher_options'] = 'Opciones del panel';
 $string['switcher_remember'] = 'Recordar mi elección';
-$string['switcher_remember_help'] = 'Si está marcada, el panel que elijas aquí es el que se abrirá la próxima vez.';
+$string['switcher_remember_help'] = 'Si está marcada, el panel que elija aquí es el que se abrirá la próxima vez.';
 $string['themecolour_black'] = 'Negro';
 $string['themecolour_blue'] = 'Azul';
 $string['themecolour_cyan'] = 'Cian';
