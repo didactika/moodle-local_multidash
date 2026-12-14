@@ -71,7 +71,7 @@ const ImportReview = ({upload, scope, onImport, onAgain, onClose, text}: {
     const used = new Set(plan.dashboards.filter((dashboard) => included.includes(dashboard.index))
         .flatMap((dashboard) => dashboard.audience));
     const missing = plan.targets.filter((target) => !target.found && used.has(target.ref));
-    const matched = plan.targets.filter((target) => target.found && used.has(target.ref));
+    const matched = plan.targets.filter((target) => target.type !== 'all' && target.found && used.has(target.ref));
 
     /**
      * Create the dashboards chosen and show what was created.
