@@ -54,12 +54,15 @@ final class section {
      *
      * @param string $id Id, unique in its dashboard.
      * @param int[] $widths The width of each column, from left to right, in parts of the grid.
+     * @param bool $keepgaps Whether a column with no blocks keeps its room, out of edit mode.
      */
     public function __construct(
         /** @var string Id, unique in its dashboard. */
         public readonly string $id,
         /** @var int[] The width of each column, from left to right, in parts of the grid. */
         public readonly array $widths,
+        /** @var bool Whether a column with no blocks keeps its room, out of edit mode; otherwise the others take it. */
+        public readonly bool $keepgaps = false,
     ) {
     }
 
@@ -69,7 +72,7 @@ final class section {
      * Widths that do not add up to the grid, or with a column narrower than the least, are split evenly among the same number
      * of columns.
      *
-     * @param mixed $data An array or an object with id and widths.
+     * @param mixed $data An array or an object with id, widths and keepgaps.
      * @return self|null
      */
     public static function from_data(mixed $data): ?self {
@@ -78,7 +81,7 @@ final class section {
         if (!self::valid_id($id)) {
             return null;
         }
-        return new self($id, self::clean_widths((array) ($data['widths'] ?? [])));
+        return new self($id, self::clean_widths((array) ($data['widths'] ?? [])), !empty($data['keepgaps']));
     }
 
     /**
@@ -154,15 +157,18 @@ final class section {
     }
 
     /**
-     * The widths of the columns that have blocks, out of edit mode: the room of an empty column goes to the others, in the
-     * proportion they had, so the section keeps the whole width. What rounding leaves goes to the columns that lost the most
-     * to it.
+     * The widths of the columns shown out of edit mode: the room of an empty column goes to the others, in the proportion they
+     * had, so the section keeps the whole width, unless the section keeps its gaps, when every column is shown as it is. What
+     * rounding leaves goes to the columns that lost the most to it.
      *
      * @param bool[] $filled Whether each column has blocks, from left to right.
-     * @return int[] The width of each column that has blocks, by its place counted from 0; none when no column has.
+     * @return int[] The width of each column shown, by its place counted from 0; none when no column has blocks.
      */
     public function shown_widths(array $filled): array {
         $kept = array_filter($this->widths, fn(int $index): bool => !empty($filled[$index]), ARRAY_FILTER_USE_KEY);
+        if ($kept && $this->keepgaps) {
+            return $this->widths;
+        }
         $total = array_sum($kept);
         if ($total === 0 || $total === self::GRID) {
             return $kept;
@@ -187,6 +193,6 @@ final class section {
      * @return array
      */
     public function to_array(): array {
-        return ['id' => $this->id, 'widths' => $this->widths];
+        return ['id' => $this->id, 'widths' => $this->widths, 'keepgaps' => $this->keepgaps];
     }
 }

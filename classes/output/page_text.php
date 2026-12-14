@@ -32,6 +32,7 @@ class page_text {
         'cancel' => 'moodle',
         'closebuttontitle' => 'moodle',
         'delete' => 'moodle',
+        'helpprefix2' => 'moodle',
         'name' => 'moodle',
         'savechanges' => 'moodle',
         'status' => 'moodle',
@@ -39,10 +40,10 @@ class page_text {
 
     /** @var string[] The icons of Moodle the components draw, by id, so they follow the icons of the theme. */
     private const ICONS = [
-        'a/search', 'e/cancel', 'e/text_color', 'i/assignroles', 'i/checked', 'i/cohort', 'i/dashboard', 'i/dragdrop', 'i/export',
-        'i/import', 'i/info', 'i/invalid', 'i/moremenu', 'i/next', 'i/previous', 'i/reload', 'i/report', 'i/risk_xss', 'i/user',
-        'i/users', 'i/valid', 'i/warning', 't/add', 't/angles-left', 't/angles-right', 't/check', 't/copy', 't/delete', 't/down',
-        't/download', 't/edit', 't/hide', 't/preview', 't/show', 't/up',
+        'a/search', 'e/cancel', 'e/text_color', 'help', 'i/assignroles', 'i/checked', 'i/cohort', 'i/dashboard',
+        'i/dragdrop', 'i/export', 'i/import', 'i/info', 'i/invalid', 'i/moremenu', 'i/next', 'i/previous', 'i/reload',
+        'i/report', 'i/risk_xss', 'i/user', 'i/users', 'i/valid', 'i/warning', 't/add', 't/angles-left', 't/angles-right',
+        't/check', 't/copy', 't/delete', 't/down', 't/download', 't/edit', 't/hide', 't/preview', 't/show', 't/up',
     ];
 
     /**
@@ -59,11 +60,11 @@ class page_text {
         global $OUTPUT;
 
         $strings = get_string_manager()->load_component_strings('local_multidash', current_language());
+        foreach (self::CORE as $name => $component) {
+            $strings['core_' . $name] = get_string_manager()->get_string($name, $component);
+        }
         foreach ($strings as $name => $value) {
             $strings[$name] = preg_replace(['/\{\$a->([a-z_]+)\}/', '/\{\$a\}/'], ['{$1}', '{n}'], $value);
-        }
-        foreach (self::CORE as $name => $component) {
-            $strings['core_' . $name] = get_string($name, $component);
         }
         foreach (self::ICONS as $icon) {
             $strings['pix:' . $icon] = $OUTPUT->pix_icon($icon, '', 'core');

@@ -117,7 +117,7 @@ class manager {
      * Lay a dashboard out again: its sections, each with the widths of its columns.
      *
      * @param dashboard $dashboard The dashboard.
-     * @param array $sections The sections from top to bottom, each with id and widths; a section without id is a new one.
+     * @param array $sections The sections from top to bottom, each with id, widths and keepgaps; a section without id is a new one.
      * @return dashboard The dashboard after the change.
      */
     public function set_sections(dashboard $dashboard, array $sections): dashboard {

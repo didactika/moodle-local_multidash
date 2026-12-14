@@ -52,7 +52,7 @@ class save_sections extends external_api {
      * Keep the sections.
      *
      * @param int $id Id of the dashboard.
-     * @param array $sections The sections, each with id (empty for a new one) and widths.
+     * @param array $sections The sections, each with id (empty for a new one), widths and keepgaps.
      * @return array The sections as they were kept, with the ids of the new ones.
      */
     public static function execute(int $id, array $sections): array {
@@ -93,6 +93,7 @@ class save_sections extends external_api {
                 new external_value(PARAM_INT, 'Width of a column on a grid of 12'),
                 'The widths of its columns, from left to right'
             ),
+            'keepgaps' => new external_value(PARAM_BOOL, 'Whether an empty column keeps its room', VALUE_DEFAULT, false),
         ]);
     }
 }

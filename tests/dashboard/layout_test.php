@@ -135,4 +135,18 @@ final class layout_test extends \advanced_testcase {
         $this->assertSame([3, 9], (new section('a', [2, 5, 5]))->shown_widths([true, true, false]));
         $this->assertSame([], (new section('a', [6, 6]))->shown_widths([false, false]));
     }
+
+    /**
+     * A section that keeps its gaps shows every column as it is while one has blocks, and keeps the choice in the database.
+     */
+    public function test_keepgaps(): void {
+        $section = new section('a', [3, 6, 3], true);
+        $this->assertSame([3, 6, 3], $section->shown_widths([false, true, false]));
+        $this->assertSame([], $section->shown_widths([false, false, false]));
+
+        $this->assertFalse(section::from_data(['id' => 'a', 'widths' => [12]])->keepgaps);
+        $kept = layout::from_data(['sections' => json_encode([$section->to_array()])])->sections[0];
+        $this->assertTrue($kept->keepgaps);
+        $this->assertSame([3, 6, 3], $kept->widths);
+    }
 }

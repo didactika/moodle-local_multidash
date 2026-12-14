@@ -169,11 +169,13 @@ export interface DialogButtonsProps {
     saved: string;
 }
 
-/** One section of a dashboard: its id and the widths of its columns on the grid. */
+/** One section of a dashboard: its id, the widths of its columns on the grid and whether an empty column keeps its room. */
 export interface Section {
     /** Id of the section; empty for one the server has not kept yet. */
     id: string;
     widths: number[];
+    /** Whether a column with no blocks keeps its room out of edit mode; otherwise the others take it. */
+    keepgaps?: boolean;
 }
 
 /** The design of a dashboard, besides its sections. */

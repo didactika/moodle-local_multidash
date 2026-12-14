@@ -4,7 +4,8 @@
  *
  * The tooltips of Moodle for the icon buttons the components draw. Moodle gives a tooltip to what the server drew when the
  * page loads; what a component draws later gets the same one here, from the Bootstrap of the theme. The tooltip reads the
- * accessible name of its element every time it opens, so it always says what the button says.
+ * accessible name of its element every time it opens, so it always says what the button says; a help button says instead
+ * the help in its data-tooltip, and keeps it on a click, which is how it is read.
  *
  * @module     local_multidash/engine/tooltip
  * @copyright  2026 Didactika.org
@@ -37,8 +38,8 @@ const load = async(): Promise<TooltipClass | null> => {
 };
 
 /**
- * Give an element the tooltip of Moodle, with its accessible name. Used as the ref of the element, it returns what takes
- * the tooltip away when the element goes.
+ * Give an element the tooltip of Moodle, with its accessible name or, for a help button, its data-tooltip. Used as the ref
+ * of the element, it returns what takes the tooltip away when the element goes.
  *
  * @param element The element, or null when it goes.
  * @returns What takes the tooltip away.
@@ -50,12 +51,16 @@ export const tooltip = (element: HTMLElement | null): (() => void) | undefined =
     loading ??= load();
     let alive = true;
     // A click hides it, so it does not stay over a menu or a dialog the button opens.
-    const hide = (): void => void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.hide());
+    const hide = (): void => {
+        if (element.dataset.tooltip === undefined) {
+            void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.hide());
+        }
+    };
     element.addEventListener('click', hide);
     void loading.then((Tooltip) => {
         if (alive && Tooltip) {
             Tooltip.getOrCreateInstance(element, {
-                title: () => element.getAttribute('aria-label') ?? '',
+                title: () => element.dataset.tooltip ?? element.getAttribute('aria-label') ?? '',
                 trigger: 'hover focus',
             });
         }

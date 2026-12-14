@@ -3,8 +3,8 @@
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
  * The tools of one section in edit mode, drawn over it: the handle that moves it (dragged, or with the arrow keys while it
- * has the focus), its name, the button that opens the splits it can take and the one that removes it. Any other split is
- * made by dragging the handles between its columns.
+ * has the focus), its name, the menu with the splits it can take and whether an empty column keeps its room, with its help
+ * in a tooltip, and the button that removes it. Any other split is made by dragging the handles between its columns.
  *
  * @module     local_multidash/components/edit/SectionTools
  * @copyright  2026 Didactika.org
@@ -53,7 +53,9 @@ export function SplitItems({presets, current, onChoose, text}: {
  * is being dragged, what each tool does and the texts.
  * @returns The tools.
  */
-export default function SectionTools({section, index, count, presets, busy, dragging, onSplit, onDrag, onStep, onRemove, text}: {
+export default function SectionTools({
+    section, index, count, presets, busy, dragging, onSplit, onKeepGaps, onDrag, onStep, onRemove, text,
+}: {
     section: Section;
     index: number;
     count: number;
@@ -61,6 +63,7 @@ export default function SectionTools({section, index, count, presets, busy, drag
     busy: boolean;
     dragging: boolean;
     onSplit: (widths: number[]) => void;
+    onKeepGaps: () => void;
     onDrag: (event: ReactPointerEvent<HTMLButtonElement>) => void;
     onStep: (direction: -1 | 1) => void;
     onRemove: () => void;
@@ -116,6 +119,22 @@ export default function SectionTools({section, index, count, presets, busy, drag
                         }
                     }} />
                     <p className="small text-muted px-3 pt-2 mb-0" data-region="local_multidash-split-hint">{text('split_custom_help')}</p>
+                    <div className="dropdown-divider" />
+                    <div className="d-flex align-items-center pe-2">
+                        <button type="button" className="dropdown-item d-flex align-items-center gap-2"
+                            aria-pressed={Boolean(section.keepgaps)} onClick={() => {
+                                close();
+                                onKeepGaps();
+                            }}>
+                            <span className="lmd-check" aria-hidden="true" />
+                            {text('section_keepgaps')}
+                        </button>
+                        <button type="button" className="btn btn-link btn-icon btn-sm" ref={tooltip}
+                            data-tooltip={text('section_keepgaps_help')}
+                            aria-label={text('core_helpprefix2', text('section_keepgaps'))}>
+                            <Icon name="help" text={text} />
+                        </button>
+                    </div>
                 </>}
             </Menu>
             <button

@@ -6,7 +6,8 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  *
  * The tooltips of Moodle for the icon buttons the components draw. Moodle gives a tooltip to what the server drew when the
  * page loads; what a component draws later gets the same one here, from the Bootstrap of the theme. The tooltip reads the
- * accessible name of its element every time it opens, so it always says what the button says.
+ * accessible name of its element every time it opens, so it always says what the button says; a help button says instead
+ * the help in its data-tooltip, and keeps it on a click, which is how it is read.
  *
  * @module     local_multidash/engine/tooltip
  * @copyright  2026 Didactika.org
@@ -29,12 +30,16 @@ const tooltip = /* @__PURE__ */ __name((element) => {
   }
   loading ??= load();
   let alive = true;
-  const hide = /* @__PURE__ */ __name(() => void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.hide()), "hide");
+  const hide = /* @__PURE__ */ __name(() => {
+    if (element.dataset.tooltip === void 0) {
+      void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.hide());
+    }
+  }, "hide");
   element.addEventListener("click", hide);
   void loading.then((Tooltip) => {
     if (alive && Tooltip) {
       Tooltip.getOrCreateInstance(element, {
-        title: /* @__PURE__ */ __name(() => element.getAttribute("aria-label") ?? "", "title"),
+        title: /* @__PURE__ */ __name(() => element.dataset.tooltip ?? element.getAttribute("aria-label") ?? "", "title"),
         trigger: "hover focus"
       });
     }

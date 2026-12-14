@@ -36,7 +36,10 @@ const moveDashboard = /* @__PURE__ */ __name((id, places) => rows("local_multida
 const duplicateDashboard = /* @__PURE__ */ __name((id) => rows("local_multidash_duplicate_dashboard", { id }), "duplicateDashboard");
 const deleteDashboard = /* @__PURE__ */ __name((id, scope) => rows("local_multidash_delete_dashboard", { id, scope }), "deleteDashboard");
 const saveSections = /* @__PURE__ */ __name(async (id, sections) => {
-  const result = await fetchOne({ methodname: "local_multidash_save_sections", args: { id, sections } });
+  const result = await fetchOne({ methodname: "local_multidash_save_sections", args: {
+    id,
+    sections: sections.map(({ id: section, widths, keepgaps }) => ({ id: section, widths, keepgaps: Boolean(keepgaps) }))
+  } });
   return result.sections;
 }, "saveSections");
 const importDashboards = /* @__PURE__ */ __name(async (scope, draftid, include, replacements, enable) => {

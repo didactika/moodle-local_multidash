@@ -256,8 +256,8 @@ class view_page implements \renderable, \templatable {
     /**
      * One section: its columns, each with its width, Moodle's "Add a block" in edit mode and its blocks. Without edit mode a
      * section with no blocks at all is left out, and so is an empty column of a section with blocks: the others share its room,
-     * so the section keeps the whole width. In edit mode the section has every column it could have, the ones it does not use
-     * hidden.
+     * so the section keeps the whole width, unless the section keeps its gaps. In edit mode the section has every column it
+     * could have, the ones it does not use hidden.
      *
      * @param section $section The section.
      * @param int $index Its place, counted from 0.
@@ -278,7 +278,8 @@ class view_page implements \renderable, \templatable {
         if (!$editing && !$widths) {
             return null;
         }
-        foreach (array_keys(array_filter($filled)) as $column) {
+        // In edit mode every column is drawn; out of it, the ones shown, with or without blocks.
+        foreach (array_keys($editing ? $filled : $widths) as $column) {
             $region = $section->region($column);
             $columns[] = [
                 'region' => $region,

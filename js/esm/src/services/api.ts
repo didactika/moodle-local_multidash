@@ -100,7 +100,8 @@ export const deleteDashboard = (id: number, scope: Scope): Promise<DashboardRow[
  * @returns The sections as they were kept, with the ids of the new ones.
  */
 export const saveSections = async(id: number, sections: Section[]): Promise<Section[]> => {
-    const result = await fetchOne<{sections: Section[]}>({methodname: 'local_multidash_save_sections', args: {id, sections}});
+    const result = await fetchOne<{sections: Section[]}>({methodname: 'local_multidash_save_sections', args: {id,
+        sections: sections.map(({id: section, widths, keepgaps}) => ({id: section, widths, keepgaps: Boolean(keepgaps)}))}});
     return result.sections;
 };
 

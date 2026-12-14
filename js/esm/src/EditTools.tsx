@@ -348,6 +348,7 @@ const EditTools = ({id, name, sections: initial, spares: initialSpares, presets,
                 dragging={dragging === section.id}
                 text={text}
                 onSplit={(widths) => split(index, widths)}
+                onKeepGaps={() => void keep(sections.map((item, at) => at === index ? {...item, keepgaps: !item.keepgaps} : item))}
                 onDrag={(event) => drag(section.id, event)}
                 onStep={(direction) => void keep(moved(sections, index, index + direction))}
                 onRemove={() => blockCount(section.id) > 0 ? setRemoving(index) : remove(index)}
