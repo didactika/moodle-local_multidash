@@ -67,9 +67,9 @@
             <h5 class="offcanvas-title me-auto mr-auto" id="{{uniqid}}-title">{{title}}</h5>
             <button type="button" class="btn btn-link btn-icon btn-sm" data-action="design-cancel" data-close aria-label="{{closelabel}}">{{#pix}}e/cancel, core{{/pix}}</button>
         </div>
-        <div class="offcanvas-body d-flex flex-column gap-4">
-            <fieldset class="d-flex flex-column gap-2">
-                <legend class="h6 fw-bold mb-0">{{header}}</legend>
+        <div class="offcanvas-body d-flex flex-column">
+            <fieldset class="d-flex flex-column">
+                <legend class="h6 fw-bold">{{header}}</legend>
                 <div class="form-check form-switch mb-0">
                     <input class="form-check-input" type="checkbox" role="switch" id="{{uniqid}}-showtitle" data-action="design-switch" data-key="showtitle"{{#showtitle}} checked{{/showtitle}}>
                     <label class="form-check-label" for="{{uniqid}}-showtitle">{{showtitlelabel}}</label>
@@ -81,8 +81,8 @@
                     <div class="small text-muted">{{showdescriptionhint}}</div>
                 </div>
             </fieldset>
-            <fieldset class="d-flex flex-column gap-2">
-                <legend class="h6 fw-bold mb-0">{{page}}</legend>
+            <fieldset class="d-flex flex-column">
+                <legend class="h6 fw-bold">{{page}}</legend>
                 <div class="row g-2">
                     {{#widths}}
                         <div class="col-4">
@@ -104,8 +104,8 @@
                     <div class="small text-info" role="status" data-note="drawer" hidden>{{onsave}}</div>
                 </div>
             </fieldset>
-            <fieldset class="d-flex flex-column gap-2">
-                <legend class="h6 fw-bold mb-0">{{blocks}}</legend>
+            <fieldset class="d-flex flex-column">
+                <legend class="h6 fw-bold">{{blocks}}</legend>
                 <p class="small text-muted mb-0">{{blockshint}}</p>
                 <div class="row g-2">
                     {{#surfaces}}
@@ -118,8 +118,8 @@
                     {{/surfaces}}
                 </div>
             </fieldset>
-            <fieldset class="d-flex flex-column gap-2">
-                <legend class="h6 fw-bold mb-0">{{spacing}}</legend>
+            <fieldset class="d-flex flex-column">
+                <legend class="h6 fw-bold">{{spacing}}</legend>
                 <div class="row g-2">
                     {{#densities}}
                         <div class="col-6">
@@ -131,8 +131,8 @@
                     {{/densities}}
                 </div>
             </fieldset>
-            <fieldset class="d-flex flex-column gap-2">
-                <legend class="h6 fw-bold mb-0">{{colour}}</legend>
+            <fieldset class="d-flex flex-column">
+                <legend class="h6 fw-bold">{{colour}}</legend>
                 <p class="small text-muted mb-0">{{colourhint}}</p>
                 <div class="d-flex flex-wrap gap-2">
                     {{#accents}}

@@ -330,6 +330,62 @@ body.local-multidash-dragging {
     flex-direction: column;
 }
 
+// The spacing of the Design panel. The line under its head has as much room above as below, and the sections are far apart,
+// each with its name close to the hint under it and a little farther from its choices, which have room between them.
+.lmd [data-region="local_multidash-design"].offcanvas {
+    & > .offcanvas-header {
+        padding: 1rem 1.25rem 1rem 1.5rem;
+    }
+
+    & > .offcanvas-body {
+        gap: 2rem;
+        padding-top: 1.5rem;
+    }
+
+    & > .offcanvas-body > fieldset {
+        gap: 0.75rem;
+    }
+
+    // The name of a section is not one of the boxes the gap parts, so it keeps its own room below it.
+    & > .offcanvas-body > fieldset > legend {
+        margin-bottom: 0.75rem;
+    }
+
+    & > .offcanvas-body > fieldset > legend:has(+ p) {
+        margin-bottom: 0.25rem;
+    }
+
+    // A switch stands at the end of its line, as in the settings of a phone: what it does and its hint read first, from the edge
+    // of the panel as the other choices do.
+    & .form-switch {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1rem;
+        padding-left: 0;
+    }
+
+    & .form-switch > .form-check-input {
+        position: static;
+        grid-area: 1 / 2;
+        align-self: start;
+        float: none;
+        margin: 0.0625rem 0 0;
+    }
+
+    & .form-switch > :not(.form-check-input) {
+        grid-column: 1;
+    }
+
+    & .form-switch > .form-check-label {
+        grid-row: 1;
+    }
+
+    // The colours of the theme are a part of their own under the colours of the dashboard.
+    & [data-region="local_multidash-theme-colours"] {
+        margin-top: 0.5rem;
+    }
+}
+
 // The chosen tile of the Design panel takes the primary colour, as a chosen chip does: the tint of the grey of the theme is
 // too pale beside a drawing to tell which tile is chosen.
 .lmd [data-region="local_multidash-design"] [data-action="design-tile"]:is(.active, [aria-pressed="true"]) {
