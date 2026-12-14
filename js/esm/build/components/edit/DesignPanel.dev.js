@@ -220,10 +220,10 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
       onKeyDown: (event) => event.key === "Escape" && onCancel(),
       children: [
         /* @__PURE__ */ jsxDEV("div", { className: "offcanvas-header border-bottom gap-3", children: [
-          /* @__PURE__ */ jsxDEV("span", { className: "icon-box text-info", children: /* @__PURE__ */ jsxDEV(Icon, { name: "e/text_color", text }, void 0, false, {
+          /* @__PURE__ */ jsxDEV("span", { className: "icon-box text-warning", children: /* @__PURE__ */ jsxDEV(Icon, { name: "e/text_color", text }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
             lineNumber: 179,
-            columnNumber: 54
+            columnNumber: 57
           }, this) }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
             lineNumber: 179,
