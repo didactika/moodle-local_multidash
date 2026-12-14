@@ -110,10 +110,13 @@ if ($widthclass !== null) {
 foreach ($view->regions() as $region) {
     $PAGE->blocks->add_region($region);
 }
-// The theme names its own default region when it starts; the first column takes its place, so new blocks go there and a
-// block whose region the page does not have, such as the drawer when it is off, is shown there.
+// The theme names its own default region when it starts, where a block whose region the page does not have is shown. With the
+// drawer that is the drawer, as on the dashboard of Moodle, which keeps some blocks in a region the theme may not have, such
+// as side-post; without it, the first column takes its place, so the blocks of the drawer are shown there.
 $PAGE->initialise_theme_and_output();
-$PAGE->blocks->set_default_region($dashboard->layout->first_region());
+if (!$dashboard->layout->drawer) {
+    $PAGE->blocks->set_default_region($dashboard->layout->first_region());
+}
 
 if (access::can_edit($dashboard) && $PAGE->user_allowed_editing()) {
     if ($edit !== null && confirm_sesskey()) {
