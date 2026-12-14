@@ -16,9 +16,10 @@
  */
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {PointerEvent as ReactPointerEvent} from 'react';
+import {createRoot} from 'react-dom/client';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import DashboardTable from './components/dashboards/DashboardTable';
-import ImportReview from './components/dashboards/ImportReview';
+import ImportReview, {Steps} from './components/dashboards/ImportReview';
 import {Dialog, Empty, Icon, Pager, SearchBox, TableBox} from './components/common/ui';
 import {createText, escape} from './engine/text';
 import {startDrag} from './engine/dragsort';
@@ -188,7 +189,10 @@ const Dashboards = (props: DashboardsProps) => {
         void showModalForm<ImportUpload>({
             formClass: 'local_multidash\\form\\import_form',
             args: {scope},
-            title: text('import_title'),
+            // The title of a dialog of Moodle is HTML: the icon of the import goes with it, as in the other two steps.
+            title: `<span class="d-inline-flex align-items-center gap-2"><span class="icon-box text-success">${
+                text('pix:i/import')}</span><span>${text('import_title')}</span></span>`,
+            lead: (container) => createRoot(container).render(<Steps current={0} text={text} />),
             saveLabel: text('import_read'),
             returnFocus: importButton.current,
         }, (result) => setUpload(result));

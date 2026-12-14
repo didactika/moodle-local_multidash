@@ -22,6 +22,23 @@ const showModalForm = /* @__PURE__ */ __name(async (options, onSaved) => {
     modalConfig: { title: options.title, ...options.saveLabel ? { buttons: { save: options.saveLabel } } : {} },
     returnFocus: options.returnFocus ?? null
   });
+  const { lead } = options;
+  if (lead) {
+    const events = await requireAsync("core/modal_events");
+    const { bodyRendered } = "default" in events ? events.default : events;
+    form.addEventListener(form.events.LOADED, () => {
+      const root = form.modal.getRoot();
+      root.on(bodyRendered, () => {
+        const body = root[0].querySelector(".modal-body");
+        if (body && !body.querySelector(':scope > [data-region="lead"]')) {
+          const container = document.createElement("div");
+          container.dataset.region = "lead";
+          body.prepend(container);
+          lead(container);
+        }
+      });
+    }, { once: true });
+  }
   form.addEventListener(form.events.FORM_SUBMITTED, (event) => onSaved(event.detail));
   await form.show();
 }, "showModalForm");

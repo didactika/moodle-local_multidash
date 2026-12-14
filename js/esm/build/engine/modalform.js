@@ -1,4 +1,4 @@
-import{requireAsync as a}from"@moodle/lms/core/amd";/**
+import{requireAsync as l}from"@moodle/lms/core/amd";/**
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
@@ -9,4 +9,4 @@ import{requireAsync as a}from"@moodle/lms/core/amd";/**
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */const i=async(e,t)=>{const r=await a("core_form/modalform"),o="default"in r?r.default:r,s=new o({formClass:e.formClass,args:e.args,modalConfig:{title:e.title,...e.saveLabel?{buttons:{save:e.saveLabel}}:{}},returnFocus:e.returnFocus??null});s.addEventListener(s.events.FORM_SUBMITTED,n=>t(n.detail)),await s.show()};export{i as showModalForm};
+ */const g=async(e,i)=>{const n=await l("core_form/modalform"),m="default"in n?n.default:n,o=new m({formClass:e.formClass,args:e.args,modalConfig:{title:e.title,...e.saveLabel?{buttons:{save:e.saveLabel}}:{}},returnFocus:e.returnFocus??null}),{lead:a}=e;if(a){const t=await l("core/modal_events"),{bodyRendered:c}="default"in t?t.default:t;o.addEventListener(o.events.LOADED,()=>{const d=o.modal.getRoot();d.on(c,()=>{const r=d[0].querySelector(".modal-body");if(r&&!r.querySelector(':scope > [data-region="lead"]')){const s=document.createElement("div");s.dataset.region="lead",r.prepend(s),a(s)}})},{once:!0})}o.addEventListener(o.events.FORM_SUBMITTED,t=>i(t.detail)),await o.show()};export{g as showModalForm};
