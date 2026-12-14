@@ -341,20 +341,20 @@ class view_page implements \renderable, \templatable {
                 'url' => (new \moodle_url('/local/multidash/view.php', ['id' => $this->dashboard->id, 'edit' => 1,
                     'sesskey' => sesskey()]))->out(false)];
         }
-        if ($this->dashboard->is_site() && !$this->dashboard->is_standard() && $this->usable && access::can_create_own()) {
+        if ($this->dashboard->is_site() && !$this->dashboard->is_standard() && $this->usable && access::can_manage_own()) {
             $links[] = ['label' => get_string('action_copytomine', 'local_multidash'), 'icon' => 't/copy',
                 'url' => (new \moodle_url('/local/multidash/copy.php', ['id' => $this->dashboard->id,
                     'sesskey' => sesskey()]))->out(false)];
         }
-        if (access::can_create_own()) {
+        if (access::can_manage_own()) {
             $links[] = ['label' => get_string('mine_title', 'local_multidash'), 'icon' => 'i/dashboard',
                 'url' => (new \moodle_url('/local/multidash/mine.php'))->out(false)];
         }
-        if (access::can_manage()) {
+        if (access::can_manage_site()) {
             $links[] = ['label' => get_string('manage_title', 'local_multidash'), 'icon' => 'i/settings',
                 'url' => (new \moodle_url('/local/multidash/manage.php'))->out(false)];
         }
-        if (access::can_view_all()) {
+        if (access::can_view_others()) {
             $links[] = ['label' => get_string('report_title', 'local_multidash'), 'icon' => 'i/report',
                 'url' => (new \moodle_url('/local/multidash/report.php'))->out(false)];
         }

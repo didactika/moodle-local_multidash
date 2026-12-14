@@ -57,23 +57,23 @@ class access {
     }
 
     /**
-     * Whether a person may make dashboards of their own.
+     * Whether a person may create, change and delete dashboards of their own.
      *
      * @param int|null $userid Id of the person; the one who is logged in when null.
      * @return bool
      */
-    public static function can_create_own(?int $userid = null): bool {
-        return self::has('local/multidash:createown', $userid) && self::can_view($userid);
+    public static function can_manage_own(?int $userid = null): bool {
+        return self::has('local/multidash:manageown', $userid) && self::can_view($userid);
     }
 
     /**
-     * Whether a person may create, change and remove the dashboards of the site.
+     * Whether a person may create, change and delete the dashboards of the site.
      *
      * @param int|null $userid Id of the person; the one who is logged in when null.
      * @return bool
      */
-    public static function can_manage(?int $userid = null): bool {
-        return self::has('local/multidash:manage', $userid);
+    public static function can_manage_site(?int $userid = null): bool {
+        return self::has('local/multidash:managesite', $userid);
     }
 
     /**
@@ -87,13 +87,14 @@ class access {
     }
 
     /**
-     * Whether a person may see, preview and delete the dashboards of every person and of the site.
+     * Whether a person may see and preview the dashboards of others, personal ones included, in the report of every
+     * dashboard. It changes nothing by itself.
      *
      * @param int|null $userid Id of the person; the one who is logged in when null.
      * @return bool
      */
-    public static function can_view_all(?int $userid = null): bool {
-        return self::has('local/multidash:viewall', $userid);
+    public static function can_view_others(?int $userid = null): bool {
+        return self::has('local/multidash:viewothers', $userid);
     }
 
     /**
@@ -104,11 +105,12 @@ class access {
      * @return bool
      */
     public static function can_preview(dashboard $dashboard, ?int $userid = null): bool {
-        return self::can_edit($dashboard, $userid) || self::can_view_all($userid);
+        return self::can_edit($dashboard, $userid) || self::can_view_others($userid);
     }
 
     /**
-     * Whether a person may delete a dashboard: whoever may change it, or whoever looks after every dashboard.
+     * Whether a person may delete a dashboard: whoever may change it and, for the personal dashboard of someone else,
+     * whoever both sees the dashboards of others and manages the dashboards of the site.
      *
      * @param dashboard $dashboard The dashboard.
      * @param int|null $userid Id of the person; the one who is logged in when null.
@@ -118,7 +120,10 @@ class access {
         if ($dashboard->is_standard()) {
             return false;
         }
-        return self::can_edit($dashboard, $userid) || self::can_view_all($userid);
+        if (self::belongs_to_another($dashboard, $userid)) {
+            return self::can_view_others($userid) && self::can_manage_site($userid);
+        }
+        return self::can_edit($dashboard, $userid);
     }
 
     /**
@@ -130,9 +135,9 @@ class access {
      */
     public static function can_manage_scope(string $scope, ?int $userid = null): bool {
         return match ($scope) {
-            self::SCOPE_SITE => self::can_manage($userid),
-            self::SCOPE_ALL => self::can_view_all($userid),
-            default => self::can_create_own($userid),
+            self::SCOPE_SITE => self::can_manage_site($userid),
+            self::SCOPE_ALL => self::can_view_others($userid),
+            default => self::can_manage_own($userid),
         };
     }
 
@@ -144,9 +149,9 @@ class access {
      */
     public static function scope_capability(string $scope): string {
         return match ($scope) {
-            self::SCOPE_SITE => 'local/multidash:manage',
-            self::SCOPE_ALL => 'local/multidash:viewall',
-            default => 'local/multidash:createown',
+            self::SCOPE_SITE => 'local/multidash:managesite',
+            self::SCOPE_ALL => 'local/multidash:viewothers',
+            default => 'local/multidash:manageown',
         };
     }
 
@@ -202,16 +207,15 @@ class access {
      * @return bool
      */
     public static function can_edit(dashboard $dashboard, ?int $userid = null): bool {
-        global $USER;
-
         if ($dashboard->is_standard()) {
             // The dashboard of Moodle is changed with the editing of Moodle.
             return false;
         }
         if ($dashboard->is_site()) {
-            return self::can_manage($userid);
+            // The dashboards of the site belong to nobody: whoever manages them changes any of them.
+            return self::can_manage_site($userid);
         }
-        return $dashboard->ownerid === (int) ($userid ?? $USER->id) && self::can_create_own($userid);
+        return !self::belongs_to_another($dashboard, $userid) && self::can_manage_own($userid);
     }
 
     /**
@@ -223,7 +227,7 @@ class access {
      * @return bool
      */
     public static function can_order(dashboard $dashboard, ?int $userid = null): bool {
-        return $dashboard->is_standard() ? self::can_manage($userid) : self::can_edit($dashboard, $userid);
+        return $dashboard->is_standard() ? self::can_manage_site($userid) : self::can_edit($dashboard, $userid);
     }
 
     /**
@@ -279,19 +283,22 @@ class access {
      * @return string
      */
     public static function editing_capability(dashboard $dashboard): string {
-        return $dashboard->is_site() ? 'local/multidash:manage' : 'local/multidash:createown';
+        return $dashboard->is_site() ? 'local/multidash:managesite' : 'local/multidash:manageown';
     }
 
     /**
-     * The capability a person deletes a dashboard with: the one that reviews every dashboard, when they hold it, or the one
-     * that changes it.
+     * The capability a person deletes a dashboard with: the one that changes it or, for the personal dashboard of someone
+     * else, the first one they lack of the two it needs, seeing the dashboards of others and managing those of the site.
      *
      * @param dashboard $dashboard The dashboard.
      * @param int|null $userid Id of the person; the one who is logged in when null.
      * @return string
      */
     public static function deleting_capability(dashboard $dashboard, ?int $userid = null): string {
-        return self::can_view_all($userid) ? 'local/multidash:viewall' : self::editing_capability($dashboard);
+        if (!self::belongs_to_another($dashboard, $userid)) {
+            return self::editing_capability($dashboard);
+        }
+        return self::can_view_others($userid) ? 'local/multidash:managesite' : 'local/multidash:viewothers';
     }
 
     /**
@@ -302,6 +309,19 @@ class access {
      */
     public static function scope_of(dashboard $dashboard): string {
         return $dashboard->is_site() ? self::SCOPE_SITE : self::SCOPE_OWN;
+    }
+
+    /**
+     * Whether a dashboard is the personal dashboard of someone other than the person.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @param int|null $userid Id of the person; the one who is logged in when null.
+     * @return bool
+     */
+    private static function belongs_to_another(dashboard $dashboard, ?int $userid): bool {
+        global $USER;
+
+        return !$dashboard->is_site() && $dashboard->ownerid !== (int) ($userid ?? $USER->id);
     }
 
     /**

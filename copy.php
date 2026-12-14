@@ -35,7 +35,7 @@ $id = required_param('id', PARAM_INT);
 require_login(null, false);
 require_sesskey();
 $context = context_system::instance();
-require_capability('local/multidash:createown', $context);
+require_capability('local/multidash:manageown', $context);
 require_capability('local/multidash:view', $context);
 
 $PAGE->set_context($context);

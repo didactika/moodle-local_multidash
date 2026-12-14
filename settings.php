@@ -32,14 +32,14 @@ $ADMIN->add('local_multidash_category', new admin_externalpage(
     'local_multidash_manage',
     get_string('manage_title', 'local_multidash'),
     new moodle_url('/local/multidash/manage.php'),
-    'local/multidash:manage'
+    'local/multidash:managesite'
 ));
 
 $ADMIN->add('local_multidash_category', new admin_externalpage(
     'local_multidash_report',
     get_string('report_title', 'local_multidash'),
     new moodle_url('/local/multidash/report.php'),
-    'local/multidash:viewall'
+    'local/multidash:viewothers'
 ));
 
 if ($hassiteconfig) {
