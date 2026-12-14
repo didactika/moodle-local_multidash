@@ -42,7 +42,7 @@ final class resolver_test extends \advanced_testcase {
 
     /**
      * A person gets the enabled dashboards of the site given to everyone, to a role they have anywhere, to a cohort they
-     * are in or to them by name, in the order of the site, and then their own.
+     * are in or to them by name, in the order of the site, and then their own while they may have dashboards of their own.
      */
     public function test_available_by_every_kind_of_audience(): void {
         $this->resetAfterTest();
@@ -69,8 +69,12 @@ final class resolver_test extends \advanced_testcase {
         $own = $dashboards->create_dashboard(['ownerid' => $person->id]);
         $dashboards->create_dashboard(['ownerid' => $other->id]);
 
-        $available = (new resolver())->available((int) $person->id);
-        $this->assertSame([$all->id, $byrole->id, $bycohort->id, $byname->id, $own->id], self::ids($available));
+        $site = [$all->id, $byrole->id, $bycohort->id, $byname->id];
+        $this->assertSame($site, self::ids((new resolver())->available((int) $person->id)));
+
+        $userrole = (int) \core\di::get(\moodle_database::class)->get_field('role', 'id', ['shortname' => 'user']);
+        assign_capability('local/multidash:manageown', CAP_ALLOW, $userrole, \context_system::instance()->id, true);
+        $this->assertSame([...$site, $own->id], self::ids((new resolver())->available((int) $person->id)));
     }
 
     /**

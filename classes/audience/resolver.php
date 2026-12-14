@@ -48,7 +48,8 @@ class resolver {
     private array $available = [];
 
     /**
-     * The dashboards a person can use: the ones of the site in their order, then their own.
+     * The dashboards a person can use: the ones of the site in their order, then their own while they may have dashboards of
+     * their own. Without that, their own are kept but not used, until they may again.
      *
      * @param int $userid Id of the person.
      * @return dashboard[] By id.
@@ -93,11 +94,12 @@ class resolver {
 
         $site = [];
         $own = [];
+        $mayown = access::can_manage_own($userid);
         foreach ($records as $record) {
             $dashboard = dashboard::from_record($record);
             if ($dashboard->is_site()) {
                 $site[$dashboard->id] = $dashboard;
-            } else {
+            } else if ($mayown) {
                 $own[$dashboard->id] = $dashboard;
             }
         }
