@@ -123,22 +123,36 @@ export const variableOf = (accent) => {
 
 /**
  * What a colour of the theme is called: the name in the language of the person of a colour every theme of Bootstrap has, such
- * as --gray or --bs-teal, and otherwise the name the theme gave it, with a capital.
+ * as --gray or --bs-teal, followed by its shade for one such as --bs-gray-500 or --mds-color-teal-400, and otherwise the name
+ * the theme gave it, with a capital.
  *
  * @param {string} name The custom property.
  * @param {function(string): string} text The texts of the plugin, empty for one it has not.
  * @returns {string}
  */
 export const colourLabel = (name, text) => {
-    const bare = name.replace(/^--(bs-)?/, '');
-    const key = bare.replace(/-/g, '');
-    const known = /^[a-z0-9]+$/.test(key) ? text(`themecolour_${key}`) || text(`accent_${key}`) : '';
-    if (known) {
-        return known;
+    const bare = name.replace(/^--(bs-|mds-color-)?/, '');
+    const known = (key) => /^[a-z0-9]+$/.test(key) ? text(`themecolour_${key}`) || text(`accent_${key}`) : '';
+    const whole = known(bare.replace(/-/g, ''));
+    if (whole) {
+        return whole;
+    }
+    const shade = bare.match(/^([a-z]+)-(\d+)$/);
+    const hue = shade ? known(shade[1]) : '';
+    if (shade && hue) {
+        return `${hue} ${shade[2]}`;
     }
     const words = bare.replace(/-/g, ' ').trim();
     return words.charAt(0).toUpperCase() + words.slice(1);
 };
+
+/**
+ * The names of the colours of a palette: those of Bootstrap and those a theme adds to them, such as --teal, --bs-teal or
+ * --bs-gray-500, and the palette of Moodle, such as --mds-color-teal-400. The other custom properties holding a colour are for
+ * a state or a part of the page, such as --bs-danger-border-subtle or --mds-bg-interactive-danger-hover, belong to another
+ * plugin or mark the kinds of activity, such as --activitycontent, and are not offered.
+ */
+const PALETTE = /^--(?:(?:bs-)?(?!activity)[a-z]+(?:-dark|-\d{2,3})?|mds-color-[a-z]+-\d{2,3})$/;
 
 /** The least contrast with white a colour needs to be offered: a lighter one would not show on the page. */
 const MIN_CONTRAST = 1.5;
@@ -166,8 +180,9 @@ const contrastWithWhite = (drawn) => {
 };
 
 /**
- * The colours of the theme worth offering under the colours of Bootstrap: each colour once, under its first name, none that is
- * one of the colours of Bootstrap again and none too light to show on the page. The chosen colour is always offered.
+ * The colours of the theme worth offering under the colours of Bootstrap: those of a palette, each once, under its first name,
+ * none that is one of the colours of Bootstrap again and none too light to show on the page. The chosen colour is always
+ * offered.
  *
  * @param {Array<{name: string, value: string}>} colours The colours of the theme.
  * @param {string[]} accents The colours of Bootstrap offered above, such as primary.
@@ -188,7 +203,7 @@ export const offeredColours = (colours, accents, chosen) => {
     holder.append(probe, ...tiles);
     document.body.append(holder);
     const seen = new Set(tiles.map((tile) => window.getComputedStyle(tile).backgroundColor));
-    const offered = colours.filter(({name, value}) => {
+    const offered = colours.filter(({name}) => name === chosen || PALETTE.test(name)).filter(({name, value}) => {
         probe.style.color = '';
         probe.style.color = value;
         const drawn = window.getComputedStyle(probe).color;
