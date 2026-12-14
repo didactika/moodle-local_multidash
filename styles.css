@@ -4225,14 +4225,6 @@ html[data-version=v41] :is(.lmd, :is(.path-local-multidash, .path-admin-local-mu
     border-top: 3px solid var(--lmd-accent);
 }
 
-[data-region=local_multidash-dashboard][data-density=compact] [data-region=local_multidash-column] > [data-blockregion] > .card {
-    margin-bottom: 0.5rem;
-}
-
-[data-region=local_multidash-dashboard][data-density=compact] [data-blockregion] > .card > .card-body {
-    padding: 0.75rem;
-}
-
 [data-region=local_multidash-dashboard][data-editing] [data-region=local_multidash-column] {
     position: relative;
     min-height: 8rem;
@@ -4287,6 +4279,18 @@ html[data-version=v41] :is(.lmd, :is(.path-local-multidash, .path-admin-local-mu
         padding-left: 0;
     }
 }
+
+/* stylelint-disable declaration-no-important */
+
+[data-region=local_multidash-dashboard][data-density=compact] [data-region=local_multidash-column] > [data-blockregion] > .card {
+    margin-bottom: 0.5rem !important;
+}
+
+[data-region=local_multidash-dashboard][data-density=compact] [data-blockregion] > .card > .card-body {
+    padding: 0.75rem !important;
+}
+
+/* stylelint-enable declaration-no-important */
 
 [data-region=local_multidash-section-handle] {
     cursor: grab;
