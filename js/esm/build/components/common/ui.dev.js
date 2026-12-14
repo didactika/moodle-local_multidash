@@ -536,6 +536,7 @@ function Dialog({ title, icon, tone = "primary", children, footer, onClose, text
   }, this), document.body);
 }
 __name(Dialog, "Dialog");
+const NAME_MIN = 112;
 function useStableColumns(table, ready) {
   useLayoutEffect(() => {
     const element = table.current;
@@ -545,15 +546,23 @@ function useStableColumns(table, ready) {
     }
     const freeze = /* @__PURE__ */ __name(() => {
       const heads = Array.from(element.tHead?.rows[0]?.cells ?? []);
+      const first = element.tBodies[0]?.rows[0];
       element.style.tableLayout = "";
+      element.style.minWidth = "";
       heads.forEach((head) => {
         head.style.width = "";
       });
       const widths = heads.map((head) => head.getBoundingClientRect().width);
+      const names = first ? Array.from(first.cells).findIndex((cell) => cell.matches('th[scope="row"]')) : -1;
+      let others = 0;
       heads.forEach((head, index) => {
-        head.style.width = `${widths[index]}px`;
+        const kept = index !== names;
+        head.style.width = kept ? `${widths[index]}px` : "";
+        others += kept ? widths[index] : 0;
       });
+      element.style.minWidth = names < 0 ? "" : `${Math.ceil(others) + NAME_MIN}px`;
       element.style.tableLayout = "fixed";
+      box.toggleAttribute("data-scrolls", box.scrollWidth > box.clientWidth + 1);
     }, "freeze");
     freeze();
     let width = box.clientWidth;

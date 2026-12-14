@@ -416,9 +416,14 @@ export function Dialog({title, icon, tone = 'primary', children, footer, onClose
     </>, document.body);
 }
 
+/** The least width of the column of the names, in pixels (7rem): in a narrower box the table scrolls sideways. */
+const NAME_MIN = 112;
+
 /**
  * Keeps the columns of a table still: once the table has rows, the width the browser gives each column is measured and kept, so a
- * filter, a sort or another page never moves them. They are measured again only when the box of the table changes width.
+ * filter, a sort or another page never moves them. They are measured again only when the box of the table changes width. The
+ * column of the names, the headers of the rows, takes what the others leave, since its texts are cut with an ellipsis: the table
+ * fits its box until that column is down to its least width.
  *
  * @param table The table.
  * @param ready Whether the table has its first rows.
@@ -432,15 +437,24 @@ export function useStableColumns(table: RefObject<HTMLTableElement | null>, read
         }
         const freeze = (): void => {
             const heads = Array.from(element.tHead?.rows[0]?.cells ?? []);
+            const first = element.tBodies[0]?.rows[0];
             element.style.tableLayout = '';
+            element.style.minWidth = '';
             heads.forEach((head) => {
                 head.style.width = '';
             });
             const widths = heads.map((head) => head.getBoundingClientRect().width);
+            const names = first ? Array.from(first.cells).findIndex((cell) => cell.matches('th[scope="row"]')) : -1;
+            let others = 0;
             heads.forEach((head, index) => {
-                head.style.width = `${widths[index]}px`;
+                const kept = index !== names;
+                head.style.width = kept ? `${widths[index]}px` : '';
+                others += kept ? widths[index] : 0;
             });
+            element.style.minWidth = names < 0 ? '' : `${Math.ceil(others) + NAME_MIN}px`;
             element.style.tableLayout = 'fixed';
+            // The first column stays in sight on a phone only while the table really scrolls sideways.
+            box.toggleAttribute('data-scrolls', box.scrollWidth > box.clientWidth + 1);
         };
         freeze();
         let width = box.clientWidth;

@@ -124,7 +124,7 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
             <tr>
                 {!all && <th scope="col" className="table-handle"><span className="visually-hidden">{text('col_order')}</span></th>}
                 <th scope="col">{text('core_name')}</th>
-                {all && <th scope="col" className="d-none d-sm-table-cell">{text('col_owner')}</th>}
+                {all && <th scope="col" className="d-none d-lg-table-cell">{text('col_owner')}</th>}
                 {!all && <th scope="col" className="d-none d-xl-table-cell">{text('col_layout')}</th>}
                 <th scope="col" className="d-none d-xl-table-cell text-end">{text('col_blocks')}</th>
                 {!own && <th scope="col" className="d-none d-md-table-cell">{text('col_audience')}</th>}
@@ -153,15 +153,15 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                 </td>}
                 <th scope="row" className="text-start">
                     <span className="d-flex flex-column align-items-start" data-region="row-name">
-                        <span className="d-flex align-items-center gap-2 mw-100">
+                        <span className="d-flex align-items-center mw-100">
                             <a href={row.viewUrl} className="fw-bold text-truncate">{row.name}</a>
                             {row.standard && <span className="badge badge-soft rounded-pill text-bg-info">{text('badge_standard')}</span>}
                         </span>
                         {row.description !== '' && <span className="small text-muted fw-normal text-truncate mw-100">{row.description}</span>}
-                        {all && <span className="d-sm-none mt-1 mw-100"><Owner row={row} under text={text} /></span>}
+                        {all && <span className="d-lg-none mt-1 mw-100"><Owner row={row} under text={text} /></span>}
                     </span>
                 </th>
-                {all && <td className="d-none d-sm-table-cell"><Owner row={row} under={false} text={text} /></td>}
+                {all && <td className="d-none d-lg-table-cell"><Owner row={row} under={false} text={text} /></td>}
                 {!all && <td className="d-none d-xl-table-cell small">{row.layoutLabel}</td>}
                 <td className="d-none d-xl-table-cell text-end">{row.blocks}</td>
                 {!own && <td className="d-none d-md-table-cell">{row.site ? <Audience row={row} text={text} /> : <span className="small text-muted">

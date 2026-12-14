@@ -137,7 +137,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, sortable, dragging
         lineNumber: 126,
         columnNumber: 17
       }),
-      all && /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "d-none d-sm-table-cell", children: text("col_owner") }, void 0, false, {
+      all && /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "d-none d-lg-table-cell", children: text("col_owner") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
         lineNumber: 127,
         columnNumber: 25
@@ -224,7 +224,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, sortable, dragging
         columnNumber: 26
       }),
       /* @__PURE__ */ jsxDEV("th", { scope: "row", className: "text-start", children: /* @__PURE__ */ jsxDEV("span", { className: "d-flex flex-column align-items-start", "data-region": "row-name", children: [
-        /* @__PURE__ */ jsxDEV("span", { className: "d-flex align-items-center gap-2 mw-100", children: [
+        /* @__PURE__ */ jsxDEV("span", { className: "d-flex align-items-center mw-100", children: [
           /* @__PURE__ */ jsxDEV("a", { href: row.viewUrl, className: "fw-bold text-truncate", children: row.name }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
             lineNumber: 157,
@@ -245,7 +245,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, sortable, dragging
           lineNumber: 160,
           columnNumber: 52
         }),
-        all && /* @__PURE__ */ jsxDEV("span", { className: "d-sm-none mt-1 mw-100", children: /* @__PURE__ */ jsxDEV(Owner, { row, under: true, text }, void 0, false, {
+        all && /* @__PURE__ */ jsxDEV("span", { className: "d-lg-none mt-1 mw-100", children: /* @__PURE__ */ jsxDEV(Owner, { row, under: true, text }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
           lineNumber: 161,
           columnNumber: 73
@@ -263,7 +263,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, sortable, dragging
         lineNumber: 154,
         columnNumber: 17
       }),
-      all && /* @__PURE__ */ jsxDEV("td", { className: "d-none d-sm-table-cell", children: /* @__PURE__ */ jsxDEV(Owner, { row, under: false, text }, void 0, false, {
+      all && /* @__PURE__ */ jsxDEV("td", { className: "d-none d-lg-table-cell", children: /* @__PURE__ */ jsxDEV(Owner, { row, under: false, text }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
         lineNumber: 164,
         columnNumber: 64

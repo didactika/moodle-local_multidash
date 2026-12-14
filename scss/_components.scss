@@ -109,6 +109,11 @@ html[data-version="v41"] :is(.lmd, :is(.path-local-multidash, .path-admin-local-
 
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="row-name"] { min-width: 0; max-width: min(18rem, 40vw); }
+// When the name and the chip of the standard dashboard do not fit side by side, the chip goes under the name, so the name keeps the
+// width of the column.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="row-name"] > .d-flex { flex-wrap: wrap; column-gap: .5rem; }
+// On a narrow screen, where the column of the names is the one that gives way, a name takes two lines before it is cut.
+@media (max-width: 991.98px) { :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="row-name"] > .d-flex > a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; } }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="avatar"] { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background-color: var(--lmd-primary-soft-2); color: var(--lmd-primary-ink); font-size: .75rem; font-weight: 700; }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table :is(th, td).table-handle { width: 1%; padding-inline: .5rem; text-align: center; }

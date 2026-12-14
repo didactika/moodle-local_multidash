@@ -232,10 +232,12 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) th[aria-sort="descending"] .table-sort::after { opacity: 1; color: var(--lmd-primary); }
 
 
+// On a phone the cells keep to one line; the first column stays in sight only while the table scrolls sideways, which the
+// script of the table says with data-scrolls.
 @media (max-width: 767.98px) {
   :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive .table th, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive .table td { white-space: nowrap; }
-  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive .table th:first-child, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive .table td:first-child { position: sticky; inset-inline-start: 0; z-index: 1; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; background-color: var(--lmd-surface); box-shadow: inset -1px 0 0 var(--lmd-hairline); }
-  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive .table thead th:first-child { z-index: 2; }
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-scrolls] .table th:first-child, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-scrolls] .table td:first-child { position: sticky; inset-inline-start: 0; z-index: 1; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; background-color: var(--lmd-surface); box-shadow: inset -1px 0 0 var(--lmd-hairline); }
+  :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-responsive[data-scrolls] .table thead th:first-child { z-index: 2; }
 }
 
 /* stylelint-enable csstree/validator, max-line-length */
