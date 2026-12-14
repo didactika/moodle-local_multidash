@@ -65,15 +65,21 @@ const variableOf = /* @__PURE__ */ __name((accent) => {
   return VARIABLE.test(name) ? name : null;
 }, "variableOf");
 const colourLabel = /* @__PURE__ */ __name((name, text) => {
-  const bare = name.replace(/^--(bs-)?/, "");
-  const key = bare.replace(/-/g, "");
-  const known = /^[a-z0-9]+$/.test(key) ? text(`themecolour_${key}`) || text(`accent_${key}`) : "";
-  if (known) {
-    return known;
+  const bare = name.replace(/^--(bs-|mds-color-)?/, "");
+  const known = /* @__PURE__ */ __name((key) => /^[a-z0-9]+$/.test(key) ? text(`themecolour_${key}`) || text(`accent_${key}`) : "", "known");
+  const whole = known(bare.replace(/-/g, ""));
+  if (whole) {
+    return whole;
+  }
+  const shade = bare.match(/^([a-z]+)-(\d+)$/);
+  const hue = shade ? known(shade[1]) : "";
+  if (shade && hue) {
+    return `${hue} ${shade[2]}`;
   }
   const words = bare.replace(/-/g, " ").trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
 }, "colourLabel");
+const PALETTE = /^--(?:(?:bs-)?(?!activity)[a-z]+(?:-dark|-\d{2,3})?|mds-color-[a-z]+-\d{2,3})$/;
 const MIN_CONTRAST = 1.5;
 const DRAWN = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)$/;
 const contrastWithWhite = /* @__PURE__ */ __name((drawn) => {
@@ -101,7 +107,7 @@ const offeredColours = /* @__PURE__ */ __name((colours, accents, chosen) => {
   holder.append(probe, ...tiles);
   document.body.append(holder);
   const seen = new Set(tiles.map((tile) => window.getComputedStyle(tile).backgroundColor));
-  const offered = colours.filter(({ name, value }) => {
+  const offered = colours.filter(({ name }) => name === chosen || PALETTE.test(name)).filter(({ name, value }) => {
     probe.style.color = "";
     probe.style.color = value;
     const drawn = window.getComputedStyle(probe).color;
