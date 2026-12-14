@@ -38,7 +38,9 @@ const Audience = ({row, text}: {row: DashboardRow; text: Text}) => {
         </span>;
     }
     if (row.audience.length === 0) {
-        return <span className="small text-muted">{text('audience_nobody')}</span>;
+        return <span className="badge badge-soft rounded-pill text-bg-warning">
+            <Icon name="i/warning" text={text} /> {text('audience_nobody')}
+        </span>;
     }
     const more = Math.max(0, row.audience.length - SHOWN) + row.audienceMore;
     return <span className="d-flex flex-wrap gap-1">

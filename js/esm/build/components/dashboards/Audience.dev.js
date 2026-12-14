@@ -39,7 +39,15 @@ const Audience = /* @__PURE__ */ __name(({ row, text }) => {
     });
   }
   if (row.audience.length === 0) {
-    return /* @__PURE__ */ jsxDEV("span", { className: "small text-muted", children: text("audience_nobody") }, void 0, false, {
+    return /* @__PURE__ */ jsxDEV("span", { className: "badge badge-soft rounded-pill text-bg-warning", children: [
+      /* @__PURE__ */ jsxDEV(Icon, { name: "i/warning", text }, void 0, false, {
+        fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
+        lineNumber: 42,
+        columnNumber: 13
+      }),
+      " ",
+      text("audience_nobody")
+    ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
       lineNumber: 41,
       columnNumber: 16
@@ -57,7 +65,7 @@ const Audience = /* @__PURE__ */ __name(({ row, text }) => {
           children: [
             /* @__PURE__ */ jsxDEV(Icon, { name: kind.icon, text }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-              lineNumber: 49,
+              lineNumber: 51,
               columnNumber: 17
             }),
             " ",
@@ -68,19 +76,19 @@ const Audience = /* @__PURE__ */ __name(({ row, text }) => {
         true,
         {
           fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-          lineNumber: 47,
+          lineNumber: 49,
           columnNumber: 20
         }
       );
     }),
     more > 0 && /* @__PURE__ */ jsxDEV("span", { className: "badge badge-soft rounded-pill text-bg-secondary", title: text("audience_more_title", more), children: text("audience_more", more) }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-      lineNumber: 52,
+      lineNumber: 54,
       columnNumber: 22
     })
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-    lineNumber: 44,
+    lineNumber: 46,
     columnNumber: 12
   });
 }, "Audience");

@@ -2488,6 +2488,10 @@
     color: var(--lmd-c-ink) !important;
 }
 
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-soft > .icon {
+    color: inherit !important;
+}
+
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .badge-outline {
     background-color: transparent !important;
     box-shadow: inset 0 0 0 1px var(--lmd-c);

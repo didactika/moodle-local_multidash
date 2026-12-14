@@ -179,8 +179,10 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                 {all && <td className="d-none d-lg-table-cell"><Owner row={row} under={false} text={text} /></td>}
                 {!all && <td className="d-none d-xl-table-cell small">{row.layoutLabel}</td>}
                 <td className="d-none d-xl-table-cell text-end">{row.blocks}</td>
-                {!own && <td className="d-none d-md-table-cell">{row.site ? <Audience row={row} text={text} /> : <span className="small text-muted">
-                    {text('audience_owner_only')}</span>}</td>}
+                {!own && <td className="d-none d-md-table-cell">{row.site ? <Audience row={row} text={text} />
+                    : <span className="badge badge-soft rounded-pill text-bg-secondary">
+                        <Icon name="i/user" text={text} /> {text('audience_owner_only')}
+                    </span>}</td>}
                 {!own && <td className="d-none d-sm-table-cell">
                     <span className={`badge badge-soft rounded-pill text-bg-${row.enabled ? 'success' : 'secondary'}`}>
                         {text(row.enabled ? 'status_enabled' : 'status_disabled')}
