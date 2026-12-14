@@ -50,15 +50,30 @@ const Owner = ({row, under, text}: {row: DashboardRow; under: boolean; text: Tex
         : <span className="d-inline-flex align-items-center gap-2 text-nowrap">{avatar}{row.owner}</span>;
 };
 
-/** The place an action leaves when the row cannot take it, so the buttons of every row line up. */
-const Gap = ({className = ''}: {className?: string}) =>
-    <span className={`btn btn-icon btn-sm invisible${className ? ` ${className}` : ''}`} aria-hidden="true" />;
+/**
+ * An action the row cannot take, shown disabled in its place, so the buttons of every row line up and it is plain what cannot
+ * be done.
+ *
+ * @param props The icon, its colour, its label, the name of the row and classes of its own.
+ * @returns The button.
+ */
+const Disabled = ({icon, tone, label, name, text, className = ''}: {
+    icon: string;
+    tone: string;
+    label: string;
+    name: string;
+    text: Text;
+    className?: string;
+}) => <button type="button" disabled aria-label={`${label}: ${name}`}
+    className={`btn btn-link btn-icon btn-sm${tone ? ` text-${tone}` : ''}${className ? ` ${className}` : ''}`}>
+    <Icon name={icon} text={text} />
+</button>;
 
 /**
- * An icon button of a row that goes to another page, or its empty place.
+ * An icon button of a row that goes to another page, or the same disabled when the row cannot take it.
  *
  * @param props The address, the icon, its colour, the label and the name of the row.
- * @returns The link or its place.
+ * @returns The link or the disabled button.
  */
 const RowLink = ({url, icon, tone, label, name, text, className = ''}: {
     url: string;
@@ -72,13 +87,13 @@ const RowLink = ({url, icon, tone, label, name, text, className = ''}: {
 }) => (url
     ? <a className={`btn btn-link btn-icon btn-sm text-${tone}${className ? ` ${className}` : ''}`} href={url} ref={tooltip} aria-label={`${label}: ${name}`}
         data-action={icon}><Icon name={icon} text={text} /></a>
-    : <Gap className={className} />);
+    : <Disabled icon={icon} tone={tone} label={label} name={name} text={text} className={className} />);
 
 /**
- * An icon button of a row that changes the list, or its empty place.
+ * An icon button of a row that changes the list, or the same disabled when the row cannot take it.
  *
  * @param props Whether the action can be taken, its icon, its colour, its label, the name of the row and what to do.
- * @returns The button or its place.
+ * @returns The button, maybe disabled.
  */
 const RowButton = ({shown, icon, tone = '', label, name, busy, onClick, text}: {
     shown: boolean;
@@ -92,7 +107,7 @@ const RowButton = ({shown, icon, tone = '', label, name, busy, onClick, text}: {
 }) => (shown
     ? <button type="button" className={`btn btn-link btn-icon btn-sm${tone ? ` text-${tone}` : ''}`} disabled={busy} ref={tooltip} aria-label={`${label}: ${name}`}
         onClick={(event) => onClick(event.currentTarget)}><Icon name={icon} text={text} /></button>
-    : <Gap />);
+    : <Disabled icon={icon} tone={tone} label={label} name={name} text={text} />);
 
 /**
  * The table of the dashboards of a page.
