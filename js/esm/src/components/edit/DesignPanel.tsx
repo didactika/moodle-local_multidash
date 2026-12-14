@@ -29,8 +29,8 @@ import type {Design, Option, Text} from '../../types';
  * @returns The group.
  */
 function Group({title, hint, children}: {title: string; hint?: string; children: ReactNode}) {
-    return <fieldset className="d-flex flex-column gap-2">
-        <legend className="h6 fw-bold mb-0">{title}</legend>
+    return <fieldset className="d-flex flex-column">
+        <legend className="h6 fw-bold">{title}</legend>
         {hint && <p className="small text-muted mb-0">{hint}</p>}
         {children}
     </fieldset>;
@@ -180,7 +180,7 @@ export default function DesignPanel({saved, design, options, percent, busy, onCh
                 <h5 className="offcanvas-title me-auto" id={titleId}>{text('design_title')}</h5>
                 <button type="button" className="btn-close" aria-label={text('core_closebuttontitle')} onClick={onCancel} />
             </div>
-            <div className="offcanvas-body d-flex flex-column gap-4">
+            <div className="offcanvas-body d-flex flex-column">
                 <Group title={text('design_header')}>
                     <Switch checked={design.showtitle} label={text('design_showtitle')}
                         note={design.showtitle !== saved.showtitle ? text('design_onsave') : undefined}

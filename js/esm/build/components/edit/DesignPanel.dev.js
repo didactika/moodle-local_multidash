@@ -23,8 +23,8 @@ import { Icon } from "../common/ui";
 import { tooltip } from "../../engine/tooltip";
 import { VARIABLE_PREFIX, colourLabel, offeredColours, searchColours, themeColours, variableOf } from "../../lib/themecolours";
 function Group({ title, hint, children }) {
-  return /* @__PURE__ */ jsxDEV("fieldset", { className: "d-flex flex-column gap-2", children: [
-    /* @__PURE__ */ jsxDEV("legend", { className: "h6 fw-bold mb-0", children: title }, void 0, false, {
+  return /* @__PURE__ */ jsxDEV("fieldset", { className: "d-flex flex-column", children: [
+    /* @__PURE__ */ jsxDEV("legend", { className: "h6 fw-bold", children: title }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
       lineNumber: 33,
       columnNumber: 9
@@ -244,7 +244,7 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
           lineNumber: 178,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ jsxDEV("div", { className: "offcanvas-body d-flex flex-column gap-4", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "offcanvas-body d-flex flex-column", children: [
           /* @__PURE__ */ jsxDEV(Group, { title: text("design_header"), children: [
             /* @__PURE__ */ jsxDEV(
               Switch,

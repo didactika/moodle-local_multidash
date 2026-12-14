@@ -4528,6 +4528,55 @@ body.local-multidash-dragging {
     flex-direction: column;
 }
 
+.lmd [data-region=local_multidash-design].offcanvas > .offcanvas-header {
+    padding: 1rem 1.25rem 1rem 1.5rem;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas > .offcanvas-body {
+    gap: 2rem;
+    padding-top: 1.5rem;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas > .offcanvas-body > fieldset {
+    gap: 0.75rem;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas > .offcanvas-body > fieldset > legend {
+    float: none;
+    margin-bottom: 0.75rem;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas > .offcanvas-body > fieldset > legend:has(+ p) {
+    margin-bottom: 0.25rem;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas .form-switch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    padding-left: 0;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas .form-switch > .form-check-input {
+    position: static;
+    grid-area: 1/2;
+    align-self: start;
+    float: none;
+    margin: 0.0625rem 0 0;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas .form-switch > :not(.form-check-input) {
+    grid-column: 1;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas .form-switch > .form-check-label {
+    grid-row: 1;
+}
+
+.lmd [data-region=local_multidash-design].offcanvas [data-region=local_multidash-theme-colours] {
+    margin-top: 0.5rem;
+}
+
 .lmd [data-region=local_multidash-design] [data-action=design-tile]:is(.active, [aria-pressed=true]) {
     --lmd-c: var(--lmd-primary);
     --lmd-c-soft: var(--lmd-primary-soft);
