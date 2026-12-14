@@ -260,6 +260,7 @@ $string['split_custom_help'] = 'Faites glisser la ligne entre deux colonnes pour
 $string['split_label'] = 'Colonnes de {$a->section}';
 $string['split_title'] = 'Colonnes de cette section';
 $string['standard_description'] = 'Le tableau de bord de Moodle, tel que chacun l’organise. Il se modifie dans Moodle et reste si le plugin est désinstallé.';
+$string['standard_editown'] = 'Vous modifiez votre propre copie de ce tableau de bord. <a href="{$a}">Modifiez celui par défaut</a> pour le changer pour tous.';
 $string['standard_name'] = 'Tableau de bord de Moodle';
 $string['status_disabled'] = 'Désactivé';
 $string['status_enabled'] = 'Activé';

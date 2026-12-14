@@ -260,6 +260,7 @@ $string['split_custom_help'] = 'Trascini la linea tra due colonne per cambiarne 
 $string['split_label'] = 'Colonne di {$a->section}';
 $string['split_title'] = 'Colonne di questa sezione';
 $string['standard_description'] = 'La dashboard di Moodle, come ciascuno la organizza. Si modifica in Moodle e rimane se il plugin viene disinstallato.';
+$string['standard_editown'] = 'Stai modificando la tua copia di questa dashboard. <a href="{$a}">Modifica quella predefinita</a> per cambiarla per tutti.';
 $string['standard_name'] = 'Dashboard di Moodle';
 $string['status_disabled'] = 'Disattivata';
 $string['status_enabled'] = 'Attivata';
