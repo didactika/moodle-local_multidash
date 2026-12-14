@@ -2,3 +2,7 @@
 # each checkout and must not reach the repository or the release zip.
 /phpunit.xml
 /tests/phpunit.xml
+
+# Agent skills installed locally for this checkout.
+/.agents/
+/skills-lock.json
