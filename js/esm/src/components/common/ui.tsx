@@ -287,12 +287,34 @@ export function Pager({page, perpage, total, options, disabled, text, onChange}:
 /** The least height of the box of a table, in pixels (18rem), however short the window is. */
 const TABLE_MIN = 288;
 
-/** The room left under the box of a table, in pixels, for the margin of the page. */
-const TABLE_ROOM = 24;
+/**
+ * The room the page keeps under a card, down to its end, in pixels: the margin of the card, the bottom padding, border and margin
+ * of each box around it, and what comes after each of them. A card that ends that far above the bottom of the window leaves the
+ * page nothing to scroll.
+ *
+ * @param card The card.
+ * @returns The room.
+ */
+const roomUnder = (card: HTMLElement): number => {
+    const size = (value: string): number => parseFloat(value) || 0;
+    let room = 0;
+    for (let node: HTMLElement | null = card; node && node !== document.body; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        room += size(style.marginBottom) + (node === card ? 0 : size(style.paddingBottom) + size(style.borderBottomWidth));
+        for (let next = node.nextElementSibling; next; next = next.nextElementSibling) {
+            const after = getComputedStyle(next);
+            if (after.display !== 'none' && after.float === 'none' && !['absolute', 'fixed'].includes(after.position)) {
+                room += next.getBoundingClientRect().height + size(after.marginTop) + size(after.marginBottom);
+            }
+        }
+    }
+    return room;
+};
 
 /**
  * The height of the box of a table: what is left of the window from where the box starts, less what comes under it in its card
- * (the pager), so on a computer the filters, the table and the pager fit the window without scrolling the page. It is one height
+ * (the pager) and the room the page keeps under the card, so on a computer the filters, the table and the pager fit the window
+ * without scrolling the page. It is one height
  * whatever the table holds, measured again when the window changes size or what is above it moves it.
  *
  * @param box The box of the table.
@@ -313,7 +335,7 @@ export function useFitHeight(box: RefObject<HTMLElement | null>): void {
             // The line of the card stays under the empty state, so it is not part of what the empty state takes the place of.
             const line = frame ? parseFloat(getComputedStyle(frame).borderBottomWidth) || 0 : 0;
             const below = card ? Math.max(0, card.bottom - rect.bottom - line) : 0;
-            const height = Math.max(TABLE_MIN, window.innerHeight - top - below - TABLE_ROOM);
+            const height = Math.max(TABLE_MIN, window.innerHeight - top - below - line - roomUnder(frame ?? element));
             // On the card, so the empty state that may take the place of the table and of its pager has the same height.
             const holder = frame ?? element;
             holder.style.setProperty('--lmd-table-h', height + 'px');
