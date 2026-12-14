@@ -95,7 +95,10 @@ const review = async(upload, scope, handlers, text) => {
         audiencelabel: text('col_audience'),
         dashboards: plan.dashboards.map((dashboard) => ({
             ...dashboard,
-            contents: text('import_contents', {sections: dashboard.sections, blocks: dashboard.blocks}),
+            contents: text('import_contents', {
+                sections: text(dashboard.sections === 1 ? 'layout_sections_one' : 'layout_sections_many', dashboard.sections),
+                blocks: text(dashboard.blocks === 1 ? 'import_blocks_one' : 'import_blocks_many', dashboard.blocks),
+            }),
             hasaudience: dashboard.audience.length > 0,
             audience: dashboard.audience.map((ref) => targets.get(ref)).filter(Boolean).map((target) => ({
                 ref: target.ref,
