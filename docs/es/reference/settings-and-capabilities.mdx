@@ -11,7 +11,7 @@ order: 10
 <Screenshot src="asset:settings.webp" alt="La página de ajustes del plugin con sus tres ajustes" caption="Los ajustes del plugin." url="/admin/settings.php?section=local_multidash_settings" />
 
 1. **Abrir estos paneles en lugar del estándar** (`local_multidash/replacedashboard`, activado por defecto). Una persona que puede ver un panel del plugin va a él al abrir el Área personal del sitio. Quien no tiene ninguno conserva el panel estándar.
-2. **Recordar el panel elegido** (`local_multidash/remembercurrent`, activado por defecto). El panel al que alguien cambia es el que encuentra la próxima vez que vuelve. Cada persona puede desactivarlo con **Abrirlo la próxima vez**. Cuando está desactivado, la elección dura hasta que la persona cierra la sesión.
+2. **Recordar el panel elegido** (`local_multidash/remembercurrent`, activado por defecto). El panel al que alguien cambia es el que encuentra la próxima vez que vuelve. Cada persona puede desactivarlo con **Recordar mi elección**. Cuando está desactivado, la elección dura hasta que la persona cierra la sesión.
 3. **Las secciones se pueden plegar** (`local_multidash/collapsiblesections`, desactivado por defecto). Cada sección tiene una línea con su nombre que la pliega o la abre, y los paneles de cada persona quedan como los dejó. Cuando está desactivado, todas las secciones aparecen abiertas y no se recuerda nada.
 
 ## Página de inicio
@@ -55,6 +55,6 @@ Todas las capacidades se comprueban en el contexto del sistema.
 | Tabla `local_multidash_dash` | Cada panel: nombre, descripción, dueño (vacío para el sitio), estado, orden, disposición y diseño |
 | Tabla `local_multidash_assign` | Quién puede ver cada panel del sitio: el tipo de audiencia y el rol, la cohorte o la persona |
 | Bloques de Moodle | Los bloques de cada panel, como instancias de bloque del contexto del sistema (paneles del sitio) o del contexto de usuario del dueño (paneles personales) |
-| Preferencias de usuario | `local_multidash_current` (el panel elegido), `local_multidash_remember` (**Abrirlo la próxima vez**) y `local_multidash_collapsed` (las secciones plegadas) |
+| Preferencias de usuario | `local_multidash_current` (el panel elegido), `local_multidash_remember` (**Recordar mi elección**) y `local_multidash_collapsed` (las secciones plegadas) |
 
 Cuando se elimina un rol, una cohorte o un usuario, se eliminan las reglas que los nombraban; cuando se elimina un usuario, también se eliminan sus paneles personales. El plugin implementa la API de privacidad: exporta y elimina los paneles personales de una persona, los paneles que se le asignaron por su nombre y sus preferencias.

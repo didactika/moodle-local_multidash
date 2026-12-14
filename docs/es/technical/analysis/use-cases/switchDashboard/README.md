@@ -19,7 +19,7 @@ Requisitos: [README](../../../requirements/use-cases/switchDashboard/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Menú del panel | frontera | Enumera los paneles y el interruptor **Abrirlo la próxima vez**. |
+| Menú del panel | frontera | Enumera los paneles y la casilla **Recordar mi elección**. |
 | Resolvedor | control | Comprueba la elección y la conserva. |
 | Preferencias | control | Indica si el sitio y la persona recuerdan la elección. |
 | Elección | entidad | El panel elegido, en la sesión y en las preferencias. |

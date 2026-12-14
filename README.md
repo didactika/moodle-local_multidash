@@ -4,29 +4,32 @@
 
 # Multiple dashboards for Moodle
 
-*Several dashboards per person, each with its own arrangement, look and blocks, given by role, cohort or name*
+*Multiple dashboards per person, each with its own sections, design and blocks, given by role, cohort or user*
 
 [![Release](https://img.shields.io/github/v/release/didactika/moodle-local_multidash?filter=v*-m405&style=flat-square)](https://github.com/didactika/moodle-local_multidash/releases)
 [![Moodle](https://img.shields.io/badge/Moodle-4.5_to_5.2-f98012?style=flat-square&logo=moodle&logoColor=white)](https://moodle.org)
 [![PHP](https://img.shields.io/badge/PHP-8.1+-777bb4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
 [![License](https://img.shields.io/badge/License-GPL_v3-blue?style=flat-square)](LICENSE)
 
-[Documentation](https://docs.didactika.org/en/plugins/local-multidash/) • [Overview](#overview) • [Installation](#installation) • [Usage](#usage) • [Capabilities](#capabilities) • [Configuration](#configuration) • [Development](#development) • [License](#license)
+[Documentation](https://docs.didactika.org/en/plugins/local-multidash/) • [Overview](#overview) • [Installation](#installation) • [Usage](#usage) • [Capabilities](#capabilities) • [Configuration](#configuration) • [Development](#development) • [Troubleshooting](#troubleshooting)
 
 </div>
 
-Multiple dashboards (`local_multidash`) replaces the single Moodle dashboard with as many dashboards as a site needs. Administrators design dashboards and give them to everyone, to roles, to cohorts or to named people; people who are allowed to can also make dashboards of their own. Whoever gets more than one changes between them, and the one they choose can be kept for the next time.
+Multiple dashboards (`local_multidash`) replaces the single Moodle dashboard with as many dashboards as a site needs. Administrators design dashboards and give them to everyone, to roles, to cohorts or to individual users; people who are allowed to can also make dashboards of their own. Whoever gets more than one changes between them, and the one they choose can be kept for the next time.
 
 The full documentation, in English and Spanish, with annotated screenshots and the technical documentation, is at **[docs.didactika.org](https://docs.didactika.org/en/plugins/local-multidash/)**.
 
+> [!NOTE]
+> The dashboard of Moodle is never changed by the plugin. It stays one more choice in the list, and when the plugin is uninstalled every person finds it as it was.
+
 ## Overview
 
-- **Dashboards of the site**: made by whoever manages them, enabled or disabled, put in order, and given to everyone, to people with a role anywhere in the site (site, category or course), to the members of a cohort, or to people by name. Other plugins can add more kinds of audience through the hook `\local_multidash\hook\audience_types`.
+- **Dashboards of the site**: made by whoever manages them, enabled or disabled, put in order, and given to everyone, to people with a role anywhere in the site (site, category or course), to the members of a cohort, or to individual users. Other plugins can add more kinds of audience through the hook `\local_multidash\hook\audience_types`.
 - **Dashboards of one's own**: a person with the capability to make them builds dashboards only they see, from the blocks of the standard dashboard or as a copy of the dashboard on screen, and keeps them in **My dashboards**.
 - **Changing dashboard**: a person with several dashboards changes between them with **Change dashboard** on the dashboard. The choice holds for the session and, when the site and the person allow it, for the next ones; someone who cannot change always gets the first one.
-- **Sections**: a dashboard is a stack of up to twelve sections, each one a row split into one to four columns, whose widths are changed by dragging the line between two columns or with the arrow keys. Sections are added, split, moved and removed on the dashboard itself, in edit mode. Each column is a block region, so blocks are added, moved and configured with the tools of Moodle; no block is lost when the layout changes. Sections can be folded by each person when the site allows it.
+- **Sections**: a dashboard is a stack of up to twelve sections, each one a row split into one to four columns, whose widths are changed by dragging the line between two columns or with the arrow keys. Sections are added, split, moved and removed on the dashboard itself, in edit mode. Each column is a block region, so blocks are added, moved and configured with the tools of Moodle; no block is lost when the layout changes. Out of edit mode an empty column gives its room to the others, unless its section keeps empty columns. Sections can be folded by each person when the site allows it.
 - **Design**: whether the name and the description show, the width of the page (whole, narrower or a custom share), Moodle's block drawer, how blocks are framed, spacing and a colour of the theme.
-- **Moodle dashboard**: the dashboard of Moodle itself is one more row of the list. It is edited in Moodle, can be ordered, enabled and disabled, is never deleted, and stays as it is when the plugin is uninstalled.
+- **Moodle dashboard**: the dashboard of Moodle itself is one more row of the list. It is edited in Moodle, can be ordered, enabled and disabled, and is never deleted.
 - **Import and export**: one dashboard or a whole list goes to a JSON file with its blocks, design and audience, and comes back in steps, reviewing what the site lacks.
 - **All dashboards**: a report of every dashboard, personal ones included, to preview or delete them.
 - **Start page**: opening **Dashboard** takes each person to the dashboard they use, and the dashboards can be the start page of the site.
@@ -78,7 +81,10 @@ See the [guides](https://docs.didactika.org/en/plugins/local-multidash/) for eve
 | `local/multidash:import` | Manager | Import dashboards from a file into the lists one manages |
 | `local/multidash:viewothers` | Manager | See and preview the personal dashboards of others, in All dashboards; it changes nothing by itself |
 
-Give `local/multidash:manageown` to a role to let its people make their own dashboards. Every capability is checked in the system context.
+Every capability is checked in the system context.
+
+> [!TIP]
+> Give `local/multidash:manageown` to a role to let its people make their own dashboards.
 
 ## Configuration
 
@@ -87,7 +93,7 @@ Give `local/multidash:manageown` to a role to let its people make their own dash
 | Setting | Default | Effect |
 |---------|---------|--------|
 | `local_multidash/replacedashboard` | On | Opening **Dashboard** takes each person to the dashboard they use. Off, the dashboards are reached from their own pages or the start page only. |
-| `local_multidash/remembercurrent` | On | The dashboard a person changes to is the one they find next time; each person can turn it off with **Open it next time**. Off, a choice lasts until the person logs out. |
+| `local_multidash/remembercurrent` | On | The dashboard a person changes to is the one they find next time; each person can turn it off with **Remember my choice**. Off, a choice lasts until the person logs out. |
 | `local_multidash/collapsiblesections` | Off | Each section gets a line that folds it, and each person's dashboards stay as they left them. |
 
 **Site administration → Appearance → Navigation → Start page for users** also offers **Dashboards (the one each person is using)**.
@@ -96,12 +102,23 @@ Give `local/multidash:manageown` to a role to let its people make their own dash
 
 - PHP follows the [Moodle coding style](https://moodledev.io/general/development/policies/codingstyle); the lists and edit mode are Mustache templates in `templates` driven by the AMD modules of `amd/src`, built with the tooling of Moodle 4.5 into `amd/build`, which is committed.
 - The styles are nested SCSS in `scss/` and `styles.scss`, compiled to `styles.css` with `node tools/build-styles.mjs <path to a Moodle 4.5 checkout>`; `--check` fails when `styles.css` is out of date. They restyle the classes of Bootstrap and Moodle with the variables of the theme only, scoped to the screens of the plugin.
-- Each dashboard is a block page of type `my-index` with the subpage `mdash-<id>`, in the system context for the dashboards of the site and in the user context for the ones of a person, with one region for each column of each section, named `md-<section>-<column>` (for example `md-main-a`). A block whose region the page does not have is shown in the first column.
+- Each dashboard is a block page of type `my-index` with the subpage `mdash-<id>`, in the system context for the dashboards of the site and in the user context for the ones of a person, with one region for each column of each section, named `md-<section>-<column>` (for example `md-main-a`). A block whose region the page does not have is shown in the block drawer when the drawer is on, and in the first column otherwise.
 - The documentation lives in `docs/` (English and Spanish user guides, annotated screenshots in `docs/_assets`, and the technical documentation in `docs/<lang>/technical`, written with rup-flow from `rup.config.json`); it is published on [docs.didactika.org](https://docs.didactika.org/en/plugins/local-multidash/) and left out of the release ZIP.
 - Tests: `vendor/bin/phpunit --testsuite local_multidash_testsuite` and `vendor/bin/behat --tags=@local_multidash`.
 
-## License
+## Troubleshooting
 
-This plugin is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+| Problem | Check |
+|---|---|
+| People still see the standard Dashboard | **Moodle dashboard** is above their dashboard in **Site dashboards**, their dashboard is disabled or not given to them, or **Open these dashboards in place of the standard one** is off. |
+| Someone does not see a dashboard they should | The dashboard is disabled, or none of the roles, cohorts or users of **Who can see it** matches them. A role counts in any context, but only while it is assigned. |
+| **Change dashboard** is missing | The person can see only one dashboard, or lacks `local/multidash:switch`. |
+| The chosen dashboard is not kept | **Remember the dashboard chosen** is off, or the person turned off **Remember my choice**. |
+| A block disappeared after changing the columns | It moved: the blocks of a column that is gone go to the last column left in the section, and those of a removed section to the section above. |
+| An import is refused | The file is not a file of dashboards, is larger than 4 MB, holds more than 50 dashboards, or was exported by a newer version of the plugin. |
 
-© 2026 Didactika.org
+More in the [troubleshooting guide](https://docs.didactika.org/en/plugins/local-multidash/guides/troubleshooting/).
+
+## Getting help
+
+Open an [issue](https://github.com/didactika/moodle-local_multidash/issues) with your Moodle and PHP versions, what you did and what you expected, and a screenshot of the dashboard when it helps.

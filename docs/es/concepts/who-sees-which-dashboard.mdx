@@ -10,7 +10,7 @@ order: 10
 |---|---|---|
 | **Panel de Moodle** | Cada persona, como en Moodle | Todas las personas que pueden usar paneles, mientras esté activado |
 | Panel del sitio | Quien tiene `local/multidash:managesite` | Las personas elegidas en **Quién puede verlo**, mientras esté activado |
-| Panel personal | Su dueño, que necesita `local/multidash:manageown` | Solo su dueño |
+| Panel personal | Su dueño, que necesita `local/multidash:manageown` | Solo su dueño, mientras tenga `local/multidash:manageown` |
 
 Nadie ve un panel del sitio que está desactivado o para el que no se ha elegido a nadie. Sus gestores pueden seguir abriéndolo, editándolo y previsualizándolo.
 
@@ -19,7 +19,7 @@ Nadie ve un panel del sitio que está desactivado o para el que no se ha elegido
 Una persona puede ver:
 
 1. los paneles del sitio que están activados y cuya audiencia la incluye, en el orden de **Paneles del sitio**, con **Panel de Moodle** en su lugar dentro de ese orden;
-2. a continuación, sus propios paneles, en el orden de **Mis paneles**.
+2. a continuación, sus propios paneles, en el orden de **Mis paneles**, mientras tenga `local/multidash:manageown`. Sin ella, sus propios paneles se conservan pero no se le ofrecen, hasta que vuelva a tenerla.
 
 La audiencia de un panel es una lista de reglas: **Todos**, algunos **Roles**, algunas **Cohortes** o algunas **Personas**. Basta con cumplir cualquiera de ellas. Un rol cuenta allí donde la persona lo tenga: en todo el sitio, en una categoría o en un curso. Consulte [Elegir quién ve un panel](page:guides/choose-who-sees-it).
 
@@ -33,14 +33,14 @@ Cuando una persona abre el **Área personal**:
 2. Si no, si el panel que eligió la última vez se recuerda y todavía puede verlo, encuentra ese.
 3. Si no, encuentra el primer panel que puede ver.
 
-Quien no tiene `local/multidash:switch` siempre encuentra el primero y no ve **Cambiar de panel**.
+Quien no tiene `local/multidash:switch` siempre encuentra el primero, haya elegido lo que haya elegido antes, y no ve los paneles en **Cambiar de panel**.
 
 > [!IMPORTANT]
 > **Panel de Moodle** es el primero de la lista después de instalar el plugin, y está activado para todos. Coloque por encima los paneles que prepare, o desactívelo, para que las personas encuentren primero los suyos.
 
 ## Recordar la elección
 
-Con **Recordar el panel elegido** activado (el valor por defecto), el panel al que cambia una persona es el que encuentra la próxima vez que accede. Cada persona puede desactivarlo con **Abrirlo la próxima vez** en el menú del panel; entonces la elección dura solo hasta que cierra la sesión. Con el ajuste desactivado, no se recuerda nada entre sesiones para nadie. Consulte [Ajustes](page:reference/settings-and-capabilities#ajustes).
+Con **Recordar el panel elegido** activado (el valor por defecto), el panel al que cambia una persona es el que encuentra la próxima vez que accede. Cada persona puede desactivarlo con **Recordar mi elección** en el menú del panel; entonces la elección dura solo hasta que cierra la sesión. Con el ajuste desactivado, no se recuerda nada entre sesiones para nadie. Consulte [Ajustes](page:reference/settings-and-capabilities#ajustes).
 
 ## Adónde lleva el Área personal
 

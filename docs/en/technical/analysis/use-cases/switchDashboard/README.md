@@ -19,7 +19,7 @@ Requirements: [README](../../../requirements/use-cases/switchDashboard/README.md
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Dashboard menu | boundary | Lists the dashboards and the switch **Open it next time**. |
+| Dashboard menu | boundary | Lists the dashboards and the check **Remember my choice**. |
 | Resolver | control | Checks the choice and keeps it. |
 | Preferences | control | Says whether the site and the person remember. |
 | Choice | entity | The dashboard chosen, in the session and in the preferences. |

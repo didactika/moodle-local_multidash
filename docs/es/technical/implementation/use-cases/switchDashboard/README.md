@@ -22,7 +22,7 @@ Diseño: [README](../../../design/use-cases/switchDashboard/README.md)
 | `resolver::choose` | método | `classes/audience/resolver.php` | sí |
 | `resolver::remember` | método | `classes/audience/resolver.php` | sí |
 | `set_remember` | servicio web | `classes/external/set_remember.php` | sí |
-| Interruptor **Abrirlo la próxima vez** | módulo AMD | `amd/src/view/switcher.js` | sí |
+| Casilla **Recordar mi elección** | módulo AMD | `amd/src/view/switcher.js` | sí |
 | `preferences` | clase | `classes/preferences.php` | sí |
 | `view_page::menu_html` | método | `classes/output/view_page.php` | sí |
 | Menú | Mustache | `templates/view/switcher.mustache` | sí |

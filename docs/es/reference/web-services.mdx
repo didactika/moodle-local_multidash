@@ -4,7 +4,7 @@ summary: Las funciones que hay detrás de las listas, del modo de edición y del
 order: 40
 ---
 
-Cada acción de las listas y del modo de edición, y el interruptor **Abrirlo la próxima vez** del menú de un panel, pasan por una función de servicio web, de modo que las páginas y cualquier otro sistema hacen las mismas comprobaciones. Las funciones están disponibles para AJAX y se pueden añadir a un servicio externo del sitio. Cada una comprueba las capacidades del usuario que la llama, como lo haría la página.
+Cada acción de las listas y del modo de edición, y la casilla **Recordar mi elección** del menú de un panel, pasan por una función de servicio web, de modo que las páginas y cualquier otro sistema hacen las mismas comprobaciones. Las funciones están disponibles para AJAX y se pueden añadir a un servicio externo del sitio. Cada una comprueba las capacidades del usuario que la llama, como lo haría la página.
 
 | Función | Tipo | Qué hace | Capacidades |
 |---|---|---|---|
@@ -13,10 +13,10 @@ Cada acción de las listas y del modo de edición, y el interruptor **Abrirlo la
 | `local_multidash_move_dashboard` | Escritura | Mover un panel algunas posiciones hacia arriba o hacia abajo en su lista | `managesite`, o `manageown` para los propios |
 | `local_multidash_duplicate_dashboard` | Escritura | Copiar un panel, con sus bloques, en su lista | `managesite`, o `manageown` para los propios |
 | `local_multidash_delete_dashboard` | Escritura | Eliminar un panel, con sus bloques | `managesite`, `manageown` para los propios, o `viewothers` y `managesite` para el panel personal de otra persona |
-| `local_multidash_save_sections` | Escritura | Volver a disponer un panel: sus secciones y el ancho de sus columnas. Los bloques de las columnas que desaparecen se mueven | `managesite`, o `manageown` para los propios |
+| `local_multidash_save_sections` | Escritura | Volver a disponer un panel: sus secciones, el ancho de sus columnas y si una columna vacía conserva su espacio (`keepgaps`). Los bloques de las columnas que desaparecen se mueven | `managesite`, o `manageown` para los propios |
 | `local_multidash_save_design` | Escritura | Cambiar el diseño: título, descripción, ancho, cajón de bloques, marco, espaciado y color | `managesite`, o `manageown` para los propios |
 | `local_multidash_import_dashboards` | Escritura | Crear los paneles de un fichero subido a un área de borrador, con las elecciones de la revisión | `import`, y `managesite` o `manageown` para la lista |
-| `local_multidash_set_remember` | Escritura | Activar o desactivar **Abrirlo la próxima vez** para el usuario que la llama. El panel en uso pasa a ser el recordado, o deja de serlo. Solo mientras el sitio recuerda el panel elegido | `view` |
+| `local_multidash_set_remember` | Escritura | Activar o desactivar **Recordar mi elección** para el usuario que la llama. El panel en uso pasa a ser el recordado, o deja de serlo. Solo mientras el sitio recuerda el panel elegido | `view` |
 
 ## Parámetros
 

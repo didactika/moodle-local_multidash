@@ -22,7 +22,7 @@ Design: [README](../../../design/use-cases/switchDashboard/README.md)
 | `resolver::choose` | method | `classes/audience/resolver.php` | yes |
 | `resolver::remember` | method | `classes/audience/resolver.php` | yes |
 | `set_remember` | web service | `classes/external/set_remember.php` | yes |
-| Switch **Open it next time** | AMD module | `amd/src/view/switcher.js` | yes |
+| Check **Remember my choice** | AMD module | `amd/src/view/switcher.js` | yes |
 | `preferences` | class | `classes/preferences.php` | yes |
 | `view_page::menu_html` | method | `classes/output/view_page.php` | yes |
 | Menu | Mustache | `templates/view/switcher.mustache` | yes |

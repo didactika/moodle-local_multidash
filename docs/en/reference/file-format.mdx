@@ -71,7 +71,7 @@ The file can be up to 4 MB.
 | `description`, `descriptionformat` | The description and its Moodle text format |
 | `enabled` | Ignored on import: the review step decides whether dashboards of the site are enabled; personal dashboards are always enabled |
 | `showtitle`, `showdescription` | Whether the name is shown as the title and the description under it |
-| `layout.sections` | From 1 to 12 sections, from top to bottom. `id` is made of 1 to 6 lowercase letters, and a section with another id is left out; `widths` holds 1 to 4 widths on a grid of 12, each at least 2, adding up to 12, and widths that do not are split evenly among the same number of columns |
+| `layout.sections` | From 1 to 12 sections, from top to bottom. `id` is made of 1 to 6 lowercase letters, and a section with another id is left out; `widths` holds 1 to 4 widths on a grid of 12, each at least 2, adding up to 12, and widths that do not are split evenly among the same number of columns; `keepgaps`, optional and false by default, says whether a column with no blocks keeps its room out of edit mode |
 | `layout.drawer` | Whether the dashboard keeps the block drawer |
 | `layout.width` | `full`, `limited`, or a share of the page from `40` to `95` in steps of 5 |
 | `audience` | Who can see it; empty for personal dashboards. See below |
