@@ -69,7 +69,8 @@ class hook_callbacks {
 
     /**
      * Put the menu to change to another dashboard on the dashboard of Moodle, on the line of its title, for whoever can use
-     * the dashboard of Moodle among the dashboards of the plugin.
+     * the dashboard of Moodle among the dashboards of the plugin; and tell whoever edits it, and may change the default one,
+     * that they are changing a copy of their own.
      *
      * @param before_http_headers $hook The hook.
      */
@@ -82,6 +83,11 @@ class hook_callbacks {
                 || !empty($CFG->upgraderunning) || !isloggedin() || isguestuser()
         ) {
             return;
+        }
+        // Whoever edits the dashboard of Moodle changes a copy of their own; whoever may change the default one is told where.
+        if ($PAGE->user_is_editing() && has_capability('moodle/my:configsyspages', \context_system::instance())) {
+            $default = (new \moodle_url('/my/indexsys.php'))->out(false);
+            \core\notification::info(get_string('standard_editown', 'local_multidash', $default));
         }
         if (!get_config('local_multidash', 'replacedashboard') || !get_config('local_multidash', 'version')) {
             return;

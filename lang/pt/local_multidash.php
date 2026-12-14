@@ -260,6 +260,7 @@ $string['split_custom_help'] = 'Arraste a linha entre duas colunas para mudar a 
 $string['split_label'] = 'Colunas de {$a->section}';
 $string['split_title'] = 'Colunas desta secção';
 $string['standard_description'] = 'O painel do Moodle, tal como cada pessoa o organiza. Edita-se no Moodle e mantém-se se o plugin for desinstalado.';
+$string['standard_editown'] = 'Está a editar a sua própria cópia deste painel. <a href="{$a}">Edite o painel predefinido</a> para o mudar para todos.';
 $string['standard_name'] = 'Painel do Moodle';
 $string['status_disabled'] = 'Desativado';
 $string['status_enabled'] = 'Ativado';
