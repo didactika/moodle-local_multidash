@@ -398,16 +398,18 @@ export function Empty({icon, message, action, onAction, text}: {
  * A dialog as Moodle and Bootstrap draw it: the focus enters on its close button and goes back where it was when it closes, and
  * Escape or a click outside it closes it.
  *
- * @param props The title, its icon and the colour of the icon, the body, the buttons of its foot (a Close button when none), what to
- * do on closing and the texts.
+ * @param props The title, its icon and the colour of the icon, the body, the buttons of its foot (a Close button when none), whether
+ * it is wide, what to do on closing and the texts.
  * @returns The dialog.
  */
-export function Dialog({title, icon, tone = 'primary', children, footer, onClose, text}: {
+export function Dialog({title, icon, tone = 'primary', children, footer, large = false, onClose, text}: {
     title: string;
     icon?: string;
     tone?: string;
     children: ReactNode;
     footer?: ReactNode;
+    /** Whether it is as wide as the large dialogs of Moodle, for what has a lot to read. */
+    large?: boolean;
     onClose: () => void;
     text: Text;
 }) {
@@ -433,7 +435,7 @@ export function Dialog({title, icon, tone = 'primary', children, footer, onClose
             onKeyDown={(event) => event.key === 'Escape' && onClose()}
             onMouseDown={(event) => event.target === event.currentTarget && onClose()}
         >
-            <div className="modal-dialog modal-dialog-scrollable">
+            <div className={`modal-dialog modal-dialog-scrollable${large ? ' modal-lg' : ''}`}>
                 <div className="modal-content">
                     <div className="modal-header">
                         {icon && <span className={`icon-box text-${tone}`}><Icon name={icon} text={text} /></span>}

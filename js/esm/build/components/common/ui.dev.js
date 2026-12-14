@@ -465,7 +465,7 @@ function Empty({ icon, message, action, onAction, text }) {
   }, this);
 }
 __name(Empty, "Empty");
-function Dialog({ title, icon, tone = "primary", children, footer, onClose, text }) {
+function Dialog({ title, icon, tone = "primary", children, footer, large = false, onClose, text }) {
   const root = useRef(null);
   const titleId = useId();
   useEffect(() => {
@@ -489,53 +489,53 @@ function Dialog({ title, icon, tone = "primary", children, footer, onClose, text
         tabIndex: -1,
         onKeyDown: (event) => event.key === "Escape" && onClose(),
         onMouseDown: (event) => event.target === event.currentTarget && onClose(),
-        children: /* @__PURE__ */ jsxDEV("div", { className: "modal-dialog modal-dialog-scrollable", children: /* @__PURE__ */ jsxDEV("div", { className: "modal-content", children: [
+        children: /* @__PURE__ */ jsxDEV("div", { className: `modal-dialog modal-dialog-scrollable${large ? " modal-lg" : ""}`, children: /* @__PURE__ */ jsxDEV("div", { className: "modal-content", children: [
           /* @__PURE__ */ jsxDEV("div", { className: "modal-header", children: [
             icon && /* @__PURE__ */ jsxDEV("span", { className: `icon-box text-${tone}`, children: /* @__PURE__ */ jsxDEV(Icon, { name: icon, text }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-              lineNumber: 439,
+              lineNumber: 441,
               columnNumber: 76
             }, this) }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-              lineNumber: 439,
+              lineNumber: 441,
               columnNumber: 34
             }, this),
             /* @__PURE__ */ jsxDEV("h5", { className: "modal-title", id: titleId, children: title }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-              lineNumber: 440,
+              lineNumber: 442,
               columnNumber: 25
             }, this),
             /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn-close", "aria-label": text("core_closebuttontitle"), onClick: onClose }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-              lineNumber: 441,
+              lineNumber: 443,
               columnNumber: 25
             }, this)
           ] }, void 0, true, {
             fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-            lineNumber: 438,
+            lineNumber: 440,
             columnNumber: 21
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "modal-body", children }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-            lineNumber: 443,
+            lineNumber: 445,
             columnNumber: 21
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "modal-footer", children: footer ?? /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: onClose, children: text("core_closebuttontitle") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-            lineNumber: 445,
+            lineNumber: 447,
             columnNumber: 36
           }, this) }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-            lineNumber: 444,
+            lineNumber: 446,
             columnNumber: 21
           }, this)
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-          lineNumber: 437,
+          lineNumber: 439,
           columnNumber: 17
         }, this) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-          lineNumber: 436,
+          lineNumber: 438,
           columnNumber: 13
         }, this)
       },
@@ -543,19 +543,19 @@ function Dialog({ title, icon, tone = "primary", children, footer, onClose, text
       false,
       {
         fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-        lineNumber: 426,
+        lineNumber: 428,
         columnNumber: 9
       },
       this
     ),
     /* @__PURE__ */ jsxDEV("div", { className: "modal-backdrop show" }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-      lineNumber: 450,
+      lineNumber: 452,
       columnNumber: 9
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-    lineNumber: 425,
+    lineNumber: 427,
     columnNumber: 25
   }, this), document.body);
 }

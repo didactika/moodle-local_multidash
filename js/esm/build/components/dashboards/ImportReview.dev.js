@@ -105,7 +105,7 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
     }
   }, "submit");
   if (created) {
-    return /* @__PURE__ */ jsxDEV(Dialog, { title: text("import_title"), icon: "i/import", tone: "success", onClose, text, children: [
+    return /* @__PURE__ */ jsxDEV(Dialog, { title: text("import_title"), icon: "i/import", tone: "success", large: true, onClose, text, children: [
       /* @__PURE__ */ jsxDEV(Steps, { current: 2, text }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
         lineNumber: 92,
@@ -147,7 +147,7 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
       columnNumber: 16
     });
   }
-  return /* @__PURE__ */ jsxDEV(Dialog, { title: text("import_title"), icon: "i/import", tone: "success", onClose, text, footer: /* @__PURE__ */ jsxDEV(Fragment, { children: [
+  return /* @__PURE__ */ jsxDEV(Dialog, { title: text("import_title"), icon: "i/import", tone: "success", large: true, onClose, text, footer: /* @__PURE__ */ jsxDEV(Fragment, { children: [
     /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: onClose, children: text("core_cancel") }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
       lineNumber: 105,
@@ -179,7 +179,7 @@ const ImportReview = /* @__PURE__ */ __name(({ upload, scope, onImport, onAgain,
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",
     lineNumber: 104,
-    columnNumber: 118
+    columnNumber: 124
   }), children: [
     /* @__PURE__ */ jsxDEV(Steps, { current: 1, text }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/ImportReview.tsx",

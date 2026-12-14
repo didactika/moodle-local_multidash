@@ -88,7 +88,7 @@ const ImportReview = ({upload, scope, onImport, onAgain, onClose, text}: {
     };
 
     if (created) {
-        return <Dialog title={text('import_title')} icon="i/import" tone="success" onClose={onClose} text={text}>
+        return <Dialog title={text('import_title')} icon="i/import" tone="success" large onClose={onClose} text={text}>
             <Steps current={2} text={text} />
             <p className="d-flex align-items-center gap-2" data-region="import-result">
                 <span className="icon-box text-success"><Icon name="i/valid" text={text} /></span>
@@ -101,7 +101,7 @@ const ImportReview = ({upload, scope, onImport, onAgain, onClose, text}: {
         </Dialog>;
     }
 
-    return <Dialog title={text('import_title')} icon="i/import" tone="success" onClose={onClose} text={text} footer={<>
+    return <Dialog title={text('import_title')} icon="i/import" tone="success" large onClose={onClose} text={text} footer={<>
         <button type="button" className="btn btn-secondary" onClick={onClose}>{text('core_cancel')}</button>
         <button type="button" className="btn btn-outline-secondary" onClick={onAgain} disabled={busy}>{text('import_again')}</button>
         <button type="button" className="btn btn-primary" data-action="confirm-import" disabled={busy || included.length === 0}
