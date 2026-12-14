@@ -94,7 +94,8 @@ $PAGE->set_url($url);
 $PAGE->set_pagelayout($dashboard->layout->drawer ? 'mydashboard' : 'base');
 $PAGE->set_pagetype(block_pages::PAGETYPE);
 $PAGE->set_subpage($dashboard->subpage());
-$PAGE->set_blocks_editing_capability(access::editing_capability($dashboard));
+$view = new view_page($dashboard, $resolver, $usable);
+$view->set_up_blocks($PAGE);
 $PAGE->set_title($dashboard->display_name());
 $PAGE->set_heading($dashboard->showtitle ? $dashboard->display_name() : '');
 $PAGE->set_primary_active_tab('myhome');
@@ -108,7 +109,6 @@ $widthclass = view_page::width_class($dashboard);
 if ($widthclass !== null) {
     $PAGE->add_body_class($widthclass);
 }
-$view = new view_page($dashboard, $resolver, $usable);
 foreach ($view->regions() as $region) {
     $PAGE->blocks->add_region($region);
 }
@@ -156,7 +156,7 @@ if ($hidedrawer) {
 }
 // Written on the page and not queued in the session, so the actions on the blocks, which come back here through a
 // redirect, do not show it twice.
-if (!$usable && !$PAGE->user_is_editing()) {
+if (!$usable && !$view->editing()) {
     echo $OUTPUT->notification(get_string('preview_notice', 'local_multidash'), \core\output\notification::NOTIFY_INFO);
 }
 echo $OUTPUT->render_from_template(
