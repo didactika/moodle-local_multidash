@@ -93,12 +93,13 @@ function Tiles({ options, value, drawing, columns = 2, onChange }) {
       type: "button",
       className: `btn btn-outline-secondary w-100 h-100 d-flex flex-column align-items-stretch gap-2 p-2${option.value === value ? " active" : ""}`,
       "aria-pressed": option.value === value,
+      "data-action": "design-tile",
       onClick: () => onChange(option.value),
       children: [
         drawing(option.value),
         /* @__PURE__ */ jsxDEV("span", { className: "small text-wrap text-break lh-sm", children: option.label }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-          lineNumber: 85,
+          lineNumber: 86,
           columnNumber: 17
         }, this)
       ]
@@ -131,7 +132,7 @@ function ThemeColours({ accent, accents, onChange, text }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-column gap-2", "data-region": "local_multidash-theme-colours", children: [
     /* @__PURE__ */ jsxDEV("label", { className: "small fw-semibold mb-0", htmlFor: id, children: text("design_colour_theme") }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-      lineNumber: 112,
+      lineNumber: 113,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -148,14 +149,14 @@ function ThemeColours({ accent, accents, onChange, text }) {
       false,
       {
         fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-        lineNumber: 113,
+        lineNumber: 114,
         columnNumber: 9
       },
       this
     ),
     found.length === 0 ? /* @__PURE__ */ jsxDEV("p", { className: "small text-muted mb-0", role: "status", children: text("design_colour_none") }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-      lineNumber: 116,
+      lineNumber: 117,
       columnNumber: 15
     }, this) : /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap gap-2", "data-region": "local_multidash-theme-swatches", children: found.map((colour) => /* @__PURE__ */ jsxDEV(
       "button",
@@ -173,18 +174,18 @@ function ThemeColours({ accent, accents, onChange, text }) {
       false,
       {
         fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-        lineNumber: 118,
+        lineNumber: 119,
         columnNumber: 40
       },
       this
     )) }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-      lineNumber: 117,
+      lineNumber: 118,
       columnNumber: 15
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-    lineNumber: 111,
+    lineNumber: 112,
     columnNumber: 12
   }, this);
 }
@@ -222,26 +223,26 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
         /* @__PURE__ */ jsxDEV("div", { className: "offcanvas-header border-bottom gap-3", children: [
           /* @__PURE__ */ jsxDEV("span", { className: "icon-box text-warning", children: /* @__PURE__ */ jsxDEV(Icon, { name: "e/text_color", text }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-            lineNumber: 179,
+            lineNumber: 180,
             columnNumber: 57
           }, this) }, void 0, false, {
-            fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-            lineNumber: 179,
-            columnNumber: 17
-          }, this),
-          /* @__PURE__ */ jsxDEV("h5", { className: "offcanvas-title me-auto", id: titleId, children: text("design_title") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
             lineNumber: 180,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn-close", "aria-label": text("core_closebuttontitle"), onClick: onCancel }, void 0, false, {
+          /* @__PURE__ */ jsxDEV("h5", { className: "offcanvas-title me-auto mb-0", id: titleId, children: text("design_title") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
             lineNumber: 181,
+            columnNumber: 17
+          }, this),
+          /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn-close", "aria-label": text("core_closebuttontitle"), onClick: onCancel }, void 0, false, {
+            fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
+            lineNumber: 182,
             columnNumber: 17
           }, this)
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-          lineNumber: 178,
+          lineNumber: 179,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "offcanvas-body d-flex flex-column", children: [
@@ -258,7 +259,7 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
               false,
               {
                 fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                lineNumber: 185,
+                lineNumber: 186,
                 columnNumber: 21
               },
               this
@@ -275,14 +276,14 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
               false,
               {
                 fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                lineNumber: 188,
+                lineNumber: 189,
                 columnNumber: 21
               },
               this
             )
           ] }, void 0, true, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-            lineNumber: 184,
+            lineNumber: 185,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV(Group, { title: text("design_page"), children: [
@@ -302,7 +303,7 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
                     "aria-hidden": "true",
                     children: /* @__PURE__ */ jsxDEV("span", {}, void 0, false, {
                       fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                      lineNumber: 195,
+                      lineNumber: 196,
                       columnNumber: 67
                     }, this)
                   },
@@ -310,7 +311,7 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
                   false,
                   {
                     fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                    lineNumber: 194,
+                    lineNumber: 195,
                     columnNumber: 45
                   },
                   this
@@ -320,7 +321,7 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
               false,
               {
                 fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                lineNumber: 192,
+                lineNumber: 193,
                 columnNumber: 21
               },
               this
@@ -328,7 +329,7 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
             share !== null && /* @__PURE__ */ jsxDEV("div", { "data-region": "local_multidash-share", children: [
               /* @__PURE__ */ jsxDEV("label", { className: "form-label small mb-1", htmlFor: shareId, children: text("design_width_share", share) }, void 0, false, {
                 fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                lineNumber: 197,
+                lineNumber: 198,
                 columnNumber: 25
               }, this),
               /* @__PURE__ */ jsxDEV(
@@ -350,14 +351,14 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
                 false,
                 {
                   fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                  lineNumber: 198,
+                  lineNumber: 199,
                   columnNumber: 25
                 },
                 this
               )
             ] }, void 0, true, {
               fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-              lineNumber: 196,
+              lineNumber: 197,
               columnNumber: 40
             }, this),
             /* @__PURE__ */ jsxDEV(
@@ -373,14 +374,14 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
               false,
               {
                 fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                lineNumber: 204,
+                lineNumber: 205,
                 columnNumber: 21
               },
               this
             )
           ] }, void 0, true, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-            lineNumber: 191,
+            lineNumber: 192,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV(Group, { title: text("design_blocks"), hint: text("design_blocks_help"), children: /* @__PURE__ */ jsxDEV(
@@ -399,7 +400,7 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
                   "aria-hidden": "true",
                   children: /* @__PURE__ */ jsxDEV("span", {}, void 0, false, {
                     fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                    lineNumber: 211,
+                    lineNumber: 212,
                     columnNumber: 48
                   }, this)
                 },
@@ -407,7 +408,7 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
                 false,
                 {
                   fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                  lineNumber: 210,
+                  lineNumber: 211,
                   columnNumber: 45
                 },
                 this
@@ -417,13 +418,13 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
             false,
             {
               fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-              lineNumber: 209,
+              lineNumber: 210,
               columnNumber: 21
             },
             this
           ) }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-            lineNumber: 208,
+            lineNumber: 209,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV(Group, { title: text("design_spacing"), children: /* @__PURE__ */ jsxDEV(
@@ -442,12 +443,12 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
                   children: [
                     /* @__PURE__ */ jsxDEV("span", {}, void 0, false, {
                       fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                      lineNumber: 216,
+                      lineNumber: 217,
                       columnNumber: 69
                     }, this),
                     /* @__PURE__ */ jsxDEV("span", {}, void 0, false, {
                       fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                      lineNumber: 216,
+                      lineNumber: 217,
                       columnNumber: 77
                     }, this)
                   ]
@@ -456,7 +457,7 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
                 true,
                 {
                   fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                  lineNumber: 215,
+                  lineNumber: 216,
                   columnNumber: 45
                 },
                 this
@@ -466,13 +467,13 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
             false,
             {
               fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-              lineNumber: 214,
+              lineNumber: 215,
               columnNumber: 21
             },
             this
           ) }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-            lineNumber: 213,
+            lineNumber: 214,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV(Group, { title: text("design_colour"), hint: text("design_colour_help"), children: [
@@ -488,7 +489,7 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
                 onClick: () => set("accent", option.value),
                 children: option.value === design.accent && /* @__PURE__ */ jsxDEV(Icon, { name: "t/check", text }, void 0, false, {
                   fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                  lineNumber: 230,
+                  lineNumber: 231,
                   columnNumber: 64
                 }, this)
               },
@@ -496,13 +497,13 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
               false,
               {
                 fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                lineNumber: 220,
+                lineNumber: 221,
                 columnNumber: 57
               },
               this
             )) }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-              lineNumber: 219,
+              lineNumber: 220,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ jsxDEV(
@@ -517,35 +518,35 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
               false,
               {
                 fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-                lineNumber: 233,
+                lineNumber: 234,
                 columnNumber: 21
               },
               this
             )
           ] }, void 0, true, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-            lineNumber: 218,
+            lineNumber: 219,
             columnNumber: 17
           }, this)
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-          lineNumber: 183,
+          lineNumber: 184,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "d-flex justify-content-end gap-2 border-top p-3", children: [
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: onCancel, children: text("core_cancel") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-            lineNumber: 238,
+            lineNumber: 239,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-primary", disabled: busy || !changed, onClick: onSave, children: text("core_savechanges") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-            lineNumber: 239,
+            lineNumber: 240,
             columnNumber: 17
           }, this)
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-          lineNumber: 237,
+          lineNumber: 238,
           columnNumber: 13
         }, this)
       ]
@@ -554,13 +555,13 @@ function DesignPanel({ saved, design, options, percent, busy, onChange, onCancel
     true,
     {
       fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-      lineNumber: 175,
+      lineNumber: 176,
       columnNumber: 9
     },
     this
   ) }, void 0, false, {
     fileName: "public/local/multidash/js/esm/src/components/edit/DesignPanel.tsx",
-    lineNumber: 174,
+    lineNumber: 175,
     columnNumber: 25
   }, this), document.body);
 }

@@ -79,6 +79,7 @@ function Tiles({options, value, drawing, columns = 2, onChange}: {
                 className={`btn btn-outline-secondary w-100 h-100 d-flex flex-column align-items-stretch gap-2 p-2${
                     option.value === value ? ' active' : ''}`}
                 aria-pressed={option.value === value}
+                data-action="design-tile"
                 onClick={() => onChange(option.value)}
             >
                 {drawing(option.value)}
@@ -177,7 +178,7 @@ export default function DesignPanel({saved, design, options, percent, busy, onCh
             data-region="local_multidash-design" onKeyDown={(event) => event.key === 'Escape' && onCancel()}>
             <div className="offcanvas-header border-bottom gap-3">
                 <span className="icon-box text-warning"><Icon name="e/text_color" text={text} /></span>
-                <h5 className="offcanvas-title me-auto" id={titleId}>{text('design_title')}</h5>
+                <h5 className="offcanvas-title me-auto mb-0" id={titleId}>{text('design_title')}</h5>
                 <button type="button" className="btn-close" aria-label={text('core_closebuttontitle')} onClick={onCancel} />
             </div>
             <div className="offcanvas-body d-flex flex-column">
