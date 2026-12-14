@@ -2005,6 +2005,9 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:active {
     background-color: var(--lmd-primary-soft);
     color: var(--lmd-primary-ink);
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active {
     font-weight: 600;
 }
 

@@ -142,7 +142,10 @@
 // keyboard (:focus-visible) draws the focus here.
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:focus:not(:focus-visible):not(.active):not(:hover) { background-color: transparent; box-shadow: none; color: var(--lmd-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:focus-visible { outline: 0; background-color: var(--lmd-surface-2); box-shadow: inset 0 0 0 2px var(--lmd-primary); color: var(--lmd-ink); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:active { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); font-weight: 600; }
+// A pressed item is tinted as a chosen one but keeps its weight: bold letters are wider, and the widest item of a menu would
+// widen the whole menu while it is held.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:active { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active { font-weight: 600; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active:hover { background-color: var(--lmd-primary-soft-2); }
 // Moodle marks the item of what is on screen (aria-current) with a check in the padding before its text, and the items here have
 // less padding, so the check would cover the text. The tint of a chosen item marks it enough.
