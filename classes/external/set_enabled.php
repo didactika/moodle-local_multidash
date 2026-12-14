@@ -62,6 +62,9 @@ class set_enabled extends external_api {
         $dashboard = (new store())->get($id);
         require_capability(access::editing_capability($dashboard), $context);
         access::require_order($dashboard);
+        if (!access::can_toggle($dashboard)) {
+            throw new \invalid_parameter_exception('A dashboard of one\'s own is always enabled.');
+        }
         manager::instance()->set_enabled($dashboard, $enabled);
 
         return list_result::for_scope(access::scope_of($dashboard));

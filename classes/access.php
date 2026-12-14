@@ -231,6 +231,18 @@ class access {
     }
 
     /**
+     * Whether a person may enable or disable a dashboard: only the dashboards of the site are, by whoever may order them.
+     * A dashboard of one's own is always enabled.
+     *
+     * @param dashboard $dashboard The dashboard.
+     * @param int|null $userid Id of the person; the one who is logged in when null.
+     * @return bool
+     */
+    public static function can_toggle(dashboard $dashboard, ?int $userid = null): bool {
+        return $dashboard->is_site() && self::can_order($dashboard, $userid);
+    }
+
+    /**
      * Stop unless the person may change a dashboard.
      *
      * @param dashboard $dashboard The dashboard.
