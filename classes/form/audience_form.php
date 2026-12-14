@@ -60,24 +60,25 @@ class audience_form extends \core_form\dynamic_form {
         $mform = $this->_form;
         $mform->addElement('hidden', 'id');
         $mform->setType('id', PARAM_INT);
-        $mform->addElement('static', 'hint', '', \html_writer::span(
-            get_string('audience_hint', 'local_multidash'),
-            'text-muted'
-        ));
+        // Everyone, or only whoever matches the choices that follow, which show only then.
+        $types = registry::types();
+        $mform->addElement('radio', 'everyone', '', $types[everyone::NAME]->label(), 1);
+        $mform->addElement('radio', 'everyone', '', get_string('audience_chosen', 'local_multidash') .
+            \html_writer::span(get_string('audience_hint', 'local_multidash'), 'd-block small text-muted'), 0);
+        $mform->setType('everyone', PARAM_INT);
+        $mform->setDefault('everyone', 1);
 
-        foreach (registry::types() as $name => $type) {
-            if (!$type->has_targets()) {
-                $mform->addElement(
-                    'advcheckbox',
-                    $name === everyone::NAME ? 'everyone' : self::TARGETS . $name,
-                    '',
-                    $type->label()
-                );
+        foreach ($types as $name => $type) {
+            if ($name === everyone::NAME) {
                 continue;
             }
             $field = self::TARGETS . $name;
-            $type->add_picker($mform, $field);
-            $mform->hideIf($field, 'everyone', 'checked');
+            if ($type->has_targets()) {
+                $type->add_picker($mform, $field);
+            } else {
+                $mform->addElement('advcheckbox', $field, '', $type->label());
+            }
+            $mform->hideIf($field, 'everyone', 'eq', 1);
         }
     }
 

@@ -55,6 +55,7 @@ $string['action_section_drag'] = 'Sposta {$a}: trascinala o usa le frecce su e g
 $string['action_section_remove'] = 'Rimuovi {$a}';
 $string['action_section_remove_confirm'] = 'Rimuovi';
 $string['audience_all_badge'] = 'Tutti';
+$string['audience_chosen'] = 'Solo le persone che scelgo';
 $string['audience_everyone'] = 'Tutte le persone che possono usare le dashboard';
 $string['audience_hint'] = 'Lo vede chi corrisponde a una qualsiasi di queste opzioni.';
 $string['audience_more'] = '+{$a}';
