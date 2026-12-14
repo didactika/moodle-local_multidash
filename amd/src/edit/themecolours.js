@@ -88,16 +88,24 @@ export const themeColours = () => {
 };
 
 /**
- * The colours whose name or value has every word searched.
+ * A text to compare in a search: in small letters, without accents and with spaces for hyphens.
  *
- * @param {Array<{name: string, value: string}>} colours The colours.
+ * @param {string} value The text.
+ * @returns {string}
+ */
+const comparable = (value) => value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/-/g, ' ');
+
+/**
+ * The colours whose name, label or value has every word searched.
+ *
+ * @param {Array<{name: string, value: string, label: string}>} colours The colours.
  * @param {string} query The search.
- * @returns {Array<{name: string, value: string}>}
+ * @returns {Array<{name: string, value: string, label: string}>}
  */
 export const searchColours = (colours, query) => {
-    const words = query.toLowerCase().replace(/-/g, ' ').split(/\s+/).filter(Boolean);
-    return colours.filter(({name, value}) => {
-        const haystack = `${name.replace(/-/g, ' ')} ${value}`.toLowerCase();
+    const words = comparable(query).split(/\s+/).filter(Boolean);
+    return colours.filter(({name, value, label}) => {
+        const haystack = comparable(`${name} ${label ?? ''} ${value}`);
         return words.every((word) => haystack.includes(word));
     });
 };
@@ -114,12 +122,23 @@ export const variableOf = (accent) => {
 };
 
 /**
- * What a colour of the theme is called, from its name.
+ * What a colour of the theme is called: the name in the language of the person of a colour every theme of Bootstrap has, such
+ * as --gray or --bs-teal, and otherwise the name the theme gave it, with a capital.
  *
  * @param {string} name The custom property.
+ * @param {function(string): string} text The texts of the plugin, empty for one it has not.
  * @returns {string}
  */
-export const colourLabel = (name) => name.replace(/^--(bs-)?/, '').replace(/-/g, ' ');
+export const colourLabel = (name, text) => {
+    const bare = name.replace(/^--(bs-)?/, '');
+    const key = bare.replace(/-/g, '');
+    const known = /^[a-z0-9]+$/.test(key) ? text(`themecolour_${key}`) || text(`accent_${key}`) : '';
+    if (known) {
+        return known;
+    }
+    const words = bare.replace(/-/g, ' ').trim();
+    return words.charAt(0).toUpperCase() + words.slice(1);
+};
 
 /** The least contrast with white a colour needs to be offered: a lighter one would not show on the page. */
 const MIN_CONTRAST = 1.5;

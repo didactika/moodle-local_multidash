@@ -66,7 +66,8 @@ export const openDesign = async({saved, design, options, percent, text, onChange
     let busy = false;
     let lastShare = SHARE.test(current.width) ? Number(current.width) : 80;
     const chosen = variableOf(current.accent);
-    const colours = offeredColours(themeColours(), options.accent.map(({value}) => value), chosen);
+    const colours = offeredColours(themeColours(), options.accent.map(({value}) => value), chosen)
+        .map((colour) => ({...colour, label: colourLabel(colour.name, text)}));
     const shared = SHARE.test(current.width);
 
     const {html, js} = await Templates.renderForPromise('local_multidash/edit/design_panel', {
@@ -102,7 +103,7 @@ export const openDesign = async({saved, design, options, percent, text, onChange
         searchlabel: text('design_colour_search'),
         nonelabel: text('design_colour_none'),
         hascolours: colours.length > 0,
-        colours: colours.map(({name}) => ({name, label: colourLabel(name), active: name === chosen})),
+        colours: colours.map(({name, label}) => ({name, label, active: name === chosen})),
         cancellabel: text('core_cancel'),
         savelabel: text('core_savechanges'),
     });
