@@ -24,3 +24,16 @@ export const createText = (strings: Record<string, string>): Text => (name, valu
     }
     return text.replace('{n}', String(value));
 };
+
+/**
+ * Escape a text to write it inside HTML, as the title of a dialog of Moodle, which is HTML.
+ *
+ * @param value The text.
+ * @returns The text, safe inside HTML.
+ */
+export const escape = (value: string): string => String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');

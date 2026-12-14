@@ -18,7 +18,9 @@ const createText = /* @__PURE__ */ __name((strings) => (name, value = "") => {
   }
   return text.replace("{n}", String(value));
 }, "createText");
+const escape = /* @__PURE__ */ __name((value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"), "escape");
 export {
-  createText
+  createText,
+  escape
 };
 //# sourceMappingURL=text.dev.js.map
