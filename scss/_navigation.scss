@@ -145,16 +145,20 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:active { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); font-weight: 600; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active:hover { background-color: var(--lmd-primary-soft-2); }
 // Moodle marks the item of what is on screen (aria-current) with a check in the padding before its text, and the items here have
-// less padding, so the check would cover the text. The item is tinted as a chosen one and has its check at the end, as the
-// chosen option of a select menu of the design system has.
+// less padding, so the check would cover the text. The tint of a chosen item marks it enough.
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item[aria-current="true"]::before { content: none; display: none; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item[aria-current="true"]::after { content: ""; flex: none; width: .3rem; height: .6rem; margin-right: .25rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-1px); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:disabled { background: none; color: var(--lmd-muted); opacity: .55; pointer-events: none; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.text-danger:hover { background-color: color-mix(in srgb, var(--lmd-danger) 10%, var(--lmd-surface)); color: var(--lmd-danger); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-header { padding: .625rem .75rem .25rem; color: var(--lmd-muted); font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-divider { margin: .375rem .25rem; border-top: 1px solid var(--lmd-hairline); opacity: 1; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-toggle::after { margin-left: .5rem; vertical-align: .14em; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-toggle-split::after { margin-left: 0; }
+
+// The button of the menu of a dashboard is in the colour of the text; it is grey when pointed or open, as the other quiet
+// buttons. The check at the foot of the menu is quieter than the dashboards above it. The menu is the root of its own styles,
+// so the rules start from it.
+.lmd[data-region="local_multidash-switcher"] > .btn.btn-link.dropdown-toggle { --lmd-c: var(--lmd-muted); --lmd-c-ink: var(--lmd-ink); --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 12%, var(--lmd-surface)); --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 22%, var(--lmd-surface)); color: var(--lmd-ink); }
+.lmd[data-region="local_multidash-switcher"] .dropdown-item[data-action="remember"] { color: var(--lmd-muted); font-size: .875rem; }
 
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar { padding: .625rem 1rem; border: 1px solid var(--lmd-hairline); border-radius: var(--lmd-radius); gap: .25rem; }
