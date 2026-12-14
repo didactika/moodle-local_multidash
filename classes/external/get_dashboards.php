@@ -40,22 +40,47 @@ class get_dashboards extends external_api {
         return new external_function_parameters([
             'scope' => new external_value(PARAM_ALPHA, 'site for the dashboards of the site, own for the ones the person made, ' .
                 'all for every dashboard'),
+            'search' => new external_value(PARAM_TEXT, 'For every dashboard: the text searched for in the name, the ' .
+                'description or the name of the owner', VALUE_DEFAULT, ''),
+            'filter' => new external_value(PARAM_ALPHA, 'For every dashboard: site, own, or empty for both', VALUE_DEFAULT, ''),
+            'page' => new external_value(PARAM_INT, 'For every dashboard: the page, counted from 0', VALUE_DEFAULT, 0),
+            'perpage' => new external_value(
+                PARAM_INT,
+                'For every dashboard: the size of the page, 12, 24, 48 or 96',
+                VALUE_DEFAULT,
+                0
+            ),
         ]);
     }
 
     /**
-     * List the dashboards.
+     * List the dashboards: the whole list of the site or of the person's own, or a page of every dashboard, which is
+     * searched, filtered and paged by the server.
      *
      * @param string $scope The list asked for.
+     * @param string $search For every dashboard, the text searched for.
+     * @param string $filter For every dashboard, site, own or empty.
+     * @param int $page For every dashboard, the page.
+     * @param int $perpage For every dashboard, the size of the page.
      * @return array The rows of the list.
      */
-    public static function execute(string $scope): array {
-        ['scope' => $scope] = self::validate_parameters(self::execute_parameters(), ['scope' => $scope]);
+    public static function execute(
+        string $scope,
+        string $search = '',
+        string $filter = '',
+        int $page = 0,
+        int $perpage = 0
+    ): array {
+        $params = self::validate_parameters(self::execute_parameters(), ['scope' => $scope, 'search' => $search,
+            'filter' => $filter, 'page' => $page, 'perpage' => $perpage]);
         $context = \context_system::instance();
         self::validate_context($context);
-        $scope = access::clean_scope($scope);
+        $scope = access::clean_scope($params['scope']);
         require_capability(access::scope_capability($scope), $context);
 
+        if ($scope === access::SCOPE_ALL) {
+            return list_result::page($params['search'], $params['filter'], $params['page'], $params['perpage']);
+        }
         return list_result::for_scope($scope);
     }
 

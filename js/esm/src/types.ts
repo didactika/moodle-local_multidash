@@ -88,7 +88,20 @@ export interface DashboardsProps {
     urls: {create?: string; home?: string; export?: string};
     /** Whether the person may import dashboards from a file into this list. */
     canImport: boolean;
+    /** Whether the server searches, filters and pages the list, a page at a time: the list of every dashboard. */
+    paged: boolean;
     perPageOptions: number[];
+}
+
+/** A page of a list the server searches, filters and pages. */
+export interface ServerPage {
+    rows: DashboardRow[];
+    /** How many dashboards match. */
+    total: number;
+    /** The page given, counted from 0. */
+    page: number;
+    /** How many dashboards match the search with each filter, the empty one being every dashboard. */
+    counts: Record<string, number>;
 }
 
 /** A dashboard of a file being imported, as the review shows it. */

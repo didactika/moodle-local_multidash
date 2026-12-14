@@ -19,6 +19,18 @@ const rows = /* @__PURE__ */ __name(async (methodname, args) => {
   return toRows(result.rows);
 }, "rows");
 const getDashboards = /* @__PURE__ */ __name((scope) => rows("local_multidash_get_dashboards", { scope }), "getDashboards");
+const getPage = /* @__PURE__ */ __name(async (scope, listing) => {
+  const result = await fetchOne({
+    methodname: "local_multidash_get_dashboards",
+    args: { scope, ...listing }
+  });
+  return {
+    rows: toRows(result.rows),
+    total: result.total,
+    page: result.page,
+    counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count]))
+  };
+}, "getPage");
 const setEnabled = /* @__PURE__ */ __name((id, enabled) => rows("local_multidash_set_enabled", { id, enabled }), "setEnabled");
 const moveDashboard = /* @__PURE__ */ __name((id, places) => rows("local_multidash_move_dashboard", { id, direction: places }), "moveDashboard");
 const duplicateDashboard = /* @__PURE__ */ __name((id) => rows("local_multidash_duplicate_dashboard", { id }), "duplicateDashboard");
@@ -42,6 +54,7 @@ export {
   deleteDashboard,
   duplicateDashboard,
   getDashboards,
+  getPage,
   importDashboards,
   moveDashboard,
   saveDesign,

@@ -200,10 +200,12 @@ export function Menu({button, label, name, active = false, small = false, place 
  * @param props The page, how many per page, the total and what to do.
  * @returns The foot.
  */
-export function Pager({page, perpage, total, disabled, text, onChange}: {
+export function Pager({page, perpage, total, options, disabled, text, onChange}: {
     page: number;
     perpage: number;
     total: number;
+    /** The sizes of page the list offers, 0 being every row; a list the server pages has no 0. */
+    options?: number[];
     disabled?: boolean;
     text: Text;
     onChange: (changes: {page?: number; perpage?: number}) => void;
@@ -214,7 +216,7 @@ export function Pager({page, perpage, total, disabled, text, onChange}: {
     }
     const {from, to} = pageRange(page, perpage, total);
     // Only the sizes smaller than the list are offered, besides all of it, and the select always shows one of them.
-    const {sizes, shown} = fitPageSizes(perpage, total);
+    const {sizes, shown} = fitPageSizes(perpage, total, options);
     // The four arrows are always drawn; the ones that lead nowhere are disabled, so the row never changes width.
     const last = lastPage(perpage, total);
     const arrows = [

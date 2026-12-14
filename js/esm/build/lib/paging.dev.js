@@ -16,10 +16,13 @@ const pageRange = /* @__PURE__ */ __name((page, perpage, total) => {
   const size = perpage > 0 ? perpage : Math.max(total, 1);
   return { from: total === 0 ? 0 : page * size + 1, to: Math.min(total, (page + 1) * size) };
 }, "pageRange");
-const fitPageSizes = /* @__PURE__ */ __name((perpage, total) => ({
-  sizes: PAGE_SIZES.filter((size) => size === 0 || size < total),
-  shown: perpage > 0 && perpage < total ? perpage : 0
-}), "fitPageSizes");
+const fitPageSizes = /* @__PURE__ */ __name((perpage, total, options = PAGE_SIZES) => {
+  const hasAll = options.includes(0);
+  return {
+    sizes: options.filter((size) => !hasAll || size === 0 || size < total),
+    shown: hasAll && (perpage === 0 || perpage >= total) ? 0 : perpage
+  };
+}, "fitPageSizes");
 const lastPage = /* @__PURE__ */ __name((perpage, total) => perpage > 0 ? Math.max(0, Math.ceil(total / perpage) - 1) : 0, "lastPage");
 export {
   PAGE_SIZES,

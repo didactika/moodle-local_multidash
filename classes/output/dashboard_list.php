@@ -37,24 +37,78 @@ class dashboard_list {
     /** @var int Most rules of who can see a dashboard a row names; the rest are told as a number. */
     private const NAMED = 3;
 
+    /** @var int[] The sizes of page of the list of every dashboard, which the server pages; the first one is the default. */
+    public const PAGE_SIZES = [12, 24, 48, 96];
+
+    /** @var string[] The filters of the list of every dashboard: the ones of the site and the ones people made. */
+    public const FILTERS = ['site', 'own'];
+
     /**
-     * The rows of a list.
+     * The rows of the list of the dashboards of the site or of the ones a person made. Each list is whole: the dashboards
+     * of the site are the few the people who manage them make, and a person's own are theirs alone.
      *
-     * @param string $scope One of the scopes of {@see access}.
+     * @param string $scope The scope of the list: the site or the person's own.
      * @param int $userid Id of the person who asks.
      * @return array[]
      */
     public function rows(string $scope, int $userid): array {
+        if ($scope === access::SCOPE_ALL) {
+            throw new \coding_exception('The list of every dashboard is read a page at a time.');
+        }
         $store = new store();
-        $dashboards = match ($scope) {
-            access::SCOPE_SITE => $store->site_dashboards(),
-            access::SCOPE_ALL => $store->all(),
-            default => $store->owned_by($userid),
-        };
-        $audiences = $scope === access::SCOPE_OWN ? [] : (new assignment_store())->all();
+        $dashboards = $scope === access::SCOPE_SITE ? $store->site_dashboards() : $store->owned_by($userid);
+        return $this->build($dashboards, $scope);
+    }
+
+    /**
+     * A page of the list of every dashboard, searched and filtered by the server, which never reads more than the page.
+     *
+     * @param string $search The text searched for in the name, the description or the name of the owner; empty for all.
+     * @param string $filter One of FILTERS, or an empty text for every dashboard.
+     * @param int $page The page asked for, counted from 0; one past the last gives the last.
+     * @param int $perpage One of PAGE_SIZES; any other size gives the first one.
+     * @return array rows, total (how many match), page (the page given) and counts (how many match each filter, the
+     * empty one being every dashboard).
+     */
+    public function page(string $search, string $filter, int $page, int $perpage): array {
+        $store = new store();
+        $perpage = in_array($perpage, self::PAGE_SIZES, true) ? $perpage : self::PAGE_SIZES[0];
+        $filter = in_array($filter, self::FILTERS, true) ? $filter : '';
+        $counts = $store->count_matching($search);
+        $counts[''] = $counts['site'] + $counts['own'];
+        $total = $counts[$filter];
+        $page = min(max(0, $page), max(0, (int) ceil($total / $perpage) - 1));
+        $dashboards = $total === 0 ? [] : $store->matching(
+            $search,
+            $filter !== 'own',
+            $filter !== 'site',
+            $page * $perpage,
+            $perpage
+        );
+        return [
+            'rows' => $this->build($dashboards, access::SCOPE_ALL),
+            'total' => $total,
+            'page' => $page,
+            'counts' => array_map(
+                static fn(string $name): array => ['filter' => $name, 'count' => $counts[$name]],
+                ['', ...self::FILTERS]
+            ),
+        ];
+    }
+
+    /**
+     * The rows of some dashboards, with what each row shows read once for all of them.
+     *
+     * @param dashboard[] $dashboards The dashboards, in the order of the list.
+     * @param string $scope One of the scopes of {@see access}.
+     * @return array[]
+     */
+    private function build(array $dashboards, string $scope): array {
+        $ids = array_values(array_map(static fn(dashboard $dashboard): int => $dashboard->id, $dashboards));
+        $audiences = $scope === access::SCOPE_OWN ? [] : (new assignment_store())->for_dashboards($ids);
         $names = $this->names($audiences);
         $owners = $scope === access::SCOPE_ALL ? $this->owners($dashboards) : [];
-        $counts = (new block_pages())->counts();
+        $counts = (new block_pages())->counts($dashboards);
 
         $rows = [];
         foreach ($dashboards as $dashboard) {

@@ -29,15 +29,20 @@ export const pageRange = (page: number, perpage: number, total: number): {from: 
 /**
  * The sizes a pager offers for a list, the ones smaller than it and all of it, and the one it shows: All when every row fits
  * on the page. A list of up to 12 rows offers All only; one of 13 to 24 offers 12 and All; and so on up to 12, 24, 48, 96, All.
+ * A list without All, which the server pages, offers every size and shows the one it has.
  *
  * @param perpage Rows per page, 0 for all of them.
  * @param total How many rows there are.
+ * @param options The sizes of page the list offers, 0 being every row.
  * @returns The sizes and the one shown.
  */
-export const fitPageSizes = (perpage: number, total: number): {sizes: number[]; shown: number} => ({
-    sizes: PAGE_SIZES.filter((size) => size === 0 || size < total),
-    shown: perpage > 0 && perpage < total ? perpage : 0,
-});
+export const fitPageSizes = (perpage: number, total: number, options: number[] = PAGE_SIZES): {sizes: number[]; shown: number} => {
+    const hasAll = options.includes(0);
+    return {
+        sizes: options.filter((size) => !hasAll || size === 0 || size < total),
+        shown: hasAll && (perpage === 0 || perpage >= total) ? 0 : perpage,
+    };
+};
 
 /**
  * The last page of a list, counted from 0.

@@ -12,7 +12,7 @@
  */
 import {fetchOne} from '@moodle/lms/core/ajax';
 import {toRows} from '../lib/rows';
-import type {DashboardRow, Design, Scope, Section, ServerRow} from '../types';
+import type {DashboardRow, Design, Scope, Section, ServerPage, ServerRow} from '../types';
 
 /**
  * Call one web service of the plugin and read the rows it answers with.
@@ -33,6 +33,27 @@ const rows = async(methodname: string, args: Record<string, unknown>): Promise<D
  * @returns Its rows.
  */
 export const getDashboards = (scope: Scope): Promise<DashboardRow[]> => rows('local_multidash_get_dashboards', {scope});
+
+/**
+ * A page of a list the server searches, filters and pages: the list of every dashboard.
+ *
+ * @param scope The list.
+ * @param listing The text searched for, the filter, the page and its size.
+ * @returns The rows of the page, how many match, the page given and how many match each filter.
+ */
+export const getPage = async(scope: Scope, listing: {search: string; filter: string; page: number; perpage: number}):
+    Promise<ServerPage> => {
+    const result = await fetchOne<{rows: ServerRow[]; total: number; page: number; counts: {filter: string; count: number}[]}>({
+        methodname: 'local_multidash_get_dashboards',
+        args: {scope, ...listing},
+    });
+    return {
+        rows: toRows(result.rows),
+        total: result.total,
+        page: result.page,
+        counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count])),
+    };
+};
 
 /**
  * Enable or disable a dashboard.

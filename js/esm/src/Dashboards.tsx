@@ -13,7 +13,7 @@
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-import {useMemo, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import type {PointerEvent as ReactPointerEvent} from 'react';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import DashboardTable from './components/dashboards/DashboardTable';
@@ -27,8 +27,13 @@ import {tooltip} from './engine/tooltip';
 import {useListState} from './hooks/useListState';
 import {FILTERS, matches, paginate} from './lib/listing';
 import {toRows} from './lib/rows';
-import {deleteDashboard, duplicateDashboard, getDashboards, importDashboards, moveDashboard, setEnabled} from './services/api';
-import type {DashboardRow, DashboardsProps, ImportUpload} from './types';
+import {
+    deleteDashboard, duplicateDashboard, getDashboards, getPage, importDashboards, moveDashboard, setEnabled,
+} from './services/api';
+import type {DashboardRow, DashboardsProps, ImportUpload, ServerPage} from './types';
+
+/** How long a list the server searches waits for the typing to stop before it asks, in milliseconds. */
+const SEARCH_DELAY = 300;
 
 /** The icon and the colour of the tile of each filter. */
 const TILES: Record<string, {icon: string; tone: string}> = {
@@ -60,21 +65,73 @@ const Dashboards = (props: DashboardsProps) => {
     const importButton = useRef<HTMLButtonElement>(null);
     const dragOrder = useRef<number[]>([]);
     const filters = FILTERS[scope];
+    // A list the server pages (every dashboard) holds only the page on screen, with how many rows match and how many match each
+    // filter; any other list holds every row and works them out itself.
+    const paged = props.paged;
+    const [server, setServer] = useState<ServerPage | null>(null);
+    const [reload, setReload] = useState(0);
+    // What the search field holds, which a list the server pages asks for once the typing stops.
+    const [typed, setTyped] = useState(list.state.query);
+    const searchTimer = useRef<number | undefined>(undefined);
+
+    useEffect(() => {
+        if (!paged) {
+            return undefined;
+        }
+        let current = true;
+        setBusy(true);
+        const {query, status, page: at, perpage} = list.state;
+        void getPage(scope, {search: query, filter: status, page: at, perpage})
+            .then((result) => current && setServer(result))
+            .catch(() => current && void addToast(text('toast_error'), {type: 'danger'}))
+            .finally(() => current && setBusy(false));
+        return () => {
+            current = false;
+        };
+    }, [paged, list.state.query, list.state.status, list.state.page, list.state.perpage, reload]);
+
+    useEffect(() => () => window.clearTimeout(searchTimer.current), []);
 
     const found = useMemo(
-        () => rows.filter((row) => matches({
+        () => (paged ? [] : rows.filter((row) => matches({
             texts: [row.name, row.description, row.owner, row.layoutLabel, ...row.audience.map((item) => item.label)],
             tags: tagsOf(row),
-        }, list.state)),
-        [rows, list.state.query, list.state.status]
+        }, list.state))),
+        [paged, rows, list.state.query, list.state.status]
     );
-    const page = paginate(found, list.state.page, list.state.perpage);
+    const page = paged
+        ? {rows: server?.rows ?? [], page: server?.page ?? 0, pages: 1, total: server?.total ?? 0}
+        : paginate(found, list.state.page, list.state.perpage);
     // While a dashboard is dragged, and until the server answers, the rows of the page are in the order it was left in.
     const shown = order ? order.map((id) => page.rows.find((row) => row.id === id)).filter((row) => row !== undefined) : page.rows;
     const narrowed = list.state.query !== '' || list.state.status !== '';
 
     /**
-     * Ask the server for a change and draw the list it answers with.
+     * Follow what is typed in the search: at once in a list held here, once the typing stops in one the server pages.
+     *
+     * @param value What the field holds.
+     */
+    const search = (value: string): void => {
+        setTyped(value);
+        window.clearTimeout(searchTimer.current);
+        if (paged) {
+            searchTimer.current = window.setTimeout(() => list.set({query: value.trim()}), SEARCH_DELAY);
+        } else {
+            list.set({query: value});
+        }
+    };
+
+    /**
+     * Clear the search and the filters.
+     */
+    const reset = (): void => {
+        window.clearTimeout(searchTimer.current);
+        setTyped('');
+        list.reset();
+    };
+
+    /**
+     * Ask the server for a change and draw the list it answers with; a list the server pages asks for its page again.
      *
      * @param change The change, which resolves to the rows of the list.
      * @param done The text that says it was done, when it is worth saying.
@@ -82,7 +139,12 @@ const Dashboards = (props: DashboardsProps) => {
     const run = async(change: Promise<DashboardRow[]>, done?: string): Promise<void> => {
         setBusy(true);
         try {
-            setRows(await change);
+            const changed = await change;
+            if (paged) {
+                setReload((value) => value + 1);
+            } else {
+                setRows(changed);
+            }
             if (done) {
                 void addToast(done, {type: 'success'});
             }
@@ -189,7 +251,7 @@ const Dashboards = (props: DashboardsProps) => {
             // The name is the text people typed, and the title of a dialog of Moodle is HTML, so it is escaped.
             title: text('audience_title', escape(row.name)),
             returnFocus: button,
-        }, () => void run(getDashboards(scope), text('toast_saved'))),
+        }, () => void run(paged ? Promise.resolve(rows) : getDashboards(scope), text('toast_saved'))),
     };
 
     /**
@@ -198,10 +260,10 @@ const Dashboards = (props: DashboardsProps) => {
      * @param filter The filter, or an empty text for every row.
      * @returns How many.
      */
-    const count = (filter: string): number => rows.filter((row) => matches({
+    const count = (filter: string): number => (paged ? server?.counts[filter] ?? 0 : rows.filter((row) => matches({
         texts: [row.name, row.description, row.owner, row.layoutLabel, ...row.audience.map((item) => item.label)],
         tags: tagsOf(row),
-    }, {...list.state, status: filter})).length;
+    }, {...list.state, status: filter})).length);
 
     return <ErrorBoundary strings={props.strings}>
         <div className="lmd d-grid gap-3" data-region="dashboards" data-scope={scope}>
@@ -255,21 +317,21 @@ const Dashboards = (props: DashboardsProps) => {
             <div className="card">
                 <div className="table-toolbar" data-region="filters">
                     <div className="table-toolbar-start">
-                        <SearchBox value={list.state.query} onChange={(query) => list.set({query})} label={text(`filter_name_${scope}`)}
+                        <SearchBox value={typed} onChange={search} label={text(`filter_name_${scope}`)}
                             text={text} />
                     </div>
                     <div className="table-toolbar-end">
                         <button type="button" className={`btn btn-link btn-icon text-${narrowed ? 'primary' : 'secondary'}`} data-action="clearfilters" disabled={!narrowed}
-                            ref={tooltip} aria-label={text('filters_reset')} onClick={list.reset}>
+                            ref={tooltip} aria-label={text('filters_reset')} onClick={reset}>
                             <Icon name="i/reload" text={text} />
                         </button>
                     </div>
                 </div>
-                <TableBox busy={busy} empty={page.total === 0 && <Empty
+                <TableBox busy={busy} empty={(!paged || server !== null) && page.total === 0 && <Empty
                     icon={narrowed ? 'a/search' : 'i/dashboard'}
                     message={text(narrowed ? 'no_dashboards_filtered' : `no_dashboards_${scope}`)}
                     action={narrowed ? text('filters_reset') : undefined}
-                    onAction={narrowed ? list.reset : undefined}
+                    onAction={narrowed ? reset : undefined}
                     text={text}
                 />}>
                     <DashboardTable
@@ -283,7 +345,8 @@ const Dashboards = (props: DashboardsProps) => {
                         text={text}
                     />
                 </TableBox>
-                <Pager page={page.page} perpage={list.state.perpage} total={page.total} disabled={busy} text={text}
+                <Pager page={page.page} perpage={list.state.perpage} total={page.total} options={perPageOptions} disabled={busy}
+                    text={text}
                     onChange={(changes) => list.set({...changes, page: changes.page ?? 0})} />
             </div>
 

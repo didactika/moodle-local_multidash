@@ -241,12 +241,12 @@ function Menu({
   }, this);
 }
 __name(Menu, "Menu");
-function Pager({ page, perpage, total, disabled, text, onChange }) {
+function Pager({ page, perpage, total, options, disabled, text, onChange }) {
   if (total === 0) {
     return null;
   }
   const { from, to } = pageRange(page, perpage, total);
-  const { sizes, shown } = fitPageSizes(perpage, total);
+  const { sizes, shown } = fitPageSizes(perpage, total, options);
   const last = lastPage(perpage, total);
   const arrows = [
     { name: "pagination_first", icon: "t/angles-left", to: 0, off: page === 0 },
@@ -258,7 +258,7 @@ function Pager({ page, perpage, total, disabled, text, onChange }) {
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2", children: [
       /* @__PURE__ */ jsxDEV("span", { "aria-hidden": "true", children: text("pagination_per_page") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-        lineNumber: 229,
+        lineNumber: 231,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -286,7 +286,7 @@ function Pager({ page, perpage, total, disabled, text, onChange }) {
             false,
             {
               fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-              lineNumber: 237,
+              lineNumber: 239,
               columnNumber: 53
             },
             this
@@ -296,14 +296,14 @@ function Pager({ page, perpage, total, disabled, text, onChange }) {
         false,
         {
           fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-          lineNumber: 230,
+          lineNumber: 232,
           columnNumber: 17
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-      lineNumber: 228,
+      lineNumber: 230,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-3", children: [
@@ -314,14 +314,14 @@ function Pager({ page, perpage, total, disabled, text, onChange }) {
           to
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-          lineNumber: 252,
+          lineNumber: 254,
           columnNumber: 21
         }, this),
         " ",
         text("pagination_of", total)
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-        lineNumber: 251,
+        lineNumber: 253,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "btn-group", role: "group", "aria-label": text("pagination_label"), children: arrows.map((arrow) => /* @__PURE__ */ jsxDEV(
@@ -335,7 +335,7 @@ function Pager({ page, perpage, total, disabled, text, onChange }) {
           onClick: () => onChange({ page: arrow.to }),
           children: /* @__PURE__ */ jsxDEV(Icon, { name: arrow.icon, text }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-            lineNumber: 264,
+            lineNumber: 266,
             columnNumber: 25
           }, this)
         },
@@ -343,27 +343,27 @@ function Pager({ page, perpage, total, disabled, text, onChange }) {
         false,
         {
           fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-          lineNumber: 255,
+          lineNumber: 257,
           columnNumber: 44
         },
         this
       )) }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-        lineNumber: 254,
+        lineNumber: 256,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-      lineNumber: 250,
+      lineNumber: 252,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-    lineNumber: 227,
+    lineNumber: 229,
     columnNumber: 9
   }, this) }, void 0, false, {
     fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-    lineNumber: 226,
+    lineNumber: 228,
     columnNumber: 12
   }, this);
 }
@@ -408,7 +408,7 @@ function TableBox({ busy, empty, children }) {
   useFitHeight(box);
   return /* @__PURE__ */ jsxDEV("div", { ref: box, className: "table-responsive", "data-region": "tablewrap", "aria-busy": busy, children: empty || children }, void 0, false, {
     fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-    lineNumber: 334,
+    lineNumber: 336,
     columnNumber: 12
   }, this);
 }
@@ -417,26 +417,26 @@ function Empty({ icon, message, action, onAction, text }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-column align-items-center gap-2 px-4 py-5 text-center", "data-region": "empty", role: "status", children: [
     /* @__PURE__ */ jsxDEV("span", { className: "icon-box", children: /* @__PURE__ */ jsxDEV(Icon, { name: icon, text }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-      lineNumber: 354,
+      lineNumber: 356,
       columnNumber: 36
     }, this) }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-      lineNumber: 354,
+      lineNumber: 356,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("p", { className: "text-muted mb-0", children: message }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-      lineNumber: 355,
+      lineNumber: 357,
       columnNumber: 9
     }, this),
     action && onAction && /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-outline-secondary btn-sm", onClick: onAction, children: action }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-      lineNumber: 356,
+      lineNumber: 358,
       columnNumber: 32
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-    lineNumber: 353,
+    lineNumber: 355,
     columnNumber: 12
   }, this);
 }
@@ -469,49 +469,49 @@ function Dialog({ title, icon, tone = "primary", children, footer, onClose, text
           /* @__PURE__ */ jsxDEV("div", { className: "modal-header", children: [
             icon && /* @__PURE__ */ jsxDEV("span", { className: `icon-box text-${tone}`, children: /* @__PURE__ */ jsxDEV(Icon, { name: icon, text }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-              lineNumber: 402,
+              lineNumber: 404,
               columnNumber: 76
             }, this) }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-              lineNumber: 402,
+              lineNumber: 404,
               columnNumber: 34
             }, this),
             /* @__PURE__ */ jsxDEV("h5", { className: "modal-title", id: titleId, children: title }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-              lineNumber: 403,
+              lineNumber: 405,
               columnNumber: 25
             }, this),
             /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn-close", "aria-label": text("core_closebuttontitle"), onClick: onClose }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-              lineNumber: 404,
+              lineNumber: 406,
               columnNumber: 25
             }, this)
           ] }, void 0, true, {
             fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-            lineNumber: 401,
+            lineNumber: 403,
             columnNumber: 21
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "modal-body", children }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-            lineNumber: 406,
+            lineNumber: 408,
             columnNumber: 21
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "modal-footer", children: footer ?? /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: onClose, children: text("core_closebuttontitle") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-            lineNumber: 408,
+            lineNumber: 410,
             columnNumber: 36
           }, this) }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-            lineNumber: 407,
+            lineNumber: 409,
             columnNumber: 21
           }, this)
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-          lineNumber: 400,
+          lineNumber: 402,
           columnNumber: 17
         }, this) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-          lineNumber: 399,
+          lineNumber: 401,
           columnNumber: 13
         }, this)
       },
@@ -519,19 +519,19 @@ function Dialog({ title, icon, tone = "primary", children, footer, onClose, text
       false,
       {
         fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-        lineNumber: 389,
+        lineNumber: 391,
         columnNumber: 9
       },
       this
     ),
     /* @__PURE__ */ jsxDEV("div", { className: "modal-backdrop show" }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-      lineNumber: 413,
+      lineNumber: 415,
       columnNumber: 9
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-    lineNumber: 388,
+    lineNumber: 390,
     columnNumber: 25
   }, this), document.body);
 }
