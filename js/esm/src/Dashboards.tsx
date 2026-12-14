@@ -2,8 +2,9 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * A list of dashboards: the head of the page with its action, a tile for each part of the list with how many dashboards it
- * holds, which shows only them when it is chosen, and the list with its search, its pager and the actions of each row. The same page lists the dashboards of the site, for whoever
+ * A list of dashboards: the head of the page with its actions, and the list with its search, a chip for each part of the list
+ * with how many dashboards it holds, which shows only them when it is chosen, its pager and the actions of each row. The same
+ * page lists the dashboards of the site, for whoever
  * manages them, the dashboards a person made for themselves, and every dashboard of the site and of its people, for whoever
  * looks after them all. Everything is filtered and paged here; a change is asked of the server, which answers with the list as
  * it is now.
@@ -34,15 +35,6 @@ import type {DashboardRow, DashboardsProps, ImportUpload, ServerPage} from './ty
 
 /** How long a list the server searches waits for the typing to stop before it asks, in milliseconds. */
 const SEARCH_DELAY = 300;
-
-/** The icon and the colour of the tile of each filter. */
-const TILES: Record<string, {icon: string; tone: string}> = {
-    '': {icon: 'i/dashboard', tone: 'primary'},
-    site: {icon: 'i/dashboard', tone: 'info'},
-    own: {icon: 'i/user', tone: 'success'},
-    enabled: {icon: 't/hide', tone: 'success'},
-    disabled: {icon: 't/show', tone: 'secondary'},
-};
 
 /**
  * The filters a row answers to: its status and whether it belongs to the site or to a person.
@@ -293,61 +285,56 @@ const Dashboards = (props: DashboardsProps) => {
                 </div>
             </header>
 
-            {filters.length > 0 && <div className="row g-3" role="group" aria-label={text(`filter_label_${scope}`)}
-                data-region="tiles">
-                {['', ...filters].map((filter) => {
-                    const pressed = list.state.status === filter;
-                    const tile = TILES[filter];
-                    return <div key={filter || 'all'} className="col">
-                        <button type="button" className={`card w-100 h-100 text-start${pressed ? ' active' : ''}`} aria-pressed={pressed}
-                            data-filter={filter || 'all'} onClick={() => list.set({status: filter})}>
-                            <span className="card-body d-flex align-items-center gap-3">
-                                <span className={`icon-box d-none d-md-inline-flex text-${tile.tone}`}><Icon name={tile.icon} text={text} /></span>
-                                <span className="d-flex flex-column">
-                                    <span className="h4 fw-bold mb-0" data-region="tile-count">{count(filter)}</span>
-                                    <span className="fw-semibold">{filter ? text(`filter_${filter}`) : text('core_all')}</span>
-                                    <span className="small text-muted d-none d-lg-block">{text(`tile_hint_${filter || 'all'}`)}</span>
-                                </span>
-                            </span>
-                        </button>
-                    </div>;
-                })}
-            </div>}
-
-            <div className="card">
-                <div className="table-toolbar" data-region="filters">
-                    <div className="table-toolbar-start">
-                        <SearchBox value={typed} onChange={search} label={text(`filter_name_${scope}`)}
-                            text={text} />
+            <div className="d-grid gap-3" data-region="list">
+                <div className="d-flex align-items-center justify-content-between gap-3" data-region="filters">
+                    <div className="d-flex align-items-center gap-2 flex-grow-1">
+                        <SearchBox value={typed} onChange={search} label={text(`filter_name_${scope}`)} text={text} />
                     </div>
-                    <div className="table-toolbar-end">
-                        <button type="button" className={`btn btn-link btn-icon text-${narrowed ? 'primary' : 'secondary'}`} data-action="clearfilters" disabled={!narrowed}
-                            ref={tooltip} aria-label={text('filters_reset')} onClick={reset}>
+                    <div className="d-flex align-items-center gap-2 flex-shrink-0">
+                        {filters.length > 0 && <div className="d-flex flex-wrap align-items-center gap-2" role="group"
+                            aria-label={text(`filter_label_${scope}`)} data-region="chips">
+                            {['', ...filters].map((filter) => {
+                                const pressed = list.state.status === filter;
+                                return <button key={filter || 'all'} type="button"
+                                    className={`btn btn-sm btn-outline-secondary rounded-pill${pressed ? ' active' : ''}`}
+                                    aria-pressed={pressed} data-filter={filter || 'all'} onClick={() => list.set({status: filter})}>
+                                    {filter ? text(`filter_${filter}`) : text('core_all')}{' '}
+                                    <span className="badge rounded-pill text-bg-primary" data-region="chip-count">
+                                        {count(filter)}
+                                    </span>
+                                </button>;
+                            })}
+                        </div>}
+                        <button type="button" className={`btn btn-link btn-icon${narrowed ? ' text-primary' : ''}`}
+                            data-action="clearfilters" disabled={!narrowed} ref={tooltip} aria-label={text('filters_reset')}
+                            onClick={reset}>
                             <Icon name="i/reload" text={text} />
                         </button>
                     </div>
                 </div>
-                <TableBox busy={busy} empty={(!paged || server !== null) && page.total === 0 && <Empty
-                    icon={narrowed ? 'a/search' : 'i/dashboard'}
-                    message={text(narrowed ? 'no_dashboards_filtered' : `no_dashboards_${scope}`)}
-                    action={narrowed ? text('filters_reset') : undefined}
-                    onAction={narrowed ? reset : undefined}
-                    text={text}
-                />}>
-                    <DashboardTable
-                        rows={shown}
-                        scope={scope}
-                        sortable={!narrowed && scope !== 'all'}
-                        dragging={dragging}
-                        busy={busy}
-                        actions={actions}
-                        caption={text(`list_caption_${scope}`)}
+                <div className="card">
+                    <TableBox busy={busy} empty={(!paged || server !== null) && page.total === 0 && <Empty
+                        icon={narrowed ? 'a/search' : 'i/dashboard'}
+                        message={text(narrowed ? 'no_dashboards_filtered' : `no_dashboards_${scope}`)}
+                        action={narrowed ? text('filters_reset') : undefined}
+                        onAction={narrowed ? reset : undefined}
                         text={text}
-                    />
-                </TableBox>
-                <Pager page={page.page} perpage={list.state.perpage} total={page.total} options={perPageOptions} disabled={busy}
-                    text={text}
-                    onChange={(changes) => list.set({...changes, page: changes.page ?? 0})} />
+                    />}>
+                        <DashboardTable
+                            rows={shown}
+                            scope={scope}
+                            sortable={!narrowed && scope !== 'all'}
+                            dragging={dragging}
+                            busy={busy}
+                            actions={actions}
+                            caption={text(`list_caption_${scope}`)}
+                            text={text}
+                        />
+                    </TableBox>
+                    <Pager page={page.page} perpage={list.state.perpage} total={page.total} options={perPageOptions} disabled={busy}
+                        text={text}
+                        onChange={(changes) => list.set({...changes, page: changes.page ?? 0})} />
+                </div>
             </div>
 
             {upload && <ImportReview upload={upload} scope={scope} onImport={runImport} onAgain={chooseFile}

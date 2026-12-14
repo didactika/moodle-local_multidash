@@ -5,8 +5,9 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * A list of dashboards: the head of the page with its action, a tile for each part of the list with how many dashboards it
- * holds, which shows only them when it is chosen, and the list with its search, its pager and the actions of each row. The same page lists the dashboards of the site, for whoever
+ * A list of dashboards: the head of the page with its actions, and the list with its search, a chip for each part of the list
+ * with how many dashboards it holds, which shows only them when it is chosen, its pager and the actions of each row. The same
+ * page lists the dashboards of the site, for whoever
  * manages them, the dashboards a person made for themselves, and every dashboard of the site and of its people, for whoever
  * looks after them all. Everything is filtered and paged here; a change is asked of the server, which answers with the list as
  * it is now.
@@ -39,13 +40,6 @@ import {
   setEnabled
 } from "./services/api";
 const SEARCH_DELAY = 300;
-const TILES = {
-  "": { icon: "i/dashboard", tone: "primary" },
-  site: { icon: "i/dashboard", tone: "info" },
-  own: { icon: "i/user", tone: "success" },
-  enabled: { icon: "t/hide", tone: "success" },
-  disabled: { icon: "t/show", tone: "secondary" }
-};
 const tagsOf = /* @__PURE__ */ __name((row) => [row.enabled ? "enabled" : "disabled", row.site ? "site" : "own"], "tagsOf");
 const Dashboards = /* @__PURE__ */ __name((props) => {
   const { scope, urls, perPageOptions } = props;
@@ -199,35 +193,35 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-3", children: [
         /* @__PURE__ */ jsxDEV("span", { className: "icon-box p-3", children: /* @__PURE__ */ jsxDEV(Icon, { name: scope === "all" ? "i/report" : "i/dashboard", text }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 274,
+          lineNumber: 266,
           columnNumber: 29
         }) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 273,
+          lineNumber: 265,
           columnNumber: 25
         }),
         /* @__PURE__ */ jsxDEV("p", { className: "text-muted mb-0", children: text(`list_subtitle_${scope}`) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 276,
+          lineNumber: 268,
           columnNumber: 25
         })
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 272,
+        lineNumber: 264,
         columnNumber: 21
       }),
       /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-2", children: [
         urls.home && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-outline-secondary", href: urls.home, children: [
           /* @__PURE__ */ jsxDEV(Icon, { name: "i/dashboard", text }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 280,
+            lineNumber: 272,
             columnNumber: 29
           }),
           " ",
           text("back_to_dashboard")
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 279,
+          lineNumber: 271,
           columnNumber: 39
         }),
         props.canImport && /* @__PURE__ */ jsxDEV(
@@ -242,11 +236,11 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
             children: [
               /* @__PURE__ */ jsxDEV("span", { className: "text-success", children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/import", text }, void 0, false, {
                 fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-                lineNumber: 284,
+                lineNumber: 276,
                 columnNumber: 60
               }) }, void 0, false, {
                 fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-                lineNumber: 284,
+                lineNumber: 276,
                 columnNumber: 29
               }),
               " ",
@@ -257,106 +251,124 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
           true,
           {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 282,
+            lineNumber: 274,
             columnNumber: 45
           }
         ),
         exportable && urls.export && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-outline-secondary", "data-action": "export", href: exportUrl(), children: [
           /* @__PURE__ */ jsxDEV("span", { className: "text-info", children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/export", text }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 287,
+            lineNumber: 279,
             columnNumber: 57
           }) }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 287,
+            lineNumber: 279,
             columnNumber: 29
           }),
           " ",
           text("action_export_all")
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 286,
+          lineNumber: 278,
           columnNumber: 55
         }),
         urls.create && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-primary", href: urls.create, children: [
           /* @__PURE__ */ jsxDEV(Icon, { name: "t/add", text }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 290,
+            lineNumber: 282,
             columnNumber: 29
           }),
           " ",
           text("new_dashboard")
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 289,
+          lineNumber: 281,
           columnNumber: 41
         })
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 278,
+        lineNumber: 270,
         columnNumber: 21
       })
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-      lineNumber: 271,
+      lineNumber: 263,
       columnNumber: 17
     }) }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-      lineNumber: 270,
+      lineNumber: 262,
       columnNumber: 13
     }),
-    filters.length > 0 && /* @__PURE__ */ jsxDEV(
-      "div",
-      {
-        className: "row g-3",
-        role: "group",
-        "aria-label": text(`filter_label_${scope}`),
-        "data-region": "tiles",
-        children: ["", ...filters].map((filter) => {
-          const pressed = list.state.status === filter;
-          const tile = TILES[filter];
-          return /* @__PURE__ */ jsxDEV("div", { className: "col", children: /* @__PURE__ */ jsxDEV(
+    /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-3", "data-region": "list", children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center justify-content-between gap-3", "data-region": "filters", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2 flex-grow-1", children: /* @__PURE__ */ jsxDEV(SearchBox, { value: typed, onChange: search, label: text(`filter_name_${scope}`), text }, void 0, false, {
+          fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
+          lineNumber: 291,
+          columnNumber: 25
+        }) }, void 0, false, {
+          fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
+          lineNumber: 290,
+          columnNumber: 21
+        }),
+        /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2 flex-shrink-0", children: [
+          filters.length > 0 && /* @__PURE__ */ jsxDEV(
+            "div",
+            {
+              className: "d-flex flex-wrap align-items-center gap-2",
+              role: "group",
+              "aria-label": text(`filter_label_${scope}`),
+              "data-region": "chips",
+              children: ["", ...filters].map((filter) => {
+                const pressed = list.state.status === filter;
+                return /* @__PURE__ */ jsxDEV(
+                  "button",
+                  {
+                    type: "button",
+                    className: `btn btn-sm btn-outline-secondary rounded-pill${pressed ? " active" : ""}`,
+                    "aria-pressed": pressed,
+                    "data-filter": filter || "all",
+                    onClick: () => list.set({ status: filter }),
+                    children: [
+                      filter ? text(`filter_${filter}`) : text("core_all"),
+                      " ",
+                      /* @__PURE__ */ jsxDEV("span", { className: "badge rounded-pill text-bg-primary", "data-region": "chip-count", children: count(filter) }, void 0, false, {
+                        fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
+                        lineNumber: 302,
+                        columnNumber: 37
+                      })
+                    ]
+                  },
+                  filter || "all",
+                  true,
+                  {
+                    fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
+                    lineNumber: 298,
+                    columnNumber: 40
+                  }
+                );
+              })
+            },
+            void 0,
+            false,
+            {
+              fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
+              lineNumber: 294,
+              columnNumber: 48
+            }
+          ),
+          /* @__PURE__ */ jsxDEV(
             "button",
             {
               type: "button",
-              className: `card w-100 h-100 text-start${pressed ? " active" : ""}`,
-              "aria-pressed": pressed,
-              "data-filter": filter || "all",
-              onClick: () => list.set({ status: filter }),
-              children: /* @__PURE__ */ jsxDEV("span", { className: "card-body d-flex align-items-center gap-3", children: [
-                /* @__PURE__ */ jsxDEV("span", { className: `icon-box d-none d-md-inline-flex text-${tile.tone}`, children: /* @__PURE__ */ jsxDEV(Icon, { name: tile.icon, text }, void 0, false, {
-                  fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-                  lineNumber: 305,
-                  columnNumber: 104
-                }) }, void 0, false, {
-                  fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-                  lineNumber: 305,
-                  columnNumber: 33
-                }),
-                /* @__PURE__ */ jsxDEV("span", { className: "d-flex flex-column", children: [
-                  /* @__PURE__ */ jsxDEV("span", { className: "h4 fw-bold mb-0", "data-region": "tile-count", children: count(filter) }, void 0, false, {
-                    fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-                    lineNumber: 307,
-                    columnNumber: 37
-                  }),
-                  /* @__PURE__ */ jsxDEV("span", { className: "fw-semibold", children: filter ? text(`filter_${filter}`) : text("core_all") }, void 0, false, {
-                    fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-                    lineNumber: 308,
-                    columnNumber: 37
-                  }),
-                  /* @__PURE__ */ jsxDEV("span", { className: "small text-muted d-none d-lg-block", children: text(`tile_hint_${filter || "all"}`) }, void 0, false, {
-                    fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-                    lineNumber: 309,
-                    columnNumber: 37
-                  })
-                ] }, void 0, true, {
-                  fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-                  lineNumber: 306,
-                  columnNumber: 33
-                })
-              ] }, void 0, true, {
+              className: `btn btn-link btn-icon${narrowed ? " text-primary" : ""}`,
+              "data-action": "clearfilters",
+              disabled: !narrowed,
+              ref: tooltip,
+              "aria-label": text("filters_reset"),
+              onClick: reset,
+              children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/reload", text }, void 0, false, {
                 fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-                lineNumber: 304,
+                lineNumber: 311,
                 columnNumber: 29
               })
             },
@@ -364,141 +376,88 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-              lineNumber: 302,
+              lineNumber: 308,
               columnNumber: 25
             }
-          ) }, filter || "all", false, {
-            fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 301,
-            columnNumber: 28
-          });
+          )
+        ] }, void 0, true, {
+          fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
+          lineNumber: 293,
+          columnNumber: 21
         })
-      },
-      void 0,
-      false,
-      {
+      ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 296,
-        columnNumber: 36
-      }
-    ),
-    /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
-      /* @__PURE__ */ jsxDEV("div", { className: "table-toolbar", "data-region": "filters", children: [
-        /* @__PURE__ */ jsxDEV("div", { className: "table-toolbar-start", children: /* @__PURE__ */ jsxDEV(
-          SearchBox,
+        lineNumber: 289,
+        columnNumber: 17
+      }),
+      /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
+        /* @__PURE__ */ jsxDEV(TableBox, { busy, empty: (!paged || server !== null) && page.total === 0 && /* @__PURE__ */ jsxDEV(
+          Empty,
           {
-            value: typed,
-            onChange: search,
-            label: text(`filter_name_${scope}`),
+            icon: narrowed ? "a/search" : "i/dashboard",
+            message: text(narrowed ? "no_dashboards_filtered" : `no_dashboards_${scope}`),
+            action: narrowed ? text("filters_reset") : void 0,
+            onAction: narrowed ? reset : void 0,
             text
           },
           void 0,
           false,
           {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 320,
-            columnNumber: 25
+            lineNumber: 316,
+            columnNumber: 101
           }
-        ) }, void 0, false, {
-          fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 319,
-          columnNumber: 21
-        }),
-        /* @__PURE__ */ jsxDEV("div", { className: "table-toolbar-end", children: /* @__PURE__ */ jsxDEV(
-          "button",
+        ), children: /* @__PURE__ */ jsxDEV(
+          DashboardTable,
           {
-            type: "button",
-            className: `btn btn-link btn-icon text-${narrowed ? "primary" : "secondary"}`,
-            "data-action": "clearfilters",
-            disabled: !narrowed,
-            ref: tooltip,
-            "aria-label": text("filters_reset"),
-            onClick: reset,
-            children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/reload", text }, void 0, false, {
-              fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-              lineNumber: 326,
-              columnNumber: 29
-            })
+            rows: shown,
+            scope,
+            sortable: !narrowed && scope !== "all",
+            dragging,
+            busy,
+            actions,
+            caption: text(`list_caption_${scope}`),
+            text
           },
           void 0,
           false,
           {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 324,
+            lineNumber: 323,
             columnNumber: 25
           }
         ) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 323,
+          lineNumber: 316,
           columnNumber: 21
-        })
+        }),
+        /* @__PURE__ */ jsxDEV(
+          Pager,
+          {
+            page: page.page,
+            perpage: list.state.perpage,
+            total: page.total,
+            options: perPageOptions,
+            disabled: busy,
+            text,
+            onChange: (changes) => list.set({ ...changes, page: changes.page ?? 0 })
+          },
+          void 0,
+          false,
+          {
+            fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
+            lineNumber: 334,
+            columnNumber: 21
+          }
+        )
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 318,
+        lineNumber: 315,
         columnNumber: 17
-      }),
-      /* @__PURE__ */ jsxDEV(TableBox, { busy, empty: (!paged || server !== null) && page.total === 0 && /* @__PURE__ */ jsxDEV(
-        Empty,
-        {
-          icon: narrowed ? "a/search" : "i/dashboard",
-          message: text(narrowed ? "no_dashboards_filtered" : `no_dashboards_${scope}`),
-          action: narrowed ? text("filters_reset") : void 0,
-          onAction: narrowed ? reset : void 0,
-          text
-        },
-        void 0,
-        false,
-        {
-          fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 330,
-          columnNumber: 97
-        }
-      ), children: /* @__PURE__ */ jsxDEV(
-        DashboardTable,
-        {
-          rows: shown,
-          scope,
-          sortable: !narrowed && scope !== "all",
-          dragging,
-          busy,
-          actions,
-          caption: text(`list_caption_${scope}`),
-          text
-        },
-        void 0,
-        false,
-        {
-          fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 337,
-          columnNumber: 21
-        }
-      ) }, void 0, false, {
-        fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 330,
-        columnNumber: 17
-      }),
-      /* @__PURE__ */ jsxDEV(
-        Pager,
-        {
-          page: page.page,
-          perpage: list.state.perpage,
-          total: page.total,
-          options: perPageOptions,
-          disabled: busy,
-          text,
-          onChange: (changes) => list.set({ ...changes, page: changes.page ?? 0 })
-        },
-        void 0,
-        false,
-        {
-          fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 348,
-          columnNumber: 17
-        }
-      )
+      })
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-      lineNumber: 317,
+      lineNumber: 288,
       columnNumber: 13
     }),
     upload && /* @__PURE__ */ jsxDEV(
@@ -518,7 +477,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 353,
+        lineNumber: 340,
         columnNumber: 24
       }
     ),
@@ -533,7 +492,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
         footer: /* @__PURE__ */ jsxDEV(Fragment, { children: [
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: () => setRemoving(null), children: text("core_cancel") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 361,
+            lineNumber: 348,
             columnNumber: 21
           }),
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-danger", "data-action": "confirm-delete", onClick: () => {
@@ -542,17 +501,17 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
             void run(deleteDashboard(row.id, scope), text("toast_deleted"));
           }, children: text("core_delete") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 362,
+            lineNumber: 349,
             columnNumber: 21
           })
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 360,
+          lineNumber: 347,
           columnNumber: 37
         }),
         children: /* @__PURE__ */ jsxDEV("p", { className: "mb-0", children: text(removing.site ? "delete_confirm" : "delete_confirm_own", removing.name) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 368,
+          lineNumber: 355,
           columnNumber: 17
         })
       },
@@ -560,17 +519,17 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 359,
+        lineNumber: 346,
         columnNumber: 26
       }
     )
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-    lineNumber: 269,
+    lineNumber: 261,
     columnNumber: 9
   }) }, void 0, false, {
     fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-    lineNumber: 268,
+    lineNumber: 260,
     columnNumber: 12
   });
 }, "Dashboards");

@@ -72,15 +72,15 @@ class manage_page implements react_component_renderable, \renderable {
     }
 
     /**
-     * What the placeholder of the list draws while the component loads, so it has the shape of the list: how many tiles
+     * What the placeholder of the list draws while the component loads, so it has the shape of the list: how many chips
      * of filters, how many rows on the first page and which columns.
      *
-     * @return array tiles, rows, handle (whether the rows have a handle to drag them), audience (whether the list says who
+     * @return array chips, rows, handle (whether the rows have a handle to drag them), audience (whether the list says who
      * sees each dashboard), create (whether the head has the button that makes one).
      */
     public function skeleton(): array {
         return [
-            'tiles' => [access::SCOPE_SITE => 3, access::SCOPE_OWN => 0, access::SCOPE_ALL => 3][$this->scope] ?? 0,
+            'chips' => [access::SCOPE_SITE => 3, access::SCOPE_OWN => 0, access::SCOPE_ALL => 3][$this->scope] ?? 0,
             'rows' => $this->paged() ? dashboard_list::PAGE_SIZES[0] : min(count($this->rows()), self::PERPAGE_OPTIONS[0]),
             'handle' => $this->scope !== access::SCOPE_ALL,
             'audience' => $this->scope !== access::SCOPE_OWN,

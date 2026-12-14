@@ -53,8 +53,8 @@ class react_page {
 
     /**
      * The placeholder of a list of dashboards, drawn with the classes the list itself uses, so the page keeps its shape when
-     * the list replaces it: the head with its icon and its button, the tiles of the filters, the search and the table with
-     * its columns and as many rows as the first page will have.
+     * the list replaces it: the head with its icon and its button, the bar with the search and the chips of the filters, and
+     * the table with its columns and as many rows as the first page will have.
      *
      * @param array $skeleton What the list will show, from {@see manage_page::skeleton()}.
      * @return string The HTML.
@@ -72,18 +72,11 @@ class react_page {
             . '</span></div>'
             . ($skeleton['create'] ? $bar('9.5rem', 'd-inline-block rounded-2', '2.375rem') : '') . '</div></header>';
 
-        $tiles = '';
-        if ($skeleton['tiles'] > 0) {
-            $tile = '<div class="col" style="min-width:0"><div class="card h-100">'
-                . '<div class="card-body d-flex align-items-center gap-3 overflow-hidden">'
-                . $box('2.5rem', 'rounded-3 d-none d-md-inline-block')
-                . '<span class="d-flex flex-column flex-grow-1 gap-2">' . $bar('2rem', 'd-block placeholder-lg')
-                . $bar('5rem', 'd-block') . $bar('9rem', 'd-none d-lg-block placeholder-sm') . '</span></div></div></div>';
-            $tiles = '<div class="row g-3" data-region="tiles">' . str_repeat($tile, $skeleton['tiles']) . '</div>';
-        }
-
-        $toolbar = '<div class="table-toolbar"><div class="table-toolbar-start">'
-            . $bar('18rem', 'd-inline-block rounded-pill mw-100', '2.375rem') . '</div><div class="table-toolbar-end">'
+        $filters = '<div class="d-flex align-items-center justify-content-between gap-3">'
+            . '<div class="d-flex align-items-center gap-2 flex-grow-1 overflow-hidden">'
+            . $bar('18rem', 'd-inline-block rounded-pill', '2.375rem') . '</div>'
+            . '<div class="d-flex align-items-center gap-2 flex-shrink-0">'
+            . str_repeat($bar('6.5rem', 'd-inline-block flex-shrink-0 rounded-pill', '2rem'), $skeleton['chips'])
             . $box('2.375rem', 'rounded-3') . '</div></div>';
 
         $cell = static fn(string $content, string $class = '') => '<td class="' . $class . '">' . $content . '</td>';
@@ -103,8 +96,8 @@ class react_page {
                 . $bar('12rem', 'd-block') . '</div>';
 
         return '<div class="lmd d-grid gap-3 placeholder-glow" style="grid-template-columns:minmax(0, 1fr)" aria-hidden="true">'
-            . $head . $tiles
-            . '<div class="card">' . $toolbar . $table . '</div></div>'
+            . $head . $filters
+            . '<div class="card">' . $table . '</div></div>'
             . '<span class="visually-hidden" role="status">' . get_string('loading', 'local_multidash') . '</span>';
     }
 
