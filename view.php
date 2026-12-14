@@ -32,7 +32,6 @@ use local_multidash\access;
 use local_multidash\audience\resolver;
 use local_multidash\dashboard\block_pages;
 use local_multidash\dashboard\store;
-use local_multidash\hook_callbacks;
 use local_multidash\output\view_page;
 use local_multidash\preferences;
 
@@ -76,13 +75,16 @@ if ($id) {
 } else {
     $dashboard = $resolver->current((int) $USER->id);
     if ($dashboard === null) {
-        redirect(new moodle_url('/my/index.php', [hook_callbacks::STANDARD_PARAM => 1]));
+        // Whoever has no dashboard here keeps the dashboard of Moodle, which does not send them back.
+        redirect(new moodle_url('/my/index.php'));
     }
     $usable = true;
 }
 if ($dashboard->is_standard()) {
-    // The dashboard of Moodle is Moodle's own page, drawn and edited by Moodle.
-    redirect($dashboard::standard_url());
+    // The dashboard of Moodle is Moodle's own page, drawn and edited by Moodle. Asked for by its id, it is shown whatever the
+    // person uses; as the one they use, it is the plain dashboard of Moodle, which looks again at what they use each time it
+    // is opened, so a change in the order of the dashboards is seen on the next visit.
+    redirect($id ? $dashboard::standard_url() : new moodle_url('/my/index.php'));
 }
 
 $url = new moodle_url('/local/multidash/view.php', $id ? ['id' => $dashboard->id] : []);
