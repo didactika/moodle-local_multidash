@@ -164,7 +164,7 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, sortable, dragging
         lineNumber: 151,
         columnNumber: 26
       }),
-      /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "d-none d-xl-table-cell text-end", children: text("col_blocks") }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("th", { scope: "col", className: "d-none d-xl-table-cell", children: text("col_blocks") }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
         lineNumber: 152,
         columnNumber: 17
@@ -289,12 +289,12 @@ const DashboardTable = /* @__PURE__ */ __name(({ rows, scope, sortable, dragging
         lineNumber: 187,
         columnNumber: 25
       }),
-      !all && /* @__PURE__ */ jsxDEV("td", { className: "d-none d-xl-table-cell small", children: row.layoutLabel }, void 0, false, {
+      !all && /* @__PURE__ */ jsxDEV("td", { className: "d-none d-xl-table-cell", children: row.layoutLabel }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
         lineNumber: 188,
         columnNumber: 26
       }),
-      /* @__PURE__ */ jsxDEV("td", { className: "d-none d-xl-table-cell text-end", children: row.blocks }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("td", { className: "d-none d-xl-table-cell", children: row.blocks }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/DashboardTable.tsx",
         lineNumber: 189,
         columnNumber: 17

@@ -149,7 +149,7 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                 <th scope="col">{text('core_name')}</th>
                 {all && <th scope="col" className="d-none d-lg-table-cell">{text('col_owner')}</th>}
                 {!all && <th scope="col" className="d-none d-xl-table-cell">{text('col_layout')}</th>}
-                <th scope="col" className="d-none d-xl-table-cell text-end">{text('col_blocks')}</th>
+                <th scope="col" className="d-none d-xl-table-cell">{text('col_blocks')}</th>
                 {!own && <th scope="col" className="d-none d-md-table-cell">{text('col_audience')}</th>}
                 {!own && <th scope="col" className="d-none d-sm-table-cell">{text('core_status')}</th>}
                 {all && <th scope="col" className="d-none d-xl-table-cell">{text('col_modified')}</th>}
@@ -185,8 +185,8 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                     </span>
                 </th>
                 {all && <td className="d-none d-lg-table-cell"><Owner row={row} under={false} text={text} /></td>}
-                {!all && <td className="d-none d-xl-table-cell small">{row.layoutLabel}</td>}
-                <td className="d-none d-xl-table-cell text-end">{row.blocks}</td>
+                {!all && <td className="d-none d-xl-table-cell">{row.layoutLabel}</td>}
+                <td className="d-none d-xl-table-cell">{row.blocks}</td>
                 {!own && <td className="d-none d-md-table-cell">{row.site ? <Audience row={row} text={text} />
                     : <span className="badge badge-soft rounded-pill text-bg-secondary">
                         <Icon name="i/user" text={text} /> {text('audience_owner_only')}

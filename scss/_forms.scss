@@ -45,8 +45,11 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link:not([class*="text-"]) { --lmd-c: var(--lmd-primary); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link { min-height: 0; padding: .25rem .75rem; color: var(--lmd-c-ink); font-weight: 600; text-decoration: none; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"] { background-color: transparent; border-color: var(--lmd-c); color: var(--lmd-c-ink); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"]:hover,
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:hover { background-color: var(--lmd-c-soft); border-color: var(--lmd-c); color: var(--lmd-c-ink); text-decoration: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"]:hover { background-color: var(--lmd-c-soft); border-color: var(--lmd-c); color: var(--lmd-c-ink); text-decoration: none; }
+// A link button has no outline at rest, so on hover it takes only the tint: a border would draw a box that was never there.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:hover { background-color: var(--lmd-c-soft); border-color: transparent; color: var(--lmd-c-ink); text-decoration: none; }
+// Moodle's help icon stays as the rest of Moodle draws it: no tint behind the question mark.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:is(.help-icon, [data-toggle="popover"], [data-bs-toggle="popover"]):hover { background-color: transparent; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"]:focus { color: var(--lmd-c-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn[class*="btn-outline-"]:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link:disabled { background-color: transparent; color: var(--lmd-c-ink); }
 
