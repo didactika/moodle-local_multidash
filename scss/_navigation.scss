@@ -20,17 +20,18 @@
 }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) button.nav-link { border: 0; background: none; font-family: inherit; cursor: pointer; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav:not(.navbar-nav):not(.more-nav) .nav-link { color: var(--lmd-muted); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav:not(.navbar-nav):not(.more-nav) .nav-link:hover:not(.active):not(.disabled) { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav:not(.navbar-nav):not(.more-nav) .nav-link:hover:not(.active):not(.disabled):not(:disabled) { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav:not(.more-nav) .nav-link:focus,
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav:not(.more-nav) .nav-link:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--lmd-ring); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-link.disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-link:disabled { opacity: .5; pointer-events: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-link.disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-link:disabled { opacity: .5; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-link.disabled { pointer-events: none; }
 
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-tabs:not(.more-nav) { flex-wrap: nowrap; gap: .25rem; overflow-x: auto; overflow-y: hidden; border-bottom: 0; background-color: transparent; box-shadow: inset 0 -1px 0 var(--lmd-hairline); scrollbar-width: none; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-tabs:not(.more-nav)::-webkit-scrollbar { display: none; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-tabs:not(.more-nav) .nav-item { flex: none; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-tabs:not(.more-nav) .nav-link { margin: 0; padding: .75rem 1rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--lmd-muted); font-weight: 500; white-space: nowrap; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-tabs:not(.more-nav) .nav-link:hover:not(.active):not(.disabled) { outline: 0 !important; border-radius: 0; background: none !important; box-shadow: inset 0 -2px 0 var(--lmd-line) !important; color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-tabs:not(.more-nav) .nav-link:hover:not(.active):not(.disabled):not(:disabled) { outline: 0 !important; border-radius: 0; background: none !important; box-shadow: inset 0 -2px 0 var(--lmd-line) !important; color: var(--lmd-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-tabs:not(.more-nav) .nav-link.active,
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-tabs:not(.more-nav) .nav-item.show .nav-link { outline: 0 !important; border: 0 !important; border-radius: 0; background: none !important; box-shadow: inset 0 -3px 0 var(--lmd-primary) !important; color: var(--lmd-primary-ink) !important; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .tab-content > .tab-pane { color: var(--lmd-ink); }
@@ -84,7 +85,7 @@
   line-height: 1;
   transition: background-color var(--lmd-ease), color var(--lmd-ease), box-shadow var(--lmd-ease);
 }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .pagination .page-item .page-link:hover { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .pagination .page-item .page-link:hover:not(:disabled) { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .pagination .page-item .page-link:focus { z-index: 3; outline: 0; box-shadow: 0 0 0 3px var(--lmd-ring); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .pagination .page-item.active .page-link { border-color: var(--lmd-primary); background-color: var(--lmd-primary); box-shadow: var(--lmd-shadow-sm); color: #fff; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .pagination .page-item.disabled .page-link { background-color: transparent; color: var(--lmd-muted); opacity: .5; pointer-events: none; }
@@ -130,13 +131,13 @@
   transition: background-color var(--lmd-ease), color var(--lmd-ease), box-shadow var(--lmd-ease);
 }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item + .dropdown-item { margin-top: 2px; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:hover { background-color: var(--lmd-primary-soft); color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:hover:not(:disabled) { background-color: var(--lmd-primary-soft); color: var(--lmd-ink); }
 // The icon of an action keeps the colour of what it does and grows stronger while its item is pointed at.
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item > .icon-box { transition: background-color var(--lmd-ease); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:is(:hover, :focus-visible) > .icon-box { background-color: var(--lmd-c-soft-2); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:not(:disabled):is(:hover, :focus-visible) > .icon-box { background-color: var(--lmd-c-soft-2); }
 // The theme turns coloured text white on a pointed item, for its own filled highlight; on the light one here it keeps its colour.
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:is(:hover, :focus)[class*="text-"] { color: var(--lmd-c) !important; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:is(:hover, :focus) .icon-box[class*="text-"] { color: var(--lmd-c-ink) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:not(:disabled):is(:hover, :focus)[class*="text-"] { color: var(--lmd-c) !important; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:not(:disabled):is(:hover, :focus) .icon-box[class*="text-"] { color: var(--lmd-c-ink) !important; }
 
 // After a click an item keeps no ring and no tint of focus: Moodle fills a focused item with the primary colour, and only the
 // keyboard (:focus-visible) draws the focus here.
@@ -150,8 +151,9 @@
 // Moodle marks the item of what is on screen (aria-current) with a check in the padding before its text, and the items here have
 // less padding, so the check would cover the text. The tint of a chosen item marks it enough.
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item[aria-current="true"]::before { content: none; display: none; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:disabled { background: none; color: var(--lmd-muted); opacity: .55; pointer-events: none; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.text-danger:hover { background-color: color-mix(in srgb, var(--lmd-danger) 10%, var(--lmd-surface)); color: var(--lmd-danger); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:disabled { background: none; color: var(--lmd-muted); opacity: .55; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.disabled { pointer-events: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.text-danger:hover:not(:disabled) { background-color: color-mix(in srgb, var(--lmd-danger) 10%, var(--lmd-surface)); color: var(--lmd-danger); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-header { padding: .625rem .75rem .25rem; color: var(--lmd-muted); font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-divider { margin: .375rem .25rem; border-top: 1px solid var(--lmd-hairline); opacity: 1; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-toggle::after { margin-left: .5rem; vertical-align: .14em; }
@@ -169,7 +171,7 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-dark .navbar-brand, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-dark .navbar-brand:hover, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-dark .navbar-text, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-dark .navbar-nav .nav-link.active { color: #fff; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-nav { gap: .125rem; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-nav:not(.more-nav) .nav-link { padding: .5rem .75rem; border-radius: var(--lmd-radius-sm); font-weight: 500; white-space: nowrap; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-nav:not(.more-nav) .nav-link:hover { background-color: var(--lmd-primary-soft); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-nav:not(.more-nav) .nav-link:hover:not(:disabled) { background-color: var(--lmd-primary-soft); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-nav:not(.more-nav) .nav-link.active, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-nav:not(.more-nav) .show > .nav-link { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); font-weight: 600; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-toggler { padding: .375rem .625rem; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: var(--lmd-radius-sm); transition: box-shadow var(--lmd-ease); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-toggler:focus { outline: 0; box-shadow: 0 0 0 3px var(--lmd-ring); }
