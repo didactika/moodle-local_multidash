@@ -51,6 +51,14 @@ const Owner = ({row, under, text}: {row: DashboardRow; under: boolean; text: Tex
 };
 
 /**
+ * The classes of an icon button of a row: a tonal button, a soft tint of the colour of its role behind its icon.
+ *
+ * @param tone The colour of its role, such as primary or danger; secondary for a neutral one.
+ * @returns The classes.
+ */
+const rowAction = (tone = ''): string => `btn btn-${tone || 'secondary'} btn-tonal btn-icon btn-sm`;
+
+/**
  * An action the row cannot take, shown disabled in its place, so the buttons of every row line up and it is plain what cannot
  * be done.
  *
@@ -65,7 +73,7 @@ const Disabled = ({icon, tone, label, name, text, className = ''}: {
     text: Text;
     className?: string;
 }) => <button type="button" disabled aria-label={`${label}: ${name}`}
-    className={`btn btn-link btn-icon btn-sm${tone ? ` text-${tone}` : ''}${className ? ` ${className}` : ''}`}>
+    className={`${rowAction(tone)}${className ? ` ${className}` : ''}`}>
     <Icon name={icon} text={text} />
 </button>;
 
@@ -85,7 +93,7 @@ const RowLink = ({url, icon, tone, label, name, text, className = ''}: {
     name: string;
     text: Text;
 }) => (url
-    ? <a className={`btn btn-link btn-icon btn-sm text-${tone}${className ? ` ${className}` : ''}`} href={url} ref={tooltip} aria-label={`${label}: ${name}`}
+    ? <a className={`${rowAction(tone)}${className ? ` ${className}` : ''}`} href={url} ref={tooltip} aria-label={`${label}: ${name}`}
         data-action={icon}><Icon name={icon} text={text} /></a>
     : <Disabled icon={icon} tone={tone} label={label} name={name} text={text} className={className} />);
 
@@ -105,7 +113,7 @@ const RowButton = ({shown, icon, tone = '', label, name, busy, onClick, text}: {
     onClick: (button: HTMLElement) => void;
     text: Text;
 }) => (shown
-    ? <button type="button" className={`btn btn-link btn-icon btn-sm${tone ? ` text-${tone}` : ''}`} disabled={busy} ref={tooltip} aria-label={`${label}: ${name}`}
+    ? <button type="button" className={rowAction(tone)} disabled={busy} ref={tooltip} aria-label={`${label}: ${name}`}
         onClick={(event) => onClick(event.currentTarget)}><Icon name={icon} text={text} /></button>
     : <Disabled icon={icon} tone={tone} label={label} name={name} text={text} />);
 
@@ -201,7 +209,7 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                         ? <RowButton shown={row.canDelete} icon="t/delete" tone="danger" label={text('action_delete')} name={row.name} busy={busy}
                             onClick={() => actions.remove(row)} text={text} />
                         : <Menu button={<Icon name="i/moremenu" text={text} />} label={`${text('row_more')}: ${row.name}`}
-                            place="end" icon buttonClass="btn btn-link btn-icon btn-sm">
+                            place="end" icon buttonClass={rowAction()}>
                             {(close) => <>
                                 {row.canToggle && <button type="button" className="dropdown-item" disabled={busy}
                                     onClick={() => {
