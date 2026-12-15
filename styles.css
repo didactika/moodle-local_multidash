@@ -438,6 +438,21 @@
     box-shadow: none;
 }
 
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.btn, .form-control, .form-select, .custom-select, .form-check-input, .custom-control-input, .form-range, .custom-range, .dropdown-item, .nav-link, .page-link, .list-group-item):disabled {
+    pointer-events: auto;
+    cursor: not-allowed;
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.form-check-input, .custom-control-input):disabled ~ :is(.form-check-label, .custom-control-label),
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.page-item.disabled, .nav-item:has(> .nav-link.disabled), li:has(> .dropdown-item.disabled)) {
+    cursor: not-allowed;
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.list-group-item.disabled:not(a, button), a.disabled:not([href])) {
+    pointer-events: auto;
+    cursor: not-allowed;
+}
+
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-block {
     display: flex;
     width: 100%;
@@ -461,14 +476,14 @@
     color: var(--lmd-c-ink);
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*=btn-outline-]:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*=btn-outline-]:hover:not(:disabled) {
     background-color: var(--lmd-c-soft);
     border-color: var(--lmd-c);
     color: var(--lmd-c-ink);
     text-decoration: none;
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:hover:not(:disabled) {
     background-color: var(--lmd-c-soft);
     border-color: transparent;
     color: var(--lmd-c-ink);
@@ -1028,7 +1043,7 @@
     color: var(--lmd-c-ink);
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:hover:not(:disabled) {
     background-color: var(--lmd-c-soft-2);
     color: var(--lmd-c-ink);
 }
@@ -1049,7 +1064,7 @@
     color: var(--lmd-muted);
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon:hover:not(:disabled) {
     background-color: var(--lmd-surface-3);
     color: var(--lmd-ink);
 }
@@ -1066,7 +1081,7 @@
     --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 22%, var(--lmd-surface));
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:hover:not(:disabled) {
     border-color: var(--lmd-c-strong);
     background-color: var(--lmd-c-strong);
     color: #fff;
@@ -1441,7 +1456,7 @@
     font-size: 0.875rem;
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=select-filter] > .btn[data-menu-clear]:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=select-filter] > .btn[data-menu-clear]:hover:not(:disabled) {
     background-color: color-mix(in srgb, var(--lmd-primary) 14%, transparent);
 }
 
@@ -1636,7 +1651,7 @@
     color: var(--lmd-muted);
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav:not(.navbar-nav):not(.more-nav) .nav-link:hover:not(.active):not(.disabled) {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav:not(.navbar-nav):not(.more-nav) .nav-link:hover:not(.active):not(.disabled):not(:disabled) {
     background-color: var(--lmd-primary-soft);
     color: var(--lmd-primary-ink);
 }
@@ -1650,6 +1665,9 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-link.disabled,
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-link:disabled {
     opacity: 0.5;
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-link.disabled {
     pointer-events: none;
 }
 
@@ -1684,7 +1702,7 @@
     white-space: nowrap;
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-tabs:not(.more-nav) .nav-link:hover:not(.active):not(.disabled) {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .nav-tabs:not(.more-nav) .nav-link:hover:not(.active):not(.disabled):not(:disabled) {
     outline: 0 !important;
     border-radius: 0;
     background: none !important;
@@ -1847,7 +1865,7 @@
     transition: background-color var(--lmd-ease), color var(--lmd-ease), box-shadow var(--lmd-ease);
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .pagination .page-item .page-link:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .pagination .page-item .page-link:hover:not(:disabled) {
     background-color: var(--lmd-primary-soft);
     color: var(--lmd-primary-ink);
 }
@@ -1983,7 +2001,7 @@
     margin-top: 2px;
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:hover:not(:disabled) {
     background-color: var(--lmd-primary-soft);
     color: var(--lmd-ink);
 }
@@ -1992,15 +2010,15 @@
     transition: background-color var(--lmd-ease);
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:is(:hover, :focus-visible) > .icon-box {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:not(:disabled):is(:hover, :focus-visible) > .icon-box {
     background-color: var(--lmd-c-soft-2);
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:is(:hover, :focus)[class*=text-] {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:not(:disabled):is(:hover, :focus)[class*=text-] {
     color: var(--lmd-c) !important;
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:is(:hover, :focus) .icon-box[class*=text-] {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:not(:disabled):is(:hover, :focus) .icon-box[class*=text-] {
     color: var(--lmd-c-ink) !important;
 }
 
@@ -2045,10 +2063,13 @@
     background: none;
     color: var(--lmd-muted);
     opacity: 0.55;
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.disabled {
     pointer-events: none;
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.text-danger:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.text-danger:hover:not(:disabled) {
     background-color: color-mix(in srgb, var(--lmd-danger) 10%, var(--lmd-surface));
     color: var(--lmd-danger);
 }
@@ -2127,7 +2148,7 @@
     white-space: nowrap;
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-nav:not(.more-nav) .nav-link:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .navbar-nav:not(.more-nav) .nav-link:hover:not(:disabled) {
     background-color: var(--lmd-primary-soft);
 }
 
@@ -2960,7 +2981,7 @@
     border-bottom-right-radius: var(--lmd-radius-lg);
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item-action:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item-action:hover:not(:disabled):not(.disabled) {
     background-color: var(--lmd-primary-soft);
     color: var(--lmd-ink);
 }
@@ -2980,8 +3001,7 @@
     font-weight: 600;
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item.disabled,
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item:disabled {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item.list-group-item:is(.disabled, :disabled) {
     background-color: var(--lmd-surface-2);
     color: var(--lmd-muted);
 }
@@ -3422,7 +3442,7 @@
     cursor: pointer;
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-sort:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-sort:hover:not(:disabled) {
     color: var(--lmd-ink);
 }
 

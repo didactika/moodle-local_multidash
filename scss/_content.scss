@@ -28,10 +28,10 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item { padding: .75rem 1rem; border-color: var(--lmd-hairline); background-color: var(--lmd-surface); color: var(--lmd-ink); font-size: .9375rem; line-height: 1.5; transition: background-color var(--lmd-ease), color var(--lmd-ease), box-shadow var(--lmd-ease); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group:not(.list-group-flush) > .list-group-item:first-child { border-top-left-radius: var(--lmd-radius-lg); border-top-right-radius: var(--lmd-radius-lg); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group:not(.list-group-flush) > .list-group-item:last-child { border-bottom-left-radius: var(--lmd-radius-lg); border-bottom-right-radius: var(--lmd-radius-lg); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item-action:hover { background-color: var(--lmd-primary-soft); color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item-action:hover:not(:disabled):not(.disabled) { background-color: var(--lmd-primary-soft); color: var(--lmd-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item-action:focus-visible { z-index: 2; outline: 0; background-color: var(--lmd-surface-2); box-shadow: inset 0 0 0 2px var(--lmd-primary); color: var(--lmd-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item.active { border-color: var(--lmd-primary); background-color: var(--lmd-primary); color: #fff; font-weight: 600; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item.disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item:disabled { background-color: var(--lmd-surface-2); color: var(--lmd-muted); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .list-group-item.list-group-item:is(.disabled, :disabled) { background-color: var(--lmd-surface-2); color: var(--lmd-muted); }
 
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table {
@@ -163,7 +163,7 @@
   :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="tablewrap"] tbody tr { transition: none; }
 }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-sort { display: inline-flex; align-items: center; gap: .375rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-sort:hover { color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-sort:hover:not(:disabled) { color: var(--lmd-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) th[aria-sort="ascending"] .table-sort, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) th[aria-sort="descending"] .table-sort { color: var(--lmd-primary-ink, var(--lmd-primary)); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table-sort:focus-visible { outline: 0; border-radius: .25rem; box-shadow: 0 0 0 3px var(--lmd-ring); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) th[aria-sort] { color: var(--lmd-ink); }

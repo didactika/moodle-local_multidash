@@ -38,6 +38,14 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn:focus-visible,
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-check:focus-visible + .btn { outline: 0; box-shadow: 0 0 0 3px var(--lmd-ring-c); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.disabled { opacity: .55; box-shadow: none; }
+// What cannot act says so under the pointer. Bootstrap lets the pointer pass through a disabled control (pointer-events: none), so its cursor never
+// showed: a disabled button, field, check, range or item takes the pointer back, which the browser keeps from acting, and shows not-allowed. A link
+// with .disabled would act if it took the pointer, so it keeps letting it pass and the item around it shows the cursor (the page-item of a pager, the
+// nav-item of a tab, the li of a menu); without its href it leads nowhere and shows the cursor itself. Every hover skips what is disabled.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.btn, .form-control, .form-select, .custom-select, .form-check-input, .custom-control-input, .form-range, .custom-range, .dropdown-item, .nav-link, .page-link, .list-group-item):disabled { pointer-events: auto; cursor: not-allowed; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.form-check-input, .custom-control-input):disabled ~ :is(.form-check-label, .custom-control-label),
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.page-item.disabled, .nav-item:has(> .nav-link.disabled), li:has(> .dropdown-item.disabled)) { cursor: not-allowed; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.list-group-item.disabled:not(a, button), a.disabled:not([href])) { pointer-events: auto; cursor: not-allowed; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-block { display: flex; width: 100%; }
 
 
@@ -45,9 +53,9 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link:not([class*="text-"]) { --lmd-c: var(--lmd-primary); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link { min-height: 0; padding: .25rem .75rem; color: var(--lmd-c-ink); font-weight: 600; text-decoration: none; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"] { background-color: transparent; border-color: var(--lmd-c); color: var(--lmd-c-ink); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"]:hover { background-color: var(--lmd-c-soft); border-color: var(--lmd-c); color: var(--lmd-c-ink); text-decoration: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"]:hover:not(:disabled) { background-color: var(--lmd-c-soft); border-color: var(--lmd-c); color: var(--lmd-c-ink); text-decoration: none; }
 // A link button has no outline at rest, so on hover it takes only the tint: a border would draw a box that was never there.
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:hover { background-color: var(--lmd-c-soft); border-color: transparent; color: var(--lmd-c-ink); text-decoration: none; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:hover:not(:disabled) { background-color: var(--lmd-c-soft); border-color: transparent; color: var(--lmd-c-ink); text-decoration: none; }
 // Moodle's help icon stays as the rest of Moodle draws it: no tint behind the question mark.
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:is(.help-icon, [data-toggle="popover"], [data-bs-toggle="popover"]):hover { background-color: transparent; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*="btn-outline-"]:focus { color: var(--lmd-c-ink); }
@@ -229,11 +237,11 @@
 
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal { border-color: transparent; background-color: var(--lmd-c-soft); box-shadow: none; color: var(--lmd-c-ink); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:hover { background-color: var(--lmd-c-soft-2); color: var(--lmd-c-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:hover:not(:disabled) { background-color: var(--lmd-c-soft-2); color: var(--lmd-c-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal.disabled { background-color: var(--lmd-c-soft); color: var(--lmd-c-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:is(:active, .active, [aria-expanded="true"]):not(:disabled):not(.disabled) { border-color: transparent; background-color: var(--lmd-c-soft-2); color: var(--lmd-c-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon { color: var(--lmd-muted); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon:hover { background-color: var(--lmd-surface-3); color: var(--lmd-ink); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon:hover:not(:disabled) { background-color: var(--lmd-surface-3); color: var(--lmd-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon:is(:active, .active, [aria-expanded="true"], [data-dragging]):not(:disabled):not(.disabled) { background-color: var(--lmd-primary-soft-2); color: var(--lmd-primary-ink); }
 // A coloured icon button is its icon in that colour, with no tint behind it, as the design system draws it; a neutral one
 // has no colour class and is grey. The grey of an icon box, such as the one of Disable in the menu of a row, is as strong
@@ -241,7 +249,7 @@
 // hovered or open instead of turning blue.
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .icon-box.text-secondary,
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link.text-muted { --lmd-c: var(--lmd-muted); --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 12%, var(--lmd-surface)); --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 22%, var(--lmd-surface)); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:hover { border-color: var(--lmd-c-strong); background-color: var(--lmd-c-strong); color: #fff; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:hover:not(:disabled) { border-color: var(--lmd-c-strong); background-color: var(--lmd-c-strong); color: #fff; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:active { background-color: var(--lmd-c-deep); color: #fff; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] .form-control { padding-right: 2.75rem; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] .form-control::-webkit-search-cancel-button { display: none; appearance: none; }
@@ -328,7 +336,7 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] button:is(.form-select, .custom-select) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear] { position: absolute; top: 50%; right: .5rem; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--lmd-radius-icon-sm); background-color: transparent; color: var(--lmd-primary-ink); transform: translateY(-50%); transition: background-color var(--lmd-ease); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear] .icon, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear] i { width: .875rem; height: .875rem; margin: 0; font-size: .875rem; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear]:hover { background-color: color-mix(in srgb, var(--lmd-primary) 14%, transparent); }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear]:hover:not(:disabled) { background-color: color-mix(in srgb, var(--lmd-primary) 14%, transparent); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="select-filter"] > .btn[data-menu-clear]:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--lmd-ring); }
 
 
