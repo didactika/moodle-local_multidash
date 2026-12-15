@@ -1254,6 +1254,12 @@
     color: var(--lmd-c-ink);
 }
 
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:is(:active, .active, [aria-expanded=true]):not(:disabled):not(.disabled) {
+    border-color: transparent;
+    background-color: var(--lmd-c-soft-2);
+    color: var(--lmd-c-ink);
+}
+
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon {
     color: var(--lmd-muted);
 }
@@ -3328,7 +3334,7 @@
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table .table-actions > * + * {
-    margin-left: 0.125rem;
+    margin-left: 0.25rem;
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .table :is(.table-actions, [data-column=actions]) {
@@ -3588,7 +3594,7 @@
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=tablewrap] tbody :is(.table-actions, [data-column=actions]) .placeholder + .placeholder {
-    margin-inline-start: 0.125rem;
+    margin-inline-start: 0.25rem;
 }
 
 @keyframes dd-shimmer {
