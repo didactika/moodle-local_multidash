@@ -52,7 +52,7 @@
             <th scope="col">{{labels.name}}</th>
             {{#isall}}<th scope="col" class="d-none d-lg-table-cell">{{labels.owner}}</th>{{/isall}}
             {{^isall}}<th scope="col" class="d-none d-xl-table-cell">{{labels.layout}}</th>{{/isall}}
-            <th scope="col" class="d-none d-xl-table-cell text-end text-right">{{labels.blocks}}</th>
+            <th scope="col" class="d-none d-xl-table-cell">{{labels.blocks}}</th>
             {{^isown}}
                 <th scope="col" class="d-none d-md-table-cell">{{labels.audience}}</th>
                 <th scope="col" class="d-none d-sm-table-cell">{{labels.status}}</th>
@@ -90,8 +90,8 @@
                         {{^site}}<span class="d-inline-flex align-items-center gap-2 text-nowrap"><span data-region="avatar" aria-hidden="true">{{initial}}</span>{{owner}}</span>{{/site}}
                     </td>
                 {{/isall}}
-                {{^isall}}<td class="d-none d-xl-table-cell small">{{layoutlabel}}</td>{{/isall}}
-                <td class="d-none d-xl-table-cell text-end text-right">{{blocks}}</td>
+                {{^isall}}<td class="d-none d-xl-table-cell">{{layoutlabel}}</td>{{/isall}}
+                <td class="d-none d-xl-table-cell">{{blocks}}</td>
                 {{^isown}}
                     <td class="d-none d-md-table-cell">
                         {{#site}}

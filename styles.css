@@ -686,12 +686,22 @@
     color: var(--lmd-c-ink);
 }
 
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*=btn-outline-]:hover,
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:hover {
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*=btn-outline-]:hover {
     background-color: var(--lmd-c-soft);
     border-color: var(--lmd-c);
     color: var(--lmd-c-ink);
     text-decoration: none;
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:hover {
+    background-color: var(--lmd-c-soft);
+    border-color: transparent;
+    color: var(--lmd-c-ink);
+    text-decoration: none;
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link:is(.help-icon, [data-toggle=popover], [data-bs-toggle=popover]):hover {
+    background-color: transparent;
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn[class*=btn-outline-]:focus {
