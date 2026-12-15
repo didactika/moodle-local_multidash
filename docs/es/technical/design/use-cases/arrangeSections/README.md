@@ -19,10 +19,10 @@ Análisis: [README](../../../analysis/use-cases/arrangeSections/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `save_sections::execute` | servicio web | `classes/external/save_sections.php:56` |
-| `manager::set_sections` | servicio | `classes/dashboard/manager.php:118` |
+| `save_sections::execute` | servicio web | `classes/external/save_sections.php:58` |
+| `manager::set_sections` | servicio | `classes/dashboard/manager.php:123` |
 | `layout::relocations` | objeto de valor | `classes/dashboard/layout.php:210` |
-| `block_pages::relocate` | servicio | `classes/dashboard/block_pages.php:161` |
+| `block_pages::relocate` | servicio | `classes/dashboard/block_pages.php:213` |
 | `edit/index.js`, `edit/sections.js` | AMD | `amd/src/edit/` |
 
 ## Secuencia

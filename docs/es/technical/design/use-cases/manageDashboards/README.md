@@ -20,12 +20,12 @@ Análisis: [README](../../../analysis/use-cases/manageDashboards/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `edit.php` | página | `edit.php` |
-| `dashboard_form` | formulario | `classes/form/dashboard_form.php:72` |
-| `details_form` | formulario dinámico | `classes/form/details_form.php:94` |
+| `dashboard_form` | formulario | `classes/form/dashboard_form.php:38` |
+| `details_form` | formulario dinámico | `classes/form/details_form.php:34` |
 | `manager::create` | servicio | `classes/dashboard/manager.php:79` |
-| `manager::duplicate` | servicio | `classes/dashboard/manager.php:165` |
-| `manager::delete` | servicio | `classes/dashboard/manager.php:195` |
-| `block_pages` | servicio | `classes/dashboard/block_pages.php:41` |
+| `manager::duplicate` | servicio | `classes/dashboard/manager.php:170` |
+| `manager::delete` | servicio | `classes/dashboard/manager.php:200` |
+| `block_pages` | servicio | `classes/dashboard/block_pages.php:30` |
 
 ## Secuencia
 

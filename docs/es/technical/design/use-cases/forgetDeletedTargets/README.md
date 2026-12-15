@@ -23,7 +23,7 @@ Análisis: [README](../../../analysis/use-cases/forgetDeletedTargets/README.md)
 | `observer::cohort_deleted` | observador | `classes/observer.php:46` |
 | `observer::user_deleted` | observador | `classes/observer.php:55` |
 | `assignment_store::delete_target` | repositorio | `classes/audience/assignment_store.php:97` |
-| `manager::delete_owned_by` | servicio | `classes/dashboard/manager.php:214` |
+| `manager::delete_owned_by` | servicio | `classes/dashboard/manager.php:219` |
 
 ## Secuencia
 

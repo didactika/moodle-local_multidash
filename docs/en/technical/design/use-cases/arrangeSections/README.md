@@ -19,10 +19,10 @@ Analysis: [README](../../../analysis/use-cases/arrangeSections/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `save_sections::execute` | web service | `classes/external/save_sections.php:56` |
-| `manager::set_sections` | service | `classes/dashboard/manager.php:118` |
+| `save_sections::execute` | web service | `classes/external/save_sections.php:58` |
+| `manager::set_sections` | service | `classes/dashboard/manager.php:123` |
 | `layout::relocations` | value object | `classes/dashboard/layout.php:210` |
-| `block_pages::relocate` | service | `classes/dashboard/block_pages.php:161` |
+| `block_pages::relocate` | service | `classes/dashboard/block_pages.php:213` |
 | `edit/index.js`, `edit/sections.js` | AMD | `amd/src/edit/` |
 
 ## Sequence

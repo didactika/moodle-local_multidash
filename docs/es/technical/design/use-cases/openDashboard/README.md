@@ -19,10 +19,10 @@ Análisis: [README](../../../analysis/use-cases/openDashboard/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `hook_callbacks::after_config` | callback de gancho | `classes/hook_callbacks.php:45` |
-| `resolver::available` | servicio | `classes/audience/resolver.php:53` |
-| `resolver::current` | servicio | `classes/audience/resolver.php:121` |
-| `view_page` | renderable | `classes/output/view_page.php:55` |
+| `hook_callbacks::after_config` | callback de gancho | `classes/hook_callbacks.php:44` |
+| `resolver::available` | servicio | `classes/audience/resolver.php:57` |
+| `resolver::current` | servicio | `classes/audience/resolver.php:126` |
+| `view_page` | renderable | `classes/output/view_page.php:47` |
 | `view.php` | página | `view.php` |
 
 ## Secuencia

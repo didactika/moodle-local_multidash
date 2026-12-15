@@ -19,10 +19,10 @@ Analysis: [README](../../../analysis/use-cases/orderDashboards/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `move_dashboard::execute` | web service | `classes/external/move_dashboard.php:54` |
-| `set_enabled::execute` | web service | `classes/external/set_enabled.php:54` |
-| `manager::move` | service | `classes/dashboard/manager.php:153` |
-| `store::move` | repository | `classes/dashboard/store.php:191` |
+| `move_dashboard::execute` | web service | `classes/external/move_dashboard.php:55` |
+| `set_enabled::execute` | web service | `classes/external/set_enabled.php:55` |
+| `manager::move` | service | `classes/dashboard/manager.php:158` |
+| `store::move` | repository | `classes/dashboard/store.php:238` |
 | `dragsort.js` | AMD | `amd/src/common/dragsort.js` |
 
 ## Sequence

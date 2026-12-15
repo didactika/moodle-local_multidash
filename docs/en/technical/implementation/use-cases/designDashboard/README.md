@@ -31,4 +31,5 @@ Design: [README](../../../design/use-cases/designDashboard/README.md)
 | --- | --- | --- |
 | Width class | main flow | `tests/output/view_page_test.php` |
 | Round trip of the design in a file | RN-014 | `tests/exchange/exchange_test.php` |
+| A colour is a named colour, `var:--name` or `#rrggbb`, and what the page draws | RN-014 | `tests/dashboard/style_test.php` |
 | The administrator creates a dashboard, edits it and lets everyone see it | main flow | `tests/behat/dashboards.feature` |

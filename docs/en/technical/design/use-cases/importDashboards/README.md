@@ -19,10 +19,10 @@ Analysis: [README](../../../analysis/use-cases/importDashboards/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `import_form` | dynamic form | `classes/form/import_form.php:101` |
-| `importer::plan` | service | `classes/exchange/importer.php:131` |
+| `import_form` | dynamic form | `classes/form/import_form.php:33` |
+| `importer::plan` | service | `classes/exchange/importer.php:143` |
 | `import_dashboards::execute` | web service | `classes/external/import_dashboards.php:68` |
-| `importer::import` | service | `classes/exchange/importer.php:208` |
+| `importer::import` | service | `classes/exchange/importer.php:214` |
 | `list/importer.js` | AMD | `amd/src/list/importer.js` |
 
 ## Sequence

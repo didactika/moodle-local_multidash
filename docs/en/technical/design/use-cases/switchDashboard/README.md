@@ -20,8 +20,8 @@ Analysis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `view.php?id=…&choose=1` | page | `view.php` |
-| `resolver::choose` | service | `classes/audience/resolver.php:144` |
-| `resolver::remember` | service | `classes/audience/resolver.php:167` |
+| `resolver::choose` | service | `classes/audience/resolver.php:146` |
+| `resolver::remember` | service | `classes/audience/resolver.php:169` |
 | `preferences::remembers` | service | `classes/preferences.php:62` |
 | `view_page::menu_html` | renderable | `classes/output/view_page.php:229` |
 | `local_multidash_set_remember` | web service | `classes/external/set_remember.php` |

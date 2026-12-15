@@ -20,7 +20,7 @@ Requirements: [README](../../../requirements/use-cases/designDashboard/README.md
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
 | Design panel | boundary | The choices and their preview. |
-| Theme colours | control | Lists the colours the theme defines. |
+| Theme colours | control | Lists the colours the theme defines and works out what a colour draws, for the custom colour and its check. |
 | Style | control | Checks each value. |
 | Dashboard | entity | Keeps the design. |
 
@@ -30,4 +30,4 @@ Requirements: [README](../../../requirements/use-cases/designDashboard/README.md
 
 ## Notes
 
-The colours are read from the custom properties of the theme in the page, so the design follows the theme.
+The colours are read from the custom properties of the theme in the page, so the design follows the theme. A custom colour, chosen with the colour picker of the browser, stays the same whatever the theme.

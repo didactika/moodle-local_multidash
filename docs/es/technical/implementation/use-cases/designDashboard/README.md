@@ -31,4 +31,5 @@ Diseño: [README](../../../design/use-cases/designDashboard/README.md)
 | --- | --- | --- |
 | Clase de anchura | flujo principal | `tests/output/view_page_test.php` |
 | Ida y vuelta del diseño en un fichero | RN-014 | `tests/exchange/exchange_test.php` |
+| Un color es un color con nombre, `var:--name` o `#rrggbb`, y lo que dibuja la página | RN-014 | `tests/dashboard/style_test.php` |
 | El administrador crea un panel, lo edita y deja que todos lo vean | flujo principal | `tests/behat/dashboards.feature` |

@@ -20,7 +20,7 @@ Requisitos: [README](../../../requirements/use-cases/designDashboard/README.md)
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
 | Panel de diseño | frontera | Las opciones y su vista previa. |
-| Colores del tema | control | Enumera los colores que define el tema. |
+| Colores del tema | control | Enumera los colores que define el tema y calcula lo que dibuja un color, para el color personalizado y su check. |
 | Estilo | control | Comprueba cada valor. |
 | Panel | entidad | Conserva el diseño. |
 
@@ -30,4 +30,4 @@ Requisitos: [README](../../../requirements/use-cases/designDashboard/README.md)
 
 ## Notas
 
-Los colores se leen de las propiedades personalizadas del tema en la página, de modo que el diseño sigue al tema.
+Los colores se leen de las propiedades personalizadas del tema en la página, de modo que el diseño sigue al tema. Un color personalizado, elegido con el selector de color del navegador, no cambia con el tema.

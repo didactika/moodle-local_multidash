@@ -19,8 +19,8 @@ Análisis: [README](../../../analysis/use-cases/chooseAudience/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `audience_form` | formulario dinámico | `classes/form/audience_form.php:109` |
-| `manager::assign` | servicio | `classes/dashboard/manager.php:128` |
+| `audience_form` | formulario dinámico | `classes/form/audience_form.php:39` |
+| `manager::assign` | servicio | `classes/dashboard/manager.php:133` |
 | `assignment_store::set` | repositorio | `classes/audience/assignment_store.php:54` |
 | `registry::types` | registro | `classes/audience/type/registry.php:39` |
 
