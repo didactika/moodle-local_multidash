@@ -153,10 +153,12 @@ export function Menu({button, label, name, active = false, small = false, place 
                 toggle.current?.focus();
             }
         };
-        // A floating menu would stay behind while its row scrolls away, so scrolling its box or resizing the window closes it.
+        // A floating menu would stay behind while its row scrolls away, so scrolling the box of its table or the page, or resizing
+        // the window, closes it.
         const scrolled = (event: Event): void => {
+            const table = root.current?.closest('.table-responsive');
             const box = event.target instanceof Element ? event.target : null;
-            if (box && box.classList.contains('table-responsive') && box.contains(root.current)) {
+            if (table && (!box || box.contains(table))) {
                 setOpen(false);
             }
         };

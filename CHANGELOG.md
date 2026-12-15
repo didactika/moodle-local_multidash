@@ -41,6 +41,7 @@ when you cut that release, and start a fresh "## [Unreleased]" above it.
 - **Change dashboard** stays grey when it is hovered or open, instead of a blue frame around grey text.
 - A wide icon beside a text, such as the one of **Everyone**, keeps its width, and the buttons of the header of a list stay beside its description.
 - The table of a list takes the room the window leaves it, as it was meant to: the script set a variable the styles no longer read, so the table was always 34rem high. It leaves under its card the margin Moodle keeps at the foot of the page, so on a computer the page does not scroll and the help button of Moodle stays under the card instead of over its pager. On a phone the page scrolls instead of the table.
+- The menu of a row closes when the page scrolls, as it already did when its table scrolled: it floats over the page, so it stayed where it was while its row moved away, on a phone or on a page taller than the window.
 - **Site dashboards** and **All dashboards** keep the navigation of **Site administration** and their breadcrumb when the address holds the search, the filter or the page of the list, as it does after reloading.
 - A column whose width is changed, by dragging the line between columns or with the arrow keys, goes back to its saved width when saving fails.
 - On a phone in edit mode the lines between columns are hidden: the columns are one under the other there, and the lines made the page wider than the screen.
