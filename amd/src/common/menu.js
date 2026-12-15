@@ -146,9 +146,11 @@ export const install = () => {
             close(true);
         }
     }, true);
+    // A floating menu would stay behind while its row scrolls away, so scrolling the box of its table or the page closes it.
     document.addEventListener('scroll', (event) => {
+        const table = current?.closest('.table-responsive');
         const box = event.target instanceof Element ? event.target : null;
-        if (current && box && box.classList.contains('table-responsive') && box.contains(current)) {
+        if (table && (!box || box.contains(table))) {
             close();
         }
     }, true);
