@@ -13,6 +13,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 const VARIABLE_PREFIX = "var:";
+const CUSTOM = /^#[0-9a-f]{6}$/i;
 const ROOT_SELECTOR = /(^|[\s,>+~(])(:root|html|body)(?![\w-])/;
 const VARIABLE = /^--[A-Za-z0-9_-]{1,64}$/;
 const KEYWORDS = /^(inherit|initial|unset|revert|revert-layer|transparent|currentcolor)$/i;
@@ -52,18 +53,18 @@ const themeColours = /* @__PURE__ */ __name(() => {
   }
   return catalogue;
 }, "themeColours");
-const comparable = /* @__PURE__ */ __name((value) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/-/g, " "), "comparable");
-const searchColours = /* @__PURE__ */ __name((colours, query) => {
-  const words = comparable(query).split(/\s+/).filter(Boolean);
-  return colours.filter(({ name, value, label }) => {
-    const haystack = comparable(`${name} ${label ?? ""} ${value}`);
-    return words.every((word) => haystack.includes(word));
-  });
-}, "searchColours");
 const variableOf = /* @__PURE__ */ __name((accent) => {
   const name = accent.startsWith(VARIABLE_PREFIX) ? accent.slice(VARIABLE_PREFIX.length) : "";
   return VARIABLE.test(name) ? name : null;
 }, "variableOf");
+const isCustom = /* @__PURE__ */ __name((accent) => CUSTOM.test(accent), "isCustom");
+const accentValue = /* @__PURE__ */ __name((accent) => {
+  const variable = variableOf(accent);
+  if (variable) {
+    return `var(${variable})`;
+  }
+  return isCustom(accent) ? accent.toLowerCase() : `var(--bs-${accent}, var(--${accent}))`;
+}, "accentValue");
 const colourLabel = /* @__PURE__ */ __name((name, text) => {
   const bare = name.replace(/^--(bs-|mds-color-)?/, "");
   const known = /* @__PURE__ */ __name((key) => /^[a-z0-9]+$/.test(key) ? text(`themecolour_${key}`) || text(`accent_${key}`) : "", "known");
@@ -118,11 +119,34 @@ const offeredColours = /* @__PURE__ */ __name((colours, accents, chosen) => {
   holder.remove();
   return offered;
 }, "offeredColours");
+const drawnColour = /* @__PURE__ */ __name((value) => {
+  const holder = document.createElement("div");
+  holder.className = "lmd";
+  holder.hidden = true;
+  const probe = document.createElement("span");
+  probe.style.color = value;
+  holder.append(probe);
+  document.body.append(holder);
+  const colour = window.getComputedStyle(probe).color;
+  holder.remove();
+  return colour;
+}, "drawnColour");
+const hexOf = /* @__PURE__ */ __name((value) => {
+  const match = drawnColour(value).match(DRAWN);
+  if (!match) {
+    return "#000000";
+  }
+  return "#" + match.slice(1, 4).map((channel) => Math.round(Number(channel)).toString(16).padStart(2, "0")).join("");
+}, "hexOf");
+const inkOn = /* @__PURE__ */ __name((value) => contrastWithWhite(drawnColour(value)) >= 3 ? "#fff" : "#000", "inkOn");
 export {
   VARIABLE_PREFIX,
+  accentValue,
   colourLabel,
+  hexOf,
+  inkOn,
+  isCustom,
   offeredColours,
-  searchColours,
   themeColours,
   variableOf
 };

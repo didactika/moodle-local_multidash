@@ -37,6 +37,50 @@ const load = async(): Promise<TooltipClass | null> => {
     }
 };
 
+/** The parts of the page that belong to the plugin. */
+const OWN = '.lmd, [data-region="local_multidash-design"], .path-local-multidash .modal, .path-admin-local-multidash .modal';
+
+let held = false;
+
+/**
+ * Keep the tooltips of the plugin to the pointer and the keyboard, the ones given here and the ones Moodle gives to what the
+ * server drew. Bootstrap shows a tooltip on hover and on focus, and a click leaves the focus on its button, so the tooltip
+ * stayed after the pointer had gone; a panel or a dialog that gives the focus back to its button on closing opened it with the
+ * pointer elsewhere. A tooltip now opens only under the pointer or where the keyboard brought the focus (:focus-visible), and
+ * a click or the pointer leaving hides it, unless the keyboard brought the focus there: then it stays while the focus does. A
+ * help button keeps its own: it opens and stays on a click, which is how it is read on a touch.
+ */
+export const holdTooltipsToPointer = (): void => {
+    if (held) {
+        return;
+    }
+    held = true;
+    loading ??= load();
+    const tipped = (target: EventTarget | null): HTMLElement | null =>
+        target instanceof HTMLElement && target.closest(OWN) && target.dataset.tooltip === undefined ? target : null;
+    document.addEventListener('show.bs.tooltip', (event) => {
+        const element = tipped(event.target);
+        if (element && !element.matches(':hover') && !element.matches(':focus-visible')) {
+            event.preventDefault();
+        }
+    }, true);
+    const hide = (element: HTMLElement | null): void => {
+        if (element) {
+            void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.hide());
+        }
+    };
+    document.addEventListener('mouseleave', (event) => {
+        const element = tipped(event.target);
+        if (element && !element.matches(':focus-visible')) {
+            hide(element);
+        }
+    }, true);
+    document.addEventListener('click', (event) => {
+        const target = event.target instanceof Element ? event.target.closest('[data-bs-toggle="tooltip"]') : null;
+        hide(tipped(target));
+    }, true);
+};
+
 /**
  * Give an element the tooltip of Moodle, with its accessible name or, for a help button, its data-tooltip. Used as the ref
  * of the element, it returns what takes the tooltip away when the element goes.
@@ -56,6 +100,7 @@ export const tooltip = (element: HTMLElement | null): (() => void) | undefined =
             void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.hide());
         }
     };
+    holdTooltipsToPointer();
     element.addEventListener('click', hide);
     void loading.then((Tooltip) => {
         if (alive && Tooltip) {
@@ -68,7 +113,13 @@ export const tooltip = (element: HTMLElement | null): (() => void) | undefined =
     return () => {
         alive = false;
         element.removeEventListener('click', hide);
-        void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.dispose());
+        // A tooltip still fading out would run its last step on a disposed one, so it is disposed once the fade is over, and
+        // only when the element has left the page: drawn again, it keeps its tooltip.
+        void loading?.then((Tooltip) => window.setTimeout(() => {
+            if (!element.isConnected) {
+                Tooltip?.getInstance(element)?.dispose();
+            }
+        }, 300));
     };
 };
 

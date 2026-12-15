@@ -6,8 +6,8 @@
  * tile, a switch or a colour, and the dashboard shows it at once. Cancel puts the dashboard back as it was; Save keeps it. The
  * title and the block drawer are drawn by the theme, so they change once the design is saved.
  *
- * The width can be a share of the page chosen with a slider, and the colour any colour the theme of the site declares, found
- * by name in a list under the colours of Bootstrap.
+ * The width can be a share of the page chosen with a slider. The colours are in one group: first a custom colour chosen with the
+ * picker of the browser, then the colours of Bootstrap, then every other colour the theme of the site declares.
  *
  * @module     local_multidash/components/edit/DesignPanel
  * @copyright  2026 Didactika.org
@@ -19,7 +19,9 @@ import type {ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {Icon} from '../common/ui';
 import {tooltip} from '../../engine/tooltip';
-import {VARIABLE_PREFIX, colourLabel, offeredColours, searchColours, themeColours, variableOf} from '../../lib/themecolours';
+import {
+    VARIABLE_PREFIX, accentValue, colourLabel, hexOf, inkOn, isCustom, offeredColours, themeColours, variableOf,
+} from '../../lib/themecolours';
 import type {Design, Option, Text} from '../../types';
 
 /**
@@ -90,45 +92,94 @@ function Tiles({options, value, drawing, columns = 2, onChange}: {
 }
 
 /**
- * The colours the theme declares, to find one by its name and choose it: each colour once, leaving out the colours of
- * Bootstrap offered above and the ones too light to see.
+ * The colours, in one group: first a custom colour chosen with the picker of the browser, then the colours of Bootstrap, then
+ * every other colour the theme declares, each once, leaving out the colours of Bootstrap again and the ones too light to see.
+ * Every colour is a square of one size, and the one chosen has a check.
  *
- * @param props The colour chosen, the colours of Bootstrap offered above, what to do with a choice and the texts.
- * @returns The list.
+ * @param props The colour chosen, the colours of Bootstrap, what to do with a choice and the texts.
+ * @returns The colours.
  */
-function ThemeColours({accent, accents, onChange, text}: {
+function Colours({accent, accents, onChange, text}: {
     accent: string;
-    accents: string[];
+    accents: Option[];
     onChange: (accent: string) => void;
     text: Text;
 }) {
-    const [query, setQuery] = useState('');
     const chosen = variableOf(accent);
     // Worked out once, when the panel opens: the colour chosen then stays on offer while others are tried.
-    const colours = useMemo(() => offeredColours(themeColours(), accents, chosen)
-        .map((colour) => ({...colour, label: colourLabel(colour.name, text)})), []);
-    const found = useMemo(() => searchColours(colours, query), [colours, query]);
-    const id = useId();
+    const colours = useMemo(() => offeredColours(themeColours(), accents.map(({value}) => value), chosen)
+        .map((colour) => ({...colour, label: colourLabel(colour.name, text), ink: inkOn(`var(${colour.name})`)})), []);
+    // The custom colour starts from the colour chosen, so the picker opens on it.
+    const [custom, setCustom] = useState(() => hexOf(accentValue(accent)));
+    const field = useRef<HTMLInputElement>(null);
+    const ownChosen = isCustom(accent);
+    const check = <span className="d-inline-flex" data-region="local_multidash-swatch-check">
+        <Icon name="t/check" text={text} />
+    </span>;
+    // The field of colour is hidden behind its button, which opens its picker; a browser without showPicker clicks it.
+    const pick = (): void => {
+        const input = field.current;
+        if (input) {
+            input.value = custom;
+            if (typeof input.showPicker === 'function') {
+                input.showPicker();
+            } else {
+                input.click();
+            }
+        }
+    };
 
-    return <div className="d-flex flex-column gap-2" data-region="local_multidash-theme-colours">
-        <label className="small fw-semibold mb-0" htmlFor={id}>{text('design_colour_theme')}</label>
-        <input id={id} type="search" className="form-control form-control-sm" value={query} placeholder={text('design_colour_search')}
-            onChange={(event) => setQuery(event.target.value)} />
-        {found.length === 0
-            ? <p className="small text-muted mb-0" role="status">{text('design_colour_none')}</p>
-            : <div className="d-flex flex-wrap gap-2" data-region="local_multidash-theme-swatches">
-                {found.map((colour) => <button
-                    key={colour.name}
-                    type="button"
-                    className="btn btn-icon btn-sm"
-                    style={{backgroundColor: `var(${colour.name})`}}
-                    aria-pressed={colour.name === chosen}
-                    aria-label={colour.label}
-                    ref={tooltip}
-                    data-region="local_multidash-swatch"
-                    onClick={() => onChange(VARIABLE_PREFIX + colour.name)}
-                />)}
-            </div>}
+    return <div className="d-flex flex-wrap gap-2" data-region="local_multidash-swatches">
+        <span className="d-inline-flex position-relative" data-region="local_multidash-custom">
+            <button
+                type="button"
+                className="btn btn-icon"
+                style={{color: inkOn(custom), backgroundColor: ownChosen ? custom : undefined}}
+                aria-pressed={ownChosen}
+                ref={tooltip}
+                aria-label={text('design_colour_custom')}
+                data-region="local_multidash-swatch"
+                data-action="design-custom"
+                onClick={pick}
+            >
+                {ownChosen && check}
+            </button>
+            <input ref={field} type="color" defaultValue={custom} tabIndex={-1} aria-hidden="true" data-action="design-custom-value"
+                onChange={(event) => {
+                    const value = event.target.value.toLowerCase();
+                    setCustom(value);
+                    onChange(value);
+                }} />
+        </span>
+        {accents.map((option) => <button
+            key={option.value}
+            type="button"
+            className={`btn btn-icon text-bg-${option.value}`}
+            aria-pressed={option.value === accent}
+            ref={tooltip}
+            aria-label={option.label}
+            data-region="local_multidash-swatch"
+            data-action="design-accent"
+            data-value={option.value}
+            onClick={() => onChange(option.value)}
+        >
+            {option.value === accent && check}
+        </button>)}
+        {colours.map((colour) => <button
+            key={colour.name}
+            type="button"
+            className="btn btn-icon"
+            style={{backgroundColor: `var(${colour.name})`, color: colour.ink}}
+            aria-pressed={colour.name === chosen}
+            aria-label={colour.label}
+            ref={tooltip}
+            data-region="local_multidash-swatch"
+            data-action="design-colour"
+            data-value={colour.name}
+            onClick={() => onChange(VARIABLE_PREFIX + colour.name)}
+        >
+            {colour.name === chosen && check}
+        </button>)}
     </div>;
 }
 
@@ -218,22 +269,8 @@ export default function DesignPanel({saved, design, options, percent, busy, onCh
                             data-density={value} aria-hidden="true"><span /><span /></span>} />
                 </Group>
                 <Group title={text('design_colour')} hint={text('design_colour_help')}>
-                    <div className="d-flex flex-wrap gap-2">
-                        {options.accent.map((option) => <button
-                            key={option.value}
-                            type="button"
-                            className={`btn btn-icon text-bg-${option.value}`}
-                            aria-pressed={option.value === design.accent}
-                            ref={tooltip}
-                            aria-label={option.label}
-                            data-region="local_multidash-swatch"
-                            onClick={() => set('accent', option.value)}
-                        >
-                            {option.value === design.accent && <Icon name="t/check" text={text} />}
-                        </button>)}
-                    </div>
-                    <ThemeColours accent={design.accent} accents={options.accent.map(({value}) => value)}
-                        onChange={(value) => set('accent', value)} text={text} />
+                    <Colours accent={design.accent} accents={options.accent} onChange={(value) => set('accent', value)}
+                        text={text} />
                 </Group>
             </div>
             <div className="d-flex justify-content-end gap-2 border-top p-3">

@@ -30,9 +30,10 @@ import {showModalForm} from './engine/modalform';
 import {installSelectMenus} from './engine/selectmenu';
 import {createText} from './engine/text';
 import {addToast} from './engine/toast';
-import {variableOf} from './lib/themecolours';
+import {accentValue, isCustom, variableOf} from './lib/themecolours';
 import {saveDesign, saveSections} from './services/api';
 import type {Design, EditToolsProps, Section} from './types';
+import {holdTooltipsToPointer} from './engine/tooltip';
 
 /** Where the page keeps, across its reload, the message of what was saved. */
 const SAVED_KEY = 'local_multidash_saved';
@@ -48,13 +49,13 @@ const WIDTH_CLASS = 'local-multidash-width-';
 const drawDesign = (design: Design): void => {
     const root = document.querySelector<HTMLElement>('[data-region="local_multidash-dashboard"]');
     if (root) {
-        const variable = variableOf(design.accent);
+        const named = !variableOf(design.accent) && !isCustom(design.accent);
         const custom = /^\d+$/.test(design.width);
         root.dataset.surface = design.surface;
         root.dataset.density = design.density;
-        root.dataset.accent = variable ? 'variable' : design.accent;
+        root.dataset.accent = named ? design.accent : 'variable';
         root.dataset.width = custom ? 'custom' : design.width;
-        root.style.setProperty('--lmd-accent', variable ? `var(${variable})` : '');
+        root.style.setProperty('--lmd-accent', named ? '' : accentValue(design.accent));
         const description = root.querySelector<HTMLElement>('[data-region="local_multidash-description"]');
         if (description) {
             description.hidden = !design.showdescription;
@@ -111,6 +112,7 @@ const EditTools = ({id, name, sections: initial, spares: initialSpares, presets,
     const current = useRef({sections: initial, spares: initialSpares});
     current.current = {sections, spares};
 
+    useEffect(() => holdTooltipsToPointer(), []);
     useEffect(() => {
         installSelectMenus();
         const message = window.sessionStorage.getItem(SAVED_KEY);

@@ -14,6 +14,7 @@
 import {useEffect} from 'react';
 import {fetchOne} from '@moodle/lms/core/ajax';
 import {requireAsync} from '@moodle/lms/core/amd';
+import {holdTooltipsToPointer} from './engine/tooltip';
 
 interface NotificationModule {
     exception(error: unknown): void;
@@ -84,6 +85,7 @@ const partOf = <T extends Element>(event: Event, action: string): T | null => (e
 const checkOf = (event: Event): HTMLAnchorElement | null => partOf<HTMLAnchorElement>(event, 'remember');
 
 const Switcher = () => {
+    useEffect(() => holdTooltipsToPointer(), []);
     useEffect(() => {
         // The events are caught on the way down, before they reach the menu, where Bootstrap would close it.
         const click = (event: MouseEvent): void => {

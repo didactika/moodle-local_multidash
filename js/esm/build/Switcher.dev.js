@@ -16,6 +16,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 import { useEffect } from "react";
 import { fetchOne } from "@moodle/lms/core/ajax";
 import { requireAsync } from "@moodle/lms/core/amd";
+import { holdTooltipsToPointer } from "./engine/tooltip";
 const report = /* @__PURE__ */ __name(async (error) => {
   const module = await requireAsync("core/notification");
   ("default" in module ? module.default : module).exception(error);
@@ -46,6 +47,7 @@ const turn = /* @__PURE__ */ __name(async (item) => {
 const partOf = /* @__PURE__ */ __name((event, action) => event.target instanceof Element ? event.target.closest(`[data-region="local_multidash-switcher"] [data-action="${action}"]`) : null, "partOf");
 const checkOf = /* @__PURE__ */ __name((event) => partOf(event, "remember"), "checkOf");
 const Switcher = /* @__PURE__ */ __name(() => {
+  useEffect(() => holdTooltipsToPointer(), []);
   useEffect(() => {
     const click = /* @__PURE__ */ __name((event) => {
       if (partOf(event, "remember-help")) {

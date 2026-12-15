@@ -13,6 +13,7 @@
  */
 import {useEffect, useRef} from 'react';
 import {requireAsync} from '@moodle/lms/core/amd';
+import {holdTooltipsToPointer} from './engine/tooltip';
 
 /** What the server gives the folding of sections. */
 interface FoldSectionsProps {
@@ -44,6 +45,7 @@ const keep = async(name: string, value: string | null): Promise<void> => {
 const FoldSections = ({id, preference, folded}: FoldSectionsProps) => {
     const all = useRef<Record<string, string[]>>({...folded});
 
+    useEffect(() => holdTooltipsToPointer(), []);
     useEffect(() => {
         const toggle = (event: MouseEvent): void => {
             const button = event.target instanceof Element

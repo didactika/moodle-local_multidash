@@ -50,7 +50,7 @@ class save_design extends external_api {
             'drawer' => new external_value(PARAM_BOOL, 'Whether the page has the block drawer'),
             'surface' => new external_value(PARAM_ALPHA, 'How the blocks are framed'),
             'density' => new external_value(PARAM_ALPHA, 'How close the blocks sit'),
-            'accent' => new external_value(PARAM_TEXT, 'The colour that marks the dashboard: a name or var:--property'),
+            'accent' => new external_value(PARAM_TEXT, 'The colour that marks the dashboard: a name, var:--property or #rrggbb'),
         ]);
     }
 

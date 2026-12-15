@@ -20,11 +20,15 @@ when you cut that release, and start a fresh "## [Unreleased]" above it.
 
 ### Added
 
+- **Custom colour**, the first of the colours of **Design**: it opens the colour picker of the browser, for a colour that stays the same whatever the theme.
 - **Keep empty columns**, at the foot of the **Columns** menu of a section: out of edit mode, a column with no blocks keeps its room instead of giving it to the other columns, so a column in the middle stays in the middle. Its help is in a tooltip. `local_multidash_save_sections` takes `keepgaps` for each section, and an export keeps it.
 - Whoever turns edit mode on in **Moodle dashboard** and may change the default Dashboard is told that they are changing a copy of their own, with a link to **Default Dashboard page**.
 
 ### Fixed
 
+- A colour of the **Design** panel shows its ring as soon as it is chosen, not once the focus leaves it.
+- A tooltip shows under the pointer or where the keyboard brings the focus, and goes with a click or when the pointer leaves. A click left the focus on the button, so its tooltip stayed over the next button the pointer went to, and closing **Design** or a dialog opened the tooltip of its button with the pointer elsewhere.
+- The edit button of a row darkens its tint on hover, as the other buttons of a row do, instead of turning solid blue.
 - A link button takes only the tint of its colour on hover, with no border: it has no outline at rest, so the border drew a box that was never there. Moodle's help icon takes neither, as in the rest of Moodle.
 - The name of a dashboard is escaped in the title of the dialog that chooses who can see it, so a name written as HTML is shown as text and never run.
 - Whoever previews the own dashboard of another person from the report finds its blocks locked, even with the editing of Moodle on.
@@ -73,6 +77,8 @@ when you cut that release, and start a fresh "## [Unreleased]" above it.
 - The buttons of a row are tonal, as the design system draws them: a soft tint of the colour of their role behind their icon (edit in the main colour, preview in the information colour, who can see it in green, delete in red, the neutral ones in grey), 4 px apart. The buttons of a dashboard in edit mode are their icon in its colour, with no tint behind it; the neutral ones are grey.
 - In the lists every column is aligned to the start, **Blocks** too, and **Layout** is in the size of the rest of the row.
 - What cannot act says so under the pointer, as the design system asks: a disabled button, field, check, menu item or arrow of the pager shows the not-allowed cursor and keeps its colours on hover. Bootstrap let the pointer pass through them, so the cursor never showed.
+- The drawings of the tiles of **Design** sit on a darker grey, which their white page stands out from.
+- The colours of **Design** are one group, with no search: the custom colour, the colours of Bootstrap and then the rest of the theme, all squares of one size, with a check on the one chosen. The name of each colour is in its tooltip.
 - The lists filter with chips beside the search, each with how many dashboards it holds, instead of the tiles over the list. The search and the chips sit in a bar above the card of the table, which holds only the table and its pager, as the design system draws a working list with its toolbar outside the card. The texts under the tiles (`tile_hint_*`) are gone.
 - Only colours and shadows change on hover, as the design system asks of a plugin: the icon boxes have no gradient, and the tiles and icon buttons no longer rise or grow. Those touches belong to the Didactika theme.
 - The report of every dashboard is searched, filtered and paged by the server, a page of 12, 24, 48 or 96 rows at a time; `local_multidash_get_dashboards` takes `search`, `filter`, `page` and `perpage` for it, and every list answers with `total`, `page` and `counts`.

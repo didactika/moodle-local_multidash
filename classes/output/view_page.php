@@ -173,7 +173,7 @@ class view_page implements \renderable, \templatable {
             'id' => $dashboard->id,
             'surface' => $dashboard->surface,
             'density' => $dashboard->density,
-            'accent' => style::variable($dashboard->accent) === null ? $dashboard->accent : 'variable',
+            'accent' => style::colour($dashboard->accent) === null ? $dashboard->accent : 'variable',
             'width' => $dashboard->layout->percent() === null ? $dashboard->layout->width : 'custom',
             'style' => self::style($dashboard),
             'editing' => $editing,
@@ -190,8 +190,8 @@ class view_page implements \renderable, \templatable {
     }
 
     /**
-     * The custom property of the root of the dashboard for a colour of the theme kept by its property. The name of the property
-     * is checked when it is kept, so it is safe in the attribute. A width chosen by hand is a class of the page instead (see
+     * The custom property of the root of the dashboard for a colour of the theme kept by its property, or for a custom colour.
+     * Both are checked when they are kept, so they are safe in the attribute. A width chosen by hand is a class of the page instead (see
      * {@see self::width_class()}), since the title of the page keeps to it too.
      *
      * @param dashboard $dashboard The dashboard.
@@ -199,9 +199,9 @@ class view_page implements \renderable, \templatable {
      */
     public static function style(dashboard $dashboard): string {
         $style = [];
-        $variable = style::variable($dashboard->accent);
-        if ($variable !== null) {
-            $style[] = '--lmd-accent: var(' . $variable . ')';
+        $colour = style::colour($dashboard->accent);
+        if ($colour !== null) {
+            $style[] = '--lmd-accent: ' . $colour;
         }
         return implode('; ', $style);
     }

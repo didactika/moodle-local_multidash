@@ -24,6 +24,9 @@ export interface ThemeColour {
 /** What a colour kept by its custom property starts with. */
 export const VARIABLE_PREFIX = 'var:';
 
+/** A custom colour: # and six hexadecimal digits. */
+const CUSTOM = /^#[0-9a-f]{6}$/i;
+
 const ROOT_SELECTOR = /(^|[\s,>+~(])(:root|html|body)(?![\w-])/;
 const VARIABLE = /^--[A-Za-z0-9_-]{1,64}$/;
 const KEYWORDS = /^(inherit|initial|unset|revert|revert-layer|transparent|currentcolor)$/i;
@@ -82,30 +85,6 @@ export const themeColours = (): ThemeColour[] => {
 };
 
 /**
- * A text to compare in a search: in small letters, without accents and with spaces for dashes.
- *
- * @param value The text.
- * @returns The text to compare.
- */
-const comparable = (value: string): string => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/-/g, ' ');
-
-/**
- * The colours whose name, label or value has every word typed, ignoring case, accents and the dashes of the name.
- *
- * @param colours The colours.
- * @param query What was typed.
- * @returns The colours that match.
- */
-export const searchColours = (colours: ThemeColour[], query: string): ThemeColour[] => {
-    const words = comparable(query).split(/\s+/).filter(Boolean);
-    return colours.filter(({name, value, label}) => {
-        const haystack = comparable(`${name} ${label ?? ''} ${value}`);
-        return words.every((word) => haystack.includes(word));
-    });
-};
-
-/**
  * The custom property a kept colour points to.
  *
  * @param accent The colour kept.
@@ -114,6 +93,29 @@ export const searchColours = (colours: ThemeColour[], query: string): ThemeColou
 export const variableOf = (accent: string): string | null => {
     const name = accent.startsWith(VARIABLE_PREFIX) ? accent.slice(VARIABLE_PREFIX.length) : '';
     return VARIABLE.test(name) ? name : null;
+};
+
+/**
+ * Whether a kept colour is a custom colour.
+ *
+ * @param accent The colour kept.
+ * @returns Whether it is.
+ */
+export const isCustom = (accent: string): boolean => CUSTOM.test(accent);
+
+/**
+ * A kept colour as a value of CSS: the colour of Bootstrap by its name, the custom property of a colour of the theme or the
+ * custom colour.
+ *
+ * @param accent The colour kept.
+ * @returns The value of CSS.
+ */
+export const accentValue = (accent: string): string => {
+    const variable = variableOf(accent);
+    if (variable) {
+        return `var(${variable})`;
+    }
+    return isCustom(accent) ? accent.toLowerCase() : `var(--bs-${accent}, var(--${accent}))`;
 };
 
 /**
@@ -209,3 +211,44 @@ export const offeredColours = (colours: ThemeColour[], accents: string[], chosen
     holder.remove();
     return offered;
 };
+
+/**
+ * A colour as the browser draws it in the scope of the plugin, where the colours of Bootstrap are set.
+ *
+ * @param value The colour, as CSS writes it.
+ * @returns The colour, as rgb() or rgba().
+ */
+const drawnColour = (value: string): string => {
+    const holder = document.createElement('div');
+    holder.className = 'lmd';
+    holder.hidden = true;
+    const probe = document.createElement('span');
+    probe.style.color = value;
+    holder.append(probe);
+    document.body.append(holder);
+    const colour = window.getComputedStyle(probe).color;
+    holder.remove();
+    return colour;
+};
+
+/**
+ * A colour as # and six hexadecimal digits, as a field of colour takes it.
+ *
+ * @param value The colour, as CSS writes it.
+ * @returns The colour, or black when the browser draws it in another way.
+ */
+export const hexOf = (value: string): string => {
+    const match = drawnColour(value).match(DRAWN);
+    if (!match) {
+        return '#000000';
+    }
+    return '#' + match.slice(1, 4).map((channel) => Math.round(Number(channel)).toString(16).padStart(2, '0')).join('');
+};
+
+/**
+ * The colour of the check over a colour: white over a dark one and black over a light one, so it shows on both.
+ *
+ * @param value The colour, as CSS writes it.
+ * @returns The colour of the check.
+ */
+export const inkOn = (value: string): string => contrastWithWhite(drawnColour(value)) >= 3 ? '#fff' : '#000';

@@ -15,6 +15,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  */
 import { useEffect, useRef } from "react";
 import { requireAsync } from "@moodle/lms/core/amd";
+import { holdTooltipsToPointer } from "./engine/tooltip";
 const keep = /* @__PURE__ */ __name(async (name, value) => {
   const module = await requireAsync("core_user/repository");
   const repository = "default" in module ? module.default : module;
@@ -22,6 +23,7 @@ const keep = /* @__PURE__ */ __name(async (name, value) => {
 }, "keep");
 const FoldSections = /* @__PURE__ */ __name(({ id, preference, folded }) => {
   const all = useRef({ ...folded });
+  useEffect(() => holdTooltipsToPointer(), []);
   useEffect(() => {
     const toggle = /* @__PURE__ */ __name((event) => {
       const button = event.target instanceof Element ? event.target.closest('[data-action="local_multidash-fold"]') : null;

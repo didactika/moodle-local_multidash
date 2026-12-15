@@ -24,6 +24,37 @@ const load = /* @__PURE__ */ __name(async () => {
     return null;
   }
 }, "load");
+const OWN = '.lmd, [data-region="local_multidash-design"], .path-local-multidash .modal, .path-admin-local-multidash .modal';
+let held = false;
+const holdTooltipsToPointer = /* @__PURE__ */ __name(() => {
+  if (held) {
+    return;
+  }
+  held = true;
+  loading ??= load();
+  const tipped = /* @__PURE__ */ __name((target) => target instanceof HTMLElement && target.closest(OWN) && target.dataset.tooltip === void 0 ? target : null, "tipped");
+  document.addEventListener("show.bs.tooltip", (event) => {
+    const element = tipped(event.target);
+    if (element && !element.matches(":hover") && !element.matches(":focus-visible")) {
+      event.preventDefault();
+    }
+  }, true);
+  const hide = /* @__PURE__ */ __name((element) => {
+    if (element) {
+      void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.hide());
+    }
+  }, "hide");
+  document.addEventListener("mouseleave", (event) => {
+    const element = tipped(event.target);
+    if (element && !element.matches(":focus-visible")) {
+      hide(element);
+    }
+  }, true);
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target.closest('[data-bs-toggle="tooltip"]') : null;
+    hide(tipped(target));
+  }, true);
+}, "holdTooltipsToPointer");
 const tooltip = /* @__PURE__ */ __name((element) => {
   if (!element) {
     return void 0;
@@ -35,6 +66,7 @@ const tooltip = /* @__PURE__ */ __name((element) => {
       void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.hide());
     }
   }, "hide");
+  holdTooltipsToPointer();
   element.addEventListener("click", hide);
   void loading.then((Tooltip) => {
     if (alive && Tooltip) {
@@ -47,7 +79,11 @@ const tooltip = /* @__PURE__ */ __name((element) => {
   return () => {
     alive = false;
     element.removeEventListener("click", hide);
-    void loading?.then((Tooltip) => Tooltip?.getInstance(element)?.dispose());
+    void loading?.then((Tooltip) => window.setTimeout(() => {
+      if (!element.isConnected) {
+        Tooltip?.getInstance(element)?.dispose();
+      }
+    }, 300));
   };
 }, "tooltip");
 const dropTooltips = /* @__PURE__ */ __name((root) => {
@@ -55,6 +91,7 @@ const dropTooltips = /* @__PURE__ */ __name((root) => {
 }, "dropTooltips");
 export {
   dropTooltips,
+  holdTooltipsToPointer,
   tooltip
 };
 //# sourceMappingURL=tooltip.dev.js.map
