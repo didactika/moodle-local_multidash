@@ -57,14 +57,14 @@ En el modo edición, **Diseño** abre un panel lateral en la página; en una pan
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | El editor busca en **Todos los colores del tema**. | Enumera los colores del tema por su nombre. | Paso 2 |
+| A1 | 2 | El editor selecciona **Color personalizado**. | Abre el selector de color del navegador y muestra el color elegido. | Paso 2 |
 | A2 | 3 | El editor selecciona **Cancelar**. | Deja el panel como estaba. | Fin |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-014 | Los colores proceden del tema: uno de los seis colores con nombre o una propiedad personalizada del tema, escrita `var:--name`. |
+| RN-014 | Un color es uno de los seis colores con nombre o una propiedad personalizada del tema, escrita `var:--name`, que siguen al tema, o un color personalizado, escrito `#rrggbb`, que se mantiene igual. |
 
 ## Especificación
 

@@ -57,14 +57,14 @@ In edit mode, **Design** opens a panel at the side of the page; on a wide screen
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | The editor searches **All the colours of the theme**. | Lists the colours of the theme by name. | Step 2 |
+| A1 | 2 | The editor selects **Custom colour**. | Opens the colour picker of the browser and shows the colour chosen. | Step 2 |
 | A2 | 3 | The editor selects **Cancel**. | Puts the dashboard back as it was. | End |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-014 | Colours come from the theme: one of the six named colours or a custom property of the theme, written `var:--name`. |
+| RN-014 | A colour is one of the six named colours or a custom property of the theme, written `var:--name`, both following the theme, or a custom colour, written `#rrggbb`, which stays the same. |
 
 ## Specification
 

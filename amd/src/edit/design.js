@@ -19,8 +19,9 @@
  * title and the block drawer are drawn by the theme, so they change once the design is saved. On a wide screen the page makes room
  * for the panel, as it does for the drawers of Moodle, so the whole dashboard stays in sight while it is designed.
  *
- * The width can be a share of the page chosen with a slider, and the colour any colour the theme of the site declares, found
- * by name in a list under the colours of Bootstrap; the list leaves out the colours of Bootstrap and the ones too light to see.
+ * The width can be a share of the page chosen with a slider. The colours are in one group: first a custom colour chosen with the
+ * picker of the browser, then the colours of Bootstrap, then every other colour the theme of the site declares, leaving out the
+ * colours of Bootstrap again and the ones too light to see.
  *
  * @module     local_multidash/edit/design
  * @copyright  2026 Didactika.org
@@ -29,7 +30,8 @@
  */
 
 import Templates from 'core/templates';
-import {VARIABLE_PREFIX, colourLabel, offeredColours, searchColours, themeColours, variableOf} from './themecolours';
+import {VARIABLE_PREFIX, accentValue, colourLabel, hexOf, inkOn, isCustom, offeredColours, themeColours, variableOf}
+    from './themecolours';
 
 /** A width that is a share of the page, in percent. */
 const SHARE = /^\d+$/;
@@ -68,6 +70,8 @@ export const openDesign = async({saved, design, options, percent, text, onChange
     const chosen = variableOf(current.accent);
     const colours = offeredColours(themeColours(), options.accent.map(({value}) => value), chosen)
         .map((colour) => ({...colour, label: colourLabel(colour.name, text)}));
+    // The custom colour starts from the colour chosen, so the picker opens on it.
+    let custom = hexOf(accentValue(current.accent));
     const shared = SHARE.test(current.width);
 
     const {html, js} = await Templates.renderForPromise('local_multidash/edit/design_panel', {
@@ -99,11 +103,8 @@ export const openDesign = async({saved, design, options, percent, text, onChange
         colour: text('design_colour'),
         colourhint: text('design_colour_help'),
         accents: tiles(options.accent, current.accent),
-        themelabel: text('design_colour_theme'),
-        searchlabel: text('design_colour_search'),
-        nonelabel: text('design_colour_none'),
-        hascolours: colours.length > 0,
-        colours: colours.map(({name, label}) => ({name, label, active: name === chosen})),
+        custom: {label: text('design_colour_custom'), value: custom, ink: inkOn(custom), active: isCustom(current.accent)},
+        colours: colours.map(({name, label}) => ({name, label, ink: inkOn(`var(${name})`), active: name === chosen})),
         cancellabel: text('core_cancel'),
         savelabel: text('core_savechanges'),
     });
@@ -140,15 +141,21 @@ export const openDesign = async({saved, design, options, percent, text, onChange
         panel.querySelectorAll('[data-note]').forEach((note) => {
             note.hidden = current[note.dataset.note] === saved[note.dataset.note];
         });
-        panel.querySelectorAll('[data-action="design-accent"]').forEach((swatch) => {
-            const active = swatch.dataset.value === current.accent;
+        const variable = variableOf(current.accent);
+        const chosenSwatch = {
+            'design-accent': (swatch) => swatch.dataset.value === current.accent,
+            'design-colour': (swatch) => swatch.dataset.value === variable,
+            'design-custom': () => isCustom(current.accent),
+        };
+        panel.querySelectorAll('[data-region="local_multidash-swatch"]').forEach((swatch) => {
+            const active = chosenSwatch[swatch.dataset.action](swatch);
             swatch.setAttribute('aria-pressed', String(active));
             swatch.querySelector('[data-region="local_multidash-swatch-check"]').hidden = !active;
         });
-        const variable = variableOf(current.accent);
-        panel.querySelectorAll('[data-action="design-colour"]').forEach((swatch) => {
-            swatch.setAttribute('aria-pressed', String(swatch.dataset.value === variable));
-        });
+        // The custom colour shows the colour once it is chosen, and every hue until then.
+        const customSwatch = panel.querySelector('[data-action="design-custom"]');
+        customSwatch.style.backgroundColor = isCustom(current.accent) ? custom : '';
+        customSwatch.style.color = inkOn(custom);
         const changed = Object.keys(current).some((key) => current[key] !== saved[key]);
         panel.querySelector('[data-action="design-save"]').disabled = busy || !changed;
     };
@@ -179,6 +186,15 @@ export const openDesign = async({saved, design, options, percent, text, onChange
             set('accent', button.dataset.value);
         } else if (action === 'design-colour') {
             set('accent', VARIABLE_PREFIX + button.dataset.value);
+        } else if (action === 'design-custom') {
+            // The field of colour is hidden behind its button, which opens its picker; a browser without showPicker clicks it.
+            const field = panel.querySelector('[data-action="design-custom-value"]');
+            field.value = custom;
+            if (typeof field.showPicker === 'function') {
+                field.showPicker();
+            } else {
+                field.click();
+            }
         }
     });
     panel.addEventListener('change', (event) => {
@@ -191,12 +207,9 @@ export const openDesign = async({saved, design, options, percent, text, onChange
         if (field.matches('[data-action="design-share"]')) {
             lastShare = Number(field.value);
             set('width', field.value);
-        } else if (field.matches('[data-action="design-colour-search"]')) {
-            const found = new Set(searchColours(colours, field.value).map(({name}) => name));
-            panel.querySelectorAll('[data-action="design-colour"]').forEach((swatch) => {
-                swatch.hidden = !found.has(swatch.dataset.value);
-            });
-            panel.querySelector('[data-region="local_multidash-theme-none"]').hidden = found.size > 0;
+        } else if (field.matches('[data-action="design-custom-value"]')) {
+            custom = field.value.toLowerCase();
+            set('accent', custom);
         }
     });
     panel.addEventListener('keydown', (event) => {

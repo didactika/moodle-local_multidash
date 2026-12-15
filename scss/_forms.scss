@@ -249,8 +249,9 @@
 // hovered or open instead of turning blue.
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .icon-box.text-secondary,
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-link.text-muted { --lmd-c: var(--lmd-muted); --lmd-c-soft: color-mix(in srgb, var(--lmd-c) 12%, var(--lmd-surface)); --lmd-c-soft-2: color-mix(in srgb, var(--lmd-c) 22%, var(--lmd-surface)); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:hover:not(:disabled) { border-color: var(--lmd-c-strong); background-color: var(--lmd-c-strong); color: #fff; }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:active { background-color: var(--lmd-c-deep); color: #fff; }
+// A tonal one keeps its tint and darkens it on hover, as the other tonal buttons do.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:not(.btn-tonal):hover:not(:disabled) { border-color: var(--lmd-c-strong); background-color: var(--lmd-c-strong); color: #fff; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-primary.btn-icon:not(.btn-tonal):active { background-color: var(--lmd-c-deep); color: #fff; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] .form-control { padding-right: 2.75rem; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] .form-control::-webkit-search-cancel-button { display: none; appearance: none; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) div[role="search"] > [data-action="clear-search"] { position: absolute; top: 0; right: .375rem; bottom: 0; margin: auto 0; }

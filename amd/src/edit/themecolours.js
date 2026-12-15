@@ -26,6 +26,9 @@
 /** How an accent that is a colour of the theme starts: var:--name. */
 export const VARIABLE_PREFIX = 'var:';
 
+/** A custom colour: # and six hexadecimal digits. */
+const CUSTOM = /^#[0-9a-f]{6}$/i;
+
 /** A selector of the root of the page, where the theme declares its colours. */
 const ROOT_SELECTOR = /(^|[\s,>+~(])(:root|html|body)(?![\w-])/;
 
@@ -88,29 +91,6 @@ export const themeColours = () => {
 };
 
 /**
- * A text to compare in a search: in small letters, without accents and with spaces for hyphens.
- *
- * @param {string} value The text.
- * @returns {string}
- */
-const comparable = (value) => value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/-/g, ' ');
-
-/**
- * The colours whose name, label or value has every word searched.
- *
- * @param {Array<{name: string, value: string, label: string}>} colours The colours.
- * @param {string} query The search.
- * @returns {Array<{name: string, value: string, label: string}>}
- */
-export const searchColours = (colours, query) => {
-    const words = comparable(query).split(/\s+/).filter(Boolean);
-    return colours.filter(({name, value, label}) => {
-        const haystack = comparable(`${name} ${label ?? ''} ${value}`);
-        return words.every((word) => haystack.includes(word));
-    });
-};
-
-/**
  * The custom property of an accent that is a colour of the theme.
  *
  * @param {string} accent The accent.
@@ -119,6 +99,29 @@ export const searchColours = (colours, query) => {
 export const variableOf = (accent) => {
     const name = accent.startsWith(VARIABLE_PREFIX) ? accent.slice(VARIABLE_PREFIX.length) : '';
     return VARIABLE.test(name) ? name : null;
+};
+
+/**
+ * Whether an accent is a custom colour.
+ *
+ * @param {string} accent The accent.
+ * @returns {boolean}
+ */
+export const isCustom = (accent) => CUSTOM.test(accent);
+
+/**
+ * The colour of an accent as a value of CSS: the colour of Bootstrap by its name, the custom property of a colour of the theme
+ * or the custom colour.
+ *
+ * @param {string} accent The accent.
+ * @returns {string}
+ */
+export const accentValue = (accent) => {
+    const variable = variableOf(accent);
+    if (variable) {
+        return `var(${variable})`;
+    }
+    return isCustom(accent) ? accent.toLowerCase() : `var(--bs-${accent}, var(--${accent}))`;
 };
 
 /**
@@ -214,3 +217,44 @@ export const offeredColours = (colours, accents, chosen) => {
     holder.remove();
     return offered;
 };
+
+/**
+ * A colour as the browser draws it in the scope of the plugin, where the colours of Bootstrap are set.
+ *
+ * @param {string} value The colour, as CSS writes it.
+ * @returns {string} The colour, as rgb() or rgba().
+ */
+const drawnColour = (value) => {
+    const holder = document.createElement('div');
+    holder.className = 'lmd';
+    holder.hidden = true;
+    const probe = document.createElement('span');
+    probe.style.color = value;
+    holder.append(probe);
+    document.body.append(holder);
+    const colour = window.getComputedStyle(probe).color;
+    holder.remove();
+    return colour;
+};
+
+/**
+ * A colour as # and six hexadecimal digits, as a field of colour takes it.
+ *
+ * @param {string} value The colour, as CSS writes it.
+ * @returns {string} The colour, or black when the browser draws it in another way.
+ */
+export const hexOf = (value) => {
+    const match = drawnColour(value).match(DRAWN);
+    if (!match) {
+        return '#000000';
+    }
+    return '#' + match.slice(1, 4).map((channel) => Math.round(Number(channel)).toString(16).padStart(2, '0')).join('');
+};
+
+/**
+ * The colour of the check over a colour: white over a dark one and black over a light one, so it shows on both.
+ *
+ * @param {string} value The colour, as CSS writes it.
+ * @returns {string}
+ */
+export const inkOn = (value) => contrastWithWhite(drawnColour(value)) >= 3 ? '#fff' : '#000';

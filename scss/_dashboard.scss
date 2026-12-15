@@ -258,12 +258,12 @@ body.local-multidash-dragging {
     }
 }
 
-// The drawings of the tiles of the Design panel.
+// The drawings of the tiles of the Design panel, on the third grey of the plugin, which the white page of a drawing stands out from.
 [data-region="local_multidash-sample"] {
     height: 2.5rem;
     padding: 0.25rem;
     border-radius: var(--bs-border-radius, 0.375rem);
-    background-color: var(--bs-tertiary-bg, var(--light));
+    background-color: var(--lmd-surface-3, var(--bs-tertiary-bg, var(--light)));
 
     & > span {
         flex: 1 1 auto;
@@ -308,7 +308,7 @@ body.local-multidash-dragging {
     }
 }
 
-// The colours of the Design panel: rounded squares in the colour, with a ring around the one chosen. A fine line darker than
+// The colours of the Design panel: rounded squares of one size in the colour, with a check and a ring on the one chosen. A fine line darker than
 // the colour draws the edge, which the buttons of the theme leave clear, so a light colour still shows on the panel.
 .lmd .btn[data-region="local_multidash-swatch"] {
     border: 1px solid var(--bs-border-color-translucent, rgba(0, 0, 0, 0.175));
@@ -320,14 +320,52 @@ body.local-multidash-dragging {
     margin: 0;
 }
 
-[data-region="local_multidash-theme-swatches"] {
-    max-height: 9.5rem;
+// The colours of the Design panel are one group, which scrolls when the theme has many: the custom colour first, then the
+// colours of Bootstrap, then the rest of the theme. The room around them keeps the ring of the chosen one in sight.
+[data-region="local_multidash-swatches"] {
+    max-height: 11rem;
     padding: 0.25rem;
     overflow-y: auto;
 }
 
+// The custom colour shows every hue until one is chosen, and then the colour. Its field of colour lies under its button, where
+// the picker of the browser opens, and takes neither the pointer nor the focus.
+.lmd .btn[data-action="design-custom"] {
+    background-image: conic-gradient(#e03131, #f59f00, #37b24d, #1c7ed6, #ae3ec9, #e03131);
+}
+
+.lmd .btn[data-action="design-custom"][aria-pressed="true"] {
+    background-image: none;
+}
+
+[data-region="local_multidash-custom"] > input[type="color"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+[data-region="local_multidash-swatch"] {
+    --lmd-chosen: 0 0 0 2px var(--bs-body-bg, var(--white)), 0 0 0 4px var(--bs-emphasis-color, var(--dark));
+}
+
 [data-region="local_multidash-swatch"][aria-pressed="true"] {
-    box-shadow: 0 0 0 2px var(--bs-body-bg, var(--white)), 0 0 0 4px var(--bs-emphasis-color, var(--dark));
+    box-shadow: var(--lmd-chosen);
+}
+
+// The ring of the chosen colour stays while the colour has the focus. A button focused by a click has no ring of focus, which
+// took the ring of the choice away right after the click, until the focus went elsewhere. Focused by the keyboard, it has the
+// ring of focus around the ring of the choice.
+[data-region="local_multidash-design"] .btn.btn[data-region$="-swatch"][aria-pressed="true"]:is(:focus, :hover, :active) {
+    box-shadow: var(--lmd-chosen);
+}
+
+[data-region="local_multidash-design"] .btn.btn[data-region$="-swatch"][aria-pressed="true"]:focus-visible {
+    box-shadow: var(--lmd-chosen), 0 0 0 7px var(--lmd-ring, rgba(15, 108, 191, 0.3));
 }
 
 // The Design panel leaves the dashboard in sight and keeps its buttons at its foot.

@@ -51,11 +51,8 @@
         "colour": "Colour",
         "colourhint": "The colour of the dashboard.",
         "accents": [{"value": "primary", "label": "Primary", "active": true}],
-        "themelabel": "Colours of the theme",
-        "searchlabel": "Search a colour",
-        "nonelabel": "No colour has that name.",
-        "hascolours": true,
-        "colours": [{"name": "--example-blue", "label": "example blue", "active": false}],
+        "custom": {"label": "Custom colour", "value": "#1f6feb", "ink": "#fff", "active": false},
+        "colours": [{"name": "--example-blue", "label": "example blue", "ink": "#fff", "active": false}],
         "cancellabel": "Cancel",
         "savelabel": "Save changes"
     }
@@ -134,20 +131,19 @@
             <fieldset class="d-flex flex-column">
                 <legend class="h6 fw-bold">{{colour}}</legend>
                 <p class="small text-muted mb-0">{{colourhint}}</p>
-                <div class="d-flex flex-wrap gap-2">
+                <div class="d-flex flex-wrap gap-2" data-region="local_multidash-swatches">
+                    {{#custom}}
+                        <span class="d-inline-flex position-relative" data-region="local_multidash-custom">
+                            <button type="button" class="btn btn-icon" style="color: {{ink}};{{#active}} background-color: {{value}};{{/active}}" data-action="design-custom" data-region="local_multidash-swatch" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{label}}" aria-label="{{label}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}"><span class="d-inline-flex" data-region="local_multidash-swatch-check"{{^active}} hidden{{/active}}>{{#pix}}t/check, core{{/pix}}</span></button>
+                            <input type="color" value="{{value}}" tabindex="-1" aria-hidden="true" data-action="design-custom-value">
+                        </span>
+                    {{/custom}}
                     {{#accents}}
                         <button type="button" class="btn btn-icon text-bg-{{value}}" data-action="design-accent" data-value="{{value}}" data-region="local_multidash-swatch" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{label}}" aria-label="{{label}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}"><span class="d-inline-flex" data-region="local_multidash-swatch-check"{{^active}} hidden{{/active}}>{{#pix}}t/check, core{{/pix}}</span></button>
                     {{/accents}}
-                </div>
-                <div class="d-flex flex-column gap-2" data-region="local_multidash-theme-colours">
-                    <label class="small fw-semibold mb-0" for="{{uniqid}}-colours">{{themelabel}}</label>
-                    <input id="{{uniqid}}-colours" type="search" class="form-control form-control-sm" placeholder="{{searchlabel}}" autocomplete="off" data-action="design-colour-search">
-                    <p class="small text-muted mb-0" role="status" data-region="local_multidash-theme-none"{{#hascolours}} hidden{{/hascolours}}>{{nonelabel}}</p>
-                    <div class="d-flex flex-wrap gap-2" data-region="local_multidash-theme-swatches">
-                        {{#colours}}
-                            <button type="button" class="btn btn-icon btn-sm" style="background-color: var({{name}});" data-action="design-colour" data-value="{{name}}" data-region="local_multidash-swatch" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{label}}" aria-label="{{label}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}"></button>
-                        {{/colours}}
-                    </div>
+                    {{#colours}}
+                        <button type="button" class="btn btn-icon" style="background-color: var({{name}}); color: {{ink}};" data-action="design-colour" data-value="{{name}}" data-region="local_multidash-swatch" data-toggle="tooltip" data-bs-toggle="tooltip" title="{{label}}" aria-label="{{label}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}"><span class="d-inline-flex" data-region="local_multidash-swatch-check"{{^active}} hidden{{/active}}>{{#pix}}t/check, core{{/pix}}</span></button>
+                    {{/colours}}
                 </div>
             </fieldset>
         </div>

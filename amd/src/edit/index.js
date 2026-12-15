@@ -37,12 +37,12 @@ import {startDrag} from '../common/dragsort';
 import {close as closeMenu, install as installMenus} from '../common/menu';
 import {showModalForm} from '../common/modalform';
 import {install as installSelectMenus} from '../common/selectmenu';
-import {dropTooltips} from '../common/tooltips';
+import {dropTooltips, holdTooltipsToPointer} from '../common/tooltips';
 import {createText, escape} from '../common/text';
 import {saveDesign, saveSections} from '../list/services';
 import {openDesign} from './design';
 import {arrange, blockCount, columnElement, moveBlocks, sectionElement} from './sections';
-import {variableOf} from './themecolours';
+import {accentValue, isCustom, variableOf} from './themecolours';
 
 /** Where the page keeps, across its reload, the message of what was saved. */
 const SAVED_KEY = 'local_multidash_saved';
@@ -63,13 +63,13 @@ const RESIZE = '[data-region="local_multidash-resize"]';
 const drawDesign = (design) => {
     const root = document.querySelector('[data-region="local_multidash-dashboard"]');
     if (root) {
-        const variable = variableOf(design.accent);
+        const named = !variableOf(design.accent) && !isCustom(design.accent);
         const custom = /^\d+$/.test(design.width);
         root.dataset.surface = design.surface;
         root.dataset.density = design.density;
-        root.dataset.accent = variable ? 'variable' : design.accent;
+        root.dataset.accent = named ? design.accent : 'variable';
         root.dataset.width = custom ? 'custom' : design.width;
-        root.style.setProperty('--lmd-accent', variable ? `var(${variable})` : '');
+        root.style.setProperty('--lmd-accent', named ? '' : accentValue(design.accent));
         const description = root.querySelector('[data-region="local_multidash-description"]');
         if (description) {
             description.hidden = !design.showdescription;
@@ -173,6 +173,7 @@ const focusedTool = () => {
  * @param {string} selector Where the server left what the tools need.
  */
 export const init = (selector) => {
+    holdTooltipsToPointer();
     const holder = document.querySelector(selector);
     if (!holder) {
         return;

@@ -26,6 +26,7 @@
 
 import Ajax from 'core/ajax';
 import Notification from 'core/notification';
+import {holdTooltipsToPointer} from '../common/tooltips';
 
 /**
  * Show the check on or off, with its link turning it the other way, for whoever opens it in a new tab.
@@ -68,6 +69,7 @@ const turn = async(item) => {
  * Bootstrap would close it.
  */
 export const init = () => {
+    holdTooltipsToPointer();
     document.querySelectorAll('[data-region="local_multidash-switcher"]').forEach((menu) => {
         menu.addEventListener('click', (event) => {
             // The help of the check is read in its tooltip, and the menu stays open.

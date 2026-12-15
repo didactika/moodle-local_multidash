@@ -38,7 +38,7 @@ import {install as installMenus} from '../common/menu';
 import {startDrag} from '../common/dragsort';
 import {fitHeight, stableColumns} from '../common/table';
 import {showModalForm} from '../common/modalform';
-import {dropTooltips} from '../common/tooltips';
+import {dropTooltips, holdTooltipsToPointer} from '../common/tooltips';
 import {FILTERS, matches, paginate, parseState, stateQuery} from './listing';
 import {startImport} from './importer';
 import * as Services from './services';
@@ -56,6 +56,7 @@ const SEARCH_DELAY = 300;
  * @param {string} selector Where the list is.
  */
 export const init = async(selector) => {
+    holdTooltipsToPointer();
     const holder = document.querySelector(selector);
     if (!holder || holder.dataset.ready) {
         return;

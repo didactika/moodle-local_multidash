@@ -43,3 +43,34 @@ export const dropTooltips = (root) => {
         });
     });
 };
+
+let held = false;
+
+/**
+ * Keep the tooltips of the plugin to the pointer and the keyboard. Bootstrap shows a tooltip on hover and on focus, and a click
+ * leaves the focus on its button, so the tooltip stayed after the pointer had gone, even over the next button the pointer went
+ * to; a panel or a dialog that gives the focus back to its button on closing opened it with the pointer elsewhere. A tooltip
+ * now opens only under the pointer or where the keyboard brought the focus (:focus-visible). A click hides it, as on Moodle
+ * 5.3, and the pointer leaving hides it too, unless the keyboard brought the focus there: then it stays while the focus does.
+ */
+export const holdTooltipsToPointer = () => {
+    if (held) {
+        return;
+    }
+    held = true;
+    const own = (element) => element.closest('.lmd, [data-region="local_multidash-design"], .path-local-multidash .modal,'
+        + ' .path-admin-local-multidash .modal');
+    $(document).on('show.bs.tooltip', '[data-toggle="tooltip"]', (event) => {
+        const element = event.currentTarget;
+        if (own(element) && !element.matches(':hover') && !element.matches(':focus-visible')) {
+            event.preventDefault();
+        }
+    });
+    $(document).on('click mouseleave', '[data-toggle="tooltip"]', (event) => {
+        const element = event.currentTarget;
+        const typed = event.type === 'mouseleave' && element.matches(':focus-visible');
+        if (own(element) && !typed && $(element).data('bs.tooltip')) {
+            $(element).tooltip('hide');
+        }
+    });
+};

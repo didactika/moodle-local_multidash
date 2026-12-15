@@ -18,8 +18,9 @@ namespace local_multidash\dashboard;
 
 /**
  * The appearance of a dashboard, besides its layout: how its blocks are framed, how close they sit and the colour
- * that marks it. Every colour is one of the theme, so a dashboard follows the theme of the site: one of the colours of
- * Bootstrap by its name, or any colour the theme declares as a custom property, kept as var: and the name of the property.
+ * that marks it. A colour of the theme follows the theme of the site: one of the colours of Bootstrap by its name, or any
+ * colour the theme declares as a custom property, kept as var: and the name of the property. A custom colour, kept as # and
+ * six hexadecimal digits in small letters, stays the same with every theme.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -37,6 +38,9 @@ class style {
     /** @var string What a colour of the theme kept by the name of its custom property starts with. */
     public const VARIABLE_PREFIX = 'var:';
 
+    /** @var string A custom colour: # and six hexadecimal digits. */
+    public const CUSTOM = '/^#[0-9a-f]{6}$/i';
+
     /**
      * The value of a property that exists: the one asked for, or the one of a new dashboard.
      *
@@ -48,6 +52,9 @@ class style {
         $values = self::PROPERTIES[$property];
         if ($property === 'accent' && $value !== null && self::variable($value) !== null) {
             return $value;
+        }
+        if ($property === 'accent' && $value !== null && preg_match(self::CUSTOM, $value)) {
+            return strtolower($value);
         }
         return $value !== null && in_array($value, $values, true) ? $value : $values[0];
     }
@@ -61,6 +68,21 @@ class style {
     public static function variable(string $value): ?string {
         $name = substr($value, strlen(self::VARIABLE_PREFIX));
         return str_starts_with($value, self::VARIABLE_PREFIX) && preg_match('/^--[A-Za-z0-9_-]{1,64}$/', $name) ? $name : null;
+    }
+
+    /**
+     * The colour of a dashboard as a value of CSS, for one that is not a colour of Bootstrap by its name: a colour of the theme
+     * by its custom property, such as var(--bs-teal), or a custom colour, such as #1f6feb.
+     *
+     * @param string $value The colour kept.
+     * @return string|null The value of CSS, or null for a colour of Bootstrap by its name.
+     */
+    public static function colour(string $value): ?string {
+        $variable = self::variable($value);
+        if ($variable !== null) {
+            return 'var(' . $variable . ')';
+        }
+        return preg_match(self::CUSTOM, $value) ? strtolower($value) : null;
     }
 
     /**

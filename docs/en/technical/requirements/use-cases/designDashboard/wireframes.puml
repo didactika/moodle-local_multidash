@@ -8,7 +8,7 @@
   [X] Block drawer
   Blocks | ( ) As the site draws them | (o) Thin outline
   Space between blocks | (o) Comfortable | ( ) Compact
-  Colour | "Search by name"
+  Colour | [Custom colour] | (o) primary | ( ) secondary | ( ) teal
   [Cancel] | [Save changes]
 }
 @endsalt

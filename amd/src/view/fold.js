@@ -25,6 +25,7 @@
  */
 
 import {setUserPreference} from 'core_user/repository';
+import {holdTooltipsToPointer} from '../common/tooltips';
 
 /**
  * Start folding.
@@ -34,6 +35,7 @@ import {setUserPreference} from 'core_user/repository';
  * @param {Object<string, string[]>} folded The sections folded on every dashboard, by id of dashboard.
  */
 export const init = (id, preference, folded) => {
+    holdTooltipsToPointer();
     let all = {...folded};
     document.addEventListener('click', (event) => {
         const button = event.target instanceof Element ? event.target.closest('[data-action="local_multidash-fold"]') : null;
