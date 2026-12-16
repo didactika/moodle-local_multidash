@@ -23,8 +23,8 @@ use local_multidash\access;
 use local_multidash\output\dashboard_list;
 
 /**
- * What every web service of the lists answers: the rows of the list after what was asked, so the page draws the list
- * again without asking twice.
+ * What every web service of the lists answers: a page of the list after what was asked, with the list it belongs to. A change
+ * answers with the first page of its list, which the page draws when it is the page it shows, without asking again.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -33,7 +33,7 @@ use local_multidash\output\dashboard_list;
  */
 class list_result {
     /**
-     * The first page of a list, with the size the list starts with: what a change answers with.
+     * The first page of a list, with the size the list starts with and before any search: what a change answers with.
      *
      * @param string $scope One of the scopes of {@see access}.
      * @return array The answer of the web service.
@@ -55,7 +55,7 @@ class list_result {
     public static function page(string $scope, string $search, string $filter, int $page, int $perpage): array {
         global $USER;
 
-        return (new dashboard_list())->page($scope, (int) $USER->id, $search, $filter, $page, $perpage);
+        return (new dashboard_list())->page($scope, (int) $USER->id, $search, $filter, $page, $perpage) + ['scope' => $scope];
     }
 
     /**
@@ -98,6 +98,7 @@ class list_result {
                 'count' => new external_value(PARAM_INT, 'How many dashboards match the search with that filter'),
             ]), 'How many dashboards match each filter'),
             'exportable' => new external_value(PARAM_BOOL, 'Whether the list has a dashboard the person may download'),
+            'scope' => new external_value(PARAM_ALPHA, 'The list of the page: site, own or all'),
         ]);
     }
 }

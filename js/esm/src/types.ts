@@ -102,6 +102,8 @@ export interface ServerPage {
     counts: Record<string, number>;
     /** Whether the list has a dashboard the person may download. */
     exportable: boolean;
+    /** The list of the page. */
+    scope: Scope;
 }
 
 /** A dashboard of a file being imported, as the review shows it. */

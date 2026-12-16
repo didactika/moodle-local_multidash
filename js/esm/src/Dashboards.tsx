@@ -7,7 +7,8 @@
  * page lists the dashboards of the site, for whoever
  * manages them, the dashboards a person made for themselves, and every dashboard of the site and of its people, for whoever
  * looks after them all. Every list is searched, filtered and paged by the server, a page at a time, so it stays quick however
- * many dashboards there are; after a change the page is asked for again.
+ * many dashboards there are. A change answers with the first page of the list: the list draws it when it shows that page,
+ * and otherwise asks for the page it shows.
  *
  * @module     local_multidash/Dashboards
  * @copyright  2026 Didactika.org
@@ -60,12 +61,17 @@ const Dashboards = (props: DashboardsProps) => {
     const searchTimer = useRef<number | undefined>(undefined);
 
     /**
-     * Ask the server for the page of the list, as the list asks for it now. Only the answer to the last question is drawn.
+     * Get the page of the list, as the list asks for it now: the first page a change of this list answered with, when that is
+     * the page the list shows, or else the page the server gives. Only the answer to the last question is drawn.
+     *
+     * @param answer What a change answered with.
      */
-    const showPage = async(): Promise<void> => {
+    const showPage = async(answer?: ServerPage): Promise<void> => {
         const ticket = ++asked.current;
         const {query, status, page: at, perpage} = asking.current;
-        const result = await getPage(scope, {search: query, filter: status, page: at, perpage});
+        const first = query === '' && status === '' && at === 0 && perpage === perPageOptions[0];
+        const result = answer?.scope === scope && first ? answer
+            : await getPage(scope, {search: query, filter: status, page: at, perpage});
         if (ticket === asked.current) {
             setServer(result);
         }
@@ -107,16 +113,16 @@ const Dashboards = (props: DashboardsProps) => {
     };
 
     /**
-     * Ask the server for a change, then for the page of the list again; a dragged row keeps its place until the page comes.
+     * Ask the server for a change, then show the page of the list: the first page the change answers with, or the page the
+     * server gives for the one the list shows. A dragged row keeps its place until the page comes.
      *
-     * @param change The change.
+     * @param change The change, which answers with the first page of its list.
      * @param done The text that says it was done, when it is worth saying.
      */
-    const run = async(change: Promise<unknown>, done?: string): Promise<void> => {
+    const run = async(change: Promise<ServerPage | undefined>, done?: string): Promise<void> => {
         setBusy(true);
         try {
-            await change;
-            await showPage();
+            await showPage(await change);
             if (done) {
                 void addToast(done, {type: 'success'});
             }
@@ -196,7 +202,7 @@ const Dashboards = (props: DashboardsProps) => {
         setBusy(true);
         try {
             const result = await importDashboards(scope, upload.draftid, include, replacements, enable);
-            await showPage();
+            await showPage(result.page);
             void addToast(text('toast_imported', result.created.length), {type: 'success'});
             return result.created;
         } catch (error) {
@@ -230,7 +236,7 @@ const Dashboards = (props: DashboardsProps) => {
             // The name is the text people typed, and the title of a dialog of Moodle is HTML, so it is escaped.
             title: text('audience_title', escape(row.name)),
             returnFocus: button,
-        }, () => void run(Promise.resolve(), text('toast_saved'))),
+        }, () => void run(Promise.resolve(undefined), text('toast_saved'))),
     };
 
     /**

@@ -12,43 +12,56 @@
  */
 import {fetchOne} from '@moodle/lms/core/ajax';
 import {toRows} from '../lib/rows';
-import type {DashboardRow, Design, Scope, Section, ServerPage, ServerRow} from '../types';
+import type {Design, Scope, Section, ServerPage, ServerRow} from '../types';
+
+/** A page of a list as the web services of the lists answer with it. */
+interface PageAnswer {
+    rows: ServerRow[];
+    total: number;
+    page: number;
+    counts: {filter: string; count: number}[];
+    exportable: boolean;
+    scope: Scope;
+}
 
 /**
- * Call one web service of the plugin and read the rows it answers with.
+ * Read a page of a list the server answers with.
+ *
+ * @param result What the server answered.
+ * @returns The page.
+ */
+const toPage = (result: PageAnswer): ServerPage => ({
+    rows: toRows(result.rows),
+    total: result.total,
+    page: result.page,
+    counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count])),
+    exportable: result.exportable,
+    scope: result.scope,
+});
+
+/**
+ * Call one web service of the plugin that changes a list, and read the first page of the list it answers with.
  *
  * @param methodname Name of the web service function.
  * @param args Arguments.
- * @returns The rows it answers with: the first page of the list.
+ * @returns The first page of the list.
  */
-const rows = async(methodname: string, args: Record<string, unknown>): Promise<DashboardRow[]> => {
-    const result = await fetchOne<{rows: ServerRow[]}>({methodname, args});
-    return toRows(result.rows);
-};
+const change = async(methodname: string, args: Record<string, unknown>): Promise<ServerPage> =>
+    toPage(await fetchOne<PageAnswer>({methodname, args}));
 
 /**
  * A page of a list, searched, filtered and paged by the server.
  *
  * @param scope The list: site, own or all.
  * @param listing The words searched for, the filter, the page and its size.
- * @returns The rows of the page, how many match, the page given, how many match each filter and whether the list has anything
- * to download.
+ * @returns The rows of the page, how many match, the page given, how many match each filter, whether the list has anything
+ * to download and the list.
  */
 export const getPage = async(scope: Scope, listing: {search: string; filter: string; page: number; perpage: number}):
-    Promise<ServerPage> => {
-    const result = await fetchOne<{rows: ServerRow[]; total: number; page: number; counts: {filter: string; count: number}[];
-        exportable: boolean;}>({
-        methodname: 'local_multidash_get_dashboards',
-        args: {scope, ...listing},
-    });
-    return {
-        rows: toRows(result.rows),
-        total: result.total,
-        page: result.page,
-        counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count])),
-        exportable: result.exportable,
-    };
-};
+    Promise<ServerPage> => toPage(await fetchOne<PageAnswer>({
+    methodname: 'local_multidash_get_dashboards',
+    args: {scope, ...listing},
+}));
 
 /**
  * Enable or disable a dashboard.
@@ -57,8 +70,8 @@ export const getPage = async(scope: Scope, listing: {search: string; filter: str
  * @param enabled Whether people can use it.
  * @returns The first page of its list.
  */
-export const setEnabled = (id: number, enabled: boolean): Promise<DashboardRow[]> =>
-    rows('local_multidash_set_enabled', {id, enabled});
+export const setEnabled = (id: number, enabled: boolean): Promise<ServerPage> =>
+    change('local_multidash_set_enabled', {id, enabled});
 
 /**
  * Move a dashboard in its list.
@@ -67,8 +80,8 @@ export const setEnabled = (id: number, enabled: boolean): Promise<DashboardRow[]
  * @param places How many places: negative to move it up, positive to move it down.
  * @returns The first page of its list.
  */
-export const moveDashboard = (id: number, places: number): Promise<DashboardRow[]> =>
-    rows('local_multidash_move_dashboard', {id, direction: places});
+export const moveDashboard = (id: number, places: number): Promise<ServerPage> =>
+    change('local_multidash_move_dashboard', {id, direction: places});
 
 /**
  * Copy a dashboard, with its blocks.
@@ -76,7 +89,7 @@ export const moveDashboard = (id: number, places: number): Promise<DashboardRow[
  * @param id Id of the dashboard.
  * @returns The first page of its list.
  */
-export const duplicateDashboard = (id: number): Promise<DashboardRow[]> => rows('local_multidash_duplicate_dashboard', {id});
+export const duplicateDashboard = (id: number): Promise<ServerPage> => change('local_multidash_duplicate_dashboard', {id});
 
 /**
  * Delete a dashboard, with its blocks.
@@ -84,8 +97,8 @@ export const duplicateDashboard = (id: number): Promise<DashboardRow[]> => rows(
  * @param id Id of the dashboard.
  * @returns The first page of its list.
  */
-export const deleteDashboard = (id: number, scope: Scope): Promise<DashboardRow[]> =>
-    rows('local_multidash_delete_dashboard', {id, scope});
+export const deleteDashboard = (id: number, scope: Scope): Promise<ServerPage> =>
+    change('local_multidash_delete_dashboard', {id, scope});
 
 /**
  * Keep the sections of a dashboard. The blocks of a column or a section that is gone move to one that is left.
@@ -111,15 +124,15 @@ export const saveSections = async(id: number, sections: Section[]): Promise<Sect
  * @returns The first page of the list and the names of the new dashboards.
  */
 export const importDashboards = async(scope: Scope, draftid: number, include: number[], replacements: Record<number, number>,
-    enable: boolean): Promise<{rows: DashboardRow[]; created: string[]}> => {
-    const result = await fetchOne<{rows: ServerRow[]; created: string[]}>({methodname: 'local_multidash_import_dashboards', args: {
+    enable: boolean): Promise<{page: ServerPage; created: string[]}> => {
+    const result = await fetchOne<PageAnswer & {created: string[]}>({methodname: 'local_multidash_import_dashboards', args: {
         scope,
         draftid,
         include,
         replacements: Object.entries(replacements).map(([ref, id]) => ({ref: Number(ref), id})),
         enable,
     }});
-    return {rows: toRows(result.rows), created: result.created};
+    return {page: toPage(result), created: result.created};
 };
 
 /**

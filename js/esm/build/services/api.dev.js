@@ -14,27 +14,23 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  */
 import { fetchOne } from "@moodle/lms/core/ajax";
 import { toRows } from "../lib/rows";
-const rows = /* @__PURE__ */ __name(async (methodname, args) => {
-  const result = await fetchOne({ methodname, args });
-  return toRows(result.rows);
-}, "rows");
-const getPage = /* @__PURE__ */ __name(async (scope, listing) => {
-  const result = await fetchOne({
-    methodname: "local_multidash_get_dashboards",
-    args: { scope, ...listing }
-  });
-  return {
-    rows: toRows(result.rows),
-    total: result.total,
-    page: result.page,
-    counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count])),
-    exportable: result.exportable
-  };
-}, "getPage");
-const setEnabled = /* @__PURE__ */ __name((id, enabled) => rows("local_multidash_set_enabled", { id, enabled }), "setEnabled");
-const moveDashboard = /* @__PURE__ */ __name((id, places) => rows("local_multidash_move_dashboard", { id, direction: places }), "moveDashboard");
-const duplicateDashboard = /* @__PURE__ */ __name((id) => rows("local_multidash_duplicate_dashboard", { id }), "duplicateDashboard");
-const deleteDashboard = /* @__PURE__ */ __name((id, scope) => rows("local_multidash_delete_dashboard", { id, scope }), "deleteDashboard");
+const toPage = /* @__PURE__ */ __name((result) => ({
+  rows: toRows(result.rows),
+  total: result.total,
+  page: result.page,
+  counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count])),
+  exportable: result.exportable,
+  scope: result.scope
+}), "toPage");
+const change = /* @__PURE__ */ __name(async (methodname, args) => toPage(await fetchOne({ methodname, args })), "change");
+const getPage = /* @__PURE__ */ __name(async (scope, listing) => toPage(await fetchOne({
+  methodname: "local_multidash_get_dashboards",
+  args: { scope, ...listing }
+})), "getPage");
+const setEnabled = /* @__PURE__ */ __name((id, enabled) => change("local_multidash_set_enabled", { id, enabled }), "setEnabled");
+const moveDashboard = /* @__PURE__ */ __name((id, places) => change("local_multidash_move_dashboard", { id, direction: places }), "moveDashboard");
+const duplicateDashboard = /* @__PURE__ */ __name((id) => change("local_multidash_duplicate_dashboard", { id }), "duplicateDashboard");
+const deleteDashboard = /* @__PURE__ */ __name((id, scope) => change("local_multidash_delete_dashboard", { id, scope }), "deleteDashboard");
 const saveSections = /* @__PURE__ */ __name(async (id, sections) => {
   const result = await fetchOne({ methodname: "local_multidash_save_sections", args: {
     id,
@@ -50,7 +46,7 @@ const importDashboards = /* @__PURE__ */ __name(async (scope, draftid, include, 
     replacements: Object.entries(replacements).map(([ref, id]) => ({ ref: Number(ref), id })),
     enable
   } });
-  return { rows: toRows(result.rows), created: result.created };
+  return { page: toPage(result), created: result.created };
 }, "importDashboards");
 const saveDesign = /* @__PURE__ */ __name((id, design) => fetchOne({ methodname: "local_multidash_save_design", args: { id, ...design } }), "saveDesign");
 export {
