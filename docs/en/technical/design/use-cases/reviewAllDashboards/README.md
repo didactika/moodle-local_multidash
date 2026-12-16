@@ -20,7 +20,7 @@ Analysis: [README](../../../analysis/use-cases/reviewAllDashboards/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `report.php` | page | `report.php` |
-| `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:67` |
+| `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:63` |
 | `dashboard_list` | builder | `classes/output/dashboard_list.php` |
 | `delete_dashboard::execute` | web service | `classes/external/delete_dashboard.php:56` |
 
@@ -32,8 +32,8 @@ Analysis: [README](../../../analysis/use-cases/reviewAllDashboards/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_multidash_get_dashboards(scope)` | `all` | rows and counts | no capability |
-| `local_multidash_delete_dashboard(id, scope)` | the id, `all` | the list | no capability, Moodle dashboard |
+| `local_multidash_get_dashboards(scope, search, filter, page, perpage)` | `all`, the words searched for, `site` or `own`, the page and its size | the rows of the page, how many match and how many match each filter | no capability |
+| `local_multidash_delete_dashboard(id, scope)` | the id, `all` | the first page of the list | no capability, Moodle dashboard |
 
 ## Data touched
 

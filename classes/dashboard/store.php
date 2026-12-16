@@ -34,6 +34,17 @@ class store {
     /** @var int[] The formats a description can be written in. */
     private const FORMATS = [FORMAT_MOODLE, FORMAT_HTML, FORMAT_PLAIN, FORMAT_MARKDOWN];
 
+    /** @var int Most words of a search that are searched for; the rest are left out. */
+    private const MAX_WORDS = 8;
+
+    /** @var string[] The condition of each filter of the lists: by status in the list of the site, by owner in the list of every dashboard. */
+    private const FILTER_WHERE = [
+        'enabled' => 'd.enabled = 1',
+        'disabled' => 'd.enabled = 0',
+        'site' => 'd.ownerid IS NULL',
+        'own' => 'd.ownerid IS NOT NULL',
+    ];
+
     /**
      * A dashboard that exists.
      *
@@ -84,63 +95,106 @@ class store {
     }
 
     /**
-     * A page of every dashboard that matches a search: the ones of the site in their order, then the ones of each person,
-     * newest first. The search is found, without regard to case, in the name, in the description or in the full name of the
-     * person a dashboard belongs to.
+     * A page of the dashboards of a list that match a search and a filter. The lists of the site and of a person keep their
+     * order; the list of every dashboard has the ones of the site first, in their order, then the ones of each person, newest
+     * first.
      *
-     * @param string $search The text searched for; empty for every dashboard.
-     * @param bool $site Whether the dashboards of the site are wanted.
-     * @param bool $own Whether the dashboards people made are wanted.
+     * @param string $list site, own (the ones of one person) or all.
+     * @param int $userid The person whose dashboards the list own holds.
+     * @param string $search The words searched for, as {@see self::search_where()} finds them; empty for every dashboard.
+     * @param string $filter One of the filters of {@see self::FILTER_WHERE}, or an empty text for every dashboard.
      * @param int $offset How many dashboards are skipped.
      * @param int $limit How many dashboards are read at most.
      * @return dashboard[] By id.
      */
-    public function matching(string $search, bool $site, bool $own, int $offset, int $limit): array {
+    public function matching(string $list, int $userid, string $search, string $filter, int $offset, int $limit): array {
         global $DB;
 
+        [$where, $params] = self::search_where($list, $userid, $search);
+        $where .= ' AND ' . (self::FILTER_WHERE[$filter] ?? '1 = 1');
+        $order = $list === 'all' ? 'CASE WHEN d.ownerid IS NULL THEN 0 ELSE 1 END, d.sortorder ASC, d.id DESC'
+            : 'd.sortorder ASC, d.id ASC';
         $sql = 'SELECT d.*
                   FROM {' . self::TABLE . '} d
-             LEFT JOIN {user} u ON u.id = d.ownerid
-                 WHERE ((:site = 1 AND d.ownerid IS NULL) OR (:own = 1 AND d.ownerid IS NOT NULL))
-                   AND (' . $DB->sql_like('d.name', ':name', false, false) . '
-                        OR ' . $DB->sql_like('d.description', ':description', false, false) . '
-                        OR ' . $DB->sql_like($DB->sql_fullname('u.firstname', 'u.lastname'), ':owner', false, false) . ')
-              ORDER BY CASE WHEN d.ownerid IS NULL THEN 0 ELSE 1 END, d.sortorder ASC, d.id DESC';
-        $params = ['site' => (int) $site, 'own' => (int) $own] + self::search_params($search);
+                       ' . self::owner_join($list) . '
+                 WHERE ' . $where . '
+              ORDER BY ' . $order;
         return $this->from_records($DB->get_records_sql($sql, $params, $offset, $limit));
     }
 
     /**
-     * How many dashboards of the site and of people match a search, as {@see self::matching()} finds them.
+     * How many dashboards of a list match a search, as {@see self::matching()} finds them: all of them and the ones of each
+     * filter.
      *
-     * @param string $search The text searched for; empty for every dashboard.
-     * @return int[] site and own.
+     * @param string $list site, own (the ones of one person) or all.
+     * @param int $userid The person whose dashboards the list own holds.
+     * @param string $search The words searched for; empty for every dashboard.
+     * @return int[] By filter, an empty text being every dashboard that matches.
      */
-    public function count_matching(string $search): array {
+    public function count_matching(string $list, int $userid, string $search): array {
         global $DB;
 
-        $sql = 'SELECT COALESCE(SUM(CASE WHEN d.ownerid IS NULL THEN 1 ELSE 0 END), 0) AS site,
-                       COALESCE(SUM(CASE WHEN d.ownerid IS NULL THEN 0 ELSE 1 END), 0) AS own
+        [$where, $params] = self::search_where($list, $userid, $search);
+        $sums = [];
+        foreach (self::FILTER_WHERE as $filter => $condition) {
+            $sums[] = 'COALESCE(SUM(CASE WHEN ' . $condition . ' THEN 1 ELSE 0 END), 0) AS ' . $filter;
+        }
+        $sql = 'SELECT COUNT(1) AS total, ' . implode(', ', $sums) . '
                   FROM {' . self::TABLE . '} d
-             LEFT JOIN {user} u ON u.id = d.ownerid
-                 WHERE ' . $DB->sql_like('d.name', ':name', false, false) . '
-                    OR ' . $DB->sql_like('d.description', ':description', false, false) . '
-                    OR ' . $DB->sql_like($DB->sql_fullname('u.firstname', 'u.lastname'), ':owner', false, false);
-        $counts = $DB->get_record_sql($sql, self::search_params($search));
-        return ['site' => (int) $counts->site, 'own' => (int) $counts->own];
+                       ' . self::owner_join($list) . '
+                 WHERE ' . $where;
+        $counts = (array) $DB->get_record_sql($sql, $params);
+        $counts['total'] ??= 0;
+        return ['' => (int) $counts['total']] + array_map('intval', array_intersect_key($counts, self::FILTER_WHERE));
     }
 
     /**
-     * The values of the search in the queries of {@see self::matching()}: the text anywhere in each field.
+     * The condition of a list and of its search. Each word of the search is found, without regard to case, in the name, in
+     * the description or, in the list of every dashboard, in the full name of the person a dashboard belongs to; a dashboard
+     * matches when it has every word. The dashboard of Moodle is found by the name and the description it shows. Only the
+     * first MAX_WORDS words are searched for.
      *
-     * @param string $search The text searched for.
-     * @return string[]
+     * @param string $list site, own or all.
+     * @param int $userid The person whose dashboards the list own holds.
+     * @param string $search The words searched for.
+     * @return array The SQL of the condition and its values.
      */
-    private static function search_params(string $search): array {
+    private static function search_where(string $list, int $userid, string $search): array {
         global $DB;
 
-        $pattern = '%' . $DB->sql_like_escape(trim($search)) . '%';
-        return ['name' => $pattern, 'description' => $pattern, 'owner' => $pattern];
+        $where = ['all' => '1 = 1', 'own' => 'd.ownerid = :userid'][$list] ?? 'd.ownerid IS NULL';
+        $params = $list === 'own' ? ['userid' => $userid] : [];
+        $words = array_unique(preg_split('/\s+/u', trim($search), -1, PREG_SPLIT_NO_EMPTY));
+        $words = array_slice(array_values($words), 0, self::MAX_WORDS);
+        // The dashboard of Moodle shows a name and a description of the language of the person, not the ones it keeps.
+        $standard = \core_text::strtolower(get_string('standard_name', 'local_multidash') . ' ' .
+            get_string('standard_description', 'local_multidash'));
+        foreach ($words as $at => $word) {
+            $pattern = '%' . $DB->sql_like_escape($word) . '%';
+            $fields = [$DB->sql_like('d.name', ":name{$at}", false, false),
+                $DB->sql_like('d.description', ":description{$at}", false, false)];
+            $params["name{$at}"] = $pattern;
+            $params["description{$at}"] = $pattern;
+            if (str_contains($standard, \core_text::strtolower($word))) {
+                $fields[] = 'd.standard = 1';
+            }
+            if ($list === 'all') {
+                $fields[] = $DB->sql_like($DB->sql_fullname('u.firstname', 'u.lastname'), ":owner{$at}", false, false);
+                $params["owner{$at}"] = $pattern;
+            }
+            $where .= ' AND (' . implode(' OR ', $fields) . ')';
+        }
+        return [$where, $params];
+    }
+
+    /**
+     * The join with the person a dashboard belongs to, which only the list of every dashboard searches.
+     *
+     * @param string $list site, own or all.
+     * @return string
+     */
+    private static function owner_join(string $list): string {
+        return $list === 'all' ? 'LEFT JOIN {user} u ON u.id = d.ownerid' : '';
     }
 
     /**

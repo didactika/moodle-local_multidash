@@ -34,7 +34,7 @@ Analysis: [README](../../../analysis/use-cases/importDashboards/README.md)
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
 | `core_form_dynamic_form(\local_multidash\form\import_form)` | the file in a draft area | the plan of the import | invalid file, newer version, too many dashboards |
-| `local_multidash_import_dashboards(scope, draftid, include, replacements, enable)` | the choices of the review | the names created and the list | no capability, invalid replacement |
+| `local_multidash_import_dashboards(scope, draftid, include, replacements, enable)` | the choices of the review | the names created and the first page of the list | no capability, invalid replacement |
 
 ## Data touched
 

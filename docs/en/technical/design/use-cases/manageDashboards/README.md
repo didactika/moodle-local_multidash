@@ -26,6 +26,8 @@ Analysis: [README](../../../analysis/use-cases/manageDashboards/README.md)
 | `manager::duplicate` | service | `classes/dashboard/manager.php:170` |
 | `manager::delete` | service | `classes/dashboard/manager.php:200` |
 | `block_pages` | service | `classes/dashboard/block_pages.php:30` |
+| `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:63` |
+| `dashboard_list::page` | builder | `classes/output/dashboard_list.php:64` |
 
 ## Sequence
 
@@ -35,8 +37,9 @@ Analysis: [README](../../../analysis/use-cases/manageDashboards/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_multidash_duplicate_dashboard(id)` | the id | the list after the copy | no capability, Moodle dashboard |
-| `local_multidash_delete_dashboard(id, scope)` | the id and the list to answer with | the list after the deletion | no capability, Moodle dashboard |
+| `local_multidash_get_dashboards(scope, search, filter, page, perpage)` | `site` or `own`, the words searched for, `enabled` or `disabled`, the page and its size | the rows of the page, how many match, how many match each filter and whether the list has anything to download | no capability |
+| `local_multidash_duplicate_dashboard(id)` | the id | the first page of the list after the copy | no capability, Moodle dashboard |
+| `local_multidash_delete_dashboard(id, scope)` | the id and the list to answer with | the first page of the list after the deletion | no capability, Moodle dashboard |
 
 ## Data touched
 

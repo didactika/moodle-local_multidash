@@ -14,8 +14,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Every web service call of the pages of the plugin, in one place. Each change of a list answers with the rows of the list it
- * was made in, so the list is drawn again with what the server has.
+ * Every web service call of the pages of the plugin, in one place. The lists ask for a page at a time, which the server
+ * searches, filters and pages.
  *
  * @module     local_multidash/list/services
  * @copyright  2026 Didactika.org
@@ -35,28 +35,12 @@ import Ajax from 'core/ajax';
 const call = (methodname, args) => Ajax.call([{methodname, args}])[0];
 
 /**
- * Call one web service of the plugin and read the rows it answers with.
+ * A page of a list, searched, filtered and paged by the server.
  *
- * @param {string} methodname Name of the web service function.
- * @param {Object} args Arguments.
- * @returns {Promise<Array>}
- */
-const rows = async(methodname, args) => (await call(methodname, args)).rows;
-
-/**
- * The dashboards of a list.
- *
- * @param {string} scope The list.
- * @returns {Promise<Array>}
- */
-export const getDashboards = (scope) => rows('local_multidash_get_dashboards', {scope});
-
-/**
- * A page of a list the server searches, filters and pages: the list of every dashboard.
- *
- * @param {string} scope The list.
+ * @param {string} scope The list: site, own or all.
  * @param {{search: string, filter: string, page: number, perpage: number}} listing What the list asks for.
- * @returns {Promise<{rows: Array, total: number, page: number, counts: Array<{filter: string, count: number}>}>}
+ * @returns {Promise<{rows: Array, total: number, page: number, counts: Array<{filter: string, count: number}>,
+ *     exportable: boolean}>}
  */
 export const getPage = (scope, listing) => call('local_multidash_get_dashboards', {scope, ...listing});
 
@@ -65,35 +49,35 @@ export const getPage = (scope, listing) => call('local_multidash_get_dashboards'
  *
  * @param {number} id Id of the dashboard.
  * @param {boolean} enabled Whether people can use it.
- * @returns {Promise<Array>}
+ * @returns {Promise<Object>} The first page of its list.
  */
-export const setEnabled = (id, enabled) => rows('local_multidash_set_enabled', {id, enabled});
+export const setEnabled = (id, enabled) => call('local_multidash_set_enabled', {id, enabled});
 
 /**
  * Move a dashboard in its list.
  *
  * @param {number} id Id of the dashboard.
  * @param {number} places How many places: negative to move it up, positive to move it down.
- * @returns {Promise<Array>}
+ * @returns {Promise<Object>} The first page of its list.
  */
-export const moveDashboard = (id, places) => rows('local_multidash_move_dashboard', {id, direction: places});
+export const moveDashboard = (id, places) => call('local_multidash_move_dashboard', {id, direction: places});
 
 /**
  * Copy a dashboard, with its blocks.
  *
  * @param {number} id Id of the dashboard.
- * @returns {Promise<Array>}
+ * @returns {Promise<Object>} The first page of its list.
  */
-export const duplicateDashboard = (id) => rows('local_multidash_duplicate_dashboard', {id});
+export const duplicateDashboard = (id) => call('local_multidash_duplicate_dashboard', {id});
 
 /**
  * Delete a dashboard, with its blocks.
  *
  * @param {number} id Id of the dashboard.
  * @param {string} scope The list it is deleted from.
- * @returns {Promise<Array>}
+ * @returns {Promise<Object>} The first page of the list.
  */
-export const deleteDashboard = (id, scope) => rows('local_multidash_delete_dashboard', {id, scope});
+export const deleteDashboard = (id, scope) => call('local_multidash_delete_dashboard', {id, scope});
 
 /**
  * Create the dashboards of a file that was uploaded and reviewed.
@@ -104,7 +88,7 @@ export const deleteDashboard = (id, scope) => rows('local_multidash_delete_dashb
  * @param {Object<number, number>} replacements The target chosen in place of each one this site does not have, by its ref; 0
  * leaves it out.
  * @param {boolean} enable Whether dashboards of the site are turned on at once.
- * @returns {Promise<{rows: Array, created: string[]}>}
+ * @returns {Promise<{rows: Array, created: string[]}>} The first page of the list and the names of the new dashboards.
  */
 export const importDashboards = (scope, draftid, include, replacements, enable) => call('local_multidash_import_dashboards', {
     scope,
@@ -131,3 +115,4 @@ export const saveSections = async(id, sections) => (await call('local_multidash_
  * @returns {Promise<Object>} The design as it was kept.
  */
 export const saveDesign = (id, design) => call('local_multidash_save_design', {id, ...design});
+

@@ -17,14 +17,15 @@
 namespace local_multidash\output;
 
 use local_multidash\access;
+use local_multidash\dashboard\store;
 
 /**
  * A list of dashboards people work on: the ones of the site, the ones the person made, or every one, for whoever looks after
  * them all.
  *
- * The page writes an element with everything the list shows and a placeholder in the shape of the list; the module
- * local_multidash/list/index draws the list in its place with the templates of the plugin, filters and pages it in the browser
- * and asks the web services of the plugin for what changes.
+ * The page writes an element with everything the list shows but its rows, and a placeholder in the shape of the list; the
+ * module local_multidash/list/index draws the list in its place with the templates of the plugin, asks the web services of the
+ * plugin for the page the address names, which the server searches, filters and pages, and for what changes.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -32,9 +33,6 @@ use local_multidash\access;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class manage_page {
-    /** @var int[] The sizes of page that can be chosen, 0 being every row. */
-    public const PERPAGE_OPTIONS = [12, 24, 48, 96, 0];
-
     /**
      * Describe the page.
      *
@@ -46,29 +44,16 @@ class manage_page {
     ) {
     }
 
-    /** @var array[]|null The rows of the list, read once. */
-    private ?array $rows = null;
-
     /**
-     * The rows of the list, read once for the module and its placeholder. The list of every dashboard is paged by the
-     * server, so the module asks for the page the address names and the page has none.
+     * How many rows the first page of the list has before any search, for its placeholder: one count, not the rows.
      *
-     * @return array[]
+     * @return int
      */
-    private function rows(): array {
+    private function first_rows(): int {
         global $USER;
 
-        $this->rows ??= $this->paged() ? [] : (new dashboard_list())->rows($this->scope, (int) $USER->id);
-        return $this->rows;
-    }
-
-    /**
-     * Whether the server searches, filters and pages the list: the list of every dashboard, which grows with the people.
-     *
-     * @return bool
-     */
-    private function paged(): bool {
-        return $this->scope === access::SCOPE_ALL;
+        $counts = (new store())->count_matching($this->scope, (int) $USER->id, '');
+        return min($counts[''], dashboard_list::PAGE_SIZES[0]);
     }
 
     /**
@@ -81,7 +66,7 @@ class manage_page {
     public function skeleton(): array {
         return [
             'chips' => [access::SCOPE_SITE => 3, access::SCOPE_OWN => 0, access::SCOPE_ALL => 3][$this->scope] ?? 0,
-            'rows' => $this->paged() ? dashboard_list::PAGE_SIZES[0] : min(count($this->rows()), self::PERPAGE_OPTIONS[0]),
+            'rows' => $this->first_rows(),
             'handle' => $this->scope !== access::SCOPE_ALL,
             'audience' => $this->scope !== access::SCOPE_OWN,
             'create' => $this->scope !== access::SCOPE_ALL,
@@ -106,10 +91,8 @@ class manage_page {
             'scope' => $this->scope,
             'canimport' => access::can_import($this->scope),
             'strings' => page_text::strings(),
-            'rows' => $this->rows(),
-            'paged' => $this->paged(),
             'urls' => (object) $urls,
-            'perpageoptions' => $this->paged() ? dashboard_list::PAGE_SIZES : self::PERPAGE_OPTIONS,
+            'perpageoptions' => dashboard_list::PAGE_SIZES,
         ];
     }
 

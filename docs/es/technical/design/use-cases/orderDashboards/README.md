@@ -22,7 +22,7 @@ Análisis: [README](../../../analysis/use-cases/orderDashboards/README.md)
 | `move_dashboard::execute` | servicio web | `classes/external/move_dashboard.php:55` |
 | `set_enabled::execute` | servicio web | `classes/external/set_enabled.php:55` |
 | `manager::move` | servicio | `classes/dashboard/manager.php:158` |
-| `store::move` | repositorio | `classes/dashboard/store.php:238` |
+| `store::move` | repositorio | `classes/dashboard/store.php:292` |
 | `dragsort.js` | AMD | `amd/src/common/dragsort.js` |
 
 ## Secuencia
@@ -33,8 +33,8 @@ Análisis: [README](../../../analysis/use-cases/orderDashboards/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `local_multidash_move_dashboard(id, direction)` | el id y los lugares | la lista | sin capacidad |
-| `local_multidash_set_enabled(id, enabled)` | el id y el estado | la lista | sin capacidad |
+| `local_multidash_move_dashboard(id, direction)` | el id y los lugares | la primera página de la lista | sin capacidad |
+| `local_multidash_set_enabled(id, enabled)` | el id y el estado | la primera página de la lista | sin capacidad |
 
 ## Datos que toca
 

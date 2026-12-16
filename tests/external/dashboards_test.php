@@ -268,6 +268,118 @@ final class dashboards_test extends \advanced_testcase {
     }
 
     /**
+     * The list of the site is searched, filtered and paged by the server too, in its order, with how many dashboards each
+     * filter has and whether the list has anything to download.
+     */
+    public function test_site_list_is_paged(): void {
+        $this->resetAfterTest();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $this->getDataGenerator()->get_plugin_generator('local_multidash');
+        $dashboards->remove_standard();
+        $this->setAdminUser();
+        $page = static fn(array $args): array => external_api::clean_returnvalue(
+            get_dashboards::execute_returns(),
+            get_dashboards::execute(...$args)
+        );
+        $this->assertFalse($page(['site'])['exportable']);
+        // The dashboard of Moodle is found by the name it shows, not by the one it keeps.
+        (new \local_multidash\dashboard\store())->ensure_standard();
+        $shown = get_string('standard_name', 'local_multidash');
+        $this->assertSame([$shown], array_column($page(['site', $shown, '', 0, 12])['rows'], 'name'));
+        $this->assertFalse($page(['site'])['exportable']);
+        $dashboards->remove_standard();
+
+        for ($i = 1; $i <= 14; $i++) {
+            $dashboards->create_dashboard(['name' => "Site $i", 'enabled' => $i % 2]);
+        }
+        $dashboards->create_dashboard(['name' => 'Example site', 'description' => 'For the tutors of the term']);
+
+        $first = $page(['site', '', '', 0, 12]);
+        $this->assertCount(12, $first['rows']);
+        $this->assertSame(15, $first['total']);
+        $this->assertSame(['Site 1', 'Site 2'], array_slice(array_column($first['rows'], 'name'), 0, 2));
+        $this->assertSame(['' => 15, 'enabled' => 8, 'disabled' => 7], array_column($first['counts'], 'count', 'filter'));
+        $this->assertTrue($first['exportable']);
+        $this->assertSame(['Site 13', 'Site 14', 'Example site'], array_column($page(['site', '', '', 1, 12])['rows'], 'name'));
+
+        $disabled = $page(['site', '', 'disabled', 0, 24]);
+        $this->assertSame(7, $disabled['total']);
+        $this->assertNotContains(true, array_column($disabled['rows'], 'enabled'));
+        // A filter of another list is no filter.
+        $this->assertSame(15, $page(['site', '', 'own', 0, 12])['total']);
+
+        // Every word is found, in any order, in the name or in the description.
+        $this->assertSame(['Example site'], array_column($page(['site', 'tutors example', '', 0, 12])['rows'], 'name'));
+        $this->assertSame(
+            ['' => 6, 'enabled' => 3, 'disabled' => 3],
+            array_column($page(['site', 'site 1', '', 0, 12])['counts'], 'count', 'filter')
+        );
+    }
+
+    /**
+     * A person's own list is paged by the server and holds only their dashboards.
+     */
+    public function test_own_list_is_paged(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $generator->get_plugin_generator('local_multidash');
+        $person = $generator->create_user();
+        $other = $generator->create_user();
+        $userrole = (int) \core\di::get(\moodle_database::class)->get_field('role', 'id', ['shortname' => 'user']);
+        assign_capability('local/multidash:manageown', CAP_ALLOW, $userrole, \context_system::instance()->id, true);
+        for ($i = 1; $i <= 13; $i++) {
+            $dashboards->create_dashboard(['name' => "Mine $i", 'ownerid' => $person->id]);
+        }
+        $dashboards->create_dashboard(['name' => 'Mine too', 'ownerid' => $other->id]);
+        $this->setUser($person);
+        $page = static fn(array $args): array => external_api::clean_returnvalue(
+            get_dashboards::execute_returns(),
+            get_dashboards::execute(...$args)
+        );
+
+        $first = $page(['own', '', '', 0, 12]);
+        $this->assertCount(12, $first['rows']);
+        $this->assertSame(13, $first['total']);
+        $this->assertSame(['' => 13], array_column($first['counts'], 'count', 'filter'));
+        $this->assertTrue($first['exportable']);
+        $this->assertSame(['Mine 13'], array_column($page(['own', '', '', 1, 12])['rows'], 'name'));
+        $this->assertSame(5, $page(['own', 'mine 1', '', 0, 12])['total']);
+        $this->assertSame(0, $page(['own', 'too', '', 0, 12])['total']);
+
+        // A change answers with the first page of the list, not with all of it.
+        $this->assertCount(12, self::call(duplicate_dashboard::class, [reset($first['rows'])['id']]));
+    }
+
+    /**
+     * Each row says how many blocks its dashboard has, and the blocks of other pages are not counted.
+     */
+    public function test_rows_count_the_blocks_of_their_dashboard(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $this->getDataGenerator()->get_plugin_generator('local_multidash');
+        $dashboards->remove_standard();
+        $this->setAdminUser();
+        $two = $dashboards->create_dashboard(['name' => 'Two', 'blocks' => 'html,calendar_month']);
+        $dashboards->create_dashboard(['name' => 'None']);
+        $dashboards->create_dashboard(['name' => 'Own', 'ownerid' => get_admin()->id, 'blocks' => 'html']);
+        // A block of the same context on another page.
+        $DB->insert_record('block_instances', ['blockname' => 'html', 'parentcontextid' => \context_system::instance()->id,
+            'showinsubcontexts' => 0, 'pagetypepattern' => 'site-index', 'subpagepattern' => $two->subpage(),
+            'defaultregion' => 'side-pre', 'defaultweight' => 0, 'configdata' => '', 'timecreated' => time(),
+            'timemodified' => time()]);
+
+        $this->assertSame(['Two' => 2, 'None' => 0], array_column(self::call(get_dashboards::class, ['site']), 'blocks', 'name'));
+        $this->assertSame(['Own' => 1], array_column(self::call(get_dashboards::class, ['own']), 'blocks', 'name'));
+        $this->assertSame(
+            ['Two' => 2, 'None' => 0, 'Own' => 1],
+            array_column(self::call(get_dashboards::class, ['all']), 'blocks', 'name')
+        );
+    }
+
+    /**
      * Nobody else lists the dashboards of the site.
      */
     public function test_site_list_needs_manage(): void {

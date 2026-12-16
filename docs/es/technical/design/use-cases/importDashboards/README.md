@@ -34,7 +34,7 @@ Análisis: [README](../../../analysis/use-cases/importDashboards/README.md)
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
 | `core_form_dynamic_form(\local_multidash\form\import_form)` | el fichero en un área de borrador | el plan de la importación | fichero no válido, versión más reciente, demasiados paneles |
-| `local_multidash_import_dashboards(scope, draftid, include, replacements, enable)` | las elecciones de la revisión | los nombres creados y la lista | sin capacidad, sustitución no válida |
+| `local_multidash_import_dashboards(scope, draftid, include, replacements, enable)` | las elecciones de la revisión | los nombres creados y la primera página de la lista | sin capacidad, sustitución no válida |
 
 ## Datos que toca
 

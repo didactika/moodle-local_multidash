@@ -25,7 +25,7 @@ use local_multidash\dashboard\dashboard;
 use local_multidash\dashboard\store;
 
 /**
- * The rows of a list of dashboards, as the page and the web services give them to the script that draws the list: the
+ * The rows of a list of dashboards, a page at a time, as the web services give them to the script that draws the list: the
  * dashboards of the site, the ones a person made, or every dashboard for whoever looks after them.
  *
  * @package    local_multidash
@@ -37,63 +37,69 @@ class dashboard_list {
     /** @var int Most rules of who can see a dashboard a row names; the rest are told as a number. */
     private const NAMED = 3;
 
-    /** @var int[] The sizes of page of the list of every dashboard, which the server pages; the first one is the default. */
+    /** @var int[] The sizes of page of the lists, which the server pages; the first one is the default. */
     public const PAGE_SIZES = [12, 24, 48, 96];
 
-    /** @var string[] The filters of the list of every dashboard: the ones of the site and the ones people made. */
-    public const FILTERS = ['site', 'own'];
+    /** @var string[][] The filters of each list: by status in the list of the site, by owner in the list of every dashboard. */
+    public const FILTERS = [
+        access::SCOPE_SITE => ['enabled', 'disabled'],
+        access::SCOPE_OWN => [],
+        access::SCOPE_ALL => ['site', 'own'],
+    ];
 
     /**
-     * The rows of the list of the dashboards of the site or of the ones a person made. Each list is whole: the dashboards
-     * of the site are the few the people who manage them make, and a person's own are theirs alone.
+     * A page of a list, searched and filtered by the server, which never reads more than the page: the dashboards of the site,
+     * the ones a person made, or every dashboard.
      *
-     * @param string $scope The scope of the list: the site or the person's own.
+     * @param string $scope One of the scopes of {@see access}.
      * @param int $userid Id of the person who asks.
-     * @return array[]
-     */
-    public function rows(string $scope, int $userid): array {
-        if ($scope === access::SCOPE_ALL) {
-            throw new \coding_exception('The list of every dashboard is read a page at a time.');
-        }
-        $store = new store();
-        $dashboards = $scope === access::SCOPE_SITE ? $store->site_dashboards() : $store->owned_by($userid);
-        return $this->build($dashboards, $scope);
-    }
-
-    /**
-     * A page of the list of every dashboard, searched and filtered by the server, which never reads more than the page.
-     *
-     * @param string $search The text searched for in the name, the description or the name of the owner; empty for all.
-     * @param string $filter One of FILTERS, or an empty text for every dashboard.
+     * @param string $search The words searched for in the name, the description or, in the list of every dashboard, the name of
+     *     the owner; empty for all.
+     * @param string $filter One of the FILTERS of the list, or an empty text for every dashboard.
      * @param int $page The page asked for, counted from 0; one past the last gives the last.
      * @param int $perpage One of PAGE_SIZES; any other size gives the first one.
-     * @return array rows, total (how many match), page (the page given) and counts (how many match each filter, the
-     * empty one being every dashboard).
+     * @return array rows, total (how many match), page (the page given), counts (how many match each filter, the empty one
+     *     being every dashboard) and exportable (whether the list has a dashboard the person may download).
      */
-    public function page(string $search, string $filter, int $page, int $perpage): array {
+    public function page(string $scope, int $userid, string $search, string $filter, int $page, int $perpage): array {
         $store = new store();
+        $filters = self::FILTERS[$scope] ?? [];
         $perpage = in_array($perpage, self::PAGE_SIZES, true) ? $perpage : self::PAGE_SIZES[0];
-        $filter = in_array($filter, self::FILTERS, true) ? $filter : '';
-        $counts = $store->count_matching($search);
-        $counts[''] = $counts['site'] + $counts['own'];
+        $filter = in_array($filter, $filters, true) ? $filter : '';
+        $counts = $store->count_matching($scope, $userid, $search);
         $total = $counts[$filter];
         $page = min(max(0, $page), max(0, (int) ceil($total / $perpage) - 1));
-        $dashboards = $total === 0 ? [] : $store->matching(
-            $search,
-            $filter !== 'own',
-            $filter !== 'site',
-            $page * $perpage,
-            $perpage
-        );
+        $dashboards = $total === 0 ? [] : $store->matching($scope, $userid, $search, $filter, $page * $perpage, $perpage);
         return [
-            'rows' => $this->build($dashboards, access::SCOPE_ALL),
+            'rows' => $this->build($dashboards, $scope),
             'total' => $total,
             'page' => $page,
             'counts' => array_map(
                 static fn(string $name): array => ['filter' => $name, 'count' => $counts[$name]],
-                ['', ...self::FILTERS]
+                ['', ...$filters]
             ),
+            'exportable' => $this->exportable($scope, $userid),
         ];
+    }
+
+    /**
+     * Whether a list has a dashboard the person may download, which the button that downloads the whole list needs: any
+     * dashboard but the one of Moodle, for whoever may change them. The list of every dashboard is not downloaded.
+     *
+     * @param string $scope One of the scopes of {@see access}.
+     * @param int $userid Id of the person who asks.
+     * @return bool
+     */
+    private function exportable(string $scope, int $userid): bool {
+        global $DB;
+
+        if ($scope === access::SCOPE_SITE) {
+            return access::can_manage_site($userid) && $DB->record_exists_select(store::TABLE, 'ownerid IS NULL AND standard = 0');
+        }
+        if ($scope === access::SCOPE_OWN) {
+            return access::can_manage_own($userid) && $DB->record_exists(store::TABLE, ['ownerid' => $userid]);
+        }
+        return false;
     }
 
     /**

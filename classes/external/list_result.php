@@ -33,32 +33,29 @@ use local_multidash\output\dashboard_list;
  */
 class list_result {
     /**
-     * The rows of a list: the whole list of the site or of the person's own, or the first page of every dashboard.
+     * The first page of a list, with the size the list starts with: what a change answers with.
      *
      * @param string $scope One of the scopes of {@see access}.
      * @return array The answer of the web service.
      */
     public static function for_scope(string $scope): array {
-        global $USER;
-
-        if ($scope === access::SCOPE_ALL) {
-            return self::page('', '', 0, 0);
-        }
-        $rows = (new dashboard_list())->rows($scope, (int) $USER->id);
-        return ['rows' => $rows, 'total' => count($rows), 'page' => 0, 'counts' => []];
+        return self::page($scope, '', '', 0, 0);
     }
 
     /**
-     * A page of the list of every dashboard, searched and filtered.
+     * A page of a list, searched and filtered.
      *
-     * @param string $search The text searched for.
-     * @param string $filter site, own, or an empty text for every dashboard.
+     * @param string $scope One of the scopes of {@see access}.
+     * @param string $search The words searched for.
+     * @param string $filter One of the filters of the list, or an empty text for every dashboard.
      * @param int $page The page, counted from 0.
      * @param int $perpage The size of the page.
      * @return array The answer of the web service.
      */
-    public static function page(string $search, string $filter, int $page, int $perpage): array {
-        return (new dashboard_list())->page($search, $filter, $page, $perpage);
+    public static function page(string $scope, string $search, string $filter, int $page, int $perpage): array {
+        global $USER;
+
+        return (new dashboard_list())->page($scope, (int) $USER->id, $search, $filter, $page, $perpage);
     }
 
     /**
@@ -93,13 +90,14 @@ class list_result {
                 'canassign' => new external_value(PARAM_BOOL, 'Whether the person may choose who can see it'),
                 'viewurl' => new external_value(PARAM_URL, 'Where it is shown'),
                 'editurl' => new external_value(PARAM_URL, 'Where it is changed, empty when the person may not'),
-            ]), 'The dashboards of the list, in their order'),
-            'total' => new external_value(PARAM_INT, 'How many dashboards the list has; for every dashboard, how many match'),
-            'page' => new external_value(PARAM_INT, 'The page of the rows, counted from 0; 0 for a list that is whole'),
+            ]), 'The dashboards of the page, in their order'),
+            'total' => new external_value(PARAM_INT, 'How many dashboards match the search and the filter'),
+            'page' => new external_value(PARAM_INT, 'The page of the rows, counted from 0'),
             'counts' => new external_multiple_structure(new external_single_structure([
-                'filter' => new external_value(PARAM_ALPHA, 'site, own, or empty for every dashboard'),
+                'filter' => new external_value(PARAM_ALPHA, 'A filter of the list, or empty for every dashboard'),
                 'count' => new external_value(PARAM_INT, 'How many dashboards match the search with that filter'),
-            ]), 'For every dashboard, how many match each filter; empty for a list that is whole'),
+            ]), 'How many dashboards match each filter'),
+            'exportable' => new external_value(PARAM_BOOL, 'Whether the list has a dashboard the person may download'),
         ]);
     }
 }

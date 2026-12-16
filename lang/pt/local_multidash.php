@@ -206,7 +206,6 @@ $string['no_dashboards_site'] = 'Ainda não há painéis. Crie o primeiro, adici
 $string['notice_copied'] = 'Esta é a sua própria cópia: «{$a}». Altere-a como quiser.';
 $string['notice_created'] = 'Painel «{$a}» criado com os blocos do painel padrão. Adicione, mova e remova blocos, e escolha a sua disposição.';
 $string['owner_site'] = 'Site';
-$string['pagination_all'] = 'Todas';
 $string['pagination_first'] = 'Primeira página';
 $string['pagination_label'] = 'Páginas da lista';
 $string['pagination_last'] = 'Última página';

@@ -15,7 +15,7 @@
 
 /**
  * What a list asks for: its search, its filter, the size of its page and the page, read from the address and written back to
- * it; and the rows that answer to it, a page at a time.
+ * it. The server answers with the rows of that page.
  *
  * @module     local_multidash/list/listing
  * @copyright  2026 Didactika.org
@@ -35,7 +35,7 @@ const STATUSES = ['enabled', 'disabled', 'site', 'own'];
  * @typedef {Object} ListState
  * @property {string} query The search.
  * @property {string} status The filter, or an empty text for every row.
- * @property {number} perpage Rows on a page, 0 for all of them.
+ * @property {number} perpage Rows on a page.
  * @property {number} page The page, counted from 0.
  */
 
@@ -77,48 +77,4 @@ export const stateQuery = (state, perpage, search = '') => {
     put('page', state.page > 0 ? String(state.page) : '');
     const text = params.toString();
     return text ? '?' + text : '';
-};
-
-/**
- * The filters a row answers to: its status and whether it belongs to the site or to a person.
- *
- * @param {Object} row The row.
- * @returns {string[]}
- */
-const tagsOf = (row) => [row.enabled ? 'enabled' : 'disabled', row.site ? 'site' : 'own'];
-
-/**
- * Whether a row answers to the search and the filter.
- *
- * @param {Object} row The row.
- * @param {ListState} state What the list asks for.
- * @returns {boolean}
- */
-export const matches = (row, state) => {
-    if (state.status && !tagsOf(row).includes(state.status)) {
-        return false;
-    }
-    const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
-    if (words.length === 0) {
-        return true;
-    }
-    const haystack = [row.name, row.description, row.owner, row.layoutlabel, ...row.audience.map((item) => item.label)]
-        .join(' ').toLowerCase();
-    return words.every((word) => haystack.includes(word));
-};
-
-/**
- * One page of rows.
- *
- * @param {Array} rows The rows.
- * @param {number} page The page asked for, counted from 0.
- * @param {number} perpage Rows on a page, 0 for all of them.
- * @returns {{rows: Array, page: number, pages: number, total: number}}
- */
-export const paginate = (rows, page, perpage) => {
-    // A size of 0 is every row at once.
-    const size = perpage > 0 ? perpage : Math.max(1, rows.length);
-    const pages = Math.max(1, Math.ceil(rows.length / size));
-    const at = Math.min(Math.max(0, page), pages - 1);
-    return {rows: rows.slice(at * size, (at + 1) * size), page: at, pages, total: rows.length};
 };

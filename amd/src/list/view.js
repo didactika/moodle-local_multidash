@@ -166,30 +166,21 @@ export const table = (props, rows, flags, text) => {
  * The foot of a list: the size of the page, the rows shown and the four arrows.
  *
  * @param {number} at The page, counted from 0.
- * @param {number} perpage Rows on a page, 0 for all of them.
+ * @param {number} perpage Rows on a page.
  * @param {number} total How many rows answer to the list.
  * @param {function} text The texts of the page.
- * @param {number[]} options The sizes of page the list offers, 0 being every row; a list the server pages has no 0.
+ * @param {number[]} options The sizes of page the list offers.
  * @returns {Object}
  */
 export const pager = (at, perpage, total, text, options) => {
-    const size = perpage > 0 ? perpage : Math.max(total, 1);
-    const hasall = options.includes(0);
-    // Only the sizes smaller than the list are offered, besides all of it, and the select always shows one of them. A list
-    // without all of it offers every size and shows the one it has.
-    const shown = hasall && (perpage === 0 || perpage >= total) ? 0 : perpage;
-    const last = perpage > 0 ? Math.max(0, Math.ceil(total / perpage) - 1) : 0;
+    const last = Math.max(0, Math.ceil(total / perpage) - 1);
     return {
         empty: total === 0,
         perpagelabel: text('pagination_per_page'),
-        shownlabel: shown ? String(shown) : text('pagination_all'),
-        sizes: options.filter((option) => !hasall || option === 0 || option < total).map((option) => ({
-            value: option,
-            label: option ? String(option) : text('pagination_all'),
-            active: option === shown,
-        })),
-        from: total === 0 ? 0 : at * size + 1,
-        to: Math.min(total, (at + 1) * size),
+        shownlabel: String(perpage),
+        sizes: options.map((option) => ({value: option, label: String(option), active: option === perpage})),
+        from: total === 0 ? 0 : at * perpage + 1,
+        to: Math.min(total, (at + 1) * perpage),
         oflabel: text('pagination_of', total),
         pageslabel: text('pagination_label'),
         arrows: [

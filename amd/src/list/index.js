@@ -17,10 +17,9 @@
  * A list of dashboards: the head of the page with its actions, and the list with its search, a chip for each part of the list
  * with how many dashboards it holds, which shows only them when it is chosen, its pager and the actions of each row. The same
  * page lists the dashboards of the site, for whoever manages them, the dashboards a person made for themselves, and every
- * dashboard of the site and of its people, for whoever looks after them all. The lists of the site and of one's own are
- * filtered and paged here; the list of every dashboard, which grows with the people of the site, is searched, filtered and
- * paged by the server, a page at a time. What the list asks for is kept in the address; a change is asked of the server, and
- * the list is drawn again as it is now.
+ * dashboard of the site and of its people, for whoever looks after them all. Every list is searched, filtered and paged by
+ * the server, a page at a time, so it stays quick however many dashboards there are. What the list asks for is kept in the
+ * address; a change is asked of the server, and the page of the list is asked for again.
  *
  * @module     local_multidash/list/index
  * @copyright  2026 Didactika.org
@@ -39,7 +38,7 @@ import {startDrag} from '../common/dragsort';
 import {fitHeight, stableColumns} from '../common/table';
 import {showModalForm} from '../common/modalform';
 import {dropTooltips, holdTooltipsToPointer} from '../common/tooltips';
-import {FILTERS, matches, paginate, parseState, stateQuery} from './listing';
+import {FILTERS, parseState, stateQuery} from './listing';
 import {startImport} from './importer';
 import * as Services from './services';
 import * as View from './view';
@@ -47,7 +46,7 @@ import * as View from './view';
 /** How long the address waits for the search to stop changing before it follows it, in milliseconds. */
 const ADDRESS_DELAY = 300;
 
-/** How long a list the server searches waits for the typing to stop before it asks, in milliseconds. */
+/** How long the list waits for the typing to stop before it asks the server, in milliseconds. */
 const SEARCH_DELAY = 300;
 
 /**
@@ -67,12 +66,12 @@ export const init = async(selector) => {
     const {scope} = props;
     const text = createText(props.strings);
     const perpage = props.perpageoptions[0];
-    // A list the server pages (every dashboard) holds only the page on screen, with how many rows match and how many match
-    // each filter; any other list holds every row and works them out itself.
-    const paged = Boolean(props.paged);
-    let rows = props.rows;
+    // The list holds only the page on screen, with how many rows match, how many match each filter and whether the list has
+    // anything to download.
+    let rows = [];
     let total = 0;
     let counts = {};
+    let exportable = false;
     let searchTimer = 0;
     let state = parseState(window.location.search, perpage, props.perpageoptions);
     let busy = false;
@@ -118,7 +117,7 @@ export const init = async(selector) => {
     };
 
     /**
-     * Ask the server for the page of a list it pages, as the list asks for it now.
+     * Ask the server for the page of the list, as the list asks for it now.
      *
      * @returns {Promise<void>}
      */
@@ -129,16 +128,8 @@ export const init = async(selector) => {
         total = result.total;
         state.page = result.page;
         counts = Object.fromEntries(result.counts.map((item) => [item.filter, item.count]));
+        exportable = result.exportable;
     };
-
-    /**
-     * How many rows answer to a filter with the search of now.
-     *
-     * @param {string} filter The filter, or an empty text for every row.
-     * @returns {number}
-     */
-    const countOf = (filter) => (paged ? counts[filter] ?? 0
-        : rows.filter((row) => matches(row, {...state, status: filter})).length);
 
     /**
      * Draw the list as it is asked for now.
@@ -146,9 +137,7 @@ export const init = async(selector) => {
      * @returns {Promise<void>}
      */
     const draw = async() => {
-        const shown = paged ? {rows, page: state.page, total}
-            : paginate(rows.filter((row) => matches(row, state)), state.page, state.perpage);
-        state.page = shown.page;
+        const shown = {rows, page: state.page, total};
         const focus = focusOf() ?? keptFocus;
         keptFocus = null;
         const [body, foot] = await Promise.all([
@@ -172,7 +161,7 @@ export const init = async(selector) => {
             const filter = chip.dataset.value;
             chip.setAttribute('aria-pressed', state.status === filter ? 'true' : 'false');
             chip.classList.toggle('active', state.status === filter);
-            chip.querySelector('[data-region="chip-count"]').textContent = String(countOf(filter));
+            chip.querySelector('[data-region="chip-count"]').textContent = String(counts[filter] ?? 0);
         });
         const reset = root.querySelector('[data-region="filters"] [data-action="clearfilters"]');
         reset.disabled = !narrowed();
@@ -180,7 +169,7 @@ export const init = async(selector) => {
         root.querySelector('[data-action="clear-search"]').hidden = state.query === '';
         const exportAll = root.querySelector('[data-action="export"]');
         if (exportAll) {
-            exportAll.hidden = !rows.some((row) => row.canedit && !row.standard);
+            exportAll.hidden = !exportable;
         }
         window.clearTimeout(addressTimer);
         addressTimer = window.setTimeout(() => {
@@ -190,15 +179,13 @@ export const init = async(selector) => {
     };
 
     /**
-     * Draw the list again, after any drawing that is on its way; a list the server pages asks for its page first.
+     * Ask for the page of the list and draw it, after any drawing that is on its way.
      *
      * @returns {Promise<void>}
      */
     const redraw = () => {
         drawing = drawing.then(async() => {
-            if (paged) {
-                await fetchPage();
-            }
+            await fetchPage();
             return draw();
         }).catch(Notification.exception);
         return drawing;
@@ -235,10 +222,10 @@ export const init = async(selector) => {
     };
 
     /**
-     * Ask the server for a change and draw the list it answers with; a list the server pages asks for its page again. If the
-     * change fails, the list is drawn again as the server last gave it.
+     * Ask the server for a change, then ask for the page of the list again and draw it. If the change fails, the list is
+     * drawn again as the server last gave it.
      *
-     * @param {Promise<Array>} change The change, which resolves to the rows of the list.
+     * @param {Promise} change The change.
      * @param {string} [done] What says it was done, when it is worth saying.
      * @returns {Promise<void>}
      */
@@ -247,10 +234,7 @@ export const init = async(selector) => {
         keptFocus = focusOf() ?? keptFocus;
         setBusy(true);
         try {
-            const changed = await change;
-            if (!paged) {
-                rows = changed;
-            }
+            await change;
             setBusy(false);
             await redraw();
             if (done) {
@@ -329,12 +313,8 @@ export const init = async(selector) => {
 
     search.addEventListener('input', () => {
         window.clearTimeout(searchTimer);
-        if (paged) {
-            // The server is asked once the typing stops, not at every key.
-            searchTimer = window.setTimeout(() => set({query: search.value.trim()}), SEARCH_DELAY);
-        } else {
-            set({query: search.value.trim()});
-        }
+        // The server is asked once the typing stops, not at every key.
+        searchTimer = window.setTimeout(() => set({query: search.value.trim()}), SEARCH_DELAY);
     });
     search.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') {
@@ -376,7 +356,6 @@ export const init = async(selector) => {
                     setBusy(true);
                     try {
                         const result = await Services.importDashboards(scope, draftid, include, replacements, enable);
-                        rows = result.rows;
                         setBusy(false);
                         await redraw();
                         addToast(text('toast_imported', result.created.length), {type: 'success'});
@@ -395,7 +374,7 @@ export const init = async(selector) => {
                         args: {id: row.id},
                         title: text('audience_title', escape(row.name)),
                         returnFocus: target,
-                    }, () => run(paged ? Promise.resolve(rows) : Services.getDashboards(scope), text('toast_saved')));
+                    }, () => run(Promise.resolve(), text('toast_saved')));
                 }
                 break;
             case 'toggle':
