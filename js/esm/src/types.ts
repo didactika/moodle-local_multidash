@@ -82,18 +82,16 @@ export interface ServerRow {
 export interface DashboardsProps {
     scope: Scope;
     strings: Record<string, string>;
-    rows: ServerRow[];
     /** Where a new dashboard is made, where the dashboard of the person is and where dashboards are downloaded, when the list
      * links to them. */
     urls: {create?: string; home?: string; export?: string};
     /** Whether the person may import dashboards from a file into this list. */
     canImport: boolean;
-    /** Whether the server searches, filters and pages the list, a page at a time: the list of every dashboard. */
-    paged: boolean;
+    /** The sizes of page the list offers; the first one is the default. */
     perPageOptions: number[];
 }
 
-/** A page of a list the server searches, filters and pages. */
+/** A page of a list, which the server searches, filters and pages. */
 export interface ServerPage {
     rows: DashboardRow[];
     /** How many dashboards match. */
@@ -102,6 +100,8 @@ export interface ServerPage {
     page: number;
     /** How many dashboards match the search with each filter, the empty one being every dashboard. */
     counts: Record<string, number>;
+    /** Whether the list has a dashboard the person may download. */
+    exportable: boolean;
 }
 
 /** A dashboard of a file being imported, as the review shows it. */

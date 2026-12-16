@@ -23,7 +23,7 @@ use core_external\external_value;
 use local_multidash\access;
 
 /**
- * Web service: the dashboards of the site, or the ones the person made.
+ * Web service: a page of the dashboards of the site, of the ones the person made, or of every dashboard.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -40,29 +40,25 @@ class get_dashboards extends external_api {
         return new external_function_parameters([
             'scope' => new external_value(PARAM_ALPHA, 'site for the dashboards of the site, own for the ones the person made, ' .
                 'all for every dashboard'),
-            'search' => new external_value(PARAM_TEXT, 'For every dashboard: the text searched for in the name, the ' .
-                'description or the name of the owner', VALUE_DEFAULT, ''),
-            'filter' => new external_value(PARAM_ALPHA, 'For every dashboard: site, own, or empty for both', VALUE_DEFAULT, ''),
-            'page' => new external_value(PARAM_INT, 'For every dashboard: the page, counted from 0', VALUE_DEFAULT, 0),
-            'perpage' => new external_value(
-                PARAM_INT,
-                'For every dashboard: the size of the page, 12, 24, 48 or 96',
-                VALUE_DEFAULT,
-                0
-            ),
+            'search' => new external_value(PARAM_TEXT, 'The words searched for in the name, the description or, for every ' .
+                'dashboard, the name of the owner', VALUE_DEFAULT, ''),
+            'filter' => new external_value(PARAM_ALPHA, 'enabled or disabled for the site, site or own for every dashboard, or ' .
+                'empty for all', VALUE_DEFAULT, ''),
+            'page' => new external_value(PARAM_INT, 'The page, counted from 0', VALUE_DEFAULT, 0),
+            'perpage' => new external_value(PARAM_INT, 'The size of the page, 12, 24, 48 or 96', VALUE_DEFAULT, 0),
         ]);
     }
 
     /**
-     * List the dashboards: the whole list of the site or of the person's own, or a page of every dashboard, which is
-     * searched, filtered and paged by the server.
+     * A page of a list of dashboards, searched, filtered and paged by the server: the dashboards of the site, the person's own
+     * or every dashboard.
      *
      * @param string $scope The list asked for.
-     * @param string $search For every dashboard, the text searched for.
-     * @param string $filter For every dashboard, site, own or empty.
-     * @param int $page For every dashboard, the page.
-     * @param int $perpage For every dashboard, the size of the page.
-     * @return array The rows of the list.
+     * @param string $search The words searched for.
+     * @param string $filter A filter of the list, or empty.
+     * @param int $page The page.
+     * @param int $perpage The size of the page.
+     * @return array The rows of the page.
      */
     public static function execute(
         string $scope,
@@ -78,10 +74,7 @@ class get_dashboards extends external_api {
         $scope = access::clean_scope($params['scope']);
         require_capability(access::scope_capability($scope), $context);
 
-        if ($scope === access::SCOPE_ALL) {
-            return list_result::page($params['search'], $params['filter'], $params['page'], $params['perpage']);
-        }
-        return list_result::for_scope($scope);
+        return list_result::page($scope, $params['search'], $params['filter'], $params['page'], $params['perpage']);
     }
 
     /**

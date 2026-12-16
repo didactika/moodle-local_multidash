@@ -14,7 +14,7 @@
 import {useCallback, useEffect, useId, useLayoutEffect, useRef, useState} from 'react';
 import type {ReactNode, RefObject} from 'react';
 import {createPortal} from 'react-dom';
-import {fitPageSizes, lastPage, pageRange} from '../../lib/paging';
+import {lastPage, pageRange} from '../../lib/paging';
 import type {Text} from '../../types';
 import {place as float} from '../../lib/float';
 import {dropTooltips, tooltip} from '../../engine/tooltip';
@@ -219,8 +219,8 @@ export function Pager({page, perpage, total, options, disabled, text, onChange}:
     page: number;
     perpage: number;
     total: number;
-    /** The sizes of page the list offers, 0 being every row; a list the server pages has no 0. */
-    options?: number[];
+    /** The sizes of page the list offers. */
+    options: number[];
     disabled?: boolean;
     text: Text;
     onChange: (changes: {page?: number; perpage?: number}) => void;
@@ -230,8 +230,6 @@ export function Pager({page, perpage, total, options, disabled, text, onChange}:
         return null;
     }
     const {from, to} = pageRange(page, perpage, total);
-    // Only the sizes smaller than the list are offered, besides all of it, and the select always shows one of them.
-    const {sizes, shown} = fitPageSizes(perpage, total, options);
     // The four arrows are always drawn; the ones that lead nowhere are disabled, so the row never changes width.
     const last = lastPage(perpage, total);
     const arrows = [
@@ -249,19 +247,19 @@ export function Pager({page, perpage, total, options, disabled, text, onChange}:
                     small
                     place="up"
                     label={text('pagination_per_page')}
-                    button={shown ? String(shown) : text('pagination_all')}
+                    button={String(perpage)}
                 >
-                    {(close) => sizes.map((size) => <button
+                    {(close) => options.map((size) => <button
                         key={size}
                         type="button"
-                        className={`dropdown-item${size === shown ? ' active' : ''}`}
-                        aria-pressed={size === shown}
+                        className={`dropdown-item${size === perpage ? ' active' : ''}`}
+                        aria-pressed={size === perpage}
                         disabled={disabled}
                         onClick={() => {
                             close();
                             onChange({perpage: size, page: 0});
                         }}
-                    >{size ? String(size) : text('pagination_all')}</button>)}
+                    >{String(size)}</button>)}
                 </Menu>
             </div>
             <div className="d-flex flex-wrap align-items-center gap-3">

@@ -6,8 +6,8 @@
  * with how many dashboards it holds, which shows only them when it is chosen, its pager and the actions of each row. The same
  * page lists the dashboards of the site, for whoever
  * manages them, the dashboards a person made for themselves, and every dashboard of the site and of its people, for whoever
- * looks after them all. Everything is filtered and paged here; a change is asked of the server, which answers with the list as
- * it is now.
+ * looks after them all. Every list is searched, filtered and paged by the server, a page at a time, so it stays quick however
+ * many dashboards there are; after a change the page is asked for again.
  *
  * @module     local_multidash/Dashboards
  * @copyright  2026 Didactika.org
@@ -27,29 +27,17 @@ import {showModalForm} from './engine/modalform';
 import {addToast} from './engine/toast';
 import {tooltip} from './engine/tooltip';
 import {useListState} from './hooks/useListState';
-import {FILTERS, matches, paginate} from './lib/listing';
-import {toRows} from './lib/rows';
-import {
-    deleteDashboard, duplicateDashboard, getDashboards, getPage, importDashboards, moveDashboard, setEnabled,
-} from './services/api';
+import {FILTERS} from './lib/listing';
+import {deleteDashboard, duplicateDashboard, getPage, importDashboards, moveDashboard, setEnabled} from './services/api';
 import type {DashboardRow, DashboardsProps, ImportUpload, ServerPage} from './types';
 
-/** How long a list the server searches waits for the typing to stop before it asks, in milliseconds. */
+/** How long the list waits for the typing to stop before it asks the server, in milliseconds. */
 const SEARCH_DELAY = 300;
-
-/**
- * The filters a row answers to: its status and whether it belongs to the site or to a person.
- *
- * @param row The row.
- * @returns The filters.
- */
-const tagsOf = (row: DashboardRow): string[] => [row.enabled ? 'enabled' : 'disabled', row.site ? 'site' : 'own'];
 
 const Dashboards = (props: DashboardsProps) => {
     const {scope, urls, perPageOptions} = props;
     const text = useMemo(() => createText(props.strings), [props.strings]);
     const list = useListState(perPageOptions[0], perPageOptions);
-    const [rows, setRows] = useState<DashboardRow[]>(() => toRows(props.rows));
     const [busy, setBusy] = useState(false);
     const [removing, setRemoving] = useState<DashboardRow | null>(null);
     const [order, setOrder] = useState<number[] | null>(null);
@@ -58,60 +46,51 @@ const Dashboards = (props: DashboardsProps) => {
     const importButton = useRef<HTMLButtonElement>(null);
     const dragOrder = useRef<number[]>([]);
     const filters = FILTERS[scope];
-    // A list the server pages (every dashboard) holds only the page on screen, with how many rows match and how many match each
-    // filter; any other list holds every row and works them out itself.
-    const paged = props.paged;
+    // The list holds only the page on screen, with how many rows match, how many match each filter and whether the list has
+    // anything to download.
     const [server, setServer] = useState<ServerPage | null>(null);
-    const [reload, setReload] = useState(0);
-    // What the search field holds, which a list the server pages asks for once the typing stops.
+    // What the search field holds, which the list asks for once the typing stops.
     const [typed, setTyped] = useState(list.state.query);
     const searchTimer = useRef<number | undefined>(undefined);
 
+    /**
+     * Ask the server for the page of the list, as the list asks for it now.
+     *
+     * @returns The page.
+     */
+    const askPage = (): Promise<ServerPage> => {
+        const {query, status, page: at, perpage} = list.state;
+        return getPage(scope, {search: query, filter: status, page: at, perpage});
+    };
+
     useEffect(() => {
-        if (!paged) {
-            return undefined;
-        }
         let current = true;
         setBusy(true);
-        const {query, status, page: at, perpage} = list.state;
-        void getPage(scope, {search: query, filter: status, page: at, perpage})
+        void askPage()
             .then((result) => current && setServer(result))
             .catch(() => current && void addToast(text('toast_error'), {type: 'danger'}))
             .finally(() => current && setBusy(false));
         return () => {
             current = false;
         };
-    }, [paged, list.state.query, list.state.status, list.state.page, list.state.perpage, reload]);
+    }, [list.state.query, list.state.status, list.state.page, list.state.perpage]);
 
     useEffect(() => () => window.clearTimeout(searchTimer.current), []);
 
-    const found = useMemo(
-        () => (paged ? [] : rows.filter((row) => matches({
-            texts: [row.name, row.description, row.owner, row.layoutLabel, ...row.audience.map((item) => item.label)],
-            tags: tagsOf(row),
-        }, list.state))),
-        [paged, rows, list.state.query, list.state.status]
-    );
-    const page = paged
-        ? {rows: server?.rows ?? [], page: server?.page ?? 0, pages: 1, total: server?.total ?? 0}
-        : paginate(found, list.state.page, list.state.perpage);
+    const page = {rows: server?.rows ?? [], page: server?.page ?? 0, total: server?.total ?? 0};
     // While a dashboard is dragged, and until the server answers, the rows of the page are in the order it was left in.
     const shown = order ? order.map((id) => page.rows.find((row) => row.id === id)).filter((row) => row !== undefined) : page.rows;
     const narrowed = list.state.query !== '' || list.state.status !== '';
 
     /**
-     * Follow what is typed in the search: at once in a list held here, once the typing stops in one the server pages.
+     * Follow what is typed in the search, once the typing stops.
      *
      * @param value What the field holds.
      */
     const search = (value: string): void => {
         setTyped(value);
         window.clearTimeout(searchTimer.current);
-        if (paged) {
-            searchTimer.current = window.setTimeout(() => list.set({query: value.trim()}), SEARCH_DELAY);
-        } else {
-            list.set({query: value});
-        }
+        searchTimer.current = window.setTimeout(() => list.set({query: value.trim()}), SEARCH_DELAY);
     };
 
     /**
@@ -124,20 +103,16 @@ const Dashboards = (props: DashboardsProps) => {
     };
 
     /**
-     * Ask the server for a change and draw the list it answers with; a list the server pages asks for its page again.
+     * Ask the server for a change, then for the page of the list again; a dragged row keeps its place until the page comes.
      *
-     * @param change The change, which resolves to the rows of the list.
+     * @param change The change.
      * @param done The text that says it was done, when it is worth saying.
      */
-    const run = async(change: Promise<DashboardRow[]>, done?: string): Promise<void> => {
+    const run = async(change: Promise<unknown>, done?: string): Promise<void> => {
         setBusy(true);
         try {
-            const changed = await change;
-            if (paged) {
-                setReload((value) => value + 1);
-            } else {
-                setRows(changed);
-            }
+            await change;
+            setServer(await askPage());
             if (done) {
                 void addToast(done, {type: 'success'});
             }
@@ -217,7 +192,7 @@ const Dashboards = (props: DashboardsProps) => {
         setBusy(true);
         try {
             const result = await importDashboards(scope, upload.draftid, include, replacements, enable);
-            setRows(result.rows);
+            setServer(await askPage());
             void addToast(text('toast_imported', result.created.length), {type: 'success'});
             return result.created;
         } catch (error) {
@@ -236,7 +211,7 @@ const Dashboards = (props: DashboardsProps) => {
      */
     const exportUrl = (row?: DashboardRow): string =>
         urls.export ? `${urls.export}&${row ? `id=${row.id}` : `scope=${scope}`}` : '';
-    const exportable = rows.some((row) => row.canEdit && !row.standard);
+    const exportable = server?.exportable ?? false;
 
     const actions = {
         exportUrl: (row: DashboardRow) => (row.canEdit && !row.standard ? exportUrl(row) : ''),
@@ -251,19 +226,16 @@ const Dashboards = (props: DashboardsProps) => {
             // The name is the text people typed, and the title of a dialog of Moodle is HTML, so it is escaped.
             title: text('audience_title', escape(row.name)),
             returnFocus: button,
-        }, () => void run(paged ? Promise.resolve(rows) : getDashboards(scope), text('toast_saved'))),
+        }, () => void run(Promise.resolve(), text('toast_saved'))),
     };
 
     /**
-     * How many rows of the whole list answer to a filter, searched as the list is now.
+     * How many dashboards of the list answer to a filter, searched as the list is now.
      *
-     * @param filter The filter, or an empty text for every row.
+     * @param filter The filter, or an empty text for every dashboard.
      * @returns How many.
      */
-    const count = (filter: string): number => (paged ? server?.counts[filter] ?? 0 : rows.filter((row) => matches({
-        texts: [row.name, row.description, row.owner, row.layoutLabel, ...row.audience.map((item) => item.label)],
-        tags: tagsOf(row),
-    }, {...list.state, status: filter})).length);
+    const count = (filter: string): number => server?.counts[filter] ?? 0;
 
     return <ErrorBoundary strings={props.strings}>
         <div className="lmd d-grid gap-3" data-region="dashboards" data-scope={scope}>
@@ -321,7 +293,7 @@ const Dashboards = (props: DashboardsProps) => {
                     </div>
                 </div>
                 <div className="card">
-                    <TableBox busy={busy} empty={(!paged || server !== null) && page.total === 0 && <Empty
+                    <TableBox busy={busy} empty={server !== null && page.total === 0 && <Empty
                         icon={narrowed ? 'a/search' : 'i/dashboard'}
                         message={text(narrowed ? 'no_dashboards_filtered' : `no_dashboards_${scope}`)}
                         action={narrowed ? text('filters_reset') : undefined}

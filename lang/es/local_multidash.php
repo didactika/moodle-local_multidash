@@ -206,7 +206,6 @@ $string['no_dashboards_site'] = 'Todavía no hay paneles. Cree el primero, añad
 $string['notice_copied'] = 'Esta es su propia copia: «{$a}». Cámbiela a su gusto.';
 $string['notice_created'] = 'Panel «{$a}» creado con los bloques del panel estándar. Añada, mueva y quite bloques, y elija su disposición.';
 $string['owner_site'] = 'Sitio';
-$string['pagination_all'] = 'Todas';
 $string['pagination_first'] = 'Primera página';
 $string['pagination_label'] = 'Páginas de la lista';
 $string['pagination_last'] = 'Última página';

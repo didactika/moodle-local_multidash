@@ -4,8 +4,8 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * What a person asked of a list (a search, a filter, a page) and the rows that answer it. Everything is filtered and paged
- * in the browser, since a site has a handful of dashboards.
+ * What a person asked of a list: a search, a filter, the size of the page and the page. The server answers with the rows of
+ * that page.
  *
  * @module     local_multidash/lib/listing
  * @copyright  2026 Didactika.org
@@ -36,28 +36,9 @@ const stateQuery = /* @__PURE__ */ __name((state, perpage, search = "") => {
   const text = params.toString();
   return text ? "?" + text : "";
 }, "stateQuery");
-const matches = /* @__PURE__ */ __name((row, state) => {
-  if (state.status && !row.tags.includes(state.status)) {
-    return false;
-  }
-  const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
-  if (words.length === 0) {
-    return true;
-  }
-  const haystack = row.texts.join(" ").toLowerCase();
-  return words.every((word) => haystack.includes(word));
-}, "matches");
-const paginate = /* @__PURE__ */ __name((rows, page, perpage) => {
-  const size = perpage > 0 ? perpage : Math.max(1, rows.length);
-  const pages = Math.max(1, Math.ceil(rows.length / size));
-  const at = Math.min(Math.max(0, page), pages - 1);
-  return { rows: rows.slice(at * size, (at + 1) * size), page: at, pages, total: rows.length };
-}, "paginate");
 export {
   FILTERS,
   STATUSES,
-  matches,
-  paginate,
   parseState,
   stateQuery
 };

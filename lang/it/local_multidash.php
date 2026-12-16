@@ -206,7 +206,6 @@ $string['no_dashboards_site'] = 'Non ci sono ancora dashboard. Crea la prima, ag
 $string['notice_copied'] = 'Questa è la tua copia: «{$a}». Modificala come preferisci.';
 $string['notice_created'] = 'Dashboard «{$a}» creata con i blocchi della dashboard standard. Aggiungi, sposta e rimuovi blocchi, e scegline la disposizione.';
 $string['owner_site'] = 'Sito';
-$string['pagination_all'] = 'Tutte';
 $string['pagination_first'] = 'Prima pagina';
 $string['pagination_label'] = 'Pagine dell\'elenco';
 $string['pagination_last'] = 'Ultima pagina';

@@ -206,7 +206,6 @@ $string['no_dashboards_site'] = 'Il n\'y a pas encore de tableau de bord. Créez
 $string['notice_copied'] = 'Voici votre propre copie : « {$a} ». Modifiez-la comme vous le souhaitez.';
 $string['notice_created'] = 'Tableau de bord « {$a} » créé avec les blocs du tableau de bord standard. Ajoutez, déplacez et retirez des blocs, et choisissez sa disposition.';
 $string['owner_site'] = 'Site';
-$string['pagination_all'] = 'Toutes';
 $string['pagination_first'] = 'Première page';
 $string['pagination_label'] = 'Pages de la liste';
 $string['pagination_last'] = 'Dernière page';

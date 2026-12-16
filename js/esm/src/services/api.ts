@@ -2,8 +2,8 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * Every web service call of the pages of the plugin, in one place. Each change answers with the rows of the list it was made in,
- * so the list is drawn again with what the server has.
+ * Every web service call of the pages of the plugin, in one place. The lists ask for a page at a time, which the server searches,
+ * filters and pages; a change answers with the first page of its list.
  *
  * @module     local_multidash/services/api
  * @copyright  2026 Didactika.org
@@ -19,7 +19,7 @@ import type {DashboardRow, Design, Scope, Section, ServerPage, ServerRow} from '
  *
  * @param methodname Name of the web service function.
  * @param args Arguments.
- * @returns The rows of the list.
+ * @returns The rows it answers with: the first page of the list.
  */
 const rows = async(methodname: string, args: Record<string, unknown>): Promise<DashboardRow[]> => {
     const result = await fetchOne<{rows: ServerRow[]}>({methodname, args});
@@ -27,23 +27,17 @@ const rows = async(methodname: string, args: Record<string, unknown>): Promise<D
 };
 
 /**
- * The dashboards of a list.
+ * A page of a list, searched, filtered and paged by the server.
  *
- * @param scope The list: the dashboards of the site or the ones the person made.
- * @returns Its rows.
- */
-export const getDashboards = (scope: Scope): Promise<DashboardRow[]> => rows('local_multidash_get_dashboards', {scope});
-
-/**
- * A page of a list the server searches, filters and pages: the list of every dashboard.
- *
- * @param scope The list.
- * @param listing The text searched for, the filter, the page and its size.
- * @returns The rows of the page, how many match, the page given and how many match each filter.
+ * @param scope The list: site, own or all.
+ * @param listing The words searched for, the filter, the page and its size.
+ * @returns The rows of the page, how many match, the page given, how many match each filter and whether the list has anything
+ * to download.
  */
 export const getPage = async(scope: Scope, listing: {search: string; filter: string; page: number; perpage: number}):
     Promise<ServerPage> => {
-    const result = await fetchOne<{rows: ServerRow[]; total: number; page: number; counts: {filter: string; count: number}[]}>({
+    const result = await fetchOne<{rows: ServerRow[]; total: number; page: number; counts: {filter: string; count: number}[];
+        exportable: boolean;}>({
         methodname: 'local_multidash_get_dashboards',
         args: {scope, ...listing},
     });
@@ -52,6 +46,7 @@ export const getPage = async(scope: Scope, listing: {search: string; filter: str
         total: result.total,
         page: result.page,
         counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count])),
+        exportable: result.exportable,
     };
 };
 
@@ -60,7 +55,7 @@ export const getPage = async(scope: Scope, listing: {search: string; filter: str
  *
  * @param id Id of the dashboard.
  * @param enabled Whether people can use it.
- * @returns The rows of its list.
+ * @returns The first page of its list.
  */
 export const setEnabled = (id: number, enabled: boolean): Promise<DashboardRow[]> =>
     rows('local_multidash_set_enabled', {id, enabled});
@@ -70,7 +65,7 @@ export const setEnabled = (id: number, enabled: boolean): Promise<DashboardRow[]
  *
  * @param id Id of the dashboard.
  * @param places How many places: negative to move it up, positive to move it down.
- * @returns The rows of its list.
+ * @returns The first page of its list.
  */
 export const moveDashboard = (id: number, places: number): Promise<DashboardRow[]> =>
     rows('local_multidash_move_dashboard', {id, direction: places});
@@ -79,7 +74,7 @@ export const moveDashboard = (id: number, places: number): Promise<DashboardRow[
  * Copy a dashboard, with its blocks.
  *
  * @param id Id of the dashboard.
- * @returns The rows of its list.
+ * @returns The first page of its list.
  */
 export const duplicateDashboard = (id: number): Promise<DashboardRow[]> => rows('local_multidash_duplicate_dashboard', {id});
 
@@ -87,7 +82,7 @@ export const duplicateDashboard = (id: number): Promise<DashboardRow[]> => rows(
  * Delete a dashboard, with its blocks.
  *
  * @param id Id of the dashboard.
- * @returns The rows of its list.
+ * @returns The first page of its list.
  */
 export const deleteDashboard = (id: number, scope: Scope): Promise<DashboardRow[]> =>
     rows('local_multidash_delete_dashboard', {id, scope});
@@ -113,7 +108,7 @@ export const saveSections = async(id: number, sections: Section[]): Promise<Sect
  * @param include The places in the file of the dashboards to create.
  * @param replacements The target chosen in place of each one this site does not have, by its ref; 0 leaves it out.
  * @param enable Whether dashboards of the site are turned on at once.
- * @returns The rows of the list and the names of the new dashboards.
+ * @returns The first page of the list and the names of the new dashboards.
  */
 export const importDashboards = async(scope: Scope, draftid: number, include: number[], replacements: Record<number, number>,
     enable: boolean): Promise<{rows: DashboardRow[]; created: string[]}> => {

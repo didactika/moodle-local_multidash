@@ -4,8 +4,8 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * Every web service call of the pages of the plugin, in one place. Each change answers with the rows of the list it was made in,
- * so the list is drawn again with what the server has.
+ * Every web service call of the pages of the plugin, in one place. The lists ask for a page at a time, which the server searches,
+ * filters and pages; a change answers with the first page of its list.
  *
  * @module     local_multidash/services/api
  * @copyright  2026 Didactika.org
@@ -18,7 +18,6 @@ const rows = /* @__PURE__ */ __name(async (methodname, args) => {
   const result = await fetchOne({ methodname, args });
   return toRows(result.rows);
 }, "rows");
-const getDashboards = /* @__PURE__ */ __name((scope) => rows("local_multidash_get_dashboards", { scope }), "getDashboards");
 const getPage = /* @__PURE__ */ __name(async (scope, listing) => {
   const result = await fetchOne({
     methodname: "local_multidash_get_dashboards",
@@ -28,7 +27,8 @@ const getPage = /* @__PURE__ */ __name(async (scope, listing) => {
     rows: toRows(result.rows),
     total: result.total,
     page: result.page,
-    counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count]))
+    counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count])),
+    exportable: result.exportable
   };
 }, "getPage");
 const setEnabled = /* @__PURE__ */ __name((id, enabled) => rows("local_multidash_set_enabled", { id, enabled }), "setEnabled");
@@ -56,7 +56,6 @@ const saveDesign = /* @__PURE__ */ __name((id, design) => fetchOne({ methodname:
 export {
   deleteDashboard,
   duplicateDashboard,
-  getDashboards,
   getPage,
   importDashboards,
   moveDashboard,

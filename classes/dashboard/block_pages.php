@@ -257,7 +257,7 @@ class block_pages {
     }
 
     /**
-     * How many blocks each of some dashboards has, in one read.
+     * How many blocks each of some dashboards has, counted by the database in one query.
      *
      * @param dashboard[] $dashboards The dashboards.
      * @return int[] By subpage of the dashboard; a dashboard without blocks is not in the list.
@@ -272,25 +272,27 @@ class block_pages {
         if (!$wanted) {
             return [];
         }
-        // The blocks are read by their context, which the table has an index for, and told apart by their page here.
-        $contextids = array_values(array_unique(array_map(
+        // The blocks are counted by the database, which finds them by their context and their page with the index of the table.
+        [$contexts, $params] = $DB->get_in_or_equal(array_values(array_unique(array_map(
             static fn(dashboard $dashboard): int => $dashboard->context()->id,
             $dashboards
-        )));
-        $blocks = $DB->get_records_list(
-            'block_instances',
-            'parentcontextid',
-            $contextids,
-            '',
-            'id, parentcontextid, pagetypepattern, subpagepattern'
-        );
+        ))), SQL_PARAMS_NAMED, 'ctx');
+        [$subpages, $subparams] = $DB->get_in_or_equal(array_values(array_unique($wanted)), SQL_PARAMS_NAMED, 'sub');
+        $sql = "SELECT parentcontextid, subpagepattern, COUNT(1) AS blocks
+                  FROM {block_instances}
+                 WHERE parentcontextid $contexts
+                   AND pagetypepattern = :pagetype
+                   AND subpagepattern $subpages
+              GROUP BY parentcontextid, subpagepattern";
         $counts = [];
-        foreach ($blocks as $block) {
-            $subpage = $wanted[$block->parentcontextid . '/' . $block->subpagepattern] ?? null;
-            if ($subpage !== null && $block->pagetypepattern === self::PAGETYPE) {
-                $counts[$subpage] = ($counts[$subpage] ?? 0) + 1;
+        $groups = $DB->get_recordset_sql($sql, $params + $subparams + ['pagetype' => self::PAGETYPE]);
+        foreach ($groups as $group) {
+            $subpage = $wanted[$group->parentcontextid . '/' . $group->subpagepattern] ?? null;
+            if ($subpage !== null) {
+                $counts[$subpage] = ($counts[$subpage] ?? 0) + (int) $group->blocks;
             }
         }
+        $groups->close();
         return $counts;
     }
 
