@@ -70,6 +70,7 @@ when you cut that release, and start a fresh "## [Unreleased]" above it.
 
 ### Changed
 
+- When the toolbar of a list does not fit in one row, its chips start at the start of the second row, under the search, with the button that clears them at the end; before, they were pushed to the end.
 - The capabilities are named for what they allow: `local/multidash:manage` is now `local/multidash:managesite`, `local/multidash:createown` is now `local/multidash:manageown`, and `local/multidash:viewall` is now `local/multidash:viewothers`. Seeing the dashboards of others no longer deletes anything: deleting the personal dashboard of someone else takes `viewothers` and `managesite` together. `managesite` carries the risks of configuration, XSS, personal data and data loss, and `viewothers` is a capability to read.
 - The steps of an import are the steps of the Didactika design system, drawn with Bootstrap classes: a filled badge with a check for each step done, the current one ringed, and a line between them; the plugin's own `lmd-steps` classes are gone.
 - **Who can see it** is a choice between **Everyone** and **Only the people I choose**, instead of a box **Everyone** above a sentence that spoke of the fields under it; the fields of roles, cohorts and people, and of any other kind of audience, show only under **Only the people I choose**.
