@@ -219,6 +219,30 @@ final class dashboards_test extends \advanced_testcase {
     }
 
     /**
+     * Every answer names the list its page belongs to, so the page draws the first page a change answers with only in that
+     * list: a change made in the list of every dashboard answers with the list of the dashboard, unless it was deleted there.
+     */
+    public function test_answers_name_their_list(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $this->getDataGenerator()->get_plugin_generator('local_multidash');
+        $site = $dashboards->create_dashboard(['name' => 'Site']);
+        $own = $dashboards->create_dashboard(['name' => 'Mine', 'ownerid' => get_admin()->id]);
+        $answer = static fn(string $class, array $args): string => external_api::clean_returnvalue(
+            $class::execute_returns(),
+            $class::execute(...$args)
+        )['scope'];
+
+        $this->assertSame('all', $answer(get_dashboards::class, ['all']));
+        $this->assertSame('site', $answer(get_dashboards::class, ['site']));
+        $this->assertSame('site', $answer(set_enabled::class, [$site->id, false]));
+        $this->assertSame('own', $answer(duplicate_dashboard::class, [$own->id]));
+        $this->assertSame('all', $answer(delete_dashboard::class, [$own->id, 'all']));
+        $this->assertSame('site', $answer(delete_dashboard::class, [$site->id]));
+    }
+
+    /**
      * The list of every dashboard is searched, filtered and paged by the server, which never answers with more than a page.
      */
     public function test_every_dashboard_is_paged(): void {

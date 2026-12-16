@@ -32,7 +32,7 @@ Analysis: [README](../../../analysis/use-cases/reviewAllDashboards/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_multidash_get_dashboards(scope, search, filter, page, perpage)` | `all`, the words searched for, `site` or `own`, the page and its size | the rows of the page, how many match and how many match each filter | no capability |
+| `local_multidash_get_dashboards(scope, search, filter, page, perpage)` | `all`, the words searched for, `site` or `own`, the page and its size | the rows of the page, how many match, how many match each filter and the list | no capability |
 | `local_multidash_delete_dashboard(id, scope)` | the id, `all` | the first page of the list | no capability, Moodle dashboard |
 
 ## Data touched

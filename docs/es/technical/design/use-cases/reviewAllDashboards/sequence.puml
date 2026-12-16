@@ -18,7 +18,9 @@ get --> js : rows of the page, total, counts
 actor -> js : Delete, confirms
 js -> del : id, scope = all
 del --> js : the first page of the list
-js -> get : the page on screen again
-get --> js : rows of the page, total, counts
+alt the list shows another page
+  js -> get : the page on screen
+  get --> js : rows of the page, total, counts
+end
 
 @enduml

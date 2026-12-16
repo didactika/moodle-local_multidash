@@ -40,7 +40,7 @@ const call = (methodname, args) => Ajax.call([{methodname, args}])[0];
  * @param {string} scope The list: site, own or all.
  * @param {{search: string, filter: string, page: number, perpage: number}} listing What the list asks for.
  * @returns {Promise<{rows: Array, total: number, page: number, counts: Array<{filter: string, count: number}>,
- *     exportable: boolean}>}
+ *     exportable: boolean, scope: string}>}
  */
 export const getPage = (scope, listing) => call('local_multidash_get_dashboards', {scope, ...listing});
 

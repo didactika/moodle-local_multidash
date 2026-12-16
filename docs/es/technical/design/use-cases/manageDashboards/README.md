@@ -37,7 +37,7 @@ Análisis: [README](../../../analysis/use-cases/manageDashboards/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `local_multidash_get_dashboards(scope, search, filter, page, perpage)` | `site` u `own`, las palabras buscadas, `enabled` o `disabled`, la página y su tamaño | las filas de la página, cuántas coinciden, cuántas coinciden con cada filtro y si la lista tiene algo que descargar | sin capacidad |
+| `local_multidash_get_dashboards(scope, search, filter, page, perpage)` | `site` u `own`, las palabras buscadas, `enabled` o `disabled`, la página y su tamaño | las filas de la página, cuántas coinciden, cuántas coinciden con cada filtro, si la lista tiene algo que descargar y la lista | sin capacidad |
 | `local_multidash_duplicate_dashboard(id)` | el id | la primera página de la lista después de la copia | sin capacidad, Panel de Moodle |
 | `local_multidash_delete_dashboard(id, scope)` | el id y la lista con la que responder | la primera página de la lista después de la eliminación | sin capacidad, Panel de Moodle |
 

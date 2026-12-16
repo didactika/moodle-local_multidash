@@ -19,7 +19,8 @@
  * page lists the dashboards of the site, for whoever manages them, the dashboards a person made for themselves, and every
  * dashboard of the site and of its people, for whoever looks after them all. Every list is searched, filtered and paged by
  * the server, a page at a time, so it stays quick however many dashboards there are. What the list asks for is kept in the
- * address; a change is asked of the server, and the page of the list is asked for again.
+ * address. A change is asked of the server, which answers with the first page of the list: the list draws it when it shows
+ * that page, and otherwise asks for the page it shows.
  *
  * @module     local_multidash/list/index
  * @copyright  2026 Didactika.org
@@ -118,13 +119,27 @@ export const init = async(selector) => {
     };
 
     /**
-     * Ask the server for the page of the list, as the list asks for it now.
+     * Whether the list shows its first page, with the size it starts with and with no search or filter: the page a change
+     * answers with.
      *
+     * @returns {boolean}
+     */
+    const atFirstPage = () => state.query === '' && state.status === '' && state.page === 0 && state.perpage === perpage;
+
+    /**
+     * Get the page of the list, as the list asks for it now: the first page a change of this list answered with, when that is
+     * the page the list shows, or else the page the server gives.
+     *
+     * @param {Object} [answer] What a change answered with.
      * @returns {Promise<void>}
      */
-    const fetchPage = async() => {
-        const result = await Repository.getPage(scope, {search: state.query, filter: state.status, page: state.page,
-            perpage: state.perpage});
+    const fetchPage = async(answer) => {
+        const result = answer?.scope === scope && atFirstPage() ? answer : await Repository.getPage(scope, {
+            search: state.query,
+            filter: state.status,
+            page: state.page,
+            perpage: state.perpage,
+        });
         rows = result.rows;
         total = result.total;
         state.page = result.page;
@@ -180,13 +195,14 @@ export const init = async(selector) => {
     };
 
     /**
-     * Ask for the page of the list and draw it, after any drawing that is on its way.
+     * Get the page of the list and draw it, after any drawing that is on its way.
      *
+     * @param {Object} [answer] What a change answered with, which is drawn when it is the page the list shows.
      * @returns {Promise<void>}
      */
-    const redraw = () => {
+    const redraw = (answer) => {
         drawing = drawing.then(async() => {
-            await fetchPage();
+            await fetchPage(answer);
             return draw();
         }).catch(Notification.exception);
         return drawing;
@@ -223,10 +239,10 @@ export const init = async(selector) => {
     };
 
     /**
-     * Ask the server for a change, then ask for the page of the list again and draw it. If the change fails, the list is
-     * drawn again as the server last gave it.
+     * Ask the server for a change, then draw the page of the list: the first page the change answers with, or the page the
+     * server gives for the one the list shows. If the change fails, the list is drawn again as the server last gave it.
      *
-     * @param {Promise} change The change.
+     * @param {Promise<Object|undefined>} change The change, which answers with the first page of its list.
      * @param {string} [done] What says it was done, when it is worth saying.
      * @returns {Promise<void>}
      */
@@ -235,9 +251,9 @@ export const init = async(selector) => {
         keptFocus = focusOf() ?? keptFocus;
         setBusy(true);
         try {
-            await change;
+            const answer = await change;
             setBusy(false);
-            await redraw();
+            await redraw(answer);
             if (done) {
                 addToast(done, {type: 'success'});
             }
@@ -358,7 +374,7 @@ export const init = async(selector) => {
                     try {
                         const result = await Repository.importDashboards(scope, draftid, include, replacements, enable);
                         setBusy(false);
-                        await redraw();
+                        await redraw(result);
                         addToast(text('toast_imported', result.created.length), {type: 'success'});
                         return result.created;
                     } catch (error) {
