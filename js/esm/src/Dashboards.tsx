@@ -49,30 +49,34 @@ const Dashboards = (props: DashboardsProps) => {
     // The list holds only the page on screen, with how many rows match, how many match each filter and whether the list has
     // anything to download.
     const [server, setServer] = useState<ServerPage | null>(null);
+    // What the list asks for now, read by the answers that come after it changed.
+    const asking = useRef(list.state);
+    asking.current = list.state;
+    // The number of the last page asked for: only its answer is drawn, so a slower answer to an older question never
+    // replaces it.
+    const asked = useRef(0);
     // What the search field holds, which the list asks for once the typing stops.
     const [typed, setTyped] = useState(list.state.query);
     const searchTimer = useRef<number | undefined>(undefined);
 
     /**
-     * Ask the server for the page of the list, as the list asks for it now.
-     *
-     * @returns The page.
+     * Ask the server for the page of the list, as the list asks for it now. Only the answer to the last question is drawn.
      */
-    const askPage = (): Promise<ServerPage> => {
-        const {query, status, page: at, perpage} = list.state;
-        return getPage(scope, {search: query, filter: status, page: at, perpage});
+    const showPage = async(): Promise<void> => {
+        const ticket = ++asked.current;
+        const {query, status, page: at, perpage} = asking.current;
+        const result = await getPage(scope, {search: query, filter: status, page: at, perpage});
+        if (ticket === asked.current) {
+            setServer(result);
+        }
     };
 
     useEffect(() => {
-        let current = true;
+        const ticket = asked.current + 1;
         setBusy(true);
-        void askPage()
-            .then((result) => current && setServer(result))
-            .catch(() => current && void addToast(text('toast_error'), {type: 'danger'}))
-            .finally(() => current && setBusy(false));
-        return () => {
-            current = false;
-        };
+        void showPage()
+            .catch(() => ticket === asked.current && void addToast(text('toast_error'), {type: 'danger'}))
+            .finally(() => ticket === asked.current && setBusy(false));
     }, [list.state.query, list.state.status, list.state.page, list.state.perpage]);
 
     useEffect(() => () => window.clearTimeout(searchTimer.current), []);
@@ -112,7 +116,7 @@ const Dashboards = (props: DashboardsProps) => {
         setBusy(true);
         try {
             await change;
-            setServer(await askPage());
+            await showPage();
             if (done) {
                 void addToast(done, {type: 'success'});
             }
@@ -192,7 +196,7 @@ const Dashboards = (props: DashboardsProps) => {
         setBusy(true);
         try {
             const result = await importDashboards(scope, upload.draftid, include, replacements, enable);
-            setServer(await askPage());
+            await showPage();
             void addToast(text('toast_imported', result.created.length), {type: 'success'});
             return result.created;
         } catch (error) {
