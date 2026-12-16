@@ -39,7 +39,8 @@ import {showModalForm} from '../common/modalform';
 import {install as installSelectMenus} from '../common/selectmenu';
 import {dropTooltips, holdTooltipsToPointer} from '../common/tooltips';
 import {createText, escape} from '../common/text';
-import {saveDesign, saveSections} from '../list/services';
+import {saveDesign, saveSections} from '../repository';
+import Selectors from '../selectors';
 import {openDesign} from './design';
 import {arrange, blockCount, columnElement, moveBlocks, sectionElement} from './sections';
 import {accentValue, isCustom, variableOf} from './themecolours';
@@ -50,10 +51,10 @@ const SAVED_KEY = 'local_multidash_saved';
 /** How the class of the page for a width chosen by hand starts; the share of the page follows. */
 const WIDTH_CLASS = 'local-multidash-width-';
 
-/** The places the server left for the tools of a section and for the line under it. */
-const TOOLS = '[data-region="local_multidash-section-tools"]';
-const INSERT = '[data-region="local_multidash-insert"]';
-const RESIZE = '[data-region="local_multidash-resize"]';
+/** The places the server left for the tools of a section and for the line under it, and the handles between columns. */
+const TOOLS = Selectors.edit.sectionTools;
+const INSERT = Selectors.edit.insert;
+const RESIZE = Selectors.edit.resize;
 
 /**
  * Show the design on the dashboard, before it is kept: what the page draws itself, and not what the theme draws.
@@ -61,7 +62,7 @@ const RESIZE = '[data-region="local_multidash-resize"]';
  * @param {Object} design The design.
  */
 const drawDesign = (design) => {
-    const root = document.querySelector('[data-region="local_multidash-dashboard"]');
+    const root = document.querySelector(Selectors.view.dashboard);
     if (root) {
         const named = !variableOf(design.accent) && !isCustom(design.accent);
         const custom = /^\d+$/.test(design.width);
@@ -70,7 +71,7 @@ const drawDesign = (design) => {
         root.dataset.accent = named ? design.accent : 'variable';
         root.dataset.width = custom ? 'custom' : design.width;
         root.style.setProperty('--lmd-accent', named ? '' : accentValue(design.accent));
-        const description = root.querySelector('[data-region="local_multidash-description"]');
+        const description = root.querySelector(Selectors.view.description);
         if (description) {
             description.hidden = !design.showdescription;
         }
@@ -249,7 +250,7 @@ export const init = (selector) => {
             handle.setAttribute('aria-valuemax', context.max);
             handle.setAttribute('aria-valuenow', context.now);
             handle.setAttribute('aria-valuetext', context.valuetext);
-            handle.querySelector('[data-region="local_multidash-resize-value"]').textContent = `${context.left} · ${context.right}`;
+            handle.querySelector(Selectors.edit.resizeValue).textContent = `${context.left} · ${context.right}`;
         });
     };
 
@@ -462,7 +463,7 @@ export const init = (selector) => {
             return;
         }
         event.preventDefault();
-        const root = document.querySelector('[data-region="local_multidash-dashboard"]');
+        const root = document.querySelector(Selectors.view.dashboard);
         startDrag({
             id: sectionId,
             ids: () => sections.map((section) => section.id),
@@ -472,7 +473,7 @@ export const init = (selector) => {
                 dragging = sectionId;
                 root?.setAttribute('data-sorting', '1');
                 document.body.classList.add('local-multidash-dragging');
-                sectionElement(sectionId)?.querySelector('[data-region="local_multidash-section-handle"]')
+                sectionElement(sectionId)?.querySelector(Selectors.edit.sectionHandle)
                     ?.setAttribute('data-dragging', '1');
                 document.querySelectorAll(`${INSERT} [data-menu-toggle]`).forEach((button) => {
                     button.disabled = true;
@@ -603,7 +604,7 @@ export const init = (selector) => {
     // The icons are drawn by the server on the line of the title.
     document.addEventListener('click', (event) => {
         const target = event.target instanceof Element ? event.target : null;
-        const button = target?.closest('[data-action^="local_multidash-"]');
+        const button = target?.closest(Selectors.edit.pageAction);
         const action = button?.dataset.action;
         if (action === 'local_multidash-design') {
             openPanel();
@@ -614,7 +615,7 @@ export const init = (selector) => {
                 title: text('action_details'),
                 returnFocus: button,
             }, (saved) => {
-                const description = document.querySelector('[data-region="local_multidash-description"]');
+                const description = document.querySelector(Selectors.view.description);
                 if (saved.name !== name || !description) {
                     reloadSaying(text('toast_saved'));
                     return;
@@ -632,7 +633,7 @@ export const init = (selector) => {
             }, (saved) => {
                 if (leave && !saved.nobody) {
                     window.location.href = leave;
-                } else if (saved.nobody !== Boolean(document.querySelector('[data-region="local_multidash-nobody"]'))) {
+                } else if (saved.nobody !== Boolean(document.querySelector(Selectors.view.nobody))) {
                     reloadSaying(text('toast_saved'));
                 } else {
                     addToast(text('toast_saved'), {type: 'success'});
@@ -643,8 +644,7 @@ export const init = (selector) => {
             return;
         }
         // The tools of the sections.
-        const tool = target.closest('[data-action="split-choose"], [data-action="section-remove"], '
-            + '[data-action="section-keepgaps"]');
+        const tool = target.closest(Selectors.edit.sectionTool);
         const place = tool?.closest(`${TOOLS}, ${INSERT}`);
         if (!tool || !place) {
             return;
@@ -682,7 +682,7 @@ export const init = (selector) => {
 
     document.addEventListener('pointerdown', (event) => {
         const target = event.target instanceof Element ? event.target : null;
-        const handle = target?.closest('[data-region="local_multidash-section-handle"]');
+        const handle = target?.closest(Selectors.edit.sectionHandle);
         const place = handle?.closest(TOOLS);
         if (handle && place && !handle.disabled) {
             drag(place.dataset.section, event);
@@ -699,7 +699,7 @@ export const init = (selector) => {
         if (busy || !target) {
             return;
         }
-        if (target.matches('[data-region="local_multidash-section-handle"]')) {
+        if (target.matches(Selectors.edit.sectionHandle)) {
             const direction = {ArrowUp: -1, ArrowDown: 1}[event.key] ?? 0;
             const sectionId = target.closest(TOOLS)?.dataset.section;
             const index = sections.findIndex((section) => section.id === sectionId);

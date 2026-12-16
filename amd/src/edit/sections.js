@@ -25,6 +25,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Selectors from '../selectors';
+
 /** The prefix of the names of the regions of the dashboards. */
 const REGION_PREFIX = 'md-';
 
@@ -38,7 +40,7 @@ const COLUMN_LETTERS = 'abcd';
  * @returns {HTMLElement|null}
  */
 export const sectionElement = (id) =>
-    document.querySelector(`[data-region="local_multidash-section"][data-section="${id}"]`);
+    document.querySelector(`${Selectors.view.section}[data-section="${id}"]`);
 
 /**
  * The element of a column of a section.
@@ -48,7 +50,7 @@ export const sectionElement = (id) =>
  * @returns {HTMLElement|null}
  */
 export const columnElement = (id, index) =>
-    document.querySelector(`[data-region="local_multidash-column"][data-name="${REGION_PREFIX}${id}-${COLUMN_LETTERS[index]}"]`);
+    document.querySelector(`${Selectors.view.column}[data-name="${REGION_PREFIX}${id}-${COLUMN_LETTERS[index]}"]`);
 
 /**
  * How many blocks a section holds.
@@ -56,7 +58,7 @@ export const columnElement = (id, index) =>
  * @param {string} id Id of the section.
  * @returns {number}
  */
-export const blockCount = (id) => sectionElement(id)?.querySelectorAll('aside[data-blockregion] > .block').length ?? 0;
+export const blockCount = (id) => sectionElement(id)?.querySelectorAll(`${Selectors.view.blockRegion} > .block`).length ?? 0;
 
 /**
  * Move the blocks of a column to the end of another, with the links that skip them.
@@ -66,8 +68,8 @@ export const blockCount = (id) => sectionElement(id)?.querySelectorAll('aside[da
  * @returns {boolean} Whether a block moved.
  */
 export const moveBlocks = (from, to) => {
-    const source = from?.querySelector('aside[data-blockregion]');
-    const target = to?.querySelector('aside[data-blockregion]');
+    const source = from?.querySelector(Selectors.view.blockRegion);
+    const target = to?.querySelector(Selectors.view.blockRegion);
     if (!source || !target || source === target) {
         return false;
     }
@@ -86,7 +88,7 @@ export const moveBlocks = (from, to) => {
  * @param {function} text The texts of the page.
  */
 export const arrange = (sections, spares, columns, text) => {
-    const list = document.querySelector('[data-region="local_multidash-sections"]');
+    const list = document.querySelector(Selectors.view.sections);
     if (!list) {
         return;
     }

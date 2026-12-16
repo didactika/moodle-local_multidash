@@ -38,9 +38,10 @@ import {startDrag} from '../common/dragsort';
 import {fitHeight, stableColumns} from '../common/table';
 import {showModalForm} from '../common/modalform';
 import {dropTooltips, holdTooltipsToPointer} from '../common/tooltips';
+import * as Repository from '../repository';
+import Selectors from '../selectors';
 import {FILTERS, parseState, stateQuery} from './listing';
 import {startImport} from './importer';
-import * as Services from './services';
 import * as View from './view';
 
 /** How long the address waits for the search to stop changing before it follows it, in milliseconds. */
@@ -82,9 +83,9 @@ export const init = async(selector) => {
 
     const frame = await Templates.renderForPromise('local_multidash/list/page', View.page(props, text));
     Templates.replaceNodeContents(holder, frame.html, frame.js);
-    const root = holder.querySelector('[data-region="dashboards"]');
-    const wrap = root.querySelector('[data-region="tablewrap"]');
-    const search = root.querySelector('[data-action="search"]');
+    const root = holder.querySelector(Selectors.list.root);
+    const wrap = root.querySelector(Selectors.list.tableWrap);
+    const search = root.querySelector(Selectors.list.search);
     search.value = state.query;
     fitHeight(wrap);
     const keepColumns = stableColumns(wrap);
@@ -103,7 +104,7 @@ export const init = async(selector) => {
      */
     const focusOf = () => {
         const element = document.activeElement;
-        const row = element?.closest?.('[data-region="tablewrap"] tr[data-id]');
+        const row = element?.closest?.(`${Selectors.list.tableWrap} ${Selectors.list.row}`);
         if (!row || !root.contains(row)) {
             return null;
         }
@@ -113,7 +114,7 @@ export const init = async(selector) => {
         if (element.dataset.action) {
             return {id: row.dataset.id, action: `[data-action="${element.dataset.action}"]`};
         }
-        return {id: row.dataset.id, action: '[data-region="row-handle"]'};
+        return {id: row.dataset.id, action: Selectors.list.rowHandle};
     };
 
     /**
@@ -122,7 +123,7 @@ export const init = async(selector) => {
      * @returns {Promise<void>}
      */
     const fetchPage = async() => {
-        const result = await Services.getPage(scope, {search: state.query, filter: state.status, page: state.page,
+        const result = await Repository.getPage(scope, {search: state.query, filter: state.status, page: state.page,
             perpage: state.perpage});
         rows = result.rows;
         total = result.total;
@@ -150,24 +151,24 @@ export const init = async(selector) => {
         ]);
         dropTooltips(wrap);
         Templates.replaceNodeContents(wrap, body.html, body.js);
-        Templates.replaceNode(root.querySelector('[data-region="foot"]'), foot.html, foot.js);
+        Templates.replaceNode(root.querySelector(Selectors.list.foot), foot.html, foot.js);
         if (shown.total > 0) {
             keepColumns();
         }
         if (focus) {
             wrap.querySelector(`tr[data-id="${focus.id}"] ${focus.action}`)?.focus();
         }
-        root.querySelectorAll('[data-region="chips"] [data-filter]').forEach((chip) => {
+        root.querySelectorAll(Selectors.list.chip).forEach((chip) => {
             const filter = chip.dataset.value;
             chip.setAttribute('aria-pressed', state.status === filter ? 'true' : 'false');
             chip.classList.toggle('active', state.status === filter);
-            chip.querySelector('[data-region="chip-count"]').textContent = String(counts[filter] ?? 0);
+            chip.querySelector(Selectors.list.chipCount).textContent = String(counts[filter] ?? 0);
         });
-        const reset = root.querySelector('[data-region="filters"] [data-action="clearfilters"]');
+        const reset = root.querySelector(Selectors.list.clearFilters);
         reset.disabled = !narrowed();
         reset.classList.toggle('text-primary', narrowed());
-        root.querySelector('[data-action="clear-search"]').hidden = state.query === '';
-        const exportAll = root.querySelector('[data-action="export"]');
+        root.querySelector(Selectors.list.clearSearch).hidden = state.query === '';
+        const exportAll = root.querySelector(Selectors.list.exportAll);
         if (exportAll) {
             exportAll.hidden = !exportable;
         }
@@ -209,7 +210,7 @@ export const init = async(selector) => {
     const setBusy = (value) => {
         busy = value;
         wrap.setAttribute('aria-busy', value ? 'true' : 'false');
-        root.querySelectorAll('[data-region="tablewrap"] button, [data-region="foot"] button, [data-action="import"]')
+        root.querySelectorAll(`${Selectors.list.tableWrap} button, ${Selectors.list.foot} button, ${Selectors.list.importButton}`)
             .forEach((button) => {
                 if (value) {
                     button.dataset.wasDisabled = button.disabled ? '1' : '';
@@ -256,7 +257,7 @@ export const init = async(selector) => {
      * @returns {Object|undefined}
      */
     const rowOf = (element) => {
-        const id = Number(element.closest('tr[data-id]')?.dataset.id);
+        const id = Number(element.closest(Selectors.list.row)?.dataset.id);
         return rows.find((row) => row.id === id);
     };
 
@@ -274,7 +275,7 @@ export const init = async(selector) => {
             removeOnClose: true,
         });
         modal.getRoot()[0].classList.add('lmd');
-        modal.getRoot().on(ModalEvents.delete, () => run(Services.deleteDashboard(row.id, scope), text('toast_deleted')));
+        modal.getRoot().on(ModalEvents.delete, () => run(Repository.deleteDashboard(row.id, scope), text('toast_deleted')));
         modal.show();
     };
 
@@ -305,7 +306,7 @@ export const init = async(selector) => {
             onDrop: (before, after) => {
                 const places = after.indexOf(String(row.id)) - before.indexOf(String(row.id));
                 if (places !== 0) {
-                    run(Services.moveDashboard(row.id, places));
+                    run(Repository.moveDashboard(row.id, places));
                 }
             },
         }, event);
@@ -323,7 +324,7 @@ export const init = async(selector) => {
     });
 
     root.addEventListener('click', (event) => {
-        const target = event.target.closest('[data-action], [data-filter]');
+        const target = event.target.closest(Selectors.list.actionable);
         if (!target || !root.contains(target) || target.disabled) {
             return;
         }
@@ -355,7 +356,7 @@ export const init = async(selector) => {
                 startImport(scope, target, async(draftid, include, replacements, enable) => {
                     setBusy(true);
                     try {
-                        const result = await Services.importDashboards(scope, draftid, include, replacements, enable);
+                        const result = await Repository.importDashboards(scope, draftid, include, replacements, enable);
                         setBusy(false);
                         await redraw();
                         addToast(text('toast_imported', result.created.length), {type: 'success'});
@@ -379,12 +380,12 @@ export const init = async(selector) => {
                 break;
             case 'toggle':
                 if (row) {
-                    run(Services.setEnabled(row.id, !row.enabled), text(row.enabled ? 'toast_disabled' : 'toast_enabled'));
+                    run(Repository.setEnabled(row.id, !row.enabled), text(row.enabled ? 'toast_disabled' : 'toast_enabled'));
                 }
                 break;
             case 'duplicate':
                 if (row) {
-                    run(Services.duplicateDashboard(row.id), text('toast_duplicated'));
+                    run(Repository.duplicateDashboard(row.id), text('toast_duplicated'));
                 }
                 break;
             case 'delete':
@@ -396,14 +397,14 @@ export const init = async(selector) => {
     });
 
     wrap.addEventListener('pointerdown', (event) => {
-        const handle = event.target.closest('[data-region="row-handle"]');
+        const handle = event.target.closest(Selectors.list.rowHandle);
         const row = handle && !handle.disabled && event.button === 0 ? rowOf(handle) : null;
         if (row) {
             drag(row, event);
         }
     });
     wrap.addEventListener('keydown', (event) => {
-        const handle = event.target.closest('[data-region="row-handle"]');
+        const handle = event.target.closest(Selectors.list.rowHandle);
         const places = {ArrowUp: -1, ArrowDown: 1}[event.key] ?? 0;
         if (!handle || handle.disabled || places === 0) {
             return;
@@ -413,7 +414,7 @@ export const init = async(selector) => {
         const sibling = places < 0 ? line.previousElementSibling : line.nextElementSibling;
         const row = rowOf(handle);
         if (sibling && row) {
-            run(Services.moveDashboard(row.id, places));
+            run(Repository.moveDashboard(row.id, places));
         }
     });
 

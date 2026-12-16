@@ -31,6 +31,7 @@ import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import {showModalForm} from '../common/modalform';
 import {escape} from '../common/text';
+import Selectors from '../selectors';
 
 /** The steps of an import, as the dialog shows them. */
 const STEPS = ['import_step_file', 'import_step_review', 'import_step_result'];
@@ -135,27 +136,27 @@ const review = async(upload, scope, handlers, text) => {
         const used = new Set(plan.dashboards.filter((dashboard) => included.includes(dashboard.index))
             .flatMap((dashboard) => dashboard.audience));
         let shown = 0;
-        root.querySelectorAll('[data-region="import-missing"] > [data-ref]').forEach((line) => {
+        root.querySelectorAll(Selectors.importer.missing).forEach((line) => {
             line.hidden = !used.has(Number(line.dataset.ref));
             shown += line.hidden ? 0 : 1;
         });
-        const block = root.querySelector('[data-region="import-missing-block"]');
+        const block = root.querySelector(Selectors.importer.missingBlock);
         if (block) {
             block.hidden = shown === 0;
         }
         const matched = plan.targets.filter((target) => target.type !== 'all' && target.found && used.has(target.ref)).length;
-        const line = root.querySelector('[data-region="import-matched"]');
+        const line = root.querySelector(Selectors.importer.matched);
         line.hidden = matched === 0;
-        line.querySelector('[data-region="import-matched-text"]').textContent = text('import_matched', matched);
-        root.querySelectorAll('[data-region="import-dashboards"] > li').forEach((item) => {
+        line.querySelector(Selectors.importer.matchedText).textContent = text('import_matched', matched);
+        root.querySelectorAll(Selectors.importer.dashboards).forEach((item) => {
             item.classList.toggle('opacity-75', !included.includes(Number(item.dataset.index)));
         });
-        const confirm = root.querySelector('[data-action="confirm-import"]');
+        const confirm = root.querySelector(Selectors.importer.confirm);
         if (confirm) {
             confirm.textContent = text('import_confirm', included.length);
             confirm.disabled = busy || included.length === 0;
         }
-        root.querySelector('[data-action="again"]')?.toggleAttribute('disabled', busy);
+        root.querySelector(Selectors.importer.again)?.toggleAttribute('disabled', busy);
     };
 
     /**
@@ -183,13 +184,13 @@ const review = async(upload, scope, handlers, text) => {
 
     root.addEventListener('change', (event) => {
         const target = event.target;
-        if (target.matches('[data-action="include"]')) {
+        if (target.matches(Selectors.importer.include)) {
             const index = Number(target.value);
             included = target.checked ? [...included, index].sort((a, b) => a - b) : included.filter((item) => item !== index);
             update();
-        } else if (target.matches('[data-action="replace"]')) {
+        } else if (target.matches(Selectors.importer.replace)) {
             replacements[Number(target.dataset.ref)] = Number(target.value);
-        } else if (target.matches('[data-action="enable"]')) {
+        } else if (target.matches(Selectors.importer.enable)) {
             enable = target.checked;
         }
     });

@@ -30,6 +30,7 @@
  */
 
 import Templates from 'core/templates';
+import Selectors from '../selectors';
 import {VARIABLE_PREFIX, accentValue, colourLabel, hexOf, inkOn, isCustom, offeredColours, themeColours, variableOf}
     from './themecolours';
 
@@ -113,7 +114,7 @@ export const openDesign = async({saved, design, options, percent, text, onChange
     const wrapper = document.createElement('div');
     document.body.appendChild(wrapper);
     Templates.replaceNodeContents(wrapper, html, js);
-    const panel = wrapper.querySelector('[data-region="local_multidash-design"]');
+    const panel = wrapper.querySelector(Selectors.design.panel);
     // The panel opens under the navigation bar of the theme, as the drawers of Moodle do.
     const top = Math.max(0, document.querySelector('.navbar.fixed-top')?.getBoundingClientRect().bottom ?? 0);
     panel.style.top = `${top}px`;
@@ -125,16 +126,16 @@ export const openDesign = async({saved, design, options, percent, text, onChange
      */
     const refresh = () => {
         const isShare = SHARE.test(current.width);
-        panel.querySelectorAll('[data-action="design-tile"]').forEach((tile) => {
+        panel.querySelectorAll(Selectors.design.tile).forEach((tile) => {
             const value = tile.dataset.key === 'width' && isShare ? 'custom' : current[tile.dataset.key];
             const active = tile.dataset.value === value;
             tile.classList.toggle('active', active);
             tile.setAttribute('aria-pressed', String(active));
         });
-        const share = panel.querySelector('[data-region="local_multidash-share"]');
+        const share = panel.querySelector(Selectors.design.share);
         share.hidden = !isShare;
         if (isShare) {
-            const label = share.querySelector('[data-region="local_multidash-share-label"]');
+            const label = share.querySelector(Selectors.design.shareLabel);
             label.textContent = text('design_width_share', current.width);
             share.querySelector('input').value = current.width;
         }
@@ -147,17 +148,17 @@ export const openDesign = async({saved, design, options, percent, text, onChange
             'design-colour': (swatch) => swatch.dataset.value === variable,
             'design-custom': () => isCustom(current.accent),
         };
-        panel.querySelectorAll('[data-region="local_multidash-swatch"]').forEach((swatch) => {
+        panel.querySelectorAll(Selectors.design.swatch).forEach((swatch) => {
             const active = chosenSwatch[swatch.dataset.action](swatch);
             swatch.setAttribute('aria-pressed', String(active));
-            swatch.querySelector('[data-region="local_multidash-swatch-check"]').hidden = !active;
+            swatch.querySelector(Selectors.design.swatchCheck).hidden = !active;
         });
         // The custom colour shows the colour once it is chosen, and every hue until then.
-        const customSwatch = panel.querySelector('[data-action="design-custom"]');
+        const customSwatch = panel.querySelector(Selectors.design.custom);
         customSwatch.style.backgroundColor = isCustom(current.accent) ? custom : '';
         customSwatch.style.color = inkOn(custom);
         const changed = Object.keys(current).some((key) => current[key] !== saved[key]);
-        panel.querySelector('[data-action="design-save"]').disabled = busy || !changed;
+        panel.querySelector(Selectors.design.save).disabled = busy || !changed;
     };
 
     /**
@@ -188,7 +189,7 @@ export const openDesign = async({saved, design, options, percent, text, onChange
             set('accent', VARIABLE_PREFIX + button.dataset.value);
         } else if (action === 'design-custom') {
             // The field of colour is hidden behind its button, which opens its picker; a browser without showPicker clicks it.
-            const field = panel.querySelector('[data-action="design-custom-value"]');
+            const field = panel.querySelector(Selectors.design.customValue);
             field.value = custom;
             if (typeof field.showPicker === 'function') {
                 field.showPicker();
@@ -198,16 +199,16 @@ export const openDesign = async({saved, design, options, percent, text, onChange
         }
     });
     panel.addEventListener('change', (event) => {
-        if (event.target.matches('[data-action="design-switch"]')) {
+        if (event.target.matches(Selectors.design.toggle)) {
             set(event.target.dataset.key, event.target.checked);
         }
     });
     panel.addEventListener('input', (event) => {
         const field = event.target;
-        if (field.matches('[data-action="design-share"]')) {
+        if (field.matches(Selectors.design.shareField)) {
             lastShare = Number(field.value);
             set('width', field.value);
-        } else if (field.matches('[data-action="design-custom-value"]')) {
+        } else if (field.matches(Selectors.design.customValue)) {
             custom = field.value.toLowerCase();
             set('accent', custom);
         }

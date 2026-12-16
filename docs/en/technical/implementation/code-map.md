@@ -18,7 +18,7 @@ sourceOfTruth: code
 | `classes/dashboard/` | `dashboard`, `layout`, `section`, `style`, `store`, `manager`, `block_pages`. | UC-003 to UC-008 |
 | `classes/audience/` | `resolver`, `audience`, `assignment_store` and the kinds in `type/`. | UC-001, UC-002, UC-007, UC-013 |
 | `classes/exchange/` | `exporter` and `importer`. | UC-009, UC-010 |
-| `classes/external/` | The eight web service functions and `list_result`. | UC-004 to UC-006, UC-010, UC-011 |
+| `classes/external/` | The nine web service functions and `list_result`. | UC-004 to UC-006, UC-010, UC-011 |
 | `classes/form/` | `dashboard_form`, `details_form`, `audience_form`, `import_form`. | UC-003, UC-007, UC-010 |
 | `classes/output/` | `view_page`, `edit_tools`, `manage_page`, `dashboard_list`, `page_text`. | UC-001, UC-004, UC-005, UC-011 |
 | `classes/hook/audience_types.php` | The hook for other plugins. | UC-013 |
@@ -26,9 +26,11 @@ sourceOfTruth: code
 | `classes/observer.php` | The answers to the deletions of Moodle. | UC-012 |
 | `classes/access.php`, `classes/preferences.php` | Who may do what, and what each person keeps. | all |
 | `classes/privacy/provider.php` | The Privacy API. | UC-012 |
+| `amd/src/repository.js` | Every web service call of the pages. | all |
+| `amd/src/selectors.js` | The elements the scripts look for, by page. | all |
 | `amd/src/list/` | The lists and the import dialog. | UC-004, UC-010, UC-011 |
 | `amd/src/edit/` | Edit mode: sections, columns and the design panel. | UC-005, UC-006 |
-| `amd/src/view/fold.js` | Folding sections. | UC-001 |
+| `amd/src/view/` | Folding sections and **Remember my choice** of **Change dashboard**. | UC-001, UC-002 |
 | `amd/src/common/` | Drag and keys, menus, dialogs, tables, tooltips, texts. | all |
 | `templates/` | Mustache templates of `view`, `edit` and `list`. | all |
 | `db/` | `install.xml`, `access.php`, `services.php`, `hooks.php`, `events.php`. | all |

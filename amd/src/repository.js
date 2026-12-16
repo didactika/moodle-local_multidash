@@ -14,10 +14,10 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Every web service call of the pages of the plugin, in one place. The lists ask for a page at a time, which the server
- * searches, filters and pages.
+ * Every web service call of the pages of the plugin, in one place, as Moodle keeps them in the repository module of a
+ * component. The lists ask for a page at a time, which the server searches, filters and pages.
  *
- * @module     local_multidash/list/services
+ * @module     local_multidash/repository
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -116,3 +116,10 @@ export const saveSections = async(id, sections) => (await call('local_multidash_
  */
 export const saveDesign = (id, design) => call('local_multidash_save_design', {id, ...design});
 
+/**
+ * Keep whether the dashboard a person switches to is the one they get next time.
+ *
+ * @param {boolean} remember Whether it is.
+ * @returns {Promise<Object>}
+ */
+export const setRemember = (remember) => call('local_multidash_set_remember', {remember});

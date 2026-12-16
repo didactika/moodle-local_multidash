@@ -26,6 +26,7 @@
 
 import {setUserPreference} from 'core_user/repository';
 import {holdTooltipsToPointer} from '../common/tooltips';
+import Selectors from '../selectors';
 
 /**
  * Start folding.
@@ -38,9 +39,9 @@ export const init = (id, preference, folded) => {
     holdTooltipsToPointer();
     let all = {...folded};
     document.addEventListener('click', (event) => {
-        const button = event.target instanceof Element ? event.target.closest('[data-action="local_multidash-fold"]') : null;
-        const section = button?.closest('[data-region="local_multidash-section"]');
-        const body = section?.querySelector('[data-region="local_multidash-section-row"]');
+        const button = event.target instanceof Element ? event.target.closest(Selectors.view.fold) : null;
+        const section = button?.closest(Selectors.view.section);
+        const body = section?.querySelector(Selectors.view.sectionRow);
         if (!button || !section || !body) {
             return;
         }

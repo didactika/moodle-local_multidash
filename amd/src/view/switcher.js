@@ -24,9 +24,10 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import Ajax from 'core/ajax';
 import Notification from 'core/notification';
 import {holdTooltipsToPointer} from '../common/tooltips';
+import {setRemember} from '../repository';
+import Selectors from '../selectors';
 
 /**
  * Show the check on or off, with its link turning it the other way, for whoever opens it in a new tab.
@@ -54,8 +55,7 @@ const turn = async(item) => {
     show(item, on);
     item.setAttribute('aria-busy', 'true');
     try {
-        const [request] = Ajax.call([{methodname: 'local_multidash_set_remember', args: {remember: on}}]);
-        show(item, (await request).remember);
+        show(item, (await setRemember(on)).remember);
     } catch (error) {
         show(item, !on);
         Notification.exception(error);
@@ -70,15 +70,15 @@ const turn = async(item) => {
  */
 export const init = () => {
     holdTooltipsToPointer();
-    document.querySelectorAll('[data-region="local_multidash-switcher"]').forEach((menu) => {
+    document.querySelectorAll(Selectors.view.switcher).forEach((menu) => {
         menu.addEventListener('click', (event) => {
             // The help of the check is read in its tooltip, and the menu stays open.
-            if (event.target instanceof Element && event.target.closest('[data-action="remember-help"]')) {
+            if (event.target instanceof Element && event.target.closest(Selectors.view.rememberHelp)) {
                 event.preventDefault();
                 event.stopPropagation();
                 return;
             }
-            const item = event.target instanceof Element ? event.target.closest('[data-action="remember"]') : null;
+            const item = event.target instanceof Element ? event.target.closest(Selectors.view.remember) : null;
             if (item) {
                 event.preventDefault();
                 event.stopPropagation();
@@ -87,7 +87,7 @@ export const init = () => {
         });
         // A check turns with the space bar too, which on a link would scroll the page and close the menu.
         menu.addEventListener('keydown', (event) => {
-            const item = event.target instanceof Element ? event.target.closest('[data-action="remember"]') : null;
+            const item = event.target instanceof Element ? event.target.closest(Selectors.view.remember) : null;
             if (item && event.key === ' ') {
                 event.preventDefault();
                 event.stopPropagation();

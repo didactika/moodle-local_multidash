@@ -18,7 +18,7 @@ sourceOfTruth: code
 | `classes/dashboard/` | `dashboard`, `layout`, `section`, `style`, `store`, `manager`, `block_pages`. | UC-003 a UC-008 |
 | `classes/audience/` | `resolver`, `audience`, `assignment_store` y los tipos de `type/`. | UC-001, UC-002, UC-007, UC-013 |
 | `classes/exchange/` | `exporter` e `importer`. | UC-009, UC-010 |
-| `classes/external/` | Las ocho funciones de servicio web y `list_result`. | UC-004 a UC-006, UC-010, UC-011 |
+| `classes/external/` | Las nueve funciones de servicio web y `list_result`. | UC-004 a UC-006, UC-010, UC-011 |
 | `classes/form/` | `dashboard_form`, `details_form`, `audience_form`, `import_form`. | UC-003, UC-007, UC-010 |
 | `classes/output/` | `view_page`, `edit_tools`, `manage_page`, `dashboard_list`, `page_text`. | UC-001, UC-004, UC-005, UC-011 |
 | `classes/hook/audience_types.php` | El gancho para otros plugins. | UC-013 |
@@ -26,9 +26,11 @@ sourceOfTruth: code
 | `classes/observer.php` | Las respuestas a las eliminaciones de Moodle. | UC-012 |
 | `classes/access.php`, `classes/preferences.php` | Quién puede hacer qué, y lo que conserva cada persona. | todos |
 | `classes/privacy/provider.php` | La API de privacidad. | UC-012 |
+| `amd/src/repository.js` | Todas las llamadas a servicios web de las páginas. | todos |
+| `amd/src/selectors.js` | Los elementos que buscan los scripts, por página. | todos |
 | `amd/src/list/` | Las listas y el diálogo de importación. | UC-004, UC-010, UC-011 |
 | `amd/src/edit/` | El modo edición: secciones, columnas y el panel de diseño. | UC-005, UC-006 |
-| `amd/src/view/fold.js` | El plegado de las secciones. | UC-001 |
+| `amd/src/view/` | El plegado de las secciones y **Recordar mi elección** de **Cambiar de panel**. | UC-001, UC-002 |
 | `amd/src/common/` | Arrastre y teclas, menús, diálogos, tablas, información emergente, textos. | todos |
 | `templates/` | Plantillas Mustache de `view`, `edit` y `list`. | todos |
 | `db/` | `install.xml`, `access.php`, `services.php`, `hooks.php`, `events.php`. | todos |
