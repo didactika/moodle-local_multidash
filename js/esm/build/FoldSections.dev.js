@@ -14,13 +14,8 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect, useRef } from "react";
-import { requireAsync } from "@moodle/lms/core/amd";
 import { holdTooltipsToPointer } from "./engine/tooltip";
-const keep = /* @__PURE__ */ __name(async (name, value) => {
-  const module = await requireAsync("core_user/repository");
-  const repository = "default" in module ? module.default : module;
-  await repository.setUserPreference(name, value);
-}, "keep");
+import { setPreference } from "./repository";
 const FoldSections = /* @__PURE__ */ __name(({ id, preference, folded }) => {
   const all = useRef({ ...folded });
   useEffect(() => holdTooltipsToPointer(), []);
@@ -46,7 +41,7 @@ const FoldSections = /* @__PURE__ */ __name(({ id, preference, folded }) => {
         next[id] = mine;
       }
       all.current = next;
-      void keep(preference, Object.keys(next).length > 0 ? JSON.stringify(next) : null).catch(() => void 0);
+      void setPreference(preference, Object.keys(next).length > 0 ? JSON.stringify(next) : null).catch(() => void 0);
     }, "toggle");
     document.addEventListener("click", toggle);
     return () => document.removeEventListener("click", toggle);

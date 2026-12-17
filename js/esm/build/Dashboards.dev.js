@@ -32,7 +32,7 @@ import { showModalForm } from "./engine/modalform";
 import { addToast } from "./engine/toast";
 import { useListState } from "./hooks/useListState";
 import { FILTERS } from "./lib/listing";
-import { deleteDashboard, duplicateDashboard, getPage, importDashboards, moveDashboard, setEnabled } from "./services/api";
+import { deleteDashboard, duplicateDashboard, getPage, importDashboards, moveDashboard, setEnabled } from "./repository";
 const SEARCH_DELAY = 300;
 const NOTHING = { rows: [], page: 0, total: 0, counts: {}, exportable: false };
 const Dashboards = /* @__PURE__ */ __name((props) => {

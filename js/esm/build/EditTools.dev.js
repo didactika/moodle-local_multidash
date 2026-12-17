@@ -33,7 +33,7 @@ import { installSelectMenus } from "./engine/selectmenu";
 import { createText } from "./engine/text";
 import { addToast } from "./engine/toast";
 import { accentValue, isCustom, variableOf } from "./lib/themecolours";
-import { saveDesign, saveSections } from "./services/api";
+import { saveDesign, saveSections } from "./repository";
 import { holdTooltipsToPointer } from "./engine/tooltip";
 const SAVED_KEY = "local_multidash_saved";
 const WIDTH_CLASS = "local-multidash-width-";

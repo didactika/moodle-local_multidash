@@ -12,9 +12,9 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {useEffect} from 'react';
-import {fetchOne} from '@moodle/lms/core/ajax';
 import {requireAsync} from '@moodle/lms/core/amd';
 import {holdTooltipsToPointer} from './engine/tooltip';
+import {setRemember} from './repository';
 
 interface NotificationModule {
     exception(error: unknown): void;
@@ -56,8 +56,7 @@ const turn = async(item: HTMLAnchorElement): Promise<void> => {
     show(item, on);
     item.setAttribute('aria-busy', 'true');
     try {
-        const result = await fetchOne<{remember: boolean}>({methodname: 'local_multidash_set_remember', args: {remember: on}});
-        show(item, result.remember);
+        show(item, await setRemember(on));
     } catch (error) {
         show(item, !on);
         void report(error);

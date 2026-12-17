@@ -31,7 +31,7 @@ import {installSelectMenus} from './engine/selectmenu';
 import {createText} from './engine/text';
 import {addToast} from './engine/toast';
 import {accentValue, isCustom, variableOf} from './lib/themecolours';
-import {saveDesign, saveSections} from './services/api';
+import {saveDesign, saveSections} from './repository';
 import type {Design, EditToolsProps, Section} from './types';
 import {holdTooltipsToPointer} from './engine/tooltip';
 

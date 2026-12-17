@@ -12,8 +12,8 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {useEffect, useRef} from 'react';
-import {requireAsync} from '@moodle/lms/core/amd';
 import {holdTooltipsToPointer} from './engine/tooltip';
+import {setPreference} from './repository';
 
 /** What the server gives the folding of sections. */
 interface FoldSectionsProps {
@@ -24,23 +24,6 @@ interface FoldSectionsProps {
     /** The sections folded on every dashboard, by id of dashboard. */
     folded: Record<string, string[]>;
 }
-
-interface UserRepository {
-    setUserPreference(name: string, value?: string | null): Promise<unknown>;
-}
-
-/**
- * Keep a user preference of the person.
- *
- * @param name Its name.
- * @param value Its value, or null to remove it.
- * @returns Resolves once it is kept.
- */
-const keep = async(name: string, value: string | null): Promise<void> => {
-    const module = await requireAsync<UserRepository | {default: UserRepository}>('core_user/repository');
-    const repository = 'default' in module ? module.default : module;
-    await repository.setUserPreference(name, value);
-};
 
 const FoldSections = ({id, preference, folded}: FoldSectionsProps) => {
     const all = useRef<Record<string, string[]>>({...folded});
@@ -69,7 +52,7 @@ const FoldSections = ({id, preference, folded}: FoldSectionsProps) => {
                 next[id] = mine;
             }
             all.current = next;
-            void keep(preference, Object.keys(next).length > 0 ? JSON.stringify(next) : null).catch(() => undefined);
+            void setPreference(preference, Object.keys(next).length > 0 ? JSON.stringify(next) : null).catch(() => undefined);
         };
         document.addEventListener('click', toggle);
         return () => document.removeEventListener('click', toggle);

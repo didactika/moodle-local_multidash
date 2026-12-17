@@ -14,9 +14,9 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect } from "react";
-import { fetchOne } from "@moodle/lms/core/ajax";
 import { requireAsync } from "@moodle/lms/core/amd";
 import { holdTooltipsToPointer } from "./engine/tooltip";
+import { setRemember } from "./repository";
 const report = /* @__PURE__ */ __name(async (error) => {
   const module = await requireAsync("core/notification");
   ("default" in module ? module.default : module).exception(error);
@@ -35,8 +35,7 @@ const turn = /* @__PURE__ */ __name(async (item) => {
   show(item, on);
   item.setAttribute("aria-busy", "true");
   try {
-    const result = await fetchOne({ methodname: "local_multidash_set_remember", args: { remember: on } });
-    show(item, result.remember);
+    show(item, await setRemember(on));
   } catch (error) {
     show(item, !on);
     void report(error);

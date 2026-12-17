@@ -2,17 +2,18 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * Every web service call of the pages of the plugin, in one place. The lists ask for a page at a time, which the server searches,
- * filters and pages; a change answers with the first page of its list.
+ * Every call of the plugin to the server, in one place: the components only ever talk to this module. The lists ask for a page at
+ * a time, which the server searches, filters and pages; a change answers with the first page of its list.
  *
- * @module     local_multidash/services/api
+ * @module     local_multidash/repository
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {fetchOne} from '@moodle/lms/core/ajax';
-import {toRows} from '../lib/rows';
-import type {Design, Scope, Section, ServerPage, ServerRow} from '../types';
+import {requireAsync} from '@moodle/lms/core/amd';
+import {toRows} from './lib/rows';
+import type {Design, Scope, Section, ServerPage, ServerRow} from './types';
 
 /** A page of a list as the web services of the lists answer with it. */
 interface PageAnswer {
@@ -144,3 +145,29 @@ export const importDashboards = async(scope: Scope, draftid: number, include: nu
  */
 export const saveDesign = (id: number, design: Design): Promise<Design> =>
     fetchOne<Design>({methodname: 'local_multidash_save_design', args: {id, ...design}});
+
+/**
+ * Keep whether the dashboard a person switches to is the one they get next time.
+ *
+ * @param remember Whether it is.
+ * @returns Whether it is, as it was kept.
+ */
+export const setRemember = async(remember: boolean): Promise<boolean> =>
+    (await fetchOne<{remember: boolean}>({methodname: 'local_multidash_set_remember', args: {remember}})).remember;
+
+/** The module of Moodle that keeps the preferences of the person. */
+interface UserRepository {
+    setUserPreference(name: string, value?: string | null): Promise<unknown>;
+}
+
+/**
+ * Keep a user preference of the person.
+ *
+ * @param name Its name.
+ * @param value Its value, or null to remove it.
+ * @returns Resolves once it is kept.
+ */
+export const setPreference = async(name: string, value: string | null): Promise<void> => {
+    const module = await requireAsync<UserRepository | {default: UserRepository}>('core_user/repository');
+    await ('default' in module ? module.default : module).setUserPreference(name, value);
+};

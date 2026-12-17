@@ -30,7 +30,7 @@ import {showModalForm} from './engine/modalform';
 import {addToast} from './engine/toast';
 import {useListState} from './hooks/useListState';
 import {FILTERS} from './lib/listing';
-import {deleteDashboard, duplicateDashboard, getPage, importDashboards, moveDashboard, setEnabled} from './services/api';
+import {deleteDashboard, duplicateDashboard, getPage, importDashboards, moveDashboard, setEnabled} from './repository';
 import type {DashboardRow, DashboardsProps, ImportUpload, ServerPage} from './types';
 
 /** How long the list waits for the typing to stop before it asks the server, in milliseconds. */

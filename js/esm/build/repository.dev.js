@@ -4,16 +4,17 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * Every web service call of the pages of the plugin, in one place. The lists ask for a page at a time, which the server searches,
- * filters and pages; a change answers with the first page of its list.
+ * Every call of the plugin to the server, in one place: the components only ever talk to this module. The lists ask for a page at
+ * a time, which the server searches, filters and pages; a change answers with the first page of its list.
  *
- * @module     local_multidash/services/api
+ * @module     local_multidash/repository
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { fetchOne } from "@moodle/lms/core/ajax";
-import { toRows } from "../lib/rows";
+import { requireAsync } from "@moodle/lms/core/amd";
+import { toRows } from "./lib/rows";
 const toPage = /* @__PURE__ */ __name((result) => ({
   rows: toRows(result.rows),
   total: result.total,
@@ -49,6 +50,11 @@ const importDashboards = /* @__PURE__ */ __name(async (scope, draftid, include, 
   return { page: toPage(result), created: result.created };
 }, "importDashboards");
 const saveDesign = /* @__PURE__ */ __name((id, design) => fetchOne({ methodname: "local_multidash_save_design", args: { id, ...design } }), "saveDesign");
+const setRemember = /* @__PURE__ */ __name(async (remember) => (await fetchOne({ methodname: "local_multidash_set_remember", args: { remember } })).remember, "setRemember");
+const setPreference = /* @__PURE__ */ __name(async (name, value) => {
+  const module = await requireAsync("core_user/repository");
+  await ("default" in module ? module.default : module).setUserPreference(name, value);
+}, "setPreference");
 export {
   deleteDashboard,
   duplicateDashboard,
@@ -57,6 +63,8 @@ export {
   moveDashboard,
   saveDesign,
   saveSections,
-  setEnabled
+  setEnabled,
+  setPreference,
+  setRemember
 };
-//# sourceMappingURL=api.dev.js.map
+//# sourceMappingURL=repository.dev.js.map
