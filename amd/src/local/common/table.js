@@ -34,18 +34,19 @@ const NAME_MIN = 112;
  * page nothing to scroll.
  *
  * @param {HTMLElement} card The card.
+ * @param {boolean} after Whether what comes after each box, such as the footer of the page, counts.
  * @returns {number}
  */
-const roomUnder = (card) => {
+const roomUnder = (card, after) => {
     const size = (value) => parseFloat(value) || 0;
     let room = 0;
     for (let node = card; node && node !== document.body; node = node.parentElement) {
         const style = getComputedStyle(node);
         room += size(style.marginBottom) + (node === card ? 0 : size(style.paddingBottom) + size(style.borderBottomWidth));
-        for (let next = node.nextElementSibling; next; next = next.nextElementSibling) {
-            const after = getComputedStyle(next);
-            if (after.display !== 'none' && after.float === 'none' && !['absolute', 'fixed'].includes(after.position)) {
-                room += next.getBoundingClientRect().height + size(after.marginTop) + size(after.marginBottom);
+        for (let next = after ? node.nextElementSibling : null; next; next = next.nextElementSibling) {
+            const its = getComputedStyle(next);
+            if (its.display !== 'none' && its.float === 'none' && !['absolute', 'fixed'].includes(its.position)) {
+                room += next.getBoundingClientRect().height + size(its.marginTop) + size(its.marginBottom);
             }
         }
     }
@@ -72,7 +73,10 @@ export const fitHeight = (box) => {
         // The line of the card stays under the empty state, so it is not part of what the empty state takes the place of.
         const line = frame ? parseFloat(getComputedStyle(frame).borderBottomWidth) || 0 : 0;
         const below = card ? Math.max(0, card.bottom - rect.bottom - line) : 0;
-        const height = Math.max(TABLE_MIN, window.innerHeight - top - below - line - roomUnder(frame ?? box));
+        const left = window.innerHeight - top - below - line;
+        const fits = left - roomUnder(frame ?? box, true);
+        // With a footer too tall for the window the page scrolls whatever the table does, so the table leaves it no room.
+        const height = Math.max(TABLE_MIN, fits < TABLE_MIN ? left - roomUnder(frame ?? box, false) : fits);
         // On the card, so the empty state that may take the place of the table and of its pager has the same height.
         const holder = frame ?? box;
         holder.style.setProperty('--lmd-table-h', height + 'px');
