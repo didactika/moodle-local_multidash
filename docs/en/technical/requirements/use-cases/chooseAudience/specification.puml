@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "chooseAudience" as chooseAudience {
+  state "Dialog" as Dialog
+  state "Saved" as Saved
+
+  [*] --> Dialog : Administrator selects Who can see it
+  Dialog --> Saved : System replaces the rules
+  Dialog --> [*] : Administrator cancels
+  Saved --> [*] : System shows the audience in the list
+
+  note on link
+    Administrator: chooses who
+    System: replaces the rules
+  end note
+}
+
+@enduml

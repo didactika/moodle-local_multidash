@@ -1,0 +1,10 @@
+@startsalt
+{
+  <b>All dashboards</b>
+  {[6 All] | [5 Site] | [1 Personal]}
+  "Search by name or owner"
+  {# Name | Owner | Layout | Blocks | Who can see it | Status | Last changed | .
+  Study | Site | 2 sections | 4 | Student | Enabled | 8/12/26 | [Preview] [Delete]
+  Study (copy) | Elena | 2 sections | 4 | Only its owner | Enabled | 8/12/26 | [Preview] [Delete] }
+}
+@endsalt

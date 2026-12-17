@@ -1,0 +1,81 @@
+---
+title: Organizar secciones y columnas
+summary: Añada, mueva, divida y quite secciones, cambie el ancho de las columnas y coloque los bloques.
+order: 30
+---
+
+Un panel se organiza en modo de edición. Ábralo y active el **Modo de edición**, o seleccione **Editar** en su fila de la lista. Lea antes [Secciones, columnas y bloques](page:concepts/sections-columns-and-blocks) para conocer los límites y lo que ocurre con los bloques.
+
+<Screenshot src="asset:edit-mode-marked.webp" alt="El panel Study en modo de edición, con sus partes numeradas: la barra del panel, las herramientas de una sección, Agregar un bloque, Añadir una sección y la línea entre dos columnas" caption="El modo de edición, con sus partes numeradas." url="/local/multidash/view.php" />
+
+| # | Parte | Para qué sirve |
+|---|---|---|
+| 1 | [La barra del panel](#1-la-barra-del-panel) | Diseño, nombre y descripción, quién puede verlo y salir del modo de edición. |
+| 2 | [Las herramientas de una sección](#2-las-herramientas-de-una-sección) | Mover la sección, cambiar sus columnas o quitarla. |
+| 3 | [Agregar un bloque](#3-agregar-un-bloque) | Poner un bloque de Moodle en una columna y mover los bloques. |
+| 4 | [Añadir una sección](#4-añadir-una-sección) | Insertar una sección entre dos secciones o al final. |
+| 5 | [La línea entre dos columnas](#5-la-línea-entre-dos-columnas) | Cambiar el ancho de dos columnas. |
+
+Cada cambio en las secciones y las columnas se guarda al momento.
+
+## 1. La barra del panel
+
+Junto al título del panel:
+
+| Botón | Qué hace |
+|---|---|
+| **Diseño** | Abre las opciones de diseño. Consulte [Diseñar un panel](page:guides/design). |
+| **Nombre y descripción** | Cambia el nombre y la descripción. |
+| **Quién puede verlo** | Solo en los paneles del sitio, para quien tiene `local/multidash:assign`. Consulte [Elegir quién ve un panel](page:guides/choose-who-sees-it). |
+| **Listo** | Sale del modo de edición. Mientras nadie pueda ver el panel, se llama **Siguiente: quién puede verlo** y lo pregunta primero. |
+
+## 2. Las herramientas de una sección
+
+Cada sección tiene una línea de herramientas arriba:
+
+- **El asa**, al principio: arrástrela, o ponga el foco en ella y pulse las teclas de flecha arriba y abajo, para mover la sección.
+- **Columnas**: elegir cómo se divide la sección.
+- **Quitar sección**: desactivado mientras el panel tenga una sola sección.
+
+### Cambiar las columnas de una sección
+
+<Screenshot src="asset:columns.webp" alt="El menú Columnas de la Sección 2, abierto, con las divisiones disponibles, Ancha y estrecha marcada, la indicación sobre la línea entre columnas y la casilla Mantener columnas vacías" caption="Elija una división, y si las columnas vacías conservan su espacio." url="/local/multidash/view.php" />
+
+El menú ofrece las divisiones que puede tener una sección, con la que tiene ahora marcada. Cuando una sección pasa a tener menos columnas, los bloques de las columnas que desaparecen pasan a la última columna que queda.
+
+**Mantener columnas vacías**, al pie del menú, hace que una columna sin bloques conserve su espacio fuera del modo de edición, en vez de cedérselo a las demás columnas. Su **?** lo explica en un globo de ayuda. Consulte [Secciones, columnas y bloques](page:concepts/sections-columns-and-blocks).
+
+### Quitar una sección
+
+<Screenshot src="asset:remove-section.webp" alt="El diálogo ¿Quitar la Sección 1?, que indica que sus bloques pasan a la sección de abajo, con los botones Cancelar y Quitar" caption="Quitar una sección nunca elimina sus bloques." url="/local/multidash/view.php" />
+
+El diálogo indica adónde van los bloques de la sección: a la sección de arriba, o a la sección de abajo cuando es la primera. **Quitar** quita la sección.
+
+## 3. Agregar un bloque
+
+Los bloques se añaden y se mueven como en cualquier página de Moodle:
+
+- **Agregar un bloque** en una columna añade el bloque a esa columna.
+- Arrastre un bloque por su asa de movimiento a otra columna o sección, o use **Mover** en su menú.
+- Configure, oculte o elimine un bloque con su propio menú.
+- Con el cajón de bloques activado, los bloques también pueden ir al cajón. Consulte [Diseñar un panel](page:guides/design).
+
+## 4. Añadir una sección
+
+**Añadir una sección** está bajo cada sección: la nueva sección va ahí, entre dos secciones o al final.
+
+<Screenshot src="asset:insert.webp" alt="El menú de Añadir una sección, abierto, con las divisiones que puede tener una sección nueva" caption="Una sección nueva empieza con las columnas que elija." url="/local/multidash/view.php" />
+
+Las divisiones disponibles son una columna, dos columnas iguales, ancha y estrecha, estrecha y ancha, tres columnas iguales, ancha en el centro y cuatro columnas iguales. Un panel tiene como máximo 12 secciones; cuando está completo, el botón se desactiva y lo indica.
+
+## 5. La línea entre dos columnas
+
+Arrastre la línea entre dos columnas para dar más ancho a una y menos a la otra, o ponga el foco en ella y pulse las teclas de flecha izquierda y derecha. Mientras la arrastra, muestra los anchos en doceavos, como **8 · 4**. Cada columna conserva al menos dos doceavos de la sección.
+
+## Previsualizar el resultado
+
+Seleccione **Listo** para ver el panel como lo ven las personas. Desde la lista, **Vista previa** muestra cualquier panel tal como se ve, sin cambiar el panel que usted usa.
+
+<Screenshot src="asset:preview.webp" alt="El panel Scholarships en vista previa, con un aviso arriba que indica que no es uno de los paneles que usted usa" caption="Vista previa de un panel." url="/local/multidash/view.php" />
+
+El aviso de arriba indica que lo que ve es cómo se ve el panel, pero que no es uno de los paneles que usted usa.

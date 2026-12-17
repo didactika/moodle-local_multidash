@@ -1,0 +1,16 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "Moodle" as Moodle <<actor>>
+class "Observer" as Observer <<control>>
+class "Assignment store" as Assignmentstore <<control>>
+class "Dashboard manager" as Dashboardmanager <<control>>
+
+Moodle --> Observer : 1: role_deleted / cohort_deleted / user_deleted
+Observer --> Assignmentstore : 2: delete_target(type, id)
+Observer --> Dashboardmanager : 3: delete_owned_by(user)
+
+@enduml

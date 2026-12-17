@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "User" as actor
+participant "copy.php" as copy
+participant "manager" as manager
+participant "block_pages" as blocks
+participant "resolver" as resolver
+database "local_multidash_dash" as dash
+
+actor -> copy : Make my own copy (id, sesskey)
+copy -> manager : duplicate(dashboard, userid)
+manager -> dash : insert, owner = user, enabled
+manager -> blocks : copy(from, to) in the user context
+copy -> resolver : choose(userid, copy)
+copy --> actor : redirect to the copy with a notice
+
+@enduml

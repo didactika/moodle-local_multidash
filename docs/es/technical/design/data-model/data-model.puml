@@ -1,0 +1,59 @@
+@startuml
+!theme plain
+hide empty members
+hide circle
+skinparam linetype ortho
+
+entity "local_multidash_dash" as dash {
+  * id : int
+  --
+  * name : char(255)
+  description : text
+  * descriptionformat : int
+  * standard : int(1)
+  ownerid : int <<FK user>>
+  * enabled : int(1)
+  * sortorder : int
+  sections : text (JSON)
+  * drawer : int(1)
+  * showtitle : int(1)
+  * showdescription : int(1)
+  * surface : char(20)
+  * density : char(20)
+  * accent : char(80)
+  * width : char(20)
+  * usermodified : int <<FK user>>
+  * timecreated : int
+  * timemodified : int
+}
+
+entity "local_multidash_assign" as assign {
+  * id : int
+  --
+  * dashboardid : int <<FK>>
+  * targettype : char(40)
+  * targetid : int
+  * timecreated : int
+}
+
+entity "block_instances (Moodle)" as bi {
+  * id : int
+  --
+  * pagetypepattern = my-index
+  * subpagepattern = mdash-<id>
+  * parentcontextid : system or user context
+  defaultregion : md-<section>-<column> or side-pre
+}
+
+entity "user_preferences (Moodle)" as up {
+  * name : local_multidash_current,
+    local_multidash_remember,
+    local_multidash_collapsed
+  * value
+}
+
+dash ||--o{ assign : is given by
+dash ||--o{ bi : holds
+dash ||--o{ up : is chosen in
+
+@enduml

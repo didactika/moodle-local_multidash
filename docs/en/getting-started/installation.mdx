@@ -1,0 +1,40 @@
+---
+title: Installation
+summary: Requirements, and how to install the plugin from a release or from Git.
+order: 10
+---
+
+**Requirements:** Moodle 4.5 to 5.2, with the PHP version your Moodle release requires, and a theme based on Boost. Moodle 5.3 has a line of its own with the same features.
+
+| Moodle | Branch | Releases |
+|---|---|---|
+| 4.5 to 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
+| 5.3 | `main` | `X.Y.Z-m503` |
+
+<Tabs>
+  <TabItem label="From a release">
+    Download the latest release ZIP, go to **Site administration > Plugins > Install plugins**, upload the file and follow the prompts.
+  </TabItem>
+  <TabItem label="From Git">
+```bash
+cd /path/to/moodle
+# Moodle 4.5 and 5.0
+git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_multidash.git local/multidash
+# Moodle 5.1 and 5.2
+git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_multidash.git public/local/multidash
+php admin/cli/upgrade.php
+```
+  </TabItem>
+</Tabs>
+
+## What the installation does
+
+- It adds the category **Site administration > Appearance > Multiple dashboards**, with the pages **Site dashboards**, **All dashboards** and **Settings**.
+- It lists the standard Dashboard of Moodle as **Moodle dashboard**, enabled for everyone. Nothing changes for anyone until a dashboard of the site is enabled and given to some people.
+- It gives the capabilities to the roles in the table of [Settings and capabilities](page:reference/settings-and-capabilities#capabilities): every authenticated user may use and change between the dashboards they are given; managers may prepare them.
+
+The next step is to [prepare a first dashboard](page:getting-started/quick-start).
+
+## Uninstall
+
+Uninstalling deletes the dashboards of the plugin, their blocks, who could see them and what each person chose, such as the dashboard they were using and the sections they folded. The standard Dashboard of Moodle, and what each person put on it, stay as they were.

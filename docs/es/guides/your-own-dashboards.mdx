@@ -1,0 +1,44 @@
+---
+title: Sus propios paneles
+summary: Copie un panel para cambiarlo a su gusto, o empiece uno propio, y consérvelos en Mis paneles.
+order: 80
+---
+
+Las personas con la capacidad `local/multidash:manageown` pueden hacer sus propios paneles. Un panel personal solo lo ve su dueño, y aparece en **Cambiar de panel** después de los paneles del sitio. Por defecto, ningún rol tiene la capacidad salvo los gestores; el sitio la concede a los roles que desee.
+
+## Copiar el panel que está usando
+
+<Steps>
+1. Abra el panel del que desea partir.
+2. Seleccione **Cambiar de panel** y después **Hacer mi propia copia**.
+3. La copia se abre al momento, con los mismos bloques, secciones y diseño.
+</Steps>
+
+<Screenshot src="asset:own-copy.webp" alt="La copia Teaching (copy) recién hecha, con el aviso de que es su propia copia" caption="Su propia copia, lista para cambiarla." url="/local/multidash/view.php" />
+
+Un aviso indica que esta es su propia copia. Su nombre es el nombre del original seguido de *(copia)*; cámbielo con **Nombre y descripción** en modo de edición.
+
+La copia ya está en **Cambiar de panel**, bajo **Míos**, después de los paneles del sitio bajo **Del sitio**. El menú también ofrece **Editar este panel** y, bajo **Gestionar**, **Mis paneles**: la lista de los paneles que ha hecho.
+
+<Screenshot src="asset:switcher-own.webp" alt="El menú Cambiar de panel sobre Teaching (copy), con los grupos Del sitio y Míos, Editar este panel, y Mis paneles, Paneles del sitio y Todos los paneles bajo Gestionar" caption="Sus propios paneles en el menú." url="/my/" />
+
+**Hacer mi propia copia** está en el menú cuando está en un panel del sitio; en uno propio, **Duplicar** en **Mis paneles** lo copia.
+
+Active el **Modo de edición** para cambiarla: añada, mueva y quite bloques, secciones y columnas, y cambie su diseño, como se describe en [Organizar secciones y columnas](page:guides/arrange-sections) y [Diseñar un panel](page:guides/design). Nadie más la ve, así que no tiene **Quién puede verlo**.
+
+## Mis paneles
+
+**Mis paneles** enumera los paneles que ha hecho.
+
+<Screenshot src="asset:mine.webp" alt="La página Mis paneles con un panel personal y sus acciones" caption="Los paneles que ha hecho para usted." url="/local/multidash/mine.php" />
+
+- **Volver a mi panel**: volver al panel que estaba usando.
+- **Nuevo panel**: empezar un panel propio a partir de los bloques del panel estándar.
+- **Buscar en sus paneles** por nombre.
+- Uno de sus paneles: su nombre, su descripción, su disposición y su número de bloques. Arrástrelo por su asa para cambiar el orden en **Cambiar de panel**.
+- Sus acciones: **Editar**, **Vista previa** y **Más acciones**, con **Duplicar**, **Exportar** y **Eliminar**.
+
+**Exportar todos** guarda todos los paneles de la lista en un fichero, para conservarlo o para importarlo en otro sitio. Consulte [Importación y exportación](page:guides/import-and-export).
+
+> [!NOTE]
+> Sus paneles se eliminan cuando se elimina su cuenta. Quien tiene `local/multidash:viewothers` puede verlos y previsualizarlos en **Todos los paneles**, y eliminarlos si además tiene `local/multidash:managesite`.

@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "addAudienceTypes" as addAudienceTypes {
+  state "Hook" as Hook
+  state "Registered" as Registered
+
+  [*] --> Hook : System needs the kinds of audience
+  Hook --> Registered : Integration adds a valid kind
+  Hook --> Hook : System leaves out an invalid kind
+  Registered --> [*] : System uses the kind
+
+  note on link
+    Integration: adds a kind
+    System: checks and uses it
+  end note
+}
+
+@enduml

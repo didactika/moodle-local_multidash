@@ -1,0 +1,46 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+left to right direction
+
+class "Dashboard page" as page <<boundary>>
+class "Edit tools" as edit <<boundary>>
+class "List of dashboards" as list <<boundary>>
+class "Audience dialog" as dialog <<boundary>>
+class "Import dialog" as importdialog <<boundary>>
+class "Dashboard hook" as hook <<control>>
+class "Observer" as observer <<control>>
+class "Resolver" as resolver <<control>>
+class "Dashboard manager" as manager <<control>>
+class "Block pages" as blocks <<control>>
+class "Exporter" as exporter <<control>>
+class "Importer" as importer <<control>>
+class "Registry" as registry <<control>>
+class "Dashboard" as dashboard <<entity>>
+class "Audience rule" as rule <<entity>>
+class "Block" as block <<entity>>
+class "Choice" as choice <<entity>>
+
+hook --> resolver
+page --> resolver
+resolver --> registry
+resolver --> dashboard
+resolver --> rule
+resolver --> choice
+edit --> manager
+list --> manager
+dialog --> manager
+manager --> dashboard
+manager --> rule
+manager --> blocks
+blocks --> block
+importdialog --> importer
+importer --> manager
+importer --> registry
+list --> exporter
+exporter --> registry
+observer --> manager
+observer --> rule
+
+@enduml

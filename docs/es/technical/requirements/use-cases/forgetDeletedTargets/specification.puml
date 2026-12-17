@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "forgetDeletedTargets" as forgetDeletedTargets {
+  state "Event" as Event
+  state "Clean" as Clean
+
+  [*] --> Event : Moodle deletes a role, cohort or user
+  Event --> Clean : System deletes the rules that name it
+  Clean --> [*] : System deletes the personal dashboards of a deleted user
+
+  note on link
+    System: deletes a target
+    System: forgets it
+  end note
+}
+
+@enduml

@@ -1,0 +1,11 @@
+@startsalt
+{
+  <b>Who can see it</b>
+  Whoever matches any of these sees the dashboard.
+  [ ] Everyone
+  Roles   | {[x Student] | "Search" }
+  Cohorts | "Search"
+  People  | "Search"
+  [Cancel] | [Save changes]
+}
+@endsalt

@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "exportDashboards" as exportDashboards {
+  state "List" as List
+  state "File" as File
+
+  [*] --> List : Editor opens a list
+  List --> File : Editor selects Export or Export all
+  File --> [*] : System sends the file
+
+  note on link
+    Editor: exports
+    System: writes the file
+  end note
+}
+
+@enduml

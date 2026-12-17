@@ -1,0 +1,44 @@
+---
+title: Your own dashboards
+summary: Copy a dashboard to change it as you like, or start one of your own, and keep them in My dashboards.
+order: 80
+---
+
+People with the capability `local/multidash:manageown` can make dashboards of their own. A personal dashboard is seen only by its owner, and it is listed in **Change dashboard** after the dashboards of the site. By default no role has the capability except managers; the site gives it to the roles it wants.
+
+## Copy the dashboard you are using
+
+<Steps>
+1. Open the dashboard you want to start from.
+2. Select **Change dashboard** and then **Make my own copy**.
+3. The copy opens at once, with the same blocks, sections and design.
+</Steps>
+
+<Screenshot src="asset:own-copy.webp" alt="The copy Teaching (copy) just made, with the notice that it is your own copy" caption="Your own copy, ready to change." url="/local/multidash/view.php" />
+
+A notice says this is your own copy. Its name is the name of the original followed by *(copy)*; change it with **Name and description** in edit mode.
+
+The copy is already in **Change dashboard**, under **Mine**, after the dashboards of the site under **From the site**. The menu also offers **Edit this dashboard** and, under **Manage**, **My dashboards**: the list of the dashboards you made.
+
+<Screenshot src="asset:switcher-own.webp" alt="The Change dashboard menu on Teaching (copy), with the groups From the site and Mine, Edit this dashboard, and My dashboards, Site dashboards and All dashboards under Manage" caption="Your own dashboards in the menu." url="/my/" />
+
+**Make my own copy** is in the menu when you are on a dashboard of the site; on one of your own, **Duplicate** in **My dashboards** copies it.
+
+Turn **Edit mode** on to change it: add, move and remove blocks, sections and columns, and its design, as described in [Arrange sections and columns](page:guides/arrange-sections) and [Design a dashboard](page:guides/design). Nobody else sees it, so it has no **Who can see it**.
+
+## My dashboards
+
+**My dashboards** lists the dashboards you made.
+
+<Screenshot src="asset:mine.webp" alt="The page My dashboards with one personal dashboard and its actions" caption="The dashboards you made for yourself." url="/local/multidash/mine.php" />
+
+- **Back to my dashboard**: return to the dashboard you were using.
+- **New dashboard**: start a dashboard of your own from the blocks of the standard dashboard.
+- **Search your dashboards** by name.
+- A dashboard of yours: its name, its description, its layout and its number of blocks. Drag it by its handle to change the order in **Change dashboard**.
+- Its actions: **Edit**, **Preview**, and **More actions** with **Duplicate**, **Export** and **Delete**.
+
+**Export all** saves every dashboard of the list in one file, to keep it or to import it on another site. See [Import and export](page:guides/import-and-export).
+
+> [!NOTE]
+> Your dashboards are deleted when your account is deleted. Whoever has `local/multidash:viewothers` can see and preview them in **All dashboards**, and delete them if they also have `local/multidash:managesite`.

@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+[*] --> Enabled : created enabled
+[*] --> Disabled : created disabled, duplicated or imported
+Enabled --> Disabled : disabled
+Disabled --> Enabled : enabled
+state Enabled {
+  [*] --> Nobody
+  Nobody --> Given : audience chosen
+  Given --> Nobody : every rule removed
+}
+Enabled --> [*] : deleted
+Disabled --> [*] : deleted
+
+note right of Enabled
+  Only a dashboard of the site has an audience.
+  A personal dashboard is always for its owner,
+  and Moodle dashboard is for everyone.
+end note
+
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as actor
+participant "list/importer.js" as js
+participant "import_form" as form
+participant "importer" as importer
+participant "import_dashboards" as ws
+participant "manager" as manager
+database "local_multidash_*\nblock_instances" as tables
+
+actor -> js : Read the file
+js -> form : process_dynamic_submission(draftid)
+form -> importer : from_draft(), plan()
+importer --> js : dashboards, warnings, missing targets
+actor -> js : choices, Import
+js -> ws : scope, draftid, include, replacements, enable
+ws -> importer : import(...)
+importer -> manager : create, assign
+manager -> tables : dashboards, rules, blocks
+ws --> js : created names and the list
+js --> actor : Result
+
+@enduml

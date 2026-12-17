@@ -1,0 +1,8 @@
+@startsalt
+{
+  <b>Site dashboards</b>
+  [Import] | [<b>Export all</b>] | [+ New dashboard]
+  {# Name | . | .
+  Study | . | [... > Export] }
+}
+@endsalt

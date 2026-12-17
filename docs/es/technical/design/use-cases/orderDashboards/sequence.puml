@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as actor
+participant "list.js" as js
+participant "move_dashboard" as ws
+participant "manager" as manager
+participant "get_dashboards" as get
+database "local_multidash_dash" as dash
+
+actor -> js : drops a row two places up
+js -> ws : id, direction = -2
+ws -> manager : move(dashboard, -2)
+manager -> dash : renumber sortorder in its list
+ws --> js : the first page of the list
+alt the list shows another page
+  js -> get : the page on screen
+  get --> js : rows of the page, total, counts
+end
+js --> actor : the page in the new order
+
+@enduml

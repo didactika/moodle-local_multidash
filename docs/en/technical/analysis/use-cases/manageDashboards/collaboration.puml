@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "Administrator" as Administrator <<actor>>
+class "Dashboard form" as Dashboardform <<boundary>>
+class "Dashboard manager" as Dashboardmanager <<control>>
+class "Dashboard" as Dashboard <<entity>>
+class "Block pages" as Blockpages <<control>>
+class "Block" as Block <<entity>>
+class "List of dashboards" as Listofdashboards <<boundary>>
+
+Administrator --> Dashboardform : 1: name, description, status
+Dashboardform --> Dashboardmanager : 2: create(data)
+Dashboardmanager --> Dashboard : 3: stores
+Dashboardmanager --> Blockpages : 4: add_welcome, copy_standard
+Blockpages --> Block : 5: creates
+Listofdashboards --> Dashboardmanager : 6: duplicate / delete
+
+@enduml

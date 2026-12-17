@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "arrangeSections" as arrangeSections {
+  state "Editing" as Editing
+  state "Saving" as Saving
+
+  [*] --> Editing : Editor turns edit mode on
+  Editing --> Saving : Editor adds, splits, resizes, moves or removes a section
+  Saving --> Editing : System saves the sections and moves the blocks
+  Saving --> Editing : System refuses and restores the layout
+  Editing --> [*] : Editor selects Done
+
+  note on link
+    Editor: changes the layout
+    System: cleans, saves and moves the blocks
+  end note
+}
+
+@enduml

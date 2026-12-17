@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+participant "resolver / form / exporter" as caller
+participant "registry" as registry
+participant "hook manager" as hooks
+participant "audience_types" as hook
+participant "local_example callback" as plugin
+
+caller -> registry : types()
+registry -> hook : add(everyone, role, cohort, user)
+registry -> hooks : dispatch(hook)
+hooks -> plugin : audience_types(hook)
+plugin -> hook : add(new team())
+registry --> caller : kinds by name
+
+@enduml

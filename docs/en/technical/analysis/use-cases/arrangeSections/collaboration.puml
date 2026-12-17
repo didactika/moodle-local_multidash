@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+hide empty members
+skinparam linetype polyline
+top to bottom direction
+
+class "Editor" as Editor <<actor>>
+class "Edit tools" as Edittools <<boundary>>
+class "Edit controller" as Editcontroller <<control>>
+class "Layout" as Layout <<control>>
+class "Block pages" as Blockpages <<control>>
+class "Block" as Block <<entity>>
+
+Editor --> Edittools : 1: changes the layout
+Edittools --> Editcontroller : 2: new sections
+Editcontroller --> Layout : 3: from_data, relocations
+Editcontroller --> Blockpages : 4: relocate(moves)
+Blockpages --> Block : 5: new region
+
+@enduml

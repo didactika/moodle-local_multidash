@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as actor
+participant "export.php" as page
+participant "exporter" as exporter
+participant "audience type" as type
+database "local_multidash_dash\nblock_instances" as tables
+
+actor -> page : Export all (scope, sesskey)
+page -> exporter : export(dashboards of the list)
+exporter -> tables : fields, layout, design, blocks
+exporter -> type : export_target(id) for each rule
+exporter --> page : {format, version, exported, dashboards}
+page --> actor : dashboards-20261209.json
+
+@enduml

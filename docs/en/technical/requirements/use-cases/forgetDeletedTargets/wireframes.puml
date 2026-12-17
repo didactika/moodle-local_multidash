@@ -1,0 +1,6 @@
+@startsalt
+{
+  <b>No screen</b>
+  Runs when Moodle deletes a role, a cohort or a user.
+}
+@endsalt

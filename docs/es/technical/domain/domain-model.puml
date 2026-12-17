@@ -1,0 +1,49 @@
+@startuml
+!theme plain
+hide empty members
+hide circle
+skinparam linetype polyline
+skinparam nodesep 60
+skinparam ranksep 70
+top to bottom direction
+
+package "Level 1 - Core" <<level1>> {
+  class Dashboard {
+    name
+    ownerid
+    standard
+    enabled
+    sortorder
+  }
+}
+
+package "Level 2 - Structural" <<level2>> {
+  class Layout
+  class AudienceRule
+  class Block
+}
+
+package "Level 3 - Detail" <<level3>> {
+  class Section
+  class Design
+  class AudienceType
+  class Choice
+}
+
+package "Level 4 - Support" <<level4>> {
+  class ExchangeFile
+  class Settings
+}
+
+Dashboard "1" *-down- "1" Layout : is laid out by
+Dashboard "1" *-down- "1" Design : is styled by
+Dashboard "1" o-down- "0..*" AudienceRule : is given by
+Dashboard "1" *-down- "0..*" Block : holds
+Layout "1" *-down- "1..12" Section : splits into
+Block "0..*" -down- "0..1" Section : sits in a column of
+AudienceRule "0..*" -down- "1" AudienceType : is of
+Choice "0..*" -down- "1" Dashboard : points to
+ExchangeFile ..> Dashboard : creates
+Settings ..> Choice : decides whether it is kept
+
+@enduml

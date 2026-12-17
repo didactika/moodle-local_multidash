@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "openDashboard" as openDashboard {
+  state "Resolving" as Resolving
+  state "Standard" as Standard
+  state "Shown" as Shown
+
+  [*] --> Resolving : User opens Dashboard
+  Resolving --> Standard : System finds no dashboard of the plugin, or Moodle dashboard
+  Resolving --> Shown : System sends the person to their dashboard
+  Shown --> Shown : User folds or opens a section
+  Shown --> [*] : User leaves
+  Standard --> [*] : User leaves
+
+  note on link
+    User: opens Dashboard
+    System: finds and draws their dashboard
+  end note
+}
+
+@enduml

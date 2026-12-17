@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+
+state "manageDashboards" as manageDashboards {
+  state "Form" as Form
+  state "Editing" as Editing
+  state "Listed" as Listed
+
+  [*] --> Form : Administrator selects New dashboard
+  Form --> Form : System asks for a name
+  Form --> Editing : System creates the dashboard with the blocks of the default Dashboard
+  Editing --> [*] : Administrator selects Done
+  [*] --> Listed : Administrator opens Site dashboards
+  Listed --> Listed : System duplicates or deletes after confirming
+  Listed --> [*] : Administrator leaves
+
+  note on link
+    Administrator: creates, duplicates or deletes
+    System: keeps blocks, audience and choices consistent
+  end note
+}
+
+@enduml

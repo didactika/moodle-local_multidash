@@ -1,0 +1,69 @@
+---
+title: Gestionar la lista de paneles
+summary: Ordene, busque, active, desactive, duplique, exporte y elimine los paneles del sitio.
+order: 60
+---
+
+**Administración del sitio > Apariencia > Varios paneles > Paneles del sitio** enumera los paneles del sitio, para quien tiene `local/multidash:managesite`.
+
+<Screenshot src="asset:manage-marked.webp" alt="La página Paneles del sitio, con sus partes numeradas: los botones Importar, Exportar todos y Nuevo panel, la búsqueda, los filtros de estado y la lista" caption="Los paneles del sitio, con las partes de la página numeradas." url="/local/multidash/manage.php" />
+
+| # | Parte | Para qué sirve |
+|---|---|---|
+| 1 | [Las acciones de la página](#1-las-acciones-de-la-página) | Importar, exportar todos los paneles y crear uno. |
+| 2 | [Búsqueda](#2-búsqueda) | Encontrar un panel por su nombre. |
+| 3 | [Los filtros de estado](#3-los-filtros-de-estado) | Mostrar solo los paneles activados o los desactivados. |
+| 4 | [La lista](#4-la-lista) | Los paneles, en su orden, con lo que es cada uno y sus acciones. |
+
+## 1. Las acciones de la página
+
+| Botón | Qué hace |
+|---|---|
+| **Importar** | Crear paneles a partir de un fichero. Consulte [Importación y exportación](page:guides/import-and-export). |
+| **Exportar todos** | Guardar todos los paneles de la lista en un fichero. |
+| **Nuevo panel** | Consulte [Crear un panel](page:guides/create-a-dashboard). |
+
+## 2. Búsqueda
+
+**Buscar paneles** acota la lista a medida que escribe, por las palabras del nombre o de la descripción.
+
+## 3. Los filtros de estado
+
+**Todos**, **Activados** y **Desactivados**, cada uno con cuántos hay. Seleccione uno para mostrar solo esos paneles; el botón de al lado borra la búsqueda y el filtro.
+
+## 4. La lista
+
+Cada fila es un panel:
+
+- **El asa**, al principio: arrástrela, o ponga el foco en ella y pulse las teclas de flecha arriba y abajo, para cambiar el orden.
+- **Nombre**, con la descripción debajo.
+- **Disposición**: cuántas secciones tiene el panel y si conserva el cajón de bloques.
+- **Bloques**: cuántos bloques tiene.
+- **Quién puede verlo**: la audiencia del panel, en etiquetas. Un panel para el que no se ha elegido a nadie muestra la etiqueta de aviso **Nadie todavía**.
+- **Estado**: **Activado** o **Desactivado**.
+- Las acciones: **Editar**, **Vista previa**, **Quién puede verlo** y **Más acciones**. Una acción que una fila no puede realizar, como **Quién puede verlo** del **Panel de Moodle**, se muestra desactivada.
+
+La lista cabe en la ventana: en un ordenador se desplaza dentro de su tarjeta, y **Filas por página**, debajo, elige cuántas filas muestra.
+
+## El orden
+
+El orden de la lista es el orden de **Cambiar de panel**, y **quien puede ver varios paneles empieza por el primero**. Coloque primero los paneles que deban encontrarse primero. **Panel de Moodle** tiene un lugar en el orden como cualquier otro.
+
+Mientras haya una búsqueda o un filtro aplicados, las asas están desactivadas: bórrelos para ordenar la lista.
+
+## Más acciones
+
+<Screenshot src="asset:row-menu.webp" alt="El menú Más acciones de la fila Study, abierto, con Desactivar, Duplicar, Exportar y Eliminar" caption="Las acciones que no se usan a diario." url="/local/multidash/manage.php" />
+
+- **Desactivar** o **Activar**: nadie ve un panel desactivado, pero conserva sus bloques y su audiencia.
+- **Duplicar**: una copia al final de la lista, desactivada y sin nadie que la vea.
+- **Exportar**: guardar este panel en un fichero.
+- **Eliminar**: eliminar el panel y sus bloques, tras confirmarlo. Las personas que lo usaban vuelven a otro panel que puedan ver, o al estándar. No se puede deshacer.
+
+## Panel de Moodle
+
+La fila **Panel de Moodle**, con la insignia **Moodle**, es el Área personal estándar de Moodle. Se puede mover, activar y desactivar, pero no duplicar, exportar ni eliminar, y su audiencia son todos. **Editar** abre **Área personal predeterminada** de Moodle, para quien pueda cambiarla. Quien lo edita desde el **Área personal** cambia una copia propia; la página se lo indica a quien puede cambiar la predeterminada, con un enlace a ella. Cuando está desactivado, nadie lo encuentra en **Cambiar de panel**; quien no tiene ningún otro panel sigue recibiendo el Área personal estándar.
+
+## Filas por página
+
+**Filas por página**, al pie de la lista, elige cuántos paneles se muestran a la vez; las flechas que hay a su lado pasan de una página a otra.
