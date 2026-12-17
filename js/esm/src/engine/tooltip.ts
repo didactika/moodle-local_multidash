@@ -36,6 +36,18 @@ const load = async(): Promise<TooltipClass | null> => {
     }
 };
 
+/**
+ * Keep a tooltip from opening. Moodle already waits for it to be shown, as it heard it was about to be, so it is told that it
+ * is done: its tests would wait for it for ever.
+ *
+ * @param event What Bootstrap says before it shows a tooltip.
+ */
+export const keepClosed = (event: Event): void => {
+    event.preventDefault();
+    const {jQuery} = window as unknown as {jQuery?: (target: EventTarget | null) => {trigger: (name: string) => void}};
+    jQuery?.(event.target).trigger('shown.bs.tooltip');
+};
+
 /** The parts of the page that belong to the plugin. */
 const OWN = '.lmd, [data-region="local_multidash-design"], .path-local-multidash .modal, .path-admin-local-multidash .modal';
 
@@ -60,7 +72,7 @@ export const holdTooltipsToPointer = (): void => {
     document.addEventListener('show.bs.tooltip', (event) => {
         const element = tipped(event.target);
         if (element && !element.matches(':hover') && !element.matches(':focus-visible')) {
-            event.preventDefault();
+            keepClosed(event);
         }
     }, true);
     const hide = (element: HTMLElement | null): void => {

@@ -16,7 +16,7 @@ import {createPortal} from 'react-dom';
 import {lastPage, pageRange} from '../../lib/paging';
 import type {Text} from '../../types';
 import {place as float} from '../../lib/float';
-import {dropTooltips, tooltip} from '../../engine/tooltip';
+import {dropTooltips, keepClosed, tooltip} from '../../engine/tooltip';
 
 /** The icons already read from the markup the server wrote, by that markup. */
 const ICONS = new Map<string, {tag: string; className: string; src: string}>();
@@ -134,9 +134,8 @@ export function Menu({button, label, name, active = false, small = false, place 
             return undefined;
         }
         dropTooltips(button);
-        const still = (event: Event): void => event.preventDefault();
-        button.addEventListener('show.bs.tooltip', still);
-        return () => button.removeEventListener('show.bs.tooltip', still);
+        button.addEventListener('show.bs.tooltip', keepClosed);
+        return () => button.removeEventListener('show.bs.tooltip', keepClosed);
     }, [open]);
 
     useEffect(() => {

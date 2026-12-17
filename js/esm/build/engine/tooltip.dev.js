@@ -23,6 +23,11 @@ const load = /* @__PURE__ */ __name(async () => {
     return null;
   }
 }, "load");
+const keepClosed = /* @__PURE__ */ __name((event) => {
+  event.preventDefault();
+  const { jQuery } = window;
+  jQuery?.(event.target).trigger("shown.bs.tooltip");
+}, "keepClosed");
 const OWN = '.lmd, [data-region="local_multidash-design"], .path-local-multidash .modal, .path-admin-local-multidash .modal';
 let held = false;
 const holdTooltipsToPointer = /* @__PURE__ */ __name(() => {
@@ -35,7 +40,7 @@ const holdTooltipsToPointer = /* @__PURE__ */ __name(() => {
   document.addEventListener("show.bs.tooltip", (event) => {
     const element = tipped(event.target);
     if (element && !element.matches(":hover") && !element.matches(":focus-visible")) {
-      event.preventDefault();
+      keepClosed(event);
     }
   }, true);
   const hide = /* @__PURE__ */ __name((element) => {
@@ -87,6 +92,7 @@ const dropTooltips = /* @__PURE__ */ __name((root) => {
 export {
   dropTooltips,
   holdTooltipsToPointer,
+  keepClosed,
   tooltip
 };
 //# sourceMappingURL=tooltip.dev.js.map
