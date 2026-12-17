@@ -114,6 +114,8 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-menu] > .dropdown-menu { top: 100%; left: 0; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-menu] > .dropdown-menu-end { right: 0; left: auto; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropup[data-menu] > .dropdown-menu { top: auto; bottom: 100%; margin-top: 0; margin-bottom: .125rem; }
+// The menu of the rows per page only lists numbers, so it is as wide as its button.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-menu="perpage"] > .dropdown-menu { min-width: 100%; }
 // The menu fades and slides in. Popper places it with a transform, so the motion uses translate and scale, which add to that
 // transform instead of replacing it: a transform here would hold the menu over its button until the motion ends and then jump.
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-menu.show { animation: lmd-menu-in 140ms cubic-bezier(.2, 0, 0, 1); }
@@ -147,8 +149,13 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item:active { background-color: var(--lmd-primary-soft); color: var(--lmd-primary-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active { font-weight: 600; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active:hover { background-color: var(--lmd-primary-soft-2); }
+// The chosen item has a check at its end, the one of the options of a select.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active::after { content: ""; flex: none; width: .3rem; height: .6rem; margin-inline: auto .25rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-1px); }
+// In the menu of the rows per page the check is closer to its number, so the menu stays as wide as its button.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-menu="perpage"] .dropdown-item { gap: .375rem; }
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-menu="perpage"] .dropdown-item.active::after { margin-right: 0; }
 // Moodle marks the item of what is on screen (aria-current) with a check in the padding before its text, and the items here have
-// less padding, so the check would cover the text. The tint of a chosen item marks it enough.
+// less padding, so the check would cover the text. The chosen item has its own check, at its end.
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item[aria-current="true"]::before { content: none; display: none; }
 // Newer Moodle marks the current item (dropdown-item-active) and pushes every item of its menu aside for a check drawn there;
 // the check is left out here, so the items keep their place.
@@ -205,6 +212,8 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-group:has(> .btn-icon.btn-sm) > .btn.btn-icon { border-radius: var(--lmd-radius-icon-sm); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-group:has(> .btn-icon.btn-link) { gap: 0; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="pager"] .btn-group > .btn-icon { width: var(--lmd-h-sm); }
+// The arrows of the pager keep the size of the text beside them.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region="pager"] .btn-icon { font-size: .8125rem; }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.page-link, .pagination a, [data-region="pager"] a, [data-region="pager"] .btn):is(:hover, :focus, :active) { text-decoration: none; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .pagination .page-item .page-link { border-radius: var(--lmd-radius-btn); }
