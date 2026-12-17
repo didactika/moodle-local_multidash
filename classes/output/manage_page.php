@@ -24,7 +24,7 @@ use local_multidash\dashboard\store;
  * them all.
  *
  * The page writes an element with everything the list shows but its rows, and a placeholder in the shape of the list; the
- * module local_multidash/list/index draws the list in its place with the templates of the plugin, asks the web services of the
+ * module local_multidash/list draws the list in its place with the templates of the plugin, asks the web services of the
  * plugin for the page the address names, which the server searches, filters and pages, and for what changes.
  *
  * @package    local_multidash
@@ -103,7 +103,7 @@ class manage_page {
     public function render(): string {
         global $OUTPUT, $PAGE;
 
-        $PAGE->requires->js_call_amd('local_multidash/list/index', 'init', ['[data-region="local_multidash-list"]']);
+        $PAGE->requires->js_call_amd('local_multidash/list', 'init', ['[data-region="local_multidash-list"]']);
         $placeholder = $OUTPUT->render_from_template('local_multidash/list/placeholder', self::placeholder($this->skeleton()));
         return \html_writer::div($placeholder, '', [
             'data-region' => 'local_multidash-list',

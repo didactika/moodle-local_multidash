@@ -25,7 +25,7 @@ Diseño: [README](../../../design/use-cases/manageDashboards/README.md)
 | `dashboard_form`, `details_form` | formularios | `classes/form/` | sí |
 | `duplicate_dashboard`, `delete_dashboard` | servicios web | `classes/external/` | sí |
 | Página de panel nuevo | página | `edit.php` | sí |
-| Lista | AMD | `amd/src/list/index.js` | sí |
+| Lista | AMD | `amd/src/list.js` | sí |
 
 ## Pruebas
 

@@ -23,7 +23,7 @@ Design: [README](../../../design/use-cases/chooseAudience/README.md)
 | `audience` | value object | `classes/audience/audience.php` | yes |
 | `assignment_store` | class | `classes/audience/assignment_store.php` | yes |
 | Kinds of audience | classes | `classes/audience/type/` | yes |
-| Dialog | AMD | `amd/src/common/modalform.js` | yes |
+| Dialog | AMD | `amd/src/local/common/modalform.js` | yes |
 
 ## Tests
 

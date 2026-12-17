@@ -23,7 +23,7 @@ Diseño: [README](../../../design/use-cases/chooseAudience/README.md)
 | `audience` | objeto de valor | `classes/audience/audience.php` | sí |
 | `assignment_store` | clase | `classes/audience/assignment_store.php` | sí |
 | Tipos de audiencia | clases | `classes/audience/type/` | sí |
-| Diálogo | AMD | `amd/src/common/modalform.js` | sí |
+| Diálogo | AMD | `amd/src/local/common/modalform.js` | sí |
 
 ## Pruebas
 

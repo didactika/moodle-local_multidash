@@ -28,10 +28,10 @@ sourceOfTruth: code
 | `classes/privacy/provider.php` | The Privacy API. | UC-012 |
 | `amd/src/repository.js` | Every web service call of the pages. | all |
 | `amd/src/selectors.js` | The elements the scripts look for, by page. | all |
-| `amd/src/list/` | The lists and the import dialog. | UC-004, UC-010, UC-011 |
-| `amd/src/edit/` | Edit mode: sections, columns and the design panel. | UC-005, UC-006 |
-| `amd/src/view/` | Folding sections and **Remember my choice** of **Change dashboard**. | UC-001, UC-002 |
-| `amd/src/common/` | Drag and keys, menus, dialogs, tables, tooltips, texts. | all |
+| `amd/src/list.js`, `amd/src/local/list/` | The lists and the import dialog. | UC-004, UC-010, UC-011 |
+| `amd/src/edit.js`, `amd/src/local/edit/` | Edit mode: sections, columns and the design panel. | UC-005, UC-006 |
+| `amd/src/fold.js`, `amd/src/switcher.js` | Folding sections and **Remember my choice** of **Change dashboard**. | UC-001, UC-002 |
+| `amd/src/local/common/` | Drag and keys, menus, dialogs, tables, tooltips, texts. | all |
 | `templates/` | Mustache templates of `view`, `edit` and `list`. | all |
 | `db/` | `install.xml`, `access.php`, `services.php`, `hooks.php`, `events.php`. | all |
 | `tests/` | PHPUnit tests and the Behat feature. | all |

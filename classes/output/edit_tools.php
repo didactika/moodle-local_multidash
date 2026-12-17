@@ -24,7 +24,7 @@ use local_multidash\dashboard\style;
 /**
  * The tools of edit mode that change a dashboard on the dashboard itself: the Design panel, which shows every change on the
  * page as it is made, and the tools of each section (how its columns are split, how wide each one is, its place and removing
- * it), drawn in the sections themselves. On this line of the plugin they are the module local_multidash/edit/index.
+ * it), drawn in the sections themselves. On this line of the plugin they are the module local_multidash/edit.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -89,7 +89,7 @@ class edit_tools {
     public static function render(dashboard $dashboard, array $spares = []): string {
         global $PAGE;
 
-        $PAGE->requires->js_call_amd('local_multidash/edit/index', 'init', ['[data-region="local_multidash-edittools-props"]']);
+        $PAGE->requires->js_call_amd('local_multidash/edit', 'init', ['[data-region="local_multidash-edittools-props"]']);
         return \html_writer::span('', '', [
             'data-region' => 'local_multidash-edittools-props',
             'data-props' => json_encode(self::props($dashboard, $spares)),

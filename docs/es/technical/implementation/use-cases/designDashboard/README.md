@@ -21,8 +21,8 @@ Diseño: [README](../../../design/use-cases/designDashboard/README.md)
 | --- | --- | --- | --- |
 | `save_design` | servicio web | `classes/external/save_design.php` | sí |
 | `style` | clase | `classes/dashboard/style.php` | sí |
-| Panel de diseño | AMD | `amd/src/edit/design.js` | sí |
-| Colores del tema | AMD | `amd/src/edit/themecolours.js` | sí |
+| Panel de diseño | AMD | `amd/src/local/edit/design.js` | sí |
+| Colores del tema | AMD | `amd/src/local/edit/themecolours.js` | sí |
 | Estilos del diseño | SCSS | `scss/_dashboard.scss` | sí |
 
 ## Pruebas

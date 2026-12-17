@@ -15,7 +15,7 @@ sourceOfTruth: code
 | RF-002 | Una persona que puede ver varios paneles cambia entre ellos, y la elección se puede conservar para las sesiones siguientes. | Debe | `classes/audience/resolver.php`, `classes/preferences.php`, `classes/external/set_remember.php` | UC-002 |
 | RF-003 | Un administrador crea, renombra, duplica y elimina los paneles del sitio; uno nuevo empieza con los bloques del Área personal predeterminada. | Debe | `classes/dashboard/manager.php` | UC-003 |
 | RF-004 | Un administrador ordena, activa y desactiva los paneles del sitio; el orden decide cuál se encuentra primero. | Debe | `classes/external/move_dashboard.php`, `classes/external/set_enabled.php` | UC-004 |
-| RF-005 | Un panel se dispone en hasta 12 secciones de 1 a 4 columnas, cuyas anchuras se eligen o se arrastran; los bloques siguen la disposición. | Debe | `classes/dashboard/layout.php`, `amd/src/edit/` | UC-005 |
+| RF-005 | Un panel se dispone en hasta 12 secciones de 1 a 4 columnas, cuyas anchuras se eligen o se arrastran; los bloques siguen la disposición. | Debe | `classes/dashboard/layout.php`, `amd/src/edit.js`, `amd/src/local/edit/` | UC-005 |
 | RF-006 | Un panel tiene un diseño: título, descripción, anchura de la página, cajón de bloques, marco de los bloques, espacio y un color del tema. | Debería | `classes/external/save_design.php` | UC-006 |
 | RF-007 | Un panel del sitio se asigna a todos, a roles, a cohortes o a personas. | Debe | `classes/form/audience_form.php` | UC-007 |
 | RF-008 | Una persona autorizada copia un panel o empieza uno nuevo que solo ve ella, y los gestiona en Mis paneles. | Debería | `copy.php`, `mine.php` | UC-008 |
@@ -25,7 +25,7 @@ sourceOfTruth: code
 | RF-012 | Eliminar un rol, una cohorte o un usuario en Moodle quita lo que apuntaba a él. | Debe | `classes/observer.php` | UC-012 |
 | RF-013 | Otros plugins añaden tipos de audiencia mediante un gancho. | Podría | `classes/hook/audience_types.php` | UC-013 |
 | RF-014 | Los paneles pueden ser la página de inicio del sitio. | Podría | `classes/hook_callbacks.php` | UC-001 |
-| RF-015 | Cada persona puede plegar las secciones, según lo permita el sitio. | Podría | `amd/src/view/fold.js`, `classes/preferences.php` | UC-001 |
+| RF-015 | Cada persona puede plegar las secciones, según lo permita el sitio. | Podría | `amd/src/fold.js`, `classes/preferences.php` | UC-001 |
 | RF-016 | Cada acción de las listas y del modo edición es una función de servicio web. | Debería | `db/services.php` | UC-004, UC-005, UC-006, UC-010, UC-011 |
 
 ## No funcionales

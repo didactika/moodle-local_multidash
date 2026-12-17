@@ -15,7 +15,7 @@ sourceOfTruth: code
 | RF-002 | A person who can see several dashboards changes between them, and the choice can be kept for the next sessions. | Must | `classes/audience/resolver.php`, `classes/preferences.php`, `classes/external/set_remember.php` | UC-002 |
 | RF-003 | An administrator creates, renames, duplicates and deletes the dashboards of the site; a new one starts with the blocks of the default Dashboard. | Must | `classes/dashboard/manager.php` | UC-003 |
 | RF-004 | An administrator orders, enables and disables the dashboards of the site; the order decides which one is found first. | Must | `classes/external/move_dashboard.php`, `classes/external/set_enabled.php` | UC-004 |
-| RF-005 | A dashboard is laid out in up to 12 sections of 1 to 4 columns whose widths are chosen or dragged; blocks follow the layout. | Must | `classes/dashboard/layout.php`, `amd/src/edit/` | UC-005 |
+| RF-005 | A dashboard is laid out in up to 12 sections of 1 to 4 columns whose widths are chosen or dragged; blocks follow the layout. | Must | `classes/dashboard/layout.php`, `amd/src/edit.js`, `amd/src/local/edit/` | UC-005 |
 | RF-006 | A dashboard has a design: title, description, page width, block drawer, frame of the blocks, space and a colour of the theme. | Should | `classes/external/save_design.php` | UC-006 |
 | RF-007 | A dashboard of the site is given to everyone, to roles, to cohorts or to people. | Must | `classes/form/audience_form.php` | UC-007 |
 | RF-008 | A person allowed to copies a dashboard or starts a new one that only they see, and manages them in My dashboards. | Should | `copy.php`, `mine.php` | UC-008 |
@@ -25,7 +25,7 @@ sourceOfTruth: code
 | RF-012 | Deleting a role, a cohort or a user in Moodle removes what pointed to it. | Must | `classes/observer.php` | UC-012 |
 | RF-013 | Other plugins add kinds of audience through a hook. | Could | `classes/hook/audience_types.php` | UC-013 |
 | RF-014 | The dashboards can be the start page of the site. | Could | `classes/hook_callbacks.php` | UC-001 |
-| RF-015 | Sections can be folded by each person, as the site allows. | Could | `amd/src/view/fold.js`, `classes/preferences.php` | UC-001 |
+| RF-015 | Sections can be folded by each person, as the site allows. | Could | `amd/src/fold.js`, `classes/preferences.php` | UC-001 |
 | RF-016 | Every action of the lists and of edit mode is a web service function. | Should | `db/services.php` | UC-004, UC-005, UC-006, UC-010, UC-011 |
 
 ## Non-functional

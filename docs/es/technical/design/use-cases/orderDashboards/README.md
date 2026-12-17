@@ -23,7 +23,7 @@ Análisis: [README](../../../analysis/use-cases/orderDashboards/README.md)
 | `set_enabled::execute` | servicio web | `classes/external/set_enabled.php:54` |
 | `manager::move` | servicio | `classes/dashboard/manager.php:157` |
 | `store::move` | repositorio | `classes/dashboard/store.php:291` |
-| `dragsort.js` | AMD | `amd/src/common/dragsort.js` |
+| `local/common/dragsort.js` | AMD | `amd/src/local/common/dragsort.js` |
 
 ## Secuencia
 

@@ -22,8 +22,8 @@ Diseño: [README](../../../design/use-cases/orderDashboards/README.md)
 | `move_dashboard`, `set_enabled` | servicios web | `classes/external/` | sí |
 | `list_result` | clase | `classes/external/list_result.php` | sí |
 | `manager::move`, `manager::set_enabled` | métodos | `classes/dashboard/manager.php` | sí |
-| Arrastre y teclas | AMD | `amd/src/common/dragsort.js` | sí |
-| Lista | AMD | `amd/src/list/index.js`, `amd/src/list/view.js` | sí |
+| Arrastre y teclas | AMD | `amd/src/local/common/dragsort.js` | sí |
+| Lista | AMD | `amd/src/list.js`, `amd/src/local/list/view.js` | sí |
 
 ## Pruebas
 

@@ -22,7 +22,7 @@ Design: [README](../../../design/use-cases/reviewAllDashboards/README.md)
 | Report page | page | `report.php` | yes |
 | `dashboard_list` | class | `classes/output/dashboard_list.php` | yes |
 | `get_dashboards`, `delete_dashboard` | web services | `classes/external/` | yes |
-| List | AMD | `amd/src/list/` | yes |
+| List | AMD | `amd/src/list.js`, `amd/src/local/list/` | yes |
 
 ## Tests
 

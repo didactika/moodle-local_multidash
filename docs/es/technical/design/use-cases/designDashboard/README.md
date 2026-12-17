@@ -21,8 +21,8 @@ Análisis: [README](../../../analysis/use-cases/designDashboard/README.md)
 | --- | --- | --- |
 | `save_design::execute` | servicio web | `classes/external/save_design.php:69` |
 | `style` | comprobaciones de valores | `classes/dashboard/style.php` |
-| `edit/design.js` | AMD | `amd/src/edit/design.js` |
-| `edit/themecolours.js` | AMD | `amd/src/edit/themecolours.js` |
+| `local/edit/design.js` | AMD | `amd/src/local/edit/design.js` |
+| `local/edit/themecolours.js` | AMD | `amd/src/local/edit/themecolours.js` |
 | `design_panel.mustache` | plantilla | `templates/edit/design_panel.mustache` |
 
 ## Secuencia

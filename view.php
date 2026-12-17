@@ -166,7 +166,7 @@ echo $OUTPUT->render_from_template(
     $view->export_for_template($OUTPUT)
 );
 if (preferences::collapsible() && !$view->editing()) {
-    $PAGE->requires->js_call_amd('local_multidash/view/fold', 'init', [
+    $PAGE->requires->js_call_amd('local_multidash/fold', 'init', [
         $dashboard->id,
         preferences::COLLAPSED,
         (object) preferences::read_collapsed((string) get_user_preferences(preferences::COLLAPSED, '')),

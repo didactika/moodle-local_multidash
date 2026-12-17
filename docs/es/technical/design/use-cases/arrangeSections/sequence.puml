@@ -4,7 +4,7 @@ skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
 actor "Editor" as actor
-participant "edit/index.js" as js
+participant "edit.js" as js
 participant "save_sections" as ws
 participant "manager" as manager
 participant "layout" as layout

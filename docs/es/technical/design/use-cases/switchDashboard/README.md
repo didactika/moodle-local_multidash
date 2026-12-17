@@ -25,7 +25,7 @@ Análisis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 | `preferences::remembers` | servicio | `classes/preferences.php:61` |
 | `view_page::menu_html` | renderable | `classes/output/view_page.php:228` |
 | `local_multidash_set_remember` | servicio web | `classes/external/set_remember.php` |
-| `local_multidash/view/switcher` | módulo AMD | `amd/src/view/switcher.js` |
+| `local_multidash/switcher` | módulo AMD | `amd/src/switcher.js` |
 
 ## Secuencia
 

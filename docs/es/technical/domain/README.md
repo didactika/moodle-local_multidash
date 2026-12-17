@@ -59,7 +59,7 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 | RN-012 | Cuando Moodle elimina un rol, una cohorte o un usuario, se eliminan las reglas que lo nombran; un usuario eliminado pierde además sus paneles personales. | Audience rule, Dashboard | `observer` |
 | RN-013 | Un tipo de audiencia tiene un nombre único de letras minúsculas, dígitos y guiones bajos, de 40 caracteres como máximo; un tipo con un nombre no válido o ya ocupado se omite. | Audience type | `audience_types::add` |
 | RN-014 | Un color es uno de los seis colores con nombre o una propiedad personalizada del tema, escrita `var:--name`, que siguen al tema, o un color personalizado, escrito `#rrggbb`, que se mantiene igual. | Design | `style::clean`, `style::colour` |
-| RN-015 | Mientras nadie pueda ver un panel del sitio, al salir del modo edición se pregunta primero quién puede verlo. | Dashboard, Audience rule | `view_page::actions`, `edit/index.js` |
+| RN-015 | Mientras nadie pueda ver un panel del sitio, al salir del modo edición se pregunta primero quién puede verlo. | Dashboard, Audience rule | `view_page::actions`, `edit.js` |
 | RN-016 | Con el ajuste activado, abrir `/my/` lleva a una persona al panel que debe encontrar, salvo que sea **Panel de Moodle** o que la petición edite, restablezca o fije el Área personal estándar. | Dashboard, Choice | `hook_callbacks::after_config` |
 
 ## Ciclos de vida

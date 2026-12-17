@@ -24,7 +24,7 @@ Design: [README](../../../design/use-cases/openDashboard/README.md)
 | `resolver` | class | `classes/audience/resolver.php` | yes |
 | `view_page` | renderable | `classes/output/view_page.php` | yes |
 | Dashboard page | page | `view.php` | yes |
-| Folding sections | AMD | `amd/src/view/fold.js` | yes |
+| Folding sections | AMD | `amd/src/fold.js` | yes |
 | Dashboard templates | Mustache | `templates/view/page.mustache`, `templates/view/region.mustache` | yes |
 
 ## Tests

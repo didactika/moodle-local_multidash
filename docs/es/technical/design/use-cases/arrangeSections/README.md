@@ -23,7 +23,7 @@ Análisis: [README](../../../analysis/use-cases/arrangeSections/README.md)
 | `manager::set_sections` | servicio | `classes/dashboard/manager.php:122` |
 | `layout::relocations` | objeto de valor | `classes/dashboard/layout.php:209` |
 | `block_pages::relocate` | servicio | `classes/dashboard/block_pages.php:212` |
-| `edit/index.js`, `edit/sections.js` | AMD | `amd/src/edit/` |
+| `edit.js`, `local/edit/sections.js` | AMD | `amd/src/edit.js`, `amd/src/local/edit/sections.js` |
 
 ## Secuencia
 

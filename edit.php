@@ -94,5 +94,5 @@ echo html_writer::start_div('lmd');
 $form->display();
 echo html_writer::end_div();
 // The selects of the form open the menu of the plugin instead of the list of the browser.
-$PAGE->requires->js_call_amd('local_multidash/common/selectmenu', 'install');
+$PAGE->requires->js_call_amd('local_multidash/local/common/selectmenu', 'install');
 echo $OUTPUT->footer();

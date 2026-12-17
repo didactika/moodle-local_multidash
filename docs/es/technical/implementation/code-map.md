@@ -28,10 +28,10 @@ sourceOfTruth: code
 | `classes/privacy/provider.php` | La API de privacidad. | UC-012 |
 | `amd/src/repository.js` | Todas las llamadas a servicios web de las páginas. | todos |
 | `amd/src/selectors.js` | Los elementos que buscan los scripts, por página. | todos |
-| `amd/src/list/` | Las listas y el diálogo de importación. | UC-004, UC-010, UC-011 |
-| `amd/src/edit/` | El modo edición: secciones, columnas y el panel de diseño. | UC-005, UC-006 |
-| `amd/src/view/` | El plegado de las secciones y **Recordar mi elección** de **Cambiar de panel**. | UC-001, UC-002 |
-| `amd/src/common/` | Arrastre y teclas, menús, diálogos, tablas, información emergente, textos. | todos |
+| `amd/src/list.js`, `amd/src/local/list/` | Las listas y el diálogo de importación. | UC-004, UC-010, UC-011 |
+| `amd/src/edit.js`, `amd/src/local/edit/` | El modo edición: secciones, columnas y el panel de diseño. | UC-005, UC-006 |
+| `amd/src/fold.js`, `amd/src/switcher.js` | El plegado de las secciones y **Recordar mi elección** de **Cambiar de panel**. | UC-001, UC-002 |
+| `amd/src/local/common/` | Arrastre y teclas, menús, diálogos, tablas, información emergente, textos. | todos |
 | `templates/` | Plantillas Mustache de `view`, `edit` y `list`. | todos |
 | `db/` | `install.xml`, `access.php`, `services.php`, `hooks.php`, `events.php`. | todos |
 | `tests/` | Pruebas PHPUnit y la característica de Behat. | todos |

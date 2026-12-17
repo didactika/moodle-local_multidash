@@ -59,7 +59,7 @@ The vertical position of an entity expresses its importance to the project objec
 | RN-012 | When Moodle deletes a role, a cohort or a user, the rules that name it are deleted; a deleted user also loses their personal dashboards. | Audience rule, Dashboard | `observer` |
 | RN-013 | A kind of audience has a unique name of lowercase letters, digits and underscores, at most 40 characters; a kind with an invalid or taken name is left out. | Audience type | `audience_types::add` |
 | RN-014 | A colour is one of the six named colours or a custom property of the theme, written `var:--name`, both following the theme, or a custom colour, written `#rrggbb`, which stays the same. | Design | `style::clean`, `style::colour` |
-| RN-015 | While nobody can see a dashboard of the site, leaving edit mode asks who can see it first. | Dashboard, Audience rule | `view_page::actions`, `edit/index.js` |
+| RN-015 | While nobody can see a dashboard of the site, leaving edit mode asks who can see it first. | Dashboard, Audience rule | `view_page::actions`, `edit.js` |
 | RN-016 | With the setting on, opening `/my/` takes a person to the dashboard they should find, unless it is **Moodle dashboard** or the request edits, resets or sets the standard dashboard. | Dashboard, Choice | `hook_callbacks::after_config` |
 
 ## Lifecycles

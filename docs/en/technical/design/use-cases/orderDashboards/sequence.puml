@@ -4,7 +4,7 @@ skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
 actor "Administrator" as actor
-participant "list/index.js" as js
+participant "list.js" as js
 participant "move_dashboard" as ws
 participant "manager" as manager
 participant "get_dashboards" as get

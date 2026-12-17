@@ -190,8 +190,8 @@ class view_page implements \renderable, \templatable {
 
     /**
      * The custom property of the root of the dashboard for a colour of the theme kept by its property, or for a custom colour.
-     * Both are checked when they are kept, so they are safe in the attribute. A width chosen by hand is a class of the page instead (see
-     * {@see self::width_class()}), since the title of the page keeps to it too.
+     * Both are checked when they are kept, so they are safe in the attribute. A width chosen by hand is a class of the page
+     * instead ({@see self::width_class()}), since the title of the page keeps to it too.
      *
      * @param dashboard $dashboard The dashboard.
      * @return string The declarations, or an empty text.
@@ -233,7 +233,7 @@ class view_page implements \renderable, \templatable {
             return '';
         }
         if ($menu['remember'] !== null) {
-            $PAGE->requires->js_call_amd('local_multidash/view/switcher', 'init');
+            $PAGE->requires->js_call_amd('local_multidash/switcher', 'init');
         }
         return $output->render_from_template('local_multidash/view/switcher', $menu);
     }

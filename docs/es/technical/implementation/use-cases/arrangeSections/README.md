@@ -23,7 +23,7 @@ Diseño: [README](../../../design/use-cases/arrangeSections/README.md)
 | `layout`, `section` | clases | `classes/dashboard/layout.php`, `classes/dashboard/section.php` | sí |
 | `block_pages::relocate` | método | `classes/dashboard/block_pages.php` | sí |
 | `edit_tools` | renderable | `classes/output/edit_tools.php` | sí |
-| Modo edición | AMD | `amd/src/edit/index.js`, `amd/src/edit/sections.js` | sí |
+| Modo edición | AMD | `amd/src/edit.js`, `amd/src/local/edit/sections.js` | sí |
 | Plantillas | Mustache | `templates/edit/*.mustache` | sí |
 
 ## Pruebas

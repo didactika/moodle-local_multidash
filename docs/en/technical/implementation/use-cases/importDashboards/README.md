@@ -22,7 +22,7 @@ Design: [README](../../../design/use-cases/importDashboards/README.md)
 | `importer` | class | `classes/exchange/importer.php` | yes |
 | `import_form` | dynamic form | `classes/form/import_form.php` | yes |
 | `import_dashboards` | web service | `classes/external/import_dashboards.php` | yes |
-| Import dialog | AMD | `amd/src/list/importer.js` | yes |
+| Import dialog | AMD | `amd/src/local/list/importer.js` | yes |
 | Templates | Mustache | `templates/list/import_*.mustache` | yes |
 
 ## Tests

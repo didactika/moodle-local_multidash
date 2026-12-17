@@ -23,7 +23,7 @@ Análisis: [README](../../../analysis/use-cases/importDashboards/README.md)
 | `importer::plan` | servicio | `classes/exchange/importer.php:142` |
 | `import_dashboards::execute` | servicio web | `classes/external/import_dashboards.php:67` |
 | `importer::import` | servicio | `classes/exchange/importer.php:213` |
-| `list/importer.js` | AMD | `amd/src/list/importer.js` |
+| `local/list/importer.js` | AMD | `amd/src/local/list/importer.js` |
 
 ## Secuencia
 

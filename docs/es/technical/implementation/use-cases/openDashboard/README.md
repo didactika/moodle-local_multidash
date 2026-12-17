@@ -24,7 +24,7 @@ Diseño: [README](../../../design/use-cases/openDashboard/README.md)
 | `resolver` | clase | `classes/audience/resolver.php` | sí |
 | `view_page` | renderable | `classes/output/view_page.php` | sí |
 | Página del panel | página | `view.php` | sí |
-| Plegado de las secciones | AMD | `amd/src/view/fold.js` | sí |
+| Plegado de las secciones | AMD | `amd/src/fold.js` | sí |
 | Plantillas del panel | Mustache | `templates/view/page.mustache`, `templates/view/region.mustache` | sí |
 
 ## Pruebas

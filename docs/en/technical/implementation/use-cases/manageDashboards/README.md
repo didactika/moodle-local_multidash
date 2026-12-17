@@ -25,7 +25,7 @@ Design: [README](../../../design/use-cases/manageDashboards/README.md)
 | `dashboard_form`, `details_form` | forms | `classes/form/` | yes |
 | `duplicate_dashboard`, `delete_dashboard` | web services | `classes/external/` | yes |
 | New dashboard page | page | `edit.php` | yes |
-| List | AMD | `amd/src/list/index.js` | yes |
+| List | AMD | `amd/src/list.js` | yes |
 
 ## Tests
 
