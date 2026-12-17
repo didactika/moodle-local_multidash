@@ -8,7 +8,6 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  *
  * @module     local_multidash/lib/paging
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 const pageRange = /* @__PURE__ */ __name((page, perpage, total) => ({ from: total === 0 ? 0 : page * perpage + 1, to: Math.min(total, (page + 1) * perpage) }), "pageRange");

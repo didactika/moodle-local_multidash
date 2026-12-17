@@ -6,6 +6,5 @@ import{jsx as s}from"react/jsx-runtime";/**
  *
  * @module     local_multidash/components/edit/Columns
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */function o({widths:e,large:a=!1}){return s("span",{className:"d-flex gap-1","data-region":"local_multidash-columns","data-size":a?"large":"small","aria-hidden":"true",children:e.map((l,n)=>s("span",{style:{flexGrow:l}},n))})}const t=(e,a)=>e.length===a.length&&e.every((l,n)=>l===a[n]);export{o as default,t as sameSplit};

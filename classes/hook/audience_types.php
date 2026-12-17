@@ -24,7 +24,6 @@ use local_multidash\audience\type\audience_type;
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\core\attribute\label('Add kinds of audience that dashboards of the site can be given to.')]

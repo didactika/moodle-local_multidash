@@ -15,7 +15,6 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  *
  * @module     local_multidash/Dashboards
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -141,17 +140,17 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       lead: /* @__PURE__ */ __name((container) => createRoot(container).render(/* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV(Steps, { current: 0, text }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 202,
+          lineNumber: 201,
           columnNumber: 17
         }),
         /* @__PURE__ */ jsxDEV("p", { className: "text-muted", children: text("import_hint") }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 203,
+          lineNumber: 202,
           columnNumber: 17
         })
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 201,
+        lineNumber: 200,
         columnNumber: 63
       })), "lead"),
       saveLabel: text("import_read"),
@@ -212,7 +211,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 268,
+        lineNumber: 267,
         columnNumber: 13
       }
     ),
@@ -235,7 +234,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 272,
+          lineNumber: 271,
           columnNumber: 17
         }
       ),
@@ -253,7 +252,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
           false,
           {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 276,
+            lineNumber: 275,
             columnNumber: 89
           }
         ), children: /* @__PURE__ */ jsxDEV(
@@ -272,12 +271,12 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
           false,
           {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 283,
+            lineNumber: 282,
             columnNumber: 25
           }
         ) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 276,
+          lineNumber: 275,
           columnNumber: 21
         }),
         /* @__PURE__ */ jsxDEV(
@@ -295,18 +294,18 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
           false,
           {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 294,
+            lineNumber: 293,
             columnNumber: 21
           }
         )
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 275,
+        lineNumber: 274,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-      lineNumber: 271,
+      lineNumber: 270,
       columnNumber: 13
     }),
     upload && /* @__PURE__ */ jsxDEV(
@@ -326,7 +325,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 300,
+        lineNumber: 299,
         columnNumber: 24
       }
     ),
@@ -341,7 +340,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
         footer: /* @__PURE__ */ jsxDEV(Fragment, { children: [
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: () => setRemoving(null), children: text("core_cancel") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 308,
+            lineNumber: 307,
             columnNumber: 21
           }),
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-danger", "data-action": "confirm-delete", onClick: () => {
@@ -350,17 +349,17 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
             void run(deleteDashboard(row.id, scope), text("toast_deleted"));
           }, children: text("core_delete") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 311,
+            lineNumber: 310,
             columnNumber: 21
           })
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 307,
+          lineNumber: 306,
           columnNumber: 37
         }),
         children: /* @__PURE__ */ jsxDEV("p", { className: "mb-0", children: text(removing.site ? "delete_confirm" : "delete_confirm_own", removing.name) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 317,
+          lineNumber: 316,
           columnNumber: 17
         })
       },
@@ -368,17 +367,17 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 306,
+        lineNumber: 305,
         columnNumber: 26
       }
     )
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-    lineNumber: 267,
+    lineNumber: 266,
     columnNumber: 9
   }) }, void 0, false, {
     fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-    lineNumber: 266,
+    lineNumber: 265,
     columnNumber: 12
   });
 }, "Dashboards");

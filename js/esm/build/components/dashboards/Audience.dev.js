@@ -10,7 +10,6 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  *
  * @module     local_multidash/components/dashboards/Audience
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { Icon } from "../common/ui";
@@ -27,14 +26,14 @@ const Audience = /* @__PURE__ */ __name(({ row, text }) => {
     return /* @__PURE__ */ jsxDEV("span", { className: "badge badge-soft rounded-pill text-bg-primary", children: [
       /* @__PURE__ */ jsxDEV(Icon, { name: "i/users", text }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-        lineNumber: 37,
+        lineNumber: 36,
         columnNumber: 13
       }),
       " ",
       text("audience_all_badge")
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-      lineNumber: 36,
+      lineNumber: 35,
       columnNumber: 16
     });
   }
@@ -42,14 +41,14 @@ const Audience = /* @__PURE__ */ __name(({ row, text }) => {
     return /* @__PURE__ */ jsxDEV("span", { className: "badge badge-soft rounded-pill text-bg-warning", children: [
       /* @__PURE__ */ jsxDEV(Icon, { name: "i/warning", text }, void 0, false, {
         fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-        lineNumber: 42,
+        lineNumber: 41,
         columnNumber: 13
       }),
       " ",
       text("audience_nobody")
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-      lineNumber: 41,
+      lineNumber: 40,
       columnNumber: 16
     });
   }
@@ -65,7 +64,7 @@ const Audience = /* @__PURE__ */ __name(({ row, text }) => {
           children: [
             /* @__PURE__ */ jsxDEV(Icon, { name: kind.icon, text }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-              lineNumber: 51,
+              lineNumber: 50,
               columnNumber: 17
             }),
             " ",
@@ -76,19 +75,19 @@ const Audience = /* @__PURE__ */ __name(({ row, text }) => {
         true,
         {
           fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-          lineNumber: 49,
+          lineNumber: 48,
           columnNumber: 20
         }
       );
     }),
     more > 0 && /* @__PURE__ */ jsxDEV("span", { className: "badge badge-soft rounded-pill text-bg-secondary", title: text("audience_more_title", more), children: text("audience_more", more) }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-      lineNumber: 54,
+      lineNumber: 53,
       columnNumber: 22
     })
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/components/dashboards/Audience.tsx",
-    lineNumber: 46,
+    lineNumber: 45,
     columnNumber: 12
   });
 }, "Audience");

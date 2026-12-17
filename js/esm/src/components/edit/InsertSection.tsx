@@ -7,7 +7,6 @@
  *
  * @module     local_multidash/components/edit/InsertSection
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {Icon, Menu} from '../common/ui';

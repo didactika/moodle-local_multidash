@@ -10,7 +10,6 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  *
  * @module     local_multidash/components/edit/ResizeHandle
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useRef, useState } from "react";
@@ -101,7 +100,7 @@ function ResizeHandle({ widths, index, least, grid, disabled, onMove, onDone, te
         widths[index + 1]
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/components/edit/ResizeHandle.tsx",
-        lineNumber: 132,
+        lineNumber: 131,
         columnNumber: 9
       }, this)
     },
@@ -109,7 +108,7 @@ function ResizeHandle({ widths, index, least, grid, disabled, onMove, onDone, te
     false,
     {
       fileName: "public/local/multidash/js/esm/src/components/edit/ResizeHandle.tsx",
-      lineNumber: 66,
+      lineNumber: 65,
       columnNumber: 12
     },
     this

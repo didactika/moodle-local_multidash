@@ -7,6 +7,5 @@ import{useEffect as e}from"react";import{installSelectMenus as t}from"./engine/s
  *
  * @module     local_multidash/SelectMenus
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */const l=()=>(e(()=>t(),[]),null);var o=l;export{o as default};

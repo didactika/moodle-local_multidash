@@ -11,7 +11,6 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  *
  * @module     local_multidash/components/edit/SectionTools
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { Icon, Menu } from "../common/ui";
@@ -31,12 +30,12 @@ function SplitItems({ presets, current, onChoose, text }) {
         children: [
           /* @__PURE__ */ jsxDEV(Columns, { widths: preset }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-            lineNumber: 43,
+            lineNumber: 42,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV("span", { children: text(`preset_${preset.join("_")}`) }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-            lineNumber: 44,
+            lineNumber: 43,
             columnNumber: 17
           }, this)
         ]
@@ -45,14 +44,14 @@ function SplitItems({ presets, current, onChoose, text }) {
       true,
       {
         fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-        lineNumber: 36,
+        lineNumber: 35,
         columnNumber: 20
       },
       this
     );
   }) }, void 0, false, {
     fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-    lineNumber: 33,
+    lineNumber: 32,
     columnNumber: 12
   }, this);
 }
@@ -99,7 +98,7 @@ function SectionTools({
         },
         children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/dragdrop", text }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-          lineNumber: 99,
+          lineNumber: 98,
           columnNumber: 13
         }, this)
       },
@@ -107,14 +106,14 @@ function SectionTools({
       false,
       {
         fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-        lineNumber: 78,
+        lineNumber: 77,
         columnNumber: 9
       },
       this
     ),
     /* @__PURE__ */ jsxDEV("span", { className: "fw-semibold small text-muted", children: name }, void 0, false, {
       fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-      lineNumber: 101,
+      lineNumber: 100,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-1 ms-auto", children: [
@@ -129,23 +128,23 @@ function SectionTools({
           button: /* @__PURE__ */ jsxDEV(Fragment, { children: [
             /* @__PURE__ */ jsxDEV(Columns, { widths: section.widths }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-              lineNumber: 110,
+              lineNumber: 109,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ jsxDEV("span", { children: custom ? section.widths.join(" \xB7 ") : text("action_columns") }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-              lineNumber: 111,
+              lineNumber: 110,
               columnNumber: 21
             }, this)
           ] }, void 0, true, {
             fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-            lineNumber: 109,
+            lineNumber: 108,
             columnNumber: 25
           }, this),
           children: (close) => /* @__PURE__ */ jsxDEV(Fragment, { children: [
             /* @__PURE__ */ jsxDEV("h6", { className: "dropdown-header", children: text("split_title") }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-              lineNumber: 115,
+              lineNumber: 114,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ jsxDEV(SplitItems, { presets, current: section.widths, text, onChoose: (widths) => {
@@ -155,17 +154,17 @@ function SectionTools({
               }
             } }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-              lineNumber: 116,
+              lineNumber: 115,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ jsxDEV("p", { className: "small text-muted px-3 pt-2 mb-0", "data-region": "local_multidash-split-hint", children: text("split_custom_help") }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-              lineNumber: 122,
+              lineNumber: 121,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ jsxDEV("div", { className: "dropdown-divider" }, void 0, false, {
               fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-              lineNumber: 125,
+              lineNumber: 124,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center pe-2", children: [
@@ -182,7 +181,7 @@ function SectionTools({
                   children: [
                     /* @__PURE__ */ jsxDEV("span", { className: "lmd-check", "aria-hidden": "true" }, void 0, false, {
                       fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-                      lineNumber: 132,
+                      lineNumber: 131,
                       columnNumber: 29
                     }, this),
                     text("section_keepgaps")
@@ -192,7 +191,7 @@ function SectionTools({
                 true,
                 {
                   fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-                  lineNumber: 127,
+                  lineNumber: 126,
                   columnNumber: 25
                 },
                 this
@@ -207,7 +206,7 @@ function SectionTools({
                   "aria-label": text("core_helpprefix2", text("section_keepgaps")),
                   children: /* @__PURE__ */ jsxDEV(Icon, { name: "help", text }, void 0, false, {
                     fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-                    lineNumber: 138,
+                    lineNumber: 137,
                     columnNumber: 29
                   }, this)
                 },
@@ -215,19 +214,19 @@ function SectionTools({
                 false,
                 {
                   fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-                  lineNumber: 135,
+                  lineNumber: 134,
                   columnNumber: 25
                 },
                 this
               )
             ] }, void 0, true, {
               fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-              lineNumber: 126,
+              lineNumber: 125,
               columnNumber: 21
             }, this)
           ] }, void 0, true, {
             fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-            lineNumber: 114,
+            lineNumber: 113,
             columnNumber: 29
           }, this)
         },
@@ -235,7 +234,7 @@ function SectionTools({
         false,
         {
           fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-          lineNumber: 103,
+          lineNumber: 102,
           columnNumber: 13
         },
         this
@@ -251,7 +250,7 @@ function SectionTools({
           onClick: onRemove,
           children: /* @__PURE__ */ jsxDEV(Icon, { name: "t/delete", text }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-            lineNumber: 151,
+            lineNumber: 150,
             columnNumber: 17
           }, this)
         },
@@ -259,19 +258,19 @@ function SectionTools({
         false,
         {
           fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-          lineNumber: 143,
+          lineNumber: 142,
           columnNumber: 13
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-      lineNumber: 102,
+      lineNumber: 101,
       columnNumber: 9
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/components/edit/SectionTools.tsx",
-    lineNumber: 77,
+    lineNumber: 76,
     columnNumber: 12
   }, this);
 }

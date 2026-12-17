@@ -9,7 +9,6 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  *
  * @module     local_multidash/components/edit/Columns
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 function Columns({ widths, large = false }) {
@@ -22,7 +21,7 @@ function Columns({ widths, large = false }) {
       "aria-hidden": "true",
       children: widths.map((width, index) => /* @__PURE__ */ jsxDEV("span", { style: { flexGrow: width } }, index, false, {
         fileName: "public/local/multidash/js/esm/src/components/edit/Columns.tsx",
-        lineNumber: 22,
+        lineNumber: 21,
         columnNumber: 39
       }, this))
     },
@@ -30,7 +29,7 @@ function Columns({ widths, large = false }) {
     false,
     {
       fileName: "public/local/multidash/js/esm/src/components/edit/Columns.tsx",
-      lineNumber: 20,
+      lineNumber: 19,
       columnNumber: 12
     },
     this
