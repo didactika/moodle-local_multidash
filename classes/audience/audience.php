@@ -24,7 +24,6 @@ use local_multidash\audience\type\everyone;
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class audience {

@@ -20,10 +20,10 @@ Análisis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `view.php?id=…&choose=1` | página | `view.php` |
-| `resolver::choose` | servicio | `classes/audience/resolver.php:146` |
-| `resolver::remember` | servicio | `classes/audience/resolver.php:169` |
-| `preferences::remembers` | servicio | `classes/preferences.php:62` |
-| `view_page::menu_html` | renderable | `classes/output/view_page.php:229` |
+| `resolver::choose` | servicio | `classes/audience/resolver.php:145` |
+| `resolver::remember` | servicio | `classes/audience/resolver.php:168` |
+| `preferences::remembers` | servicio | `classes/preferences.php:61` |
+| `view_page::menu_html` | renderable | `classes/output/view_page.php:228` |
 | `local_multidash_set_remember` | servicio web | `classes/external/set_remember.php` |
 | `local_multidash/view/switcher` | módulo AMD | `amd/src/view/switcher.js` |
 

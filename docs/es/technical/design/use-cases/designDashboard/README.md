@@ -19,7 +19,7 @@ Análisis: [README](../../../analysis/use-cases/designDashboard/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `save_design::execute` | servicio web | `classes/external/save_design.php:70` |
+| `save_design::execute` | servicio web | `classes/external/save_design.php:69` |
 | `style` | comprobaciones de valores | `classes/dashboard/style.php` |
 | `edit/design.js` | AMD | `amd/src/edit/design.js` |
 | `edit/themecolours.js` | AMD | `amd/src/edit/themecolours.js` |

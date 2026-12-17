@@ -20,8 +20,8 @@ Analysis: [README](../../../analysis/use-cases/exportDashboards/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `export.php` | page | `export.php` |
-| `exporter::export` | service | `classes/exchange/exporter.php:50` |
-| `exporter::filename` | service | `classes/exchange/exporter.php:91` |
+| `exporter::export` | service | `classes/exchange/exporter.php:49` |
+| `exporter::filename` | service | `classes/exchange/exporter.php:90` |
 
 ## Sequence
 

@@ -28,7 +28,6 @@ use local_multidash\dashboard\store;
  * @package    local_multidash
  * @category   test
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_multidash\exchange\exporter
  * @covers     \local_multidash\exchange\importer

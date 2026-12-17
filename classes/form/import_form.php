@@ -27,7 +27,6 @@ use local_multidash\exchange\importer;
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class import_form extends \core_form\dynamic_form {

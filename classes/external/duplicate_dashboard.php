@@ -29,7 +29,6 @@ use local_multidash\dashboard\store;
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class duplicate_dashboard extends external_api {

@@ -20,14 +20,14 @@ Analysis: [README](../../../analysis/use-cases/manageDashboards/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `edit.php` | page | `edit.php` |
-| `dashboard_form` | form | `classes/form/dashboard_form.php:38` |
-| `details_form` | dynamic form | `classes/form/details_form.php:34` |
-| `manager::create` | service | `classes/dashboard/manager.php:79` |
-| `manager::duplicate` | service | `classes/dashboard/manager.php:170` |
-| `manager::delete` | service | `classes/dashboard/manager.php:200` |
-| `block_pages` | service | `classes/dashboard/block_pages.php:30` |
-| `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:63` |
-| `dashboard_list::page` | builder | `classes/output/dashboard_list.php:64` |
+| `dashboard_form` | form | `classes/form/dashboard_form.php:37` |
+| `details_form` | dynamic form | `classes/form/details_form.php:33` |
+| `manager::create` | service | `classes/dashboard/manager.php:78` |
+| `manager::duplicate` | service | `classes/dashboard/manager.php:169` |
+| `manager::delete` | service | `classes/dashboard/manager.php:199` |
+| `block_pages` | service | `classes/dashboard/block_pages.php:29` |
+| `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` |
+| `dashboard_list::page` | builder | `classes/output/dashboard_list.php:63` |
 
 ## Sequence
 

@@ -19,10 +19,10 @@ Analysis: [README](../../../analysis/use-cases/chooseAudience/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `audience_form` | dynamic form | `classes/form/audience_form.php:39` |
-| `manager::assign` | service | `classes/dashboard/manager.php:133` |
-| `assignment_store::set` | repository | `classes/audience/assignment_store.php:54` |
-| `registry::types` | registry | `classes/audience/type/registry.php:39` |
+| `audience_form` | dynamic form | `classes/form/audience_form.php:38` |
+| `manager::assign` | service | `classes/dashboard/manager.php:132` |
+| `assignment_store::set` | repository | `classes/audience/assignment_store.php:53` |
+| `registry::types` | registry | `classes/audience/type/registry.php:38` |
 
 ## Sequence
 

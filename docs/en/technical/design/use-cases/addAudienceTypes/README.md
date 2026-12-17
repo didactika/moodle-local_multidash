@@ -20,7 +20,7 @@ Analysis: [README](../../../analysis/use-cases/addAudienceTypes/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `audience_types` | hook | `classes/hook/audience_types.php` |
-| `registry::types` | registry | `classes/audience/type/registry.php:39` |
+| `registry::types` | registry | `classes/audience/type/registry.php:38` |
 | `audience_type` | abstract class | `classes/audience/type/audience_type.php` |
 
 ## Sequence

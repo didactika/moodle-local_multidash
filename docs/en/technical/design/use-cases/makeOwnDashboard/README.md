@@ -20,8 +20,8 @@ Analysis: [README](../../../analysis/use-cases/makeOwnDashboard/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `copy.php` | page | `copy.php` |
-| `manager::duplicate` | service | `classes/dashboard/manager.php:170` |
-| `resolver::choose` | service | `classes/audience/resolver.php:146` |
+| `manager::duplicate` | service | `classes/dashboard/manager.php:169` |
+| `resolver::choose` | service | `classes/audience/resolver.php:145` |
 | `mine.php` | page | `mine.php` |
 
 ## Sequence

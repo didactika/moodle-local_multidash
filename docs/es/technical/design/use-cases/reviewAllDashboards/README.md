@@ -20,9 +20,9 @@ Análisis: [README](../../../analysis/use-cases/reviewAllDashboards/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `report.php` | página | `report.php` |
-| `get_dashboards::execute` | servicio web | `classes/external/get_dashboards.php:63` |
+| `get_dashboards::execute` | servicio web | `classes/external/get_dashboards.php:62` |
 | `dashboard_list` | constructor | `classes/output/dashboard_list.php` |
-| `delete_dashboard::execute` | servicio web | `classes/external/delete_dashboard.php:56` |
+| `delete_dashboard::execute` | servicio web | `classes/external/delete_dashboard.php:55` |
 
 ## Secuencia
 
