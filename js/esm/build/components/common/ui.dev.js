@@ -329,15 +329,9 @@ function Pager({ page, perpage, total, options, disabled, text, onChange }) {
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-3", children: [
       /* @__PURE__ */ jsxDEV("span", { className: "text-nowrap", role: "status", "data-region": "range", children: [
-        /* @__PURE__ */ jsxDEV("b", { children: [
-          from,
-          "\u2013",
-          to
-        ] }, void 0, true, {
-          fileName: "public/local/multidash/js/esm/src/components/common/ui.tsx",
-          lineNumber: 271,
-          columnNumber: 21
-        }, this),
+        from,
+        "\u2013",
+        to,
         " ",
         text("pagination_of", total)
       ] }, void 0, true, {

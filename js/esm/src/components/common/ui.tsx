@@ -268,7 +268,7 @@ export function Pager({page, perpage, total, options, disabled, text, onChange}:
             </div>
             <div className="d-flex flex-wrap align-items-center gap-3">
                 <span className="text-nowrap" role="status" data-region="range">
-                    <b>{from}–{to}</b> {text('pagination_of', total)}
+                    {from}–{to} {text('pagination_of', total)}
                 </span>
                 <div className="btn-group" role="group" aria-label={text('pagination_label')}>
                     {arrows.map((arrow) => <button
