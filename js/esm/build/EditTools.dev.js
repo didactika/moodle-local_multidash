@@ -268,7 +268,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
         false,
         {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 327,
+          lineNumber: 329,
           columnNumber: 44
         }
       ), element, `${section.id}-${column}`);
@@ -294,7 +294,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
         false,
         {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 344,
+          lineNumber: 346,
           columnNumber: 35
         }
       ), tools, `tools-${section.id}`),
@@ -311,7 +311,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
         false,
         {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 358,
+          lineNumber: 360,
           columnNumber: 35
         }
       ), below, `insert-${section.id}`),
@@ -341,7 +341,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
       false,
       {
         fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-        lineNumber: 373,
+        lineNumber: 375,
         columnNumber: 23
       }
     ),
@@ -356,7 +356,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
         footer: /* @__PURE__ */ jsxDEV(Fragment, { children: [
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: () => setRemoving(null), children: text("core_cancel") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-            lineNumber: 394,
+            lineNumber: 396,
             columnNumber: 17
           }),
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-danger", disabled: busy, onClick: () => {
@@ -364,17 +364,17 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
             remove(removing);
           }, children: text("action_section_remove_confirm") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-            lineNumber: 395,
+            lineNumber: 397,
             columnNumber: 17
           })
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 393,
+          lineNumber: 395,
           columnNumber: 21
         }),
         children: /* @__PURE__ */ jsxDEV("p", { className: "mb-0", children: text(removing === 0 ? "remove_section_below" : "remove_section_above") }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 401,
+          lineNumber: 403,
           columnNumber: 13
         })
       },
@@ -382,13 +382,13 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
       false,
       {
         fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-        lineNumber: 387,
+        lineNumber: 389,
         columnNumber: 42
       }
     )
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-    lineNumber: 371,
+    lineNumber: 373,
     columnNumber: 12
   });
 }, "EditTools");

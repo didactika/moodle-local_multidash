@@ -15,6 +15,14 @@
     "eject": "risky",
     "wrap": "risky"
   },
+  "components/dashboards/ListFilters": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/dashboards/ListHeader": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
   "components/edit/Columns": {
     "eject": "risky",
     "wrap": "risky"

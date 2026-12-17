@@ -68,14 +68,10 @@ const tooltip = /* @__PURE__ */ __name((element) => {
   }, "hide");
   holdTooltipsToPointer();
   element.addEventListener("click", hide);
-  void loading.then((Tooltip) => {
-    if (alive && Tooltip) {
-      Tooltip.getOrCreateInstance(element, {
-        title: /* @__PURE__ */ __name(() => element.dataset.tooltip ?? element.getAttribute("aria-label") ?? "", "title"),
-        trigger: "hover focus"
-      });
-    }
-  });
+  void loading.then((Tooltip) => alive ? Tooltip?.getOrCreateInstance(element, {
+    title: /* @__PURE__ */ __name(() => element.dataset.tooltip ?? element.getAttribute("aria-label") ?? "", "title"),
+    trigger: "hover focus"
+  }) : void 0);
   return () => {
     alive = false;
     element.removeEventListener("click", hide);

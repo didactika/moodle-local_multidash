@@ -30,7 +30,8 @@ export const Steps = ({current, text}: {current: number; text: Text}) =>
         {STEPS.map((step, index) => {
             const done = index < current;
             const last = index === STEPS.length - 1;
-            const state = index === current ? ' fw-bold' : index > current ? ' text-muted' : '';
+            const pending = index > current ? ' text-muted' : '';
+            const state = index === current ? ' fw-bold' : pending;
             return <li key={step} className={`d-flex align-items-center gap-2${last ? '' : ' flex-grow-1'}${state}`}
                 aria-current={index === current ? 'step' : undefined}>
                 {done && <span className="badge rounded-pill bg-primary"><Icon name="i/checked" text={text} /></span>}
@@ -103,7 +104,9 @@ const ImportReview = ({upload, scope, onImport, onAgain, onClose, text}: {
 
     return <Dialog title={text('import_title')} icon="i/import" tone="success" large onClose={onClose} text={text} footer={<>
         <button type="button" className="btn btn-secondary" onClick={onClose}>{text('core_cancel')}</button>
-        <button type="button" className="btn btn-outline-secondary" onClick={onAgain} disabled={busy}>{text('import_again')}</button>
+        <button type="button" className="btn btn-outline-secondary" onClick={onAgain} disabled={busy}>
+            {text('import_again')}
+        </button>
         <button type="button" className="btn btn-primary" data-action="confirm-import" disabled={busy || included.length === 0}
             onClick={() => void submit()}>{text('import_confirm', included.length)}</button>
     </>}>
@@ -128,9 +131,12 @@ const ImportReview = ({upload, scope, onImport, onAgain, onClose, text}: {
                                     : included.filter((index) => index !== dashboard.index))} />
                             <label className="form-check-label fw-bold text-break" htmlFor={box}>{dashboard.name}</label>
                         </div>
-                        {dashboard.description !== '' && <p className="small text-muted mb-0 text-break">{dashboard.description}</p>}
+                        {dashboard.description !== '' && <p className="small text-muted mb-0 text-break">
+                            {dashboard.description}
+                        </p>}
                         <p className="small mb-0">{text('import_contents', {
-                            sections: text(dashboard.sections === 1 ? 'layout_sections_one' : 'layout_sections_many', dashboard.sections),
+                            sections: text(dashboard.sections === 1 ? 'layout_sections_one' : 'layout_sections_many',
+                                dashboard.sections),
                             blocks: text(dashboard.blocks === 1 ? 'import_blocks_one' : 'import_blocks_many', dashboard.blocks),
                         })}</p>
                         {dashboard.audience.length > 0 && <p className="small mb-0 d-flex flex-wrap gap-1 align-items-center">
@@ -143,7 +149,8 @@ const ImportReview = ({upload, scope, onImport, onAgain, onClose, text}: {
                                 </span>;
                             })}
                         </p>}
-                        {dashboard.warnings.length > 0 && <ul className="list-unstyled small mb-0 d-grid gap-1" data-region="import-warnings">
+                        {dashboard.warnings.length > 0 && <ul className="list-unstyled small mb-0 d-grid gap-1"
+                            data-region="import-warnings">
                             {dashboard.warnings.map((warning) => <li key={warning} className="d-flex gap-2 align-items-start">
                                 <span className="text-warning"><Icon name="i/warning" text={text} /></span>
                                 <span>{warning}</span>

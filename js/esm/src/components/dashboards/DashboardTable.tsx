@@ -18,6 +18,7 @@ import type {PointerEvent as ReactPointerEvent} from 'react';
 import {Icon, Menu, useStableColumns} from '../common/ui';
 import type {DashboardRow, Scope, Text} from '../../types';
 import Audience from './Audience';
+import {stepOf} from '../../engine/dragsort';
 import {tooltip} from '../../engine/tooltip';
 
 /** What a row can be asked to do. */
@@ -93,8 +94,8 @@ const RowLink = ({url, icon, tone, label, name, text, className = ''}: {
     name: string;
     text: Text;
 }) => (url
-    ? <a className={`${rowAction(tone)}${className ? ` ${className}` : ''}`} href={url} ref={tooltip} aria-label={`${label}: ${name}`}
-        data-action={icon}><Icon name={icon} text={text} /></a>
+    ? <a className={`${rowAction(tone)}${className ? ` ${className}` : ''}`} href={url} ref={tooltip}
+        aria-label={`${label}: ${name}`} data-action={icon}><Icon name={icon} text={text} /></a>
     : <Disabled icon={icon} tone={tone} label={label} name={name} text={text} className={className} />);
 
 /**
@@ -163,7 +164,7 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                         aria-label={text('action_drag', row.name)} disabled={busy || !sortable || rows.length < 2}
                         onPointerDown={(event) => actions.drag(row, event)}
                         onKeyDown={(event) => {
-                            const places = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
+                            const places = stepOf(event.key);
                             if (places !== 0) {
                                 event.preventDefault();
                                 if (index + places >= 0 && index + places < rows.length) {
@@ -178,9 +179,13 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                     <span className="d-flex flex-column align-items-start" data-region="row-name">
                         <span className="d-flex align-items-center mw-100">
                             <a href={row.viewUrl} className="fw-bold text-truncate">{row.name}</a>
-                            {row.standard && <span className="badge badge-soft rounded-pill text-bg-info">{text('badge_standard')}</span>}
+                            {row.standard && <span className="badge badge-soft rounded-pill text-bg-info">
+                                {text('badge_standard')}
+                            </span>}
                         </span>
-                        {row.description !== '' && <span className="small text-muted fw-normal text-truncate mw-100">{row.description}</span>}
+                        {row.description !== '' && <span className="small text-muted fw-normal text-truncate mw-100">
+                            {row.description}
+                        </span>}
                         {all && <span className="d-lg-none mt-1 mw-100"><Owner row={row} under text={text} /></span>}
                     </span>
                 </th>
@@ -203,10 +208,12 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                     <RowLink url={row.viewUrl} icon="t/preview" tone="info" label={text('action_preview')} name={row.name}
                         className="d-none d-sm-inline-flex"
                         text={text} />
-                    {!own && <RowButton shown={row.site && row.canAssign} icon="i/users" tone="success" label={text('action_audience')}
-                        name={row.name} busy={busy} onClick={(button) => actions.audience(row, button)} text={text} />}
+                    {!own && <RowButton shown={row.site && row.canAssign} icon="i/users" tone="success"
+                        label={text('action_audience')} name={row.name} busy={busy}
+                        onClick={(button) => actions.audience(row, button)} text={text} />}
                     {all
-                        ? <RowButton shown={row.canDelete} icon="t/delete" tone="danger" label={text('action_delete')} name={row.name} busy={busy}
+                        ? <RowButton shown={row.canDelete} icon="t/delete" tone="danger" label={text('action_delete')}
+                            name={row.name} busy={busy}
                             onClick={() => actions.remove(row)} text={text} />
                         : <Menu button={<Icon name="i/moremenu" text={text} />} label={`${text('row_more')}: ${row.name}`}
                             place="end" icon buttonClass={rowAction()}>
@@ -221,15 +228,18 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                                     </span>{' '}
                                     {text(row.enabled ? 'action_disable' : 'action_enable')}
                                 </button>}
-                                {row.canDuplicate && <button type="button" className="dropdown-item" disabled={busy} onClick={() => {
-                                    close();
-                                    actions.duplicate(row);
-                                }}>
-                                    <span className="icon-box p-1 text-info"><Icon name="t/copy" text={text} /></span> {text('action_duplicate')}
+                                {row.canDuplicate && <button type="button" className="dropdown-item" disabled={busy}
+                                    onClick={() => {
+                                        close();
+                                        actions.duplicate(row);
+                                    }}>
+                                    <span className="icon-box p-1 text-info"><Icon name="t/copy" text={text} /></span>{' '}
+                                    {text('action_duplicate')}
                                 </button>}
                                 {actions.exportUrl(row) !== '' && <a className="dropdown-item" href={actions.exportUrl(row)}
                                     data-action="export-row" onClick={close}>
-                                    <span className="icon-box p-1 text-primary"><Icon name="t/download" text={text} /></span> {text('action_export')}
+                                    <span className="icon-box p-1 text-primary"><Icon name="t/download" text={text} /></span>{' '}
+                                    {text('action_export')}
                                 </a>}
                                 {row.canDelete && <>
                                     <hr className="dropdown-divider" />

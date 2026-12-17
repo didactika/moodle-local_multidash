@@ -13,6 +13,7 @@
  */
 import type {PointerEvent as ReactPointerEvent} from 'react';
 import {Icon, Menu} from '../common/ui';
+import {stepOf} from '../../engine/dragsort';
 import {tooltip} from '../../engine/tooltip';
 import Columns, {sameSplit} from './Columns';
 import type {Section, Text} from '../../types';
@@ -84,7 +85,7 @@ export default function SectionTools({
             disabled={busy || still}
             onPointerDown={onDrag}
             onKeyDown={(event) => {
-                const direction = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
+                const direction = stepOf(event.key);
                 if (direction === 0) {
                     return;
                 }
@@ -118,7 +119,9 @@ export default function SectionTools({
                             onSplit(widths);
                         }
                     }} />
-                    <p className="small text-muted px-3 pt-2 mb-0" data-region="local_multidash-split-hint">{text('split_custom_help')}</p>
+                    <p className="small text-muted px-3 pt-2 mb-0" data-region="local_multidash-split-hint">
+                        {text('split_custom_help')}
+                    </p>
                     <div className="dropdown-divider" />
                     <div className="d-flex align-items-center pe-2">
                         <button type="button" className="dropdown-item d-flex align-items-center gap-2"

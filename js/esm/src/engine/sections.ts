@@ -132,6 +132,7 @@ export const arrange = (sections: Section[], spares: string[], columns: number, 
         if (Math.abs(delta) < 1) {
             continue;
         }
-        node.animate([{transform: `translateY(${delta}px)`}, {transform: 'none'}], {duration: 180, easing: 'cubic-bezier(.2, 0, 0, 1)'});
+        node.animate([{transform: `translateY(${delta}px)`}, {transform: 'none'}],
+            {duration: 180, easing: 'cubic-bezier(.2, 0, 0, 1)'});
     }
 };

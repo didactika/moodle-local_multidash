@@ -84,7 +84,10 @@ const arrange = /* @__PURE__ */ __name((sections, spares, columns, text) => {
     if (Math.abs(delta) < 1) {
       continue;
     }
-    node.animate([{ transform: `translateY(${delta}px)` }, { transform: "none" }], { duration: 180, easing: "cubic-bezier(.2, 0, 0, 1)" });
+    node.animate(
+      [{ transform: `translateY(${delta}px)` }, { transform: "none" }],
+      { duration: 180, easing: "cubic-bezier(.2, 0, 0, 1)" }
+    );
   }
 }, "arrange");
 export {

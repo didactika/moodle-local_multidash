@@ -21,12 +21,13 @@ import {createRoot} from 'react-dom/client';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import DashboardTable from './components/dashboards/DashboardTable';
 import ImportReview, {Steps} from './components/dashboards/ImportReview';
-import {Dialog, Empty, Icon, Pager, SearchBox, TableBox} from './components/common/ui';
+import ListFilters from './components/dashboards/ListFilters';
+import ListHeader from './components/dashboards/ListHeader';
+import {Dialog, Empty, Pager, TableBox} from './components/common/ui';
 import {createText, escape} from './engine/text';
 import {startDrag} from './engine/dragsort';
 import {showModalForm} from './engine/modalform';
 import {addToast} from './engine/toast';
-import {tooltip} from './engine/tooltip';
 import {useListState} from './hooks/useListState';
 import {FILTERS} from './lib/listing';
 import {deleteDashboard, duplicateDashboard, getPage, importDashboards, moveDashboard, setEnabled} from './services/api';
@@ -34,6 +35,9 @@ import type {DashboardRow, DashboardsProps, ImportUpload, ServerPage} from './ty
 
 /** How long the list waits for the typing to stop before it asks the server, in milliseconds. */
 const SEARCH_DELAY = 300;
+
+/** What the list shows until the server answers for the first time. */
+const NOTHING: Omit<ServerPage, 'scope'> = {rows: [], page: 0, total: 0, counts: {}, exportable: false};
 
 const Dashboards = (props: DashboardsProps) => {
     const {scope, urls, perPageOptions} = props;
@@ -46,7 +50,6 @@ const Dashboards = (props: DashboardsProps) => {
     const [upload, setUpload] = useState<ImportUpload | null>(null);
     const importButton = useRef<HTMLButtonElement>(null);
     const dragOrder = useRef<number[]>([]);
-    const filters = FILTERS[scope];
     // The list holds only the page on screen, with how many rows match, how many match each filter and whether the list has
     // anything to download.
     const [server, setServer] = useState<ServerPage | null>(null);
@@ -87,7 +90,7 @@ const Dashboards = (props: DashboardsProps) => {
 
     useEffect(() => () => window.clearTimeout(searchTimer.current), []);
 
-    const page = {rows: server?.rows ?? [], page: server?.page ?? 0, total: server?.total ?? 0};
+    const page = server ?? NOTHING;
     // While a dashboard is dragged, and until the server answers, the rows of the page are in the order it was left in.
     const shown = order ? order.map((id) => page.rows.find((row) => row.id === id)).filter((row) => row !== undefined) : page.rows;
     const narrowed = list.state.query !== '' || list.state.status !== '';
@@ -221,11 +224,12 @@ const Dashboards = (props: DashboardsProps) => {
      */
     const exportUrl = (row?: DashboardRow): string =>
         urls.export ? `${urls.export}&${row ? `id=${row.id}` : `scope=${scope}`}` : '';
-    const exportable = server?.exportable ?? false;
+    const {exportable} = page;
 
     const actions = {
         exportUrl: (row: DashboardRow) => (row.canEdit && !row.standard ? exportUrl(row) : ''),
-        toggle: (row: DashboardRow) => run(setEnabled(row.id, !row.enabled), text(row.enabled ? 'toast_disabled' : 'toast_enabled')),
+        toggle: (row: DashboardRow) =>
+            run(setEnabled(row.id, !row.enabled), text(row.enabled ? 'toast_disabled' : 'toast_enabled')),
         move: (row: DashboardRow, places: number) => run(moveDashboard(row.id, places)),
         drag: (row: DashboardRow, event: ReactPointerEvent<HTMLButtonElement>) => drag(row, event),
         duplicate: (row: DashboardRow) => run(duplicateDashboard(row.id), text('toast_duplicated')),
@@ -239,69 +243,15 @@ const Dashboards = (props: DashboardsProps) => {
         }, () => void run(Promise.resolve(undefined), text('toast_saved'))),
     };
 
-    /**
-     * How many dashboards of the list answer to a filter, searched as the list is now.
-     *
-     * @param filter The filter, or an empty text for every dashboard.
-     * @returns How many.
-     */
-    const count = (filter: string): number => server?.counts[filter] ?? 0;
-
     return <ErrorBoundary strings={props.strings}>
         <div className="lmd d-grid gap-3" data-region="dashboards" data-scope={scope}>
-            <header data-region="page-header" className="d-flex flex-column gap-3 pb-3 border-bottom">
-                <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                    <div className="d-flex align-items-center gap-3">
-                        <span className="icon-box p-3">
-                            <Icon name={scope === 'all' ? 'i/report' : 'i/dashboard'} text={text} />
-                        </span>
-                        <p className="text-muted mb-0">{text(`list_subtitle_${scope}`)}</p>
-                    </div>
-                    <div className="d-flex flex-wrap align-items-center gap-2">
-                        {urls.home && <a className="btn btn-outline-secondary" href={urls.home}>
-                            <Icon name="i/dashboard" text={text} /> {text('back_to_dashboard')}
-                        </a>}
-                        {props.canImport && <button type="button" className="btn btn-outline-secondary" data-action="import"
-                            ref={importButton} disabled={busy} onClick={chooseFile}>
-                            <span className="text-success"><Icon name="i/import" text={text} /></span> {text('action_import')}
-                        </button>}
-                        {exportable && urls.export && <a className="btn btn-outline-secondary" data-action="export" href={exportUrl()}>
-                            <span className="text-info"><Icon name="i/export" text={text} /></span> {text('action_export_all')}
-                        </a>}
-                        {urls.create && <a className="btn btn-primary" href={urls.create}>
-                            <Icon name="t/add" text={text} /> {text('new_dashboard')}
-                        </a>}
-                    </div>
-                </div>
-            </header>
+            <ListHeader scope={scope} urls={urls} exportUrl={exportable ? exportUrl() : ''} canImport={props.canImport}
+                importButton={importButton} busy={busy} onImport={chooseFile} text={text} />
 
             <div className="d-grid gap-3" data-region="list">
-                <div className="d-flex align-items-center justify-content-between gap-3" data-region="filters">
-                    <div className="d-flex align-items-center gap-2 flex-grow-1">
-                        <SearchBox value={typed} onChange={search} label={text(`filter_name_${scope}`)} text={text} />
-                    </div>
-                    <div className="d-flex align-items-center gap-2 flex-shrink-0">
-                        {filters.length > 0 && <div className="d-flex flex-wrap align-items-center gap-2" role="group"
-                            aria-label={text(`filter_label_${scope}`)} data-region="chips">
-                            {['', ...filters].map((filter) => {
-                                const pressed = list.state.status === filter;
-                                return <button key={filter || 'all'} type="button"
-                                    className={`btn btn-sm btn-outline-secondary rounded-pill${pressed ? ' active' : ''}`}
-                                    aria-pressed={pressed} data-filter={filter || 'all'} onClick={() => list.set({status: filter})}>
-                                    {filter ? text(`filter_${filter}`) : text('core_all')}{' '}
-                                    <span className="badge rounded-pill text-bg-primary" data-region="chip-count">
-                                        {count(filter)}
-                                    </span>
-                                </button>;
-                            })}
-                        </div>}
-                        <button type="button" className={`btn btn-link btn-icon${narrowed ? ' text-primary' : ''}`}
-                            data-action="clearfilters" disabled={!narrowed} ref={tooltip} aria-label={text('filters_reset')}
-                            onClick={reset}>
-                            <Icon name="i/reload" text={text} />
-                        </button>
-                    </div>
-                </div>
+                <ListFilters scope={scope} filters={FILTERS[scope]} status={list.state.status} counts={page.counts} search={typed}
+                    narrowed={narrowed} onSearch={search} onFilter={(filter) => list.set({status: filter})} onReset={reset}
+                    text={text} />
                 <div className="card">
                     <TableBox busy={busy} empty={server !== null && page.total === 0 && <Empty
                         icon={narrowed ? 'a/search' : 'i/dashboard'}
@@ -335,7 +285,9 @@ const Dashboards = (props: DashboardsProps) => {
 
             {removing && <Dialog title={text('delete_title')} icon="i/risk_xss" tone="danger" onClose={() => setRemoving(null)}
                 text={text} footer={<>
-                    <button type="button" className="btn btn-secondary" onClick={() => setRemoving(null)}>{text('core_cancel')}</button>
+                    <button type="button" className="btn btn-secondary" onClick={() => setRemoving(null)}>
+                        {text('core_cancel')}
+                    </button>
                     <button type="button" className="btn btn-danger" data-action="confirm-delete" onClick={() => {
                         const row = removing;
                         setRemoving(null);

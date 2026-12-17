@@ -64,7 +64,8 @@ const startDrag = /* @__PURE__ */ __name((options, start) => {
     place();
   }, "follow");
   const scroll = /* @__PURE__ */ __name(() => {
-    const step = y < EDGE ? -STEP : y > window.innerHeight - EDGE ? STEP : 0;
+    const down = y > window.innerHeight - EDGE ? STEP : 0;
+    const step = y < EDGE ? -STEP : down;
     if (step === 0) {
       frame = 0;
       return;
@@ -100,7 +101,14 @@ const startDrag = /* @__PURE__ */ __name((options, start) => {
   window.addEventListener("pointercancel", stop);
   place();
 }, "startDrag");
+const stepOf = /* @__PURE__ */ __name((key) => {
+  if (key === "ArrowUp") {
+    return -1;
+  }
+  return key === "ArrowDown" ? 1 : 0;
+}, "stepOf");
 export {
-  startDrag
+  startDrag,
+  stepOf
 };
 //# sourceMappingURL=dragsort.dev.js.map

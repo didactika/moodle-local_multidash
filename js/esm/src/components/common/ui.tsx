@@ -52,7 +52,12 @@ export function Icon({name, text}: {name: string; text: Text}) {
  * @param props The text, what to do when it changes and the labels.
  * @returns The search.
  */
-export function SearchBox({value, onChange, label, text}: {value: string; onChange: (value: string) => void; label: string; text: Text}) {
+export function SearchBox({value, onChange, label, text}: {
+    value: string;
+    onChange: (value: string) => void;
+    label: string;
+    text: Text;
+}) {
     const id = useId();
     return <div className="position-relative" role="search">
         <Icon name="a/search" text={text} />
@@ -199,7 +204,8 @@ export function Menu({button, label, name, active = false, small = false, place 
                 toggle.current?.focus();
             }}
         >{text && <Icon name="e/cancel" text={text} />}</button>}
-        {open && <div id={id} className={`dropdown-menu show${place === 'end' ? ' dropdown-menu-end' : ''}`} role="group" aria-label={label}>
+        {open && <div id={id} className={`dropdown-menu show${place === 'end' ? ' dropdown-menu-end' : ''}`} role="group"
+            aria-label={label}>
             {children(() => {
                 setOpen(false);
                 toggle.current?.focus();
@@ -359,8 +365,8 @@ export function useFitHeight(box: RefObject<HTMLElement | null>): void {
 }
 
 /**
- * The box a table lives in: it keeps one height whatever the table holds, the room the window leaves it, and scrolls inside it; with
- * nothing to show it holds the empty state instead of the table.
+ * The box a table lives in: it keeps one height whatever the table holds, the room the window leaves it, and scrolls inside it;
+ * with nothing to show it holds the empty state instead of the table.
  *
  * @param props Whether it is loading, the empty state when there is nothing to show, and the table.
  * @returns The box.
@@ -390,7 +396,9 @@ export function Empty({icon, message, action, onAction, text}: {
     return <div className="d-flex flex-column align-items-center gap-2 px-4 py-5 text-center" data-region="empty" role="status">
         <span className="icon-box"><Icon name={icon} text={text} /></span>
         <p className="text-muted mb-0">{message}</p>
-        {action && onAction && <button type="button" className="btn btn-outline-secondary btn-sm" onClick={onAction}>{action}</button>}
+        {action && onAction && <button type="button" className="btn btn-outline-secondary btn-sm" onClick={onAction}>
+            {action}
+        </button>}
     </div>;
 }
 
@@ -398,8 +406,8 @@ export function Empty({icon, message, action, onAction, text}: {
  * A dialog as Moodle and Bootstrap draw it: the focus enters on its close button and goes back where it was when it closes, and
  * Escape or a click outside it closes it.
  *
- * @param props The title, its icon and the colour of the icon, the body, the buttons of its foot (a Close button when none), whether
- * it is wide, what to do on closing and the texts.
+ * @param props The title, its icon and the colour of the icon, the body, the buttons of its foot (a Close button when none),
+ * whether it is wide, what to do on closing and the texts.
  * @returns The dialog.
  */
 export function Dialog({title, icon, tone = 'primary', children, footer, large = false, onClose, text}: {
@@ -444,7 +452,9 @@ export function Dialog({title, icon, tone = 'primary', children, footer, large =
                     </div>
                     <div className="modal-body">{children}</div>
                     <div className="modal-footer">
-                        {footer ?? <button type="button" className="btn btn-secondary" onClick={onClose}>{text('core_closebuttontitle')}</button>}
+                        {footer ?? <button type="button" className="btn btn-secondary" onClick={onClose}>
+                            {text('core_closebuttontitle')}
+                        </button>}
                     </div>
                 </div>
             </div>

@@ -248,8 +248,8 @@ export default function DesignPanel({saved, design, options, percent, busy, onCh
                             data-width={value} aria-hidden="true"><span /></span>} />
                     {share !== null && <div data-region="local_multidash-share">
                         <label className="form-label small mb-1" htmlFor={shareId}>{text('design_width_share', share)}</label>
-                        <input id={shareId} type="range" className="form-range" min={percent[0]} max={percent[1]} step={5} value={share}
-                            onChange={(event) => {
+                        <input id={shareId} type="range" className="form-range" min={percent[0]} max={percent[1]} step={5}
+                            value={share} onChange={(event) => {
                                 lastShare.current = Number(event.target.value);
                                 set('width', event.target.value);
                             }} />

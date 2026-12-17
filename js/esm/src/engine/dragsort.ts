@@ -105,7 +105,8 @@ export const startDrag = (options: DragOptions, start: {clientY: number}): void 
     };
 
     const scroll = (): void => {
-        const step = y < EDGE ? -STEP : y > window.innerHeight - EDGE ? STEP : 0;
+        const down = y > window.innerHeight - EDGE ? STEP : 0;
+        const step = y < EDGE ? -STEP : down;
         if (step === 0) {
             frame = 0;
             return;
@@ -143,4 +144,17 @@ export const startDrag = (options: DragOptions, start: {clientY: number}): void 
     window.addEventListener('pointerup', stop);
     window.addEventListener('pointercancel', stop);
     place();
+};
+
+/**
+ * How many places the keyboard moves what can be dragged, by its handle.
+ *
+ * @param key The key pressed.
+ * @returns One place up for the up arrow, one down for the down arrow, and none for any other key.
+ */
+export const stepOf = (key: string): -1 | 0 | 1 => {
+    if (key === 'ArrowUp') {
+        return -1;
+    }
+    return key === 'ArrowDown' ? 1 : 0;
 };

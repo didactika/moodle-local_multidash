@@ -96,7 +96,8 @@ const reloadSaying = (message: string): void => {
 };
 
 /** Whether two lists of sections are in the same order. */
-const sameOrder = (a: Section[], b: Section[]): boolean => a.length === b.length && a.every((section, at) => section.id === b[at].id);
+const sameOrder = (a: Section[], b: Section[]): boolean =>
+    a.length === b.length && a.every((section, at) => section.id === b[at].id);
 
 const EditTools = ({id, name, sections: initial, spares: initialSpares, presets, limits, design: initialDesign, options, strings}:
     EditToolsProps) => {
@@ -122,7 +123,8 @@ const EditTools = ({id, name, sections: initial, spares: initialSpares, presets,
         }
         // The icons are drawn by the server on the line of the title.
         const open = (event: MouseEvent): void => {
-            const button = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-action^="local_multidash-"]') : null;
+            const button = event.target instanceof Element
+                ? event.target.closest<HTMLElement>('[data-action^="local_multidash-"]') : null;
             const action = button?.dataset.action;
             if (action === 'local_multidash-design') {
                 setDesigning(true);

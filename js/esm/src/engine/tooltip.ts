@@ -102,14 +102,10 @@ export const tooltip = (element: HTMLElement | null): (() => void) | undefined =
     };
     holdTooltipsToPointer();
     element.addEventListener('click', hide);
-    void loading.then((Tooltip) => {
-        if (alive && Tooltip) {
-            Tooltip.getOrCreateInstance(element, {
-                title: () => element.dataset.tooltip ?? element.getAttribute('aria-label') ?? '',
-                trigger: 'hover focus',
-            });
-        }
-    });
+    void loading.then((Tooltip) => (alive ? Tooltip?.getOrCreateInstance(element, {
+        title: () => element.dataset.tooltip ?? element.getAttribute('aria-label') ?? '',
+        trigger: 'hover focus',
+    }) : undefined));
     return () => {
         alive = false;
         element.removeEventListener('click', hide);
