@@ -14,7 +14,7 @@ order: 100
 | Sections cannot be folded | **Sections can be folded** is off |
 | The handles of the list are disabled | A search or a filter is applied, or the list has a single dashboard |
 | **Add a section** is disabled | The dashboard already has 12 sections |
-| A block disappeared after changing the columns | It moved: the blocks of a column that is gone go to the last column left of the section, and those of a removed section to the section above |
+| A block disappeared after changing the columns | It moved: the blocks of a column that is gone go to the last column left of the section, and those of a removed section to the section above, or to the section below when it was the first one |
 | The block drawer is empty or missing | **Block drawer** is off in **Design**; its blocks are shown in the first column |
 | An import is refused | The file is not a file of dashboards, is larger than 4 MB, holds more than 50 dashboards, or was exported by a newer version of the plugin |
 | Imported dashboards are seen by nobody | They were imported disabled, or without audience. Enable them and choose who can see them |

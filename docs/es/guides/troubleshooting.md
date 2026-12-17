@@ -14,7 +14,7 @@ order: 100
 | Las secciones no se pueden plegar | **Las secciones se pueden plegar** está desactivado |
 | Las asas de la lista están desactivadas | Hay una búsqueda o un filtro aplicados, o la lista tiene un solo panel |
 | **Añadir una sección** está desactivado | El panel ya tiene 12 secciones |
-| Un bloque desapareció después de cambiar las columnas | Se ha movido: los bloques de una columna que desaparece van a la última columna que queda en la sección, y los de una sección quitada, a la sección de arriba |
+| Un bloque desapareció después de cambiar las columnas | Se ha movido: los bloques de una columna que desaparece van a la última columna que queda en la sección, y los de una sección quitada, a la sección de arriba, o a la de abajo cuando era la primera |
 | El cajón de bloques está vacío o no aparece | **Cajón de bloques** está desactivado en **Diseño**; sus bloques se muestran en la primera columna |
 | Se rechaza una importación | El fichero no es un fichero de paneles, ocupa más de 4 MB, contiene más de 50 paneles o se exportó con una versión más reciente del plugin |
 | Nadie ve los paneles importados | Se importaron desactivados o sin audiencia. Actívelos y elija quién puede verlos |
