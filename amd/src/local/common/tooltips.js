@@ -43,6 +43,17 @@ export const dropTooltips = (root) => {
     });
 };
 
+/**
+ * Keep a tooltip from opening. Moodle already waits for it to be shown, as it heard it was about to be, so it is told that it
+ * is done: its tests would wait for it for ever.
+ *
+ * @param {Event} event What Bootstrap says before it shows a tooltip, as jQuery gives it.
+ */
+export const keepClosed = (event) => {
+    event.preventDefault();
+    $(event.currentTarget).trigger('shown.bs.tooltip');
+};
+
 let held = false;
 
 /**
@@ -62,9 +73,7 @@ export const holdTooltipsToPointer = () => {
     $(document).on('show.bs.tooltip', '[data-toggle="tooltip"]', (event) => {
         const element = event.currentTarget;
         if (own(element) && !element.matches(':hover') && !element.matches(':focus-visible')) {
-            event.preventDefault();
-            // Moodle already waits for it to be shown, which will not come.
-            $(element).trigger('shown.bs.tooltip');
+            keepClosed(event);
         }
     });
     $(document).on('click mouseleave', '[data-toggle="tooltip"]', (event) => {

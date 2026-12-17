@@ -26,7 +26,7 @@
  */
 
 import $ from 'jquery';
-import {dropTooltips} from './tooltips';
+import {dropTooltips, keepClosed} from './tooltips';
 
 /** @type {HTMLElement|null} The holder of the menu that is open. */
 let current = null;
@@ -115,7 +115,7 @@ export const install = () => {
     }
     installed = true;
     // While its menu is open, the tooltip of a button does not come back, even if the pointer goes over the button again.
-    $(document).on('show.bs.tooltip', '[data-menu-toggle][aria-expanded="true"]', (event) => event.preventDefault());
+    $(document).on('show.bs.tooltip', '[data-menu-toggle][aria-expanded="true"]', keepClosed);
     document.addEventListener('click', (event) => {
         const target = event.target instanceof Element ? event.target : null;
         const toggle = target?.closest('[data-menu-toggle]');
