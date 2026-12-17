@@ -63,6 +63,8 @@ export const holdTooltipsToPointer = () => {
         const element = event.currentTarget;
         if (own(element) && !element.matches(':hover') && !element.matches(':focus-visible')) {
             event.preventDefault();
+            // Moodle already waits for it to be shown, which will not come.
+            $(element).trigger('shown.bs.tooltip');
         }
     });
     $(document).on('click mouseleave', '[data-toggle="tooltip"]', (event) => {
