@@ -30,12 +30,12 @@ The full documentation, in English and Spanish, with annotated screenshots and t
 - **Dashboards of one's own**: a person with the capability to make them builds dashboards only they see, from the blocks of the standard dashboard or as a copy of the dashboard on screen, and keeps them in **My dashboards**.
 - **Changing dashboard**: a person with several dashboards changes between them with **Change dashboard** on the dashboard. The choice holds for the session and, when the site and the person allow it, for the next ones; someone who cannot change always gets the first one.
 - **Sections**: a dashboard is a stack of up to twelve sections, each one a row split into one to four columns, whose widths are changed by dragging the line between two columns or with the arrow keys. Sections are added, split, moved and removed on the dashboard itself, in edit mode. Each column is a block region, so blocks are added, moved and configured with the tools of Moodle; no block is lost when the layout changes. Out of edit mode an empty column gives its room to the others, unless its section keeps empty columns. Sections can be folded by each person when the site allows it.
-- **Design**: whether the name and the description show, the width of the page (whole, narrower or a custom share), Moodle's block drawer, how blocks are framed, spacing and a colour of the theme.
+- **Design**: whether the name and the description show, the width of the page (whole, narrower or a custom share), Moodle's block drawer, how blocks are framed, spacing and a colour, one of the theme or a custom one.
 - **Moodle dashboard**: the dashboard of Moodle itself is one more row of the list. It is edited in Moodle, can be ordered, enabled and disabled, and is never deleted.
 - **Import and export**: one dashboard or a whole list goes to a JSON file with its blocks, design and audience, and comes back in steps, reviewing what the site lacks.
 - **All dashboards**: a report of every dashboard, personal ones included, to preview or delete them.
 - **Start page**: opening **Dashboard** takes each person to the dashboard they use, and the dashboards can be the start page of the site.
-- **Clean-up and privacy**: deleting a role, a cohort or a person takes them out of every audience, and a deleted person loses the dashboards they made. The privacy API exports and deletes what the plugin keeps about a person.
+- **Clean-up**: deleting a role, a cohort or a person takes them out of every audience, and a deleted person loses the dashboards they made.
 
 ## Installation
 
@@ -100,6 +100,11 @@ Every capability is checked in the system context.
 
 **Site administration → Appearance → Navigation → Start page for users** also offers **Dashboards (the one each person is using)**.
 
+### Privacy and backup
+
+- **Privacy:** the plugin stores the dashboards each person made, the dashboards a person was given by name, who last changed each dashboard, and each person's choices: the dashboard they use, whether it is remembered and the sections they folded. The Privacy API exports and deletes this data.
+- **Backup:** dashboards belong to the site or to a person, not to a course, so they are not part of course backups. Use **Export** and **Import** to copy them to another site.
+
 ## Development
 
 - PHP follows the [Moodle coding style](https://moodledev.io/general/development/policies/codingstyle); the lists and edit mode are Mustache templates in `templates` driven by the AMD modules of `amd/src`, built with the tooling of Moodle 4.5 into `amd/build`, which is committed.
@@ -116,7 +121,7 @@ Every capability is checked in the system context.
 | Someone does not see a dashboard they should | The dashboard is disabled, or none of the roles, cohorts or users of **Who can see it** matches them. A role counts in any context, but only while it is assigned. |
 | **Change dashboard** is missing | The person can see only one dashboard, or lacks `local/multidash:switch`. |
 | The chosen dashboard is not kept | **Remember the dashboard chosen** is off, or the person turned off **Remember my choice**. |
-| A block disappeared after changing the columns | It moved: the blocks of a column that is gone go to the last column left in the section, and those of a removed section to the section above. |
+| A block disappeared after changing the columns | It moved: the blocks of a column that is gone go to the last column left in the section, and those of a removed section to the section above, or to the section below when it was the first one. |
 | An import is refused | The file is not a file of dashboards, is larger than 4 MB, holds more than 50 dashboards, or was exported by a newer version of the plugin. |
 
 More in the [troubleshooting guide](https://docs.didactika.org/en/plugins/local-multidash/guides/troubleshooting/).
