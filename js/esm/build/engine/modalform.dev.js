@@ -13,7 +13,8 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { requireAsync } from "@moodle/lms/core/amd";
-const showModalForm = /* @__PURE__ */ __name(async (options, onSaved) => {
+import { whilePending } from "./pending";
+const showModalForm = /* @__PURE__ */ __name((options, onSaved) => whilePending("form:show", async () => {
   const module = await requireAsync("core_form/modalform");
   const ModalFormType = "default" in module ? module.default : module;
   const form = new ModalFormType({
@@ -41,7 +42,7 @@ const showModalForm = /* @__PURE__ */ __name(async (options, onSaved) => {
   }
   form.addEventListener(form.events.FORM_SUBMITTED, (event) => onSaved(event.detail));
   await form.show();
-}, "showModalForm");
+}), "showModalForm");
 export {
   showModalForm
 };

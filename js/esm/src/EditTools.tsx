@@ -27,6 +27,7 @@ import SectionTools from './components/edit/SectionTools';
 import {startDrag} from './engine/dragsort';
 import {arrange, blockCount, columnElement, moveBlocks, sectionElement} from './engine/sections';
 import {showModalForm} from './engine/modalform';
+import {whilePending} from './engine/pending';
 import {installSelectMenus} from './engine/selectmenu';
 import {createText} from './engine/text';
 import {addToast} from './engine/toast';
@@ -185,7 +186,7 @@ const EditTools = ({id, name, sections: initial, spares: initialSpares, presets,
         }
         setBusy(true);
         try {
-            const kept = await saveSections(id, next);
+            const kept = await whilePending('edit:sections', () => saveSections(id, next));
             if (!sameOrder(kept, next)) {
                 window.location.reload();
                 return;
@@ -212,7 +213,7 @@ const EditTools = ({id, name, sections: initial, spares: initialSpares, presets,
     const keepDesign = async(): Promise<void> => {
         setBusy(true);
         try {
-            const kept = await saveDesign(id, design);
+            const kept = await whilePending('edit:design', () => saveDesign(id, design));
             if (kept.drawer !== savedDesign.drawer || kept.showtitle !== savedDesign.showtitle) {
                 reloadSaying(text('toast_saved'));
                 return;

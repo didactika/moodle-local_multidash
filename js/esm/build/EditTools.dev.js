@@ -29,6 +29,7 @@ import SectionTools from "./components/edit/SectionTools";
 import { startDrag } from "./engine/dragsort";
 import { arrange, blockCount, columnElement, moveBlocks, sectionElement } from "./engine/sections";
 import { showModalForm } from "./engine/modalform";
+import { whilePending } from "./engine/pending";
 import { installSelectMenus } from "./engine/selectmenu";
 import { createText } from "./engine/text";
 import { addToast } from "./engine/toast";
@@ -142,7 +143,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
     }
     setBusy(true);
     try {
-      const kept = await saveSections(id, next);
+      const kept = await whilePending("edit:sections", () => saveSections(id, next));
       if (!sameOrder(kept, next)) {
         window.location.reload();
         return;
@@ -165,7 +166,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
   const keepDesign = /* @__PURE__ */ __name(async () => {
     setBusy(true);
     try {
-      const kept = await saveDesign(id, design);
+      const kept = await whilePending("edit:design", () => saveDesign(id, design));
       if (kept.drawer !== savedDesign.drawer || kept.showtitle !== savedDesign.showtitle) {
         reloadSaying(text("toast_saved"));
         return;
@@ -268,7 +269,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
         false,
         {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 329,
+          lineNumber: 330,
           columnNumber: 44
         }
       ), element, `${section.id}-${column}`);
@@ -294,7 +295,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
         false,
         {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 346,
+          lineNumber: 347,
           columnNumber: 35
         }
       ), tools, `tools-${section.id}`),
@@ -311,7 +312,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
         false,
         {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 360,
+          lineNumber: 361,
           columnNumber: 35
         }
       ), below, `insert-${section.id}`),
@@ -341,7 +342,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
       false,
       {
         fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-        lineNumber: 375,
+        lineNumber: 376,
         columnNumber: 23
       }
     ),
@@ -356,7 +357,7 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
         footer: /* @__PURE__ */ jsxDEV(Fragment, { children: [
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: () => setRemoving(null), children: text("core_cancel") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-            lineNumber: 396,
+            lineNumber: 397,
             columnNumber: 17
           }),
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-danger", disabled: busy, onClick: () => {
@@ -364,17 +365,17 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
             remove(removing);
           }, children: text("action_section_remove_confirm") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-            lineNumber: 397,
+            lineNumber: 398,
             columnNumber: 17
           })
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 395,
+          lineNumber: 396,
           columnNumber: 21
         }),
         children: /* @__PURE__ */ jsxDEV("p", { className: "mb-0", children: text(removing === 0 ? "remove_section_below" : "remove_section_above") }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-          lineNumber: 403,
+          lineNumber: 404,
           columnNumber: 13
         })
       },
@@ -382,13 +383,13 @@ const EditTools = /* @__PURE__ */ __name(({ id, name, sections: initial, spares:
       false,
       {
         fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-        lineNumber: 389,
+        lineNumber: 390,
         columnNumber: 42
       }
     )
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/EditTools.tsx",
-    lineNumber: 373,
+    lineNumber: 374,
     columnNumber: 12
   });
 }, "EditTools");

@@ -13,6 +13,7 @@
  */
 import {useEffect} from 'react';
 import {requireAsync} from '@moodle/lms/core/amd';
+import {whilePending} from './engine/pending';
 import {holdTooltipsToPointer} from './engine/tooltip';
 import {setRemember} from './repository';
 
@@ -56,7 +57,7 @@ const turn = async(item: HTMLAnchorElement): Promise<void> => {
     show(item, on);
     item.setAttribute('aria-busy', 'true');
     try {
-        show(item, await setRemember(on));
+        show(item, await whilePending('switcher:remember', () => setRemember(on)));
     } catch (error) {
         show(item, !on);
         void report(error);

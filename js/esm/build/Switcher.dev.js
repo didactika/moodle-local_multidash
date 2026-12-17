@@ -15,6 +15,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  */
 import { useEffect } from "react";
 import { requireAsync } from "@moodle/lms/core/amd";
+import { whilePending } from "./engine/pending";
 import { holdTooltipsToPointer } from "./engine/tooltip";
 import { setRemember } from "./repository";
 const report = /* @__PURE__ */ __name(async (error) => {
@@ -35,7 +36,7 @@ const turn = /* @__PURE__ */ __name(async (item) => {
   show(item, on);
   item.setAttribute("aria-busy", "true");
   try {
-    show(item, await setRemember(on));
+    show(item, await whilePending("switcher:remember", () => setRemember(on)));
   } catch (error) {
     show(item, !on);
     void report(error);

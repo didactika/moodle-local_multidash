@@ -19,6 +19,7 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import DashboardTable from "./components/dashboards/DashboardTable";
@@ -29,6 +30,7 @@ import { Dialog, Empty, Pager, TableBox } from "./components/common/ui";
 import { createText, escape } from "./engine/text";
 import { startDrag } from "./engine/dragsort";
 import { showModalForm } from "./engine/modalform";
+import { startPending, whilePending } from "./engine/pending";
 import { addToast } from "./engine/toast";
 import { useListState } from "./hooks/useListState";
 import { FILTERS } from "./lib/listing";
@@ -52,6 +54,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
   const asked = useRef(0);
   const [typed, setTyped] = useState(list.state.query);
   const searchTimer = useRef(void 0);
+  const searchDone = useRef(() => void 0);
   const showPage = /* @__PURE__ */ __name(async (answer) => {
     const ticket = ++asked.current;
     const { query, status, page: at, perpage } = asking.current;
@@ -61,29 +64,37 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       setServer(result);
     }
   }, "showPage");
+  const stopWaiting = /* @__PURE__ */ __name(() => {
+    window.clearTimeout(searchTimer.current);
+    searchDone.current();
+  }, "stopWaiting");
   useEffect(() => {
     const ticket = asked.current + 1;
     setBusy(true);
-    void showPage().catch(() => ticket === asked.current && void addToast(text("toast_error"), { type: "danger" })).finally(() => ticket === asked.current && setBusy(false));
+    void whilePending("list:page", () => showPage()).catch(() => ticket === asked.current && void addToast(text("toast_error"), { type: "danger" })).finally(() => ticket === asked.current && setBusy(false));
   }, [list.state.query, list.state.status, list.state.page, list.state.perpage]);
-  useEffect(() => () => window.clearTimeout(searchTimer.current), []);
+  useEffect(() => stopWaiting, []);
   const page = server ?? NOTHING;
   const shown = order ? order.map((id) => page.rows.find((row) => row.id === id)).filter((row) => row !== void 0) : page.rows;
   const narrowed = list.state.query !== "" || list.state.status !== "";
   const search = /* @__PURE__ */ __name((value) => {
     setTyped(value);
-    window.clearTimeout(searchTimer.current);
-    searchTimer.current = window.setTimeout(() => list.set({ query: value.trim() }), SEARCH_DELAY);
+    stopWaiting();
+    searchDone.current = startPending("list:search");
+    searchTimer.current = window.setTimeout(() => {
+      flushSync(() => list.set({ query: value.trim() }));
+      searchDone.current();
+    }, SEARCH_DELAY);
   }, "search");
   const reset = /* @__PURE__ */ __name(() => {
-    window.clearTimeout(searchTimer.current);
+    stopWaiting();
     setTyped("");
     list.reset();
   }, "reset");
   const run = /* @__PURE__ */ __name(async (change, done) => {
     setBusy(true);
     try {
-      await showPage(await change);
+      await whilePending("list:change", async () => showPage(await change));
       if (done) {
         void addToast(done, { type: "success" });
       }
@@ -130,17 +141,17 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       lead: /* @__PURE__ */ __name((container) => createRoot(container).render(/* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV(Steps, { current: 0, text }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 185,
+          lineNumber: 202,
           columnNumber: 17
         }),
         /* @__PURE__ */ jsxDEV("p", { className: "text-muted", children: text("import_hint") }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 186,
+          lineNumber: 203,
           columnNumber: 17
         })
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 184,
+        lineNumber: 201,
         columnNumber: 63
       })), "lead"),
       saveLabel: text("import_read"),
@@ -153,8 +164,11 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
     }
     setBusy(true);
     try {
-      const result = await importDashboards(scope, upload.draftid, include, replacements, enable);
-      await showPage(result.page);
+      const result = await whilePending("list:import", async () => {
+        const answer = await importDashboards(scope, upload.draftid, include, replacements, enable);
+        await showPage(answer.page);
+        return answer;
+      });
       void addToast(text("toast_imported", result.created.length), { type: "success" });
       return result.created;
     } catch (error) {
@@ -198,7 +212,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 248,
+        lineNumber: 268,
         columnNumber: 13
       }
     ),
@@ -221,7 +235,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 252,
+          lineNumber: 272,
           columnNumber: 17
         }
       ),
@@ -239,7 +253,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
           false,
           {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 256,
+            lineNumber: 276,
             columnNumber: 89
           }
         ), children: /* @__PURE__ */ jsxDEV(
@@ -258,12 +272,12 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
           false,
           {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 263,
+            lineNumber: 283,
             columnNumber: 25
           }
         ) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 256,
+          lineNumber: 276,
           columnNumber: 21
         }),
         /* @__PURE__ */ jsxDEV(
@@ -281,18 +295,18 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
           false,
           {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 274,
+            lineNumber: 294,
             columnNumber: 21
           }
         )
       ] }, void 0, true, {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 255,
+        lineNumber: 275,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-      lineNumber: 251,
+      lineNumber: 271,
       columnNumber: 13
     }),
     upload && /* @__PURE__ */ jsxDEV(
@@ -312,7 +326,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 280,
+        lineNumber: 300,
         columnNumber: 24
       }
     ),
@@ -327,7 +341,7 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
         footer: /* @__PURE__ */ jsxDEV(Fragment, { children: [
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", onClick: () => setRemoving(null), children: text("core_cancel") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 288,
+            lineNumber: 308,
             columnNumber: 21
           }),
           /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-danger", "data-action": "confirm-delete", onClick: () => {
@@ -336,17 +350,17 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
             void run(deleteDashboard(row.id, scope), text("toast_deleted"));
           }, children: text("core_delete") }, void 0, false, {
             fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-            lineNumber: 291,
+            lineNumber: 311,
             columnNumber: 21
           })
         ] }, void 0, true, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 287,
+          lineNumber: 307,
           columnNumber: 37
         }),
         children: /* @__PURE__ */ jsxDEV("p", { className: "mb-0", children: text(removing.site ? "delete_confirm" : "delete_confirm_own", removing.name) }, void 0, false, {
           fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-          lineNumber: 297,
+          lineNumber: 317,
           columnNumber: 17
         })
       },
@@ -354,17 +368,17 @@ const Dashboards = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-        lineNumber: 286,
+        lineNumber: 306,
         columnNumber: 26
       }
     )
   ] }, void 0, true, {
     fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-    lineNumber: 247,
+    lineNumber: 267,
     columnNumber: 9
   }) }, void 0, false, {
     fileName: "public/local/multidash/js/esm/src/Dashboards.tsx",
-    lineNumber: 246,
+    lineNumber: 266,
     columnNumber: 12
   });
 }, "Dashboards");

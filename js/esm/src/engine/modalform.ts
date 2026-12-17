@@ -11,6 +11,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {requireAsync} from '@moodle/lms/core/amd';
+import {whilePending} from './pending';
 
 /** What the dialog of a form needs. */
 export interface ModalFormOptions {
@@ -60,32 +61,33 @@ interface ModalFormClass {
  * @param onSaved What to do with what the server answers once the form is saved.
  * @returns Resolves when the dialog is shown.
  */
-export const showModalForm = async<T>(options: ModalFormOptions, onSaved: (result: T) => void): Promise<void> => {
-    const module = await requireAsync<ModalFormClass | {default: ModalFormClass}>('core_form/modalform');
-    const ModalFormType = 'default' in module ? module.default : module;
-    const form = new ModalFormType({
-        formClass: options.formClass,
-        args: options.args,
-        modalConfig: {title: options.title, ...(options.saveLabel ? {buttons: {save: options.saveLabel}} : {})},
-        returnFocus: options.returnFocus ?? null,
+export const showModalForm = <T>(options: ModalFormOptions, onSaved: (result: T) => void): Promise<void> =>
+    whilePending('form:show', async() => {
+        const module = await requireAsync<ModalFormClass | {default: ModalFormClass}>('core_form/modalform');
+        const ModalFormType = 'default' in module ? module.default : module;
+        const form = new ModalFormType({
+            formClass: options.formClass,
+            args: options.args,
+            modalConfig: {title: options.title, ...(options.saveLabel ? {buttons: {save: options.saveLabel}} : {})},
+            returnFocus: options.returnFocus ?? null,
+        });
+        const {lead} = options;
+        if (lead) {
+            const events = await requireAsync<{bodyRendered: string} | {default: {bodyRendered: string}}>('core/modal_events');
+            const {bodyRendered} = 'default' in events ? events.default : events;
+            form.addEventListener(form.events.LOADED, () => {
+                const root = form.modal.getRoot();
+                root.on(bodyRendered, () => {
+                    const body = root[0].querySelector('.modal-body');
+                    if (body && !body.querySelector(':scope > [data-region="lead"]')) {
+                        const container = document.createElement('div');
+                        container.dataset.region = 'lead';
+                        body.prepend(container);
+                        lead(container);
+                    }
+                });
+            }, {once: true});
+        }
+        form.addEventListener(form.events.FORM_SUBMITTED, (event) => onSaved(event.detail as T));
+        await form.show();
     });
-    const {lead} = options;
-    if (lead) {
-        const events = await requireAsync<{bodyRendered: string} | {default: {bodyRendered: string}}>('core/modal_events');
-        const {bodyRendered} = 'default' in events ? events.default : events;
-        form.addEventListener(form.events.LOADED, () => {
-            const root = form.modal.getRoot();
-            root.on(bodyRendered, () => {
-                const body = root[0].querySelector('.modal-body');
-                if (body && !body.querySelector(':scope > [data-region="lead"]')) {
-                    const container = document.createElement('div');
-                    container.dataset.region = 'lead';
-                    body.prepend(container);
-                    lead(container);
-                }
-            });
-        }, {once: true});
-    }
-    form.addEventListener(form.events.FORM_SUBMITTED, (event) => onSaved(event.detail as T));
-    await form.show();
-};

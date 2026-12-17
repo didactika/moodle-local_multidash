@@ -14,6 +14,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect, useRef } from "react";
+import { whilePending } from "./engine/pending";
 import { holdTooltipsToPointer } from "./engine/tooltip";
 import { setPreference } from "./repository";
 const FoldSections = /* @__PURE__ */ __name(({ id, preference, folded }) => {
@@ -41,7 +42,8 @@ const FoldSections = /* @__PURE__ */ __name(({ id, preference, folded }) => {
         next[id] = mine;
       }
       all.current = next;
-      void setPreference(preference, Object.keys(next).length > 0 ? JSON.stringify(next) : null).catch(() => void 0);
+      const value = Object.keys(next).length > 0 ? JSON.stringify(next) : null;
+      void whilePending("sections:fold", () => setPreference(preference, value)).catch(() => void 0);
     }, "toggle");
     document.addEventListener("click", toggle);
     return () => document.removeEventListener("click", toggle);

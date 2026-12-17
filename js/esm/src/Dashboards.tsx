@@ -17,6 +17,7 @@
  */
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {PointerEvent as ReactPointerEvent} from 'react';
+import {flushSync} from 'react-dom';
 import {createRoot} from 'react-dom/client';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import DashboardTable from './components/dashboards/DashboardTable';
@@ -27,6 +28,7 @@ import {Dialog, Empty, Pager, TableBox} from './components/common/ui';
 import {createText, escape} from './engine/text';
 import {startDrag} from './engine/dragsort';
 import {showModalForm} from './engine/modalform';
+import {startPending, whilePending} from './engine/pending';
 import {addToast} from './engine/toast';
 import {useListState} from './hooks/useListState';
 import {FILTERS} from './lib/listing';
@@ -62,6 +64,8 @@ const Dashboards = (props: DashboardsProps) => {
     // What the search field holds, which the list asks for once the typing stops.
     const [typed, setTyped] = useState(list.state.query);
     const searchTimer = useRef<number | undefined>(undefined);
+    // What tells Behat that the typing is over, while the list waits for it.
+    const searchDone = useRef<() => void>(() => undefined);
 
     /**
      * Get the page of the list, as the list asks for it now: the first page a change of this list answered with, when that is
@@ -80,15 +84,23 @@ const Dashboards = (props: DashboardsProps) => {
         }
     };
 
+    /**
+     * Stop waiting for the typing to stop.
+     */
+    const stopWaiting = (): void => {
+        window.clearTimeout(searchTimer.current);
+        searchDone.current();
+    };
+
     useEffect(() => {
         const ticket = asked.current + 1;
         setBusy(true);
-        void showPage()
+        void whilePending('list:page', () => showPage())
             .catch(() => ticket === asked.current && void addToast(text('toast_error'), {type: 'danger'}))
             .finally(() => ticket === asked.current && setBusy(false));
     }, [list.state.query, list.state.status, list.state.page, list.state.perpage]);
 
-    useEffect(() => () => window.clearTimeout(searchTimer.current), []);
+    useEffect(() => stopWaiting, []);
 
     const page = server ?? NOTHING;
     // While a dashboard is dragged, and until the server answers, the rows of the page are in the order it was left in.
@@ -102,15 +114,20 @@ const Dashboards = (props: DashboardsProps) => {
      */
     const search = (value: string): void => {
         setTyped(value);
-        window.clearTimeout(searchTimer.current);
-        searchTimer.current = window.setTimeout(() => list.set({query: value.trim()}), SEARCH_DELAY);
+        stopWaiting();
+        searchDone.current = startPending('list:search');
+        searchTimer.current = window.setTimeout(() => {
+            // The page is asked for before the wait ends, so Behat never finds a moment with nothing on its way.
+            flushSync(() => list.set({query: value.trim()}));
+            searchDone.current();
+        }, SEARCH_DELAY);
     };
 
     /**
      * Clear the search and the filters.
      */
     const reset = (): void => {
-        window.clearTimeout(searchTimer.current);
+        stopWaiting();
         setTyped('');
         list.reset();
     };
@@ -125,7 +142,7 @@ const Dashboards = (props: DashboardsProps) => {
     const run = async(change: Promise<ServerPage | undefined>, done?: string): Promise<void> => {
         setBusy(true);
         try {
-            await showPage(await change);
+            await whilePending('list:change', async() => showPage(await change));
             if (done) {
                 void addToast(done, {type: 'success'});
             }
@@ -204,8 +221,11 @@ const Dashboards = (props: DashboardsProps) => {
         }
         setBusy(true);
         try {
-            const result = await importDashboards(scope, upload.draftid, include, replacements, enable);
-            await showPage(result.page);
+            const result = await whilePending('list:import', async() => {
+                const answer = await importDashboards(scope, upload.draftid, include, replacements, enable);
+                await showPage(answer.page);
+                return answer;
+            });
             void addToast(text('toast_imported', result.created.length), {type: 'success'});
             return result.created;
         } catch (error) {

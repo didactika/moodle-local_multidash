@@ -12,6 +12,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {useEffect, useRef} from 'react';
+import {whilePending} from './engine/pending';
 import {holdTooltipsToPointer} from './engine/tooltip';
 import {setPreference} from './repository';
 
@@ -52,7 +53,8 @@ const FoldSections = ({id, preference, folded}: FoldSectionsProps) => {
                 next[id] = mine;
             }
             all.current = next;
-            void setPreference(preference, Object.keys(next).length > 0 ? JSON.stringify(next) : null).catch(() => undefined);
+            const value = Object.keys(next).length > 0 ? JSON.stringify(next) : null;
+            void whilePending('sections:fold', () => setPreference(preference, value)).catch(() => undefined);
         };
         document.addEventListener('click', toggle);
         return () => document.removeEventListener('click', toggle);
