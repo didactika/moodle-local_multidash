@@ -239,7 +239,8 @@
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal { border-color: transparent; background-color: var(--lmd-c-soft); box-shadow: none; color: var(--lmd-c-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:hover:not(:disabled) { background-color: var(--lmd-c-soft-2); color: var(--lmd-c-ink); }
-:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal.disabled { background-color: var(--lmd-c-soft); color: var(--lmd-c-ink); }
+// Grey, so one that cannot be used is told apart from the ones beside it.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:disabled, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal.disabled { background-color: var(--lmd-surface-3); color: var(--lmd-muted); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:is(:active, .active, [aria-expanded="true"]):not(:disabled):not(.disabled) { border-color: transparent; background-color: var(--lmd-c-soft-2); color: var(--lmd-c-ink); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon { color: var(--lmd-muted); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-link.btn-icon:hover:not(:disabled) { background-color: var(--lmd-surface-3); color: var(--lmd-ink); }

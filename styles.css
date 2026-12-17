@@ -1054,8 +1054,8 @@
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:disabled,
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal.disabled {
-    background-color: var(--lmd-c-soft);
-    color: var(--lmd-c-ink);
+    background-color: var(--lmd-surface-3);
+    color: var(--lmd-muted);
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn.btn-tonal:is(:active, .active, [aria-expanded=true]):not(:disabled):not(.disabled) {
