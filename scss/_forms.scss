@@ -29,6 +29,8 @@
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--lmd-h); height: var(--lmd-h); min-height: 0; padding: 0; border-radius: var(--lmd-radius-icon); line-height: 1; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon.btn-sm { width: var(--lmd-h-sm); height: var(--lmd-h-sm); border-radius: var(--lmd-radius-icon-sm); }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon.btn-lg { width: var(--lmd-h-lg); height: var(--lmd-h-lg); border-radius: var(--lmd-radius-icon-lg); }
+// The icon is 1em, so the size of the letters of its button is its size: the same in the small buttons and in the normal ones.
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon:not(.btn-lg) { font-size: 1rem; }
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-primary, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-secondary, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-success, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-danger,
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-warning, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-info, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-light, :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-dark { box-shadow: 0 1px 2px rgb(15 23 42 / 14%); }
 

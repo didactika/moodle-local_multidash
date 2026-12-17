@@ -635,6 +635,10 @@
     border-radius: var(--lmd-radius-icon-lg);
 }
 
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-icon:not(.btn-lg) {
+    font-size: 1rem;
+}
+
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-primary,
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-secondary,
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .btn-success,
@@ -2200,6 +2204,10 @@
     margin-bottom: 0.125rem;
 }
 
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-menu=perpage] > .dropdown-menu {
+    min-width: 100%;
+}
+
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-menu.show {
     animation: lmd-menu-in 140ms cubic-bezier(0.2, 0, 0, 1);
 }
@@ -2281,6 +2289,25 @@
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active:hover {
     background-color: var(--lmd-primary-soft-2);
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item.active::after {
+    content: "";
+    flex: none;
+    width: 0.3rem;
+    height: 0.6rem;
+    margin-inline: auto 0.25rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translateY(-1px);
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-menu=perpage] .dropdown-item {
+    gap: 0.375rem;
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-menu=perpage] .dropdown-item.active::after {
+    margin-right: 0;
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) .dropdown-item[aria-current=true]::before {
@@ -2510,6 +2537,10 @@
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=pager] .btn-group > .btn-icon {
     width: var(--lmd-h-sm);
+}
+
+:is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) [data-region=pager] .btn-icon {
+    font-size: 0.8125rem;
 }
 
 :is(.lmd, :is(.path-local-multidash, .path-admin-local-multidash) .modal) :is(.page-link, .pagination a, [data-region=pager] a, [data-region=pager] .btn):is(:hover, :focus, :active) {
