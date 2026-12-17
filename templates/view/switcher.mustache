@@ -1,0 +1,83 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_multidash/view/switcher
+
+    The discreet menu of a dashboard. In it are the dashboards the person can change to, with the one on screen tinted, those
+    of the site apart from their own when they have both; what can be done with this dashboard; the places where dashboards
+    are managed; and, at its foot, whether the choice is kept for next time.
+
+    Context variables required for this template:
+    * haschoices, groups - the dashboards to change to, in groups each with its label and choices, each with name, current
+      and url
+    * actions, actionsdivider - what can be done with this dashboard, each with label, icon and url, and whether a line parts
+      them from the dashboards
+    * hasplaces, places, placesdivider - the places where dashboards are managed, each with label, icon and url, and whether a
+      line parts them from what comes before
+    * remember - when the site remembers the dashboard chosen: whether the person has it on (on), the link that turns it
+      over (url), which the component local_multidash/Switcher turns into a check that saves without leaving the page, and
+      its help (help, helplabel), in a tooltip
+
+    Example context (json):
+    {
+        "haschoices": true,
+        "groups": [
+            {"label": "From the site", "choices": [{"name": "Study", "current": true, "url": "#"}]},
+            {"label": "Mine", "choices": [{"name": "Focus", "current": false, "url": "#"}]}
+        ],
+        "actions": [{"label": "Edit this dashboard", "icon": "t/edit", "url": "#"}], "actionsdivider": true,
+        "hasplaces": true, "places": [{"label": "My dashboards", "icon": "i/user", "url": "#"}], "placesdivider": true,
+        "remember": {"on": true, "url": "#", "help": "The dashboard you pick here opens next time.",
+            "helplabel": "Help with Remember my choice"}
+    }
+}}
+<div class="lmd dropdown flex-shrink-0" data-region="local_multidash-switcher">
+    <button type="button" class="btn btn-link btn-sm dropdown-toggle" data-bs-toggle="dropdown"
+        aria-haspopup="true" aria-expanded="false" data-action="switch">
+        {{#haschoices}}{{#str}}switcher, local_multidash{{/str}}{{/haschoices}}
+        {{^haschoices}}{{#str}}switcher_options, local_multidash{{/str}}{{/haschoices}}
+    </button>
+    <div class="dropdown-menu dropdown-menu-end">
+        {{#groups}}
+            <h6 class="dropdown-header">{{label}}</h6>
+            {{#choices}}
+                <a class="dropdown-item{{#current}} active{{/current}}" href="{{url}}"{{#current}} aria-current="true"{{/current}}>{{{name}}}</a>
+            {{/choices}}
+        {{/groups}}
+        {{#actionsdivider}}<div class="dropdown-divider"></div>{{/actionsdivider}}
+        {{#actions}}
+            <a class="dropdown-item" href="{{url}}">{{#pix}}{{icon}}, core{{/pix}} {{label}}</a>
+        {{/actions}}
+        {{#hasplaces}}
+            {{#placesdivider}}<div class="dropdown-divider"></div>{{/placesdivider}}
+            <h6 class="dropdown-header">{{#str}}switcher_manage, local_multidash{{/str}}</h6>
+            {{#places}}
+                <a class="dropdown-item" href="{{url}}">{{#pix}}{{icon}}, core{{/pix}} {{label}}</a>
+            {{/places}}
+        {{/hasplaces}}
+        {{#remember}}
+            <div class="dropdown-divider"></div>
+            <div class="d-flex align-items-center pe-2">
+                <a class="dropdown-item d-flex align-items-center gap-2" href="{{url}}" role="checkbox" aria-checked="{{#on}}true{{/on}}{{^on}}false{{/on}}" data-action="remember">
+                    <span class="lmd-check" aria-hidden="true"></span>
+                    {{#str}}switcher_remember, local_multidash{{/str}}
+                </a>
+                <button type="button" class="btn btn-link btn-icon btn-sm" data-action="remember-help" data-bs-toggle="tooltip" title="{{help}}" aria-label="{{helplabel}}">{{#pix}}help, core{{/pix}}</button>
+            </div>
+        {{/remember}}
+    </div>
+</div>

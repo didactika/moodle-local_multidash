@@ -25,3 +25,7 @@ js/esm/build/** linguist-generated=true
 # and English is let back in, so a language added later never reaches a release by being missed here.
 /lang/*         export-ignore
 /lang/en        -export-ignore
+# The sources of styles.css and the script that compiles them stay in the repository; Moodle reads styles.css only.
+/scss            export-ignore
+/styles.scss     export-ignore
+/tools           export-ignore

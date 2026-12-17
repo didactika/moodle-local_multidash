@@ -288,6 +288,22 @@ jobs:
           npx --no-install tsc --project "$path/tsconfig.json"
           npx --no-install grunt esm --root="$(realpath --relative-to=. "$path")"
 
+      # Only for a plugin that tests its React components. Jest and its setup are the ones of Moodle 5.3.
+      - name: Jest tests
+        if: ${{ !cancelled() && matrix.moodle-branch == 'MOODLE_503_STABLE' && hashFiles('plugin/js/esm/tests/**') != '' }}
+        run: |
+          source "$NVM_DIR/nvm.sh"
+          nvm use "$(cat moodle/.nvmrc)"
+          path=$(php -r '
+            define("CLI_SCRIPT", true);
+            require "moodle/config.php";
+            $plugin = new stdClass();
+            require "plugin/version.php";
+            echo core_component::get_component_directory($plugin->component);
+          ')
+          cd moodle
+          npx --no-install jest "$(realpath --relative-to=. "$path")"
+
       # Only for a plugin that writes its styles as SCSS and compiles them with its own tools/build-styles.mjs, which takes
       # the root of a Moodle checkout and, with --check, fails when styles.css is not what the SCSS produces.
       - name: Check generated component styles
