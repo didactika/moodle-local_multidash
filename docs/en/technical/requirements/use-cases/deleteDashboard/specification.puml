@@ -13,8 +13,8 @@ state "deleteDashboard" as deleteDashboard {
   [*] -down[bold]-> ListOpen
   ListOpen -down[bold]-> Confirming : Person: selects Delete
   Confirming -down[bold]-> Deleting : Person: confirms
-  Confirming -left[dotted]-> [*] : cancel A1
-  Deleting -down[bold]-> deleted : System: deletes everything of the dashboard
+  Confirming -right[dotted]-> [*] : cancel A1
+  Deleting -down[bold]-> deleted : System: deletes\nall of the\ndashboard
   deleted -down[bold]-> [*] : [deleted]
   deleted -up[dashed]-> ListOpen : error: [not deleted] A2
 }

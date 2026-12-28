@@ -1,14 +1,21 @@
 # Documentation captures
 
-One recipe per capture. Each runs in English and in Spanish and writes to `docs/_assets/<language>/`.
+One recipe per capture. Each runs in English and in Spanish and writes to `docs/_assets/<language>/`. What the recipes share (site, account and `before` command) is in `_defaults.json`; `data/` holds the files they use.
 
 ## Site
 
-A local Moodle 4.5 to 5.2 with the plugin installed from a checkout of the repository (the release ZIP carries English only), the English and Spanish language packs and the theme Boost. Recipes point at `http://localhost:8405`; pass `--base-url` for another one.
+A local Moodle 4.5 to 5.2 with the plugin installed from a checkout of the repository (the release ZIP carries English only), the English and Spanish language packs and the theme Boost. Recipes point at `http://localhost:8405`; pass `--base-url` for another one. The import recipes upload a file, so the **Upload a file** repository has to be on, as it is by default.
 
 ## Environment
 
 - `DOCS_PASSWORD`: password of the example accounts. `seed.php` sets it when it creates them.
+- `DOCS_SEED`: the command that runs `seed.php` on the site, as the web server user and with `DOCS_PASSWORD`. The recipes run it before each capture, and add `--fold` where they need it. For a site in a container:
+
+  ```bash
+  export DOCS_SEED='docker exec -u <web user> -e DOCS_PASSWORD <container> php <Moodle root>/local/multidash/tests/docs/seed.php'
+  ```
+
+  For a site on this machine, `php <Moodle root>/local/multidash/tests/docs/seed.php`.
 
 ## Example data
 
@@ -30,17 +37,15 @@ Run it as the web server user. From Moodle 5.1 the path is `public/local/multida
 - Cohorts `Northfield programme 2026` and `Northfield alumni`.
 - Courses `Sustainable Cities`, with the assignment `Neighborhood survey`, and `Field Research Methods`.
 - Dashboards of the site `Study`, `Teaching`, `Scholarships` (disabled) and `Campus`, and the personal dashboard `My week` of `mdstudent`.
-- `dashboards-example.json` in the private files of `mdmanager`, for the import captures. It is a copy of `dashboards-example.json.dist`: every `.json` file in this folder is read as a recipe.
 
-The script also moves the Moodle dashboard to the end of the list.
+The script also moves the Moodle dashboard to the end of the list. The import captures upload `data/dashboards-example.json`.
 
-## Recipes that change data
+## Capture
 
-A recipe runs in every language in one go. For these, run the seed first and capture one language at a time with `--lang`:
+From the root of the repository, with both variables set:
 
-| Recipe | Before each language |
-| --- | --- |
-| `own-copy`, `import-result`, `arrange`, `design-preview` | `seed.php` |
-| `folded` | `seed.php --fold` |
+```bash
+docthedral capture --run-hooks
+```
 
-Run `seed.php` again afterwards, without `--fold`, before capturing anything else.
+Some recipes change the data, so every recipe starts from the example data: `_defaults.json` runs `data/seed.mjs` before each recipe and language, and `folded` runs it with `--fold`. Without `--run-hooks` nothing is restored. Run `seed.php --remove` when you finish.

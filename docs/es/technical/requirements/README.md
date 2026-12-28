@@ -15,7 +15,7 @@ sourceOfTruth: code
 
 ## Casos de uso
 
-<!-- rup-flow:use-cases:start -->
+<!-- use-cases:start -->
 
 22 casos de uso, 6 actores.
 
@@ -96,7 +96,7 @@ sourceOfTruth: code
 
 ![Intercambio](./use-cases-package_exchange.svg)
 
-<!-- rup-flow:use-cases:end -->
+<!-- use-cases:end -->
 
 ## Convenciones
 

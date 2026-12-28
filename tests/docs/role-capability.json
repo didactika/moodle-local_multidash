@@ -1,6 +1,5 @@
 {
   "name": "role-capability",
-  "baseUrl": "http://localhost:8405",
   "session": {
     "username": "mdadmin",
     "passwordEnv": "DOCS_PASSWORD"
@@ -22,8 +21,8 @@
       "key": "End"
     },
     {
-      "action": "pause",
-      "ms": 1500
+      "action": "waitForHidden",
+      "selector": "tr:has(.cap-name:text-is(\"moodle/site:config\"))"
     },
     {
       "action": "waitForIdle"

@@ -14,8 +14,8 @@ state "makeOwnDashboard" as makeOwnDashboard {
   DashboardOpen -down[bold]-> allowed : User: selects Make my own copy
   allowed -down[bold]-> Copying : [available]
   allowed -right[dashed]-> [*] : error: [not available] A1
-  Copying -down[bold]-> CopyOpen : System: copies the dashboard and puts it in use
-  Copying -right[dashed]-> CopyOpen : [may not change between dashboards] A2
+  Copying -down[bold]-> CopyOpen : System: copies\nthe dashboard and\nputs it in use
+  Copying -right[dashed]-> CopyOpen : [may not change\nbetween\ndashboards] A2
   CopyOpen -down[bold]-> [*]
 }
 

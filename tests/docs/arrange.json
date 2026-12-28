@@ -1,10 +1,5 @@
 {
   "name": "arrange",
-  "baseUrl": "http://localhost:8405",
-  "session": {
-    "username": "mdmanager",
-    "passwordEnv": "DOCS_PASSWORD"
-  },
   "path": "/local/multidash/view.php?lang={lang}",
   "output": "video",
   "viewport": {
@@ -38,8 +33,8 @@
       "action": "waitForIdle"
     },
     {
-      "action": "pause",
-      "ms": 1500
+      "action": "waitForStable",
+      "selector": "[data-region=local_multidash-sections]"
     }
   ]
 }

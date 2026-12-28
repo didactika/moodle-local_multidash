@@ -1,10 +1,5 @@
 {
   "name": "import-file",
-  "baseUrl": "http://localhost:8405",
-  "session": {
-    "username": "mdmanager",
-    "passwordEnv": "DOCS_PASSWORD"
-  },
   "path": "/local/multidash/manage.php?lang={lang}",
   "actions": [
     {
@@ -25,17 +20,29 @@
     {
       "action": "click",
       "selector": {
-        "en": ".file-picker .fp-repo:has-text(\"Private files\")",
-        "es": ".file-picker .fp-repo:has-text(\"Archivos privados\")"
+        "en": ".file-picker .fp-repo:has-text(\"Upload a file\")",
+        "es": ".file-picker .fp-repo:has-text(\"Subir un archivo\")"
       }
     },
     {
-      "action": "click",
-      "selector": ".file-picker .fp-file:has-text(\"dashboards-example.json\")"
+      "action": "waitForIdle"
+    },
+    {
+      "action": "upload",
+      "selector": ".file-picker input[type=file]",
+      "file": "data/dashboards-example.json"
     },
     {
       "action": "click",
-      "selector": ".file-picker .fp-select-confirm"
+      "selector": ".file-picker .fp-upload-btn"
+    },
+    {
+      "action": "waitForHidden",
+      "selector": ".file-picker"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show .filepicker-filelist :text(\"dashboards-example.json\")"
     },
     {
       "action": "waitForIdle"

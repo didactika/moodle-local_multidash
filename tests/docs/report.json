@@ -1,10 +1,5 @@
 {
   "name": "report",
-  "baseUrl": "http://localhost:8405",
-  "session": {
-    "username": "mdmanager",
-    "passwordEnv": "DOCS_PASSWORD"
-  },
   "path": "/local/multidash/report.php?lang={lang}",
   "actions": [
     {

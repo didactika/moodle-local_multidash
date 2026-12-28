@@ -1,6 +1,5 @@
 {
   "name": "switcher",
-  "baseUrl": "http://localhost:8405",
   "session": {
     "username": "mdstudent",
     "passwordEnv": "DOCS_PASSWORD"

@@ -1,10 +1,5 @@
 {
   "name": "audience",
-  "baseUrl": "http://localhost:8405",
-  "session": {
-    "username": "mdmanager",
-    "passwordEnv": "DOCS_PASSWORD"
-  },
   "path": "/local/multidash/manage.php?lang={lang}",
   "actions": [
     {
@@ -30,16 +25,16 @@
       "selector": ".modal.show .modal-content [id^=fitem_id_targets_role] li[data-value=\"5\"]"
     },
     {
-      "action": "pause",
-      "ms": 1500
+      "action": "waitFor",
+      "selector": ".modal.show .modal-content [id^=fitem_id_targets_role] .form-autocomplete-selection [data-value=\"5\"]"
     },
     {
       "action": "click",
       "selector": ".modal.show .modal-content .modal-title"
     },
     {
-      "action": "pause",
-      "ms": 1500
+      "action": "waitForHidden",
+      "selector": ".modal.show .modal-content [id^=fitem_id_targets_role] .form-autocomplete-suggestions"
     },
     {
       "action": "waitForIdle"

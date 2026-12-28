@@ -1,6 +1,5 @@
 {
   "name": "uninstall",
-  "baseUrl": "http://localhost:8405",
   "session": {
     "username": "mdadmin",
     "passwordEnv": "DOCS_PASSWORD"

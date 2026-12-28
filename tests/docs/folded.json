@@ -1,6 +1,5 @@
 {
   "name": "folded",
-  "baseUrl": "http://localhost:8405",
   "session": {
     "username": "mdstudent",
     "passwordEnv": "DOCS_PASSWORD"
@@ -20,5 +19,6 @@
       "selector": "[data-action=local_multidash-fold] >> nth=0",
       "side": "right"
     }
-  ]
+  ],
+  "before": "node tests/docs/data/seed.mjs --fold"
 }

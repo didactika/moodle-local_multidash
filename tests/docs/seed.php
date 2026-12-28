@@ -208,19 +208,4 @@ $manager->assign($campus, new audience(['cohort' => [$cohorts['md-northfield'], 
 $manager->move($standard, 100);
 set_config('collapsiblesections', $options['fold'] ? 1 : 0, 'local_multidash');
 
-$storage = get_file_storage();
-foreach (['mdmanager'] as $username) {
-    $record = [
-        'contextid' => context_user::instance($ids[$username])->id,
-        'component' => 'user',
-        'filearea' => 'private',
-        'itemid' => 0,
-        'filepath' => '/',
-        'filename' => 'dashboards-example.json',
-    ];
-    if (!$storage->file_exists(...array_values($record))) {
-        $storage->create_file_from_pathname($record, __DIR__ . '/dashboards-example.json.dist');
-    }
-}
-
 cli_writeln("Example data ready. Study is dashboard {$study->id}.");

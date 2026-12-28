@@ -13,7 +13,7 @@ state "deleteDashboard" as deleteDashboard {
   [*] -down[bold]-> ListOpen
   ListOpen -down[bold]-> Confirming : Persona: selecciona Eliminar
   Confirming -down[bold]-> Deleting : Persona: confirma
-  Confirming -left[dotted]-> [*] : cancelar A1
+  Confirming -right[dotted]-> [*] : cancelar A1
   Deleting -down[bold]-> deleted : Sistema: elimina todo lo del panel
   deleted -down[bold]-> [*] : [eliminado]
   deleted -up[dashed]-> ListOpen : error: [sin eliminar] A2

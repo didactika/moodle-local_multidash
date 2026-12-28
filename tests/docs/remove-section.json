@@ -1,10 +1,5 @@
 {
   "name": "remove-section",
-  "baseUrl": "http://localhost:8405",
-  "session": {
-    "username": "mdmanager",
-    "passwordEnv": "DOCS_PASSWORD"
-  },
   "path": "/local/multidash/view.php?lang={lang}",
   "actions": [
     {
