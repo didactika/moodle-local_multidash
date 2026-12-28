@@ -64,6 +64,7 @@ Moodle anuncia que se eliminó un rol, una cohorte o una persona. El plugin quit
 | RN-003 | Una persona pertenece a una audiencia cuando cumple cualquiera de sus reglas. Un rol cuenta dondequiera que esté asignado: sistema, categoría o curso. Una regla de un tipo que ningún plugin ofrece no la cumple nadie. |
 | RN-009 | Eliminar un panel elimina sus bloques, su audiencia y las elecciones que apuntan a él. |
 | RN-012 | Cuando Moodle elimina un rol, una cohorte o un usuario, se eliminan las reglas que lo nombran; un usuario eliminado pierde además sus paneles personales. |
+| RN-018 | Crear, cambiar y eliminar un panel, del sitio o personal, se escribe en el registro del sitio, con quién lo hizo. Moverlo en su lista no. |
 
 ## Especificación
 

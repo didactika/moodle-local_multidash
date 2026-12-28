@@ -70,6 +70,7 @@ Cómo se hace: [Diseñar un panel](page:guides/managers/design).
 | ID | Regla |
 | --- | --- |
 | RN-014 | Un color es uno de los seis colores con nombre o una propiedad personalizada del tema, escrita `var:--name`, que siguen al tema, o un color personalizado, escrito `#rrggbb`, que se mantiene igual. |
+| RN-018 | Crear, cambiar y eliminar un panel, del sitio o personal, se escribe en el registro del sitio, con quién lo hizo. Moverlo en su lista no. |
 
 ## Especificación
 

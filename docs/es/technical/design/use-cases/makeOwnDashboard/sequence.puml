@@ -9,6 +9,7 @@ participant "resolver" as resolver
 participant "manager" as manager
 participant "block_pages" as blocks
 database "Base de datos de Moodle" as db
+participant "Registro de Moodle" as log
 
 A -> page : id, sesskey
 page -> resolver : is_available(dashboard, userid)
@@ -17,6 +18,7 @@ alt disponible
   manager -> db : panel nuevo, activado
   manager -> blocks : copy(dashboard, copy)
   blocks -> db : copias de los bloques
+  manager -> log : dashboard_created
   opt puede cambiar de panel (si no, A2)
     page -> resolver : choose(userid, copy)
   end

@@ -51,7 +51,7 @@ How it is done: [Review all dashboards](page:guides/managers/all-dashboards).
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens **All dashboards**. | Shows the first page of the list, with the number of dashboards of each kind. |
+| 1 | Opens **All dashboards**. | Shows the first page of the list, with the number of dashboards of each kind: those of the site first, in their order, then the personal ones, newest first. |
 | 2 | Searches by name or owner, or filters by **Site** or **Personal**. | Shows the dashboards that match. |
 
 ## Alternative flows

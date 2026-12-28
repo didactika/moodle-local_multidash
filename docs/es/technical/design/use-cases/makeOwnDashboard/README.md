@@ -20,9 +20,10 @@ Análisis: [README](../../../analysis/use-cases/makeOwnDashboard/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `copy.php` | página | `copy.php:49` |
-| `manager::duplicate` | método | `classes/dashboard/manager.php:169` |
+| `manager::duplicate` | método | `classes/dashboard/manager.php:178` |
 | `block_pages::copy` | método | `classes/dashboard/block_pages.php:40` |
 | `resolver::choose` | método | `classes/audience/resolver.php:145` |
+| `dashboard_created` | evento | `classes/event/dashboard_created.php:26` |
 
 ## Secuencia
 
@@ -41,3 +42,4 @@ Análisis: [README](../../../analysis/use-cases/makeOwnDashboard/README.md)
 | `local_multidash_dash` | creación |
 | `block_instances`, `block_positions` | creación |
 | caché de sesión `current` | actualización |
+| Registro del sitio | creación (`dashboard_created`) |

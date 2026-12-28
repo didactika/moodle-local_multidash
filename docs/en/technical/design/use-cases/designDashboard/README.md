@@ -22,8 +22,9 @@ Analysis: [README](../../../analysis/use-cases/designDashboard/README.md)
 | `save_design::execute` | web service | `classes/external/save_design.php:69` |
 | `style::clean` | method | `classes/dashboard/style.php:50` |
 | `style::colour` | method | `classes/dashboard/style.php:79` |
-| `manager::update` | method | `classes/dashboard/manager.php:101` |
+| `manager::update` | method | `classes/dashboard/manager.php:108` |
 | `keepDesign` | AMD module | `amd/src/edit.js:581` |
+| `dashboard_updated` | event | `classes/event/dashboard_updated.php:26` |
 
 ## Sequence
 
@@ -40,3 +41,4 @@ Analysis: [README](../../../analysis/use-cases/designDashboard/README.md)
 | Table or entity | Operation |
 | --- | --- |
 | `local_multidash_dash` | update (`showtitle`, `showdescription`, `surface`, `density`, `accent`, `width`, `drawer`) |
+| Log of the site | create (`dashboard_updated`) |

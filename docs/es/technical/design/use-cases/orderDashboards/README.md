@@ -20,9 +20,9 @@ Análisis: [README](../../../analysis/use-cases/orderDashboards/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `move_dashboard::execute` | servicio web | `classes/external/move_dashboard.php:54` |
-| `manager::move` | método | `classes/dashboard/manager.php:157` |
-| `store::move` | método | `classes/dashboard/store.php:291` |
-| `access::require_order` | método | `classes/access.php:267` |
+| `manager::move` | método | `classes/dashboard/manager.php:166` |
+| `store::move` | método | `classes/dashboard/store.php:292` |
+| `access::require_order` | método | `classes/access.php:282` |
 | `drag` | módulo AMD | `amd/src/list.js:324` |
 | `startDrag` | módulo AMD | `amd/src/local/common/dragsort.js:66` |
 

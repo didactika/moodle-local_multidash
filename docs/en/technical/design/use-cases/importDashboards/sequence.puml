@@ -9,6 +9,7 @@ participant "import_form" as form
 participant "import_dashboards" as ws
 participant "importer" as importer
 participant "manager" as manager
+participant "Moodle log" as log
 
 A -> dialog : chooses a file
 dialog -> form : draft file, scope
@@ -26,9 +27,11 @@ ws -> importer : import(include, replacements, enable)
 alt valid
   loop each dashboard
     importer -> manager : create(data, ownerid)
+    manager -> log : dashboard_created
     importer -> importer : adds its blocks
     opt may choose who sees it (if not, A3)
       importer -> manager : assign(dashboard, audience)
+      manager -> log : dashboard_updated
     end
   end
   ws --> dialog : created and first page

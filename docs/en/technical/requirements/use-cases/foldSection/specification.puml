@@ -11,6 +11,7 @@ state "foldSection" as foldSection {
   [*] -down[bold]-> SectionOpen : User: opens the dashboard
   SectionOpen -down[bold]-> SectionFolded : User: selects the line
   SectionFolded -up[dashed]-> SectionOpen : User: selects the line again A1
+  SectionFolded -right[dashed]-> SectionFolded : error: [not kept] A2
   SectionFolded -down[bold]-> [*] : System: keeps it folded
 }
 

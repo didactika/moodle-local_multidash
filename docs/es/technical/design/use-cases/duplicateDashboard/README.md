@@ -20,9 +20,10 @@ Análisis: [README](../../../analysis/use-cases/duplicateDashboard/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `duplicate_dashboard::execute` | servicio web | `classes/external/duplicate_dashboard.php:52` |
-| `manager::duplicate` | método | `classes/dashboard/manager.php:169` |
+| `manager::duplicate` | método | `classes/dashboard/manager.php:178` |
 | `block_pages::copy` | método | `classes/dashboard/block_pages.php:40` |
 | `follow` | módulo AMD | `amd/src/list.js:260` |
+| `dashboard_created` | evento | `classes/event/dashboard_created.php:26` |
 
 ## Secuencia
 
@@ -40,3 +41,4 @@ Análisis: [README](../../../analysis/use-cases/duplicateDashboard/README.md)
 | --- | --- |
 | `local_multidash_dash` | creación |
 | `block_instances`, `block_positions` | creación |
+| Registro del sitio | creación (`dashboard_created`) |

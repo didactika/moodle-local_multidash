@@ -68,6 +68,8 @@ Cómo se hace: [Hacer sus propios paneles](page:guides/your-own-dashboards).
 | --- | --- |
 | RN-006 | **Panel de Moodle** nunca se elimina, se copia, se exporta, recibe una audiencia ni lo edita el plugin; se ordena, se activa y se desactiva como los demás. |
 | RN-008 | Una copia de un panel del sitio va al final de la lista, desactivada y sin audiencia; una copia personal queda activada. |
+| RN-018 | Crear, cambiar y eliminar un panel, del sitio o personal, se escribe en el registro del sitio, con quién lo hizo. Moverlo en su lista no. |
+| RN-019 | Una descripción conserva el formato en el que se escribió, también cuando el panel se copia o se importa. |
 
 ## Especificación
 

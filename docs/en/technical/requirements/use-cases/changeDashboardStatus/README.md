@@ -69,6 +69,7 @@ How it is done: [Manage the list of dashboards](page:guides/managers/manage-the-
 | RN-001 | A person sees the dashboards of the site that are enabled and whose audience they match, **Moodle dashboard** while it is enabled, and their own dashboards while they may manage them: those of the site first, in the order of the list, then their own. |
 | RN-006 | **Moodle dashboard** is never deleted, copied, exported, given an audience or edited by the plugin; it is ordered, enabled and disabled like the others. |
 | RN-017 | A personal dashboard is always enabled: only the dashboards of the site are enabled and disabled. |
+| RN-018 | Creating, changing and deleting a dashboard, of the site or personal, is written to the log of the site, with who did it. Moving it in its list is not. |
 
 ## Specification
 

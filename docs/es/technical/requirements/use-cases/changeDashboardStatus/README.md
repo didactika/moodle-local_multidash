@@ -69,6 +69,7 @@ Cómo se hace: [Gestionar la lista de paneles](page:guides/managers/manage-the-l
 | RN-001 | Una persona ve los paneles del sitio que están activados y a cuya audiencia pertenece, **Panel de Moodle** mientras esté activado, y sus propios paneles mientras pueda gestionarlos: primero los del sitio, en el orden de la lista, y después los suyos. |
 | RN-006 | **Panel de Moodle** nunca se elimina, se copia, se exporta, recibe una audiencia ni lo edita el plugin; se ordena, se activa y se desactiva como los demás. |
 | RN-017 | Un panel personal está siempre activado: solo los paneles del sitio se activan y se desactivan. |
+| RN-018 | Crear, cambiar y eliminar un panel, del sitio o personal, se escribe en el registro del sitio, con quién lo hizo. Moverlo en su lista no. |
 
 ## Especificación
 

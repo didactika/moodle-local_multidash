@@ -19,7 +19,7 @@ Design: [README](../../../design/use-cases/openOwnDashboards/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `mine.php` | page | `mine.php:43` | yes |
+| `mine.php` | page | `mine.php:42` | yes |
 | `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` | yes |
 | `store::matching` | method | `classes/dashboard/store.php:109` | yes |
 | `follow` | AMD module | `amd/src/list.js:260` | yes |
@@ -30,4 +30,5 @@ Design: [README](../../../design/use-cases/openOwnDashboards/README.md)
 | --- | --- | --- | --- |
 | The personal list is searched and paged | main flow | `tests/external/dashboards_test.php:345` | passing |
 | A person cannot change the dashboards of others | RN-007 | `tests/external/dashboards_test.php:105` | passing |
+| Listing them needs the view capability | main flow | `tests/external/dashboards_test.php:434` | passing |
 | No automated test | A1, A2 |  | not run |

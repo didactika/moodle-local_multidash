@@ -71,6 +71,7 @@ Cómo se hace: [Elegir quién ve un panel](page:guides/managers/choose-who-sees-
 | RN-003 | Una persona pertenece a una audiencia cuando cumple cualquiera de sus reglas. Un rol cuenta dondequiera que esté asignado: sistema, categoría o curso. Una regla de un tipo que ningún plugin ofrece no la cumple nadie. |
 | RN-006 | **Panel de Moodle** nunca se elimina, se copia, se exporta, recibe una audiencia ni lo edita el plugin; se ordena, se activa y se desactiva como los demás. |
 | RN-015 | Mientras nadie pueda ver un panel del sitio, al salir del modo edición se pregunta primero quién puede verlo. |
+| RN-018 | Crear, cambiar y eliminar un panel, del sitio o personal, se escribe en el registro del sitio, con quién lo hizo. Moverlo en su lista no. |
 
 ## Especificación
 

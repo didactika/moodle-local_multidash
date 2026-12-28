@@ -73,6 +73,7 @@ How it is done: [Arrange sections and columns](page:guides/managers/arrange-sect
 | --- | --- |
 | RN-004 | A layout has from 1 to 12 sections; a section has from 1 to 4 columns on a grid of 12, each at least 2 wide. Widths that break this are split evenly among the same number of columns. |
 | RN-005 | A change of layout never deletes a block: the blocks of a column that is gone go to the last column left of its section; those of a section that is gone go to the first column of the section above, or of the first section. |
+| RN-018 | Creating, changing and deleting a dashboard, of the site or personal, is written to the log of the site, with who did it. Moving it in its list is not. |
 
 ## Specification
 

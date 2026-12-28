@@ -46,7 +46,7 @@ How it is done: [Use your dashboards](page:guides/use-your-dashboards).
 ## Postconditions
 
 - Success: the section is folded and stays so the next time.
-- Failure: the section folds, but the next time it is as it was.
+- Failure: the section folds and the person is told; the next time it is as it was.
 
 ## Main flow
 
@@ -60,6 +60,7 @@ How it is done: [Use your dashboards](page:guides/use-your-dashboards).
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
 | A1 | 1 | The section was folded. | Shows its blocks and forgets that it was folded. | End |
+| A2 | 2 | The section cannot be kept. | Tells the person; the section stays as they left it. | End |
 
 ## Business rules
 

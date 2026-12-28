@@ -20,11 +20,12 @@ Design: [README](../../../design/use-cases/deleteDashboard/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `delete_dashboard::execute` | web service | `classes/external/delete_dashboard.php:55` | yes |
-| `access::require_delete` | method | `classes/access.php:279` | yes |
-| `manager::delete` | method | `classes/dashboard/manager.php:199` | yes |
+| `access::require_delete` | method | `classes/access.php:294` | yes |
+| `manager::delete` | method | `classes/dashboard/manager.php:209` | yes |
 | `block_pages::delete_all` | method | `classes/dashboard/block_pages.php:230` | yes |
 | `resolver::forget` | method | `classes/audience/resolver.php:209` | yes |
 | `follow` | AMD module | `amd/src/list.js:260` | yes |
+| `dashboard_deleted` | event | `classes/event/dashboard_deleted.php:26` | yes |
 
 ## Tests
 
@@ -36,4 +37,5 @@ Design: [README](../../../design/use-cases/deleteDashboard/README.md)
 | Seeing the dashboards of others does not allow deleting them | RN-007 | `tests/external/dashboards_test.php:138` | passing |
 | The standard dashboard is protected | RN-006 | `tests/manager_test.php:119` | passing |
 | Each change answers with the list it belongs to | main flow | `tests/external/dashboards_test.php:224` | passing |
+| The log of the site is told of each change | RN-018 | `tests/manager_test.php:237` | passing |
 | No automated test | A1, A2 |  | not run |

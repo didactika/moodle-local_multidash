@@ -19,15 +19,16 @@ sourceOfTruth: code
 | Choice | entidad | `classes/preferences.php:33` | sí |
 | ExchangeFile | entidad | `classes/exchange/exporter.php:36` | sí |
 | Settings | entidad | `settings.php:45` | sí |
-| DashboardController | clase | `classes/dashboard/manager.php:34` | sí |
+| DashboardController | clase | `classes/dashboard/manager.php:40` | sí |
 | ChoiceController | clase | `classes/audience/resolver.php:36` | sí |
-| LayoutController | clase | `classes/dashboard/manager.php:122` | sí |
+| LayoutController | clase | `classes/dashboard/manager.php:130` | sí |
 | BlockController | clase | `classes/dashboard/block_pages.php:29` | sí |
 | DesignController | clase | `classes/dashboard/style.php:50` | sí |
 | AudienceRuleController | clase | `classes/audience/assignment_store.php:27` | sí |
 | AudienceTypeController | clase | `classes/audience/type/registry.php:29` | sí |
 | ExchangeFileController | clase | `classes/exchange/importer.php:44` | sí |
 | Comprobación de permisos | clase | `classes/access.php:28` | sí |
+| Eventos de un panel | class | `classes/event/dashboard_event.php:31` | sí |
 | Página de un panel | clase | `classes/output/view_page.php:46` | sí |
 | Página de una lista | clase | `classes/output/manage_page.php:34` | sí |
 | Filas de una lista | clase | `classes/output/dashboard_list.php:35` | sí |
@@ -38,5 +39,5 @@ sourceOfTruth: code
 | Listas, en el navegador | módulo | `amd/src/list.js:59` | sí |
 | Modo edición, en el navegador | módulo | `amd/src/edit.js:184` | sí |
 | Menú, en el navegador | módulo | `amd/src/switcher.js:71` | sí |
-| Plegado, en el navegador | módulo | `amd/src/fold.js:38` | sí |
+| Plegado, en el navegador | módulo | `amd/src/fold.js:39` | sí |
 | Llamadas al servidor | módulo | `amd/src/repository.js:44` | sí |

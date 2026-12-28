@@ -40,7 +40,7 @@ How it is done: [Import and export dashboards](page:guides/managers/import-and-e
 
 ## Preconditions
 
-- The editor has `local/multidash:import`, and `local/multidash:managesite` for **Site dashboards** or `local/multidash:manageown` for **My dashboards**.
+- The editor has `local/multidash:import`, and `local/multidash:managesite` for **Site dashboards** or `local/multidash:manageown` and `local/multidash:view` for **My dashboards**.
 
 ## Postconditions
 
@@ -70,8 +70,10 @@ How it is done: [Import and export dashboards](page:guides/managers/import-and-e
 
 | ID | Rule |
 | --- | --- |
-| RN-010 | An import file holds from 1 to 50 dashboards, up to 4 MB, and a format version that is not newer than the plugin; the first 100 blocks of each dashboard are read. Nothing is created before the review. |
-| RN-011 | On import, roles are found by short name, cohorts by ID or name, people by username. A target that is not found is replaced by one of the choices of its kind or left out. |
+| RN-010 | An import file holds from 1 to 50 dashboards, up to 4 MB, and a format version that is not newer than the plugin; the first 100 blocks of each dashboard are read. Nothing is created before the review. A value of the file that has a wrong type takes its default. |
+| RN-011 | On import, roles are found by short name, cohorts by ID or name, people by username. A target that is not found is replaced by one of the choices of its kind or left out. A target that is found is shown with the name it has on this site. |
+| RN-018 | Creating, changing and deleting a dashboard, of the site or personal, is written to the log of the site, with who did it. Moving it in its list is not. |
+| RN-019 | A description keeps the format it was written in, also when the dashboard is copied or imported. |
 
 ## Specification
 

@@ -32,5 +32,5 @@ Design: [README](../../../design/use-cases/openSiteDashboards/README.md)
 | --- | --- | --- | --- |
 | The list of the site is searched, filtered and paged | main flow, A2 | `tests/external/dashboards_test.php:297` | passing |
 | Each row counts its blocks | main flow | `tests/external/dashboards_test.php:380` | passing |
-| The list of the site needs its capability | precondition | `tests/external/dashboards_test.php:408` | passing |
+| The list of the site needs its capability | precondition | `tests/external/dashboards_test.php:451` | passing |
 | No automated test | A1, A3 |  | not run |

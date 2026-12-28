@@ -69,6 +69,7 @@ How it is done: [Manage the list of dashboards](page:guides/managers/manage-the-
 | RN-006 | **Moodle dashboard** is never deleted, copied, exported, given an audience or edited by the plugin; it is ordered, enabled and disabled like the others. |
 | RN-007 | A personal dashboard is changed only by its owner. Whoever has `local/multidash:viewothers` sees and previews it, and deletes it only if they also have `local/multidash:managesite`. |
 | RN-009 | Deleting a dashboard deletes its blocks, its audience and the choices that point to it. |
+| RN-018 | Creating, changing and deleting a dashboard, of the site or personal, is written to the log of the site, with who did it. Moving it in its list is not. |
 
 ## Specification
 

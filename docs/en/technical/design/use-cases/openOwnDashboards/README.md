@@ -19,7 +19,7 @@ Analysis: [README](../../../analysis/use-cases/openOwnDashboards/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `mine.php` | page | `mine.php:43` |
+| `mine.php` | page | `mine.php:42` |
 | `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` |
 | `store::matching` | method | `classes/dashboard/store.php:109` |
 | `follow` | AMD module | `amd/src/list.js:260` |
@@ -32,7 +32,7 @@ Analysis: [README](../../../analysis/use-cases/openOwnDashboards/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_multidash_get_dashboards` | `scope` = `own`, `search`, `page`, `perpage` | `rows`, `total`, `page`, `counts`, `exportable` | no `local/multidash:manageown` |
+| `local_multidash_get_dashboards` | `scope` = `own`, `search`, `page`, `perpage` | `rows`, `total`, `page`, `counts`, `exportable` | no `local/multidash:manageown` or `local/multidash:view` |
 
 ## Data touched
 

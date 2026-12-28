@@ -9,6 +9,7 @@ participant "dashboard_form" as form
 participant "manager" as manager
 participant "block_pages" as blocks
 database "Moodle database" as db
+participant "Moodle log" as log
 
 A -> page : scope
 page -> form : shows the form
@@ -19,6 +20,7 @@ alt valid
   manager -> db : new dashboard
   manager -> blocks : add_welcome(), copy_standard()
   blocks -> db : blocks
+  manager -> log : dashboard_created
   opt A3 personal
     page -> page : resolver::choose()
   end

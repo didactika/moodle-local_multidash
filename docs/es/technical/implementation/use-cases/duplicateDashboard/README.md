@@ -20,9 +20,10 @@ Diseño: [README](../../../design/use-cases/duplicateDashboard/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `duplicate_dashboard::execute` | servicio web | `classes/external/duplicate_dashboard.php:52` | sí |
-| `manager::duplicate` | método | `classes/dashboard/manager.php:169` | sí |
+| `manager::duplicate` | método | `classes/dashboard/manager.php:178` | sí |
 | `block_pages::copy` | método | `classes/dashboard/block_pages.php:40` | sí |
 | `follow` | módulo AMD | `amd/src/list.js:260` | sí |
+| `dashboard_created` | evento | `classes/event/dashboard_created.php:26` | sí |
 
 ## Pruebas
 
@@ -32,4 +33,5 @@ Diseño: [README](../../../design/use-cases/duplicateDashboard/README.md)
 | Quien gestiona cambia la lista del sitio | flujo principal | `tests/external/dashboards_test.php:52` | pasa |
 | Una persona cambia solo los suyos | RN-007 | `tests/external/dashboards_test.php:82` | pasa |
 | El panel estándar está protegido | RN-006 | `tests/manager_test.php:119` | pasa |
+| El registro del sitio recibe cada cambio | RN-018 | `tests/manager_test.php:237` | pasa |
 | Sin prueba automática | A1 |  | sin ejecutar |

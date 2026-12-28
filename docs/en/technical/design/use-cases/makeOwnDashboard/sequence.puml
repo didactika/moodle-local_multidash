@@ -9,6 +9,7 @@ participant "resolver" as resolver
 participant "manager" as manager
 participant "block_pages" as blocks
 database "Moodle database" as db
+participant "Moodle log" as log
 
 A -> page : id, sesskey
 page -> resolver : is_available(dashboard, userid)
@@ -17,6 +18,7 @@ alt available
   manager -> db : new dashboard, enabled
   manager -> blocks : copy(dashboard, copy)
   blocks -> db : copies of the blocks
+  manager -> log : dashboard_created
   opt may change between dashboards (if not, A2)
     page -> resolver : choose(userid, copy)
   end

@@ -19,12 +19,13 @@ Analysis: [README](../../../analysis/use-cases/createDashboard/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `edit.php` | page | `edit.php:74` |
+| `edit.php` | page | `edit.php:71` |
 | `dashboard_form` | form | `classes/form/dashboard_form.php:41` |
-| `manager::create` | method | `classes/dashboard/manager.php:78` |
-| `store::create` | method | `classes/dashboard/store.php:207` |
+| `manager::create` | method | `classes/dashboard/manager.php:84` |
+| `store::create` | method | `classes/dashboard/store.php:208` |
 | `block_pages::copy_standard` | method | `classes/dashboard/block_pages.php:50` |
 | `block_pages::add_welcome` | method | `classes/dashboard/block_pages.php:75` |
+| `dashboard_created` | event | `classes/event/dashboard_created.php:26` |
 
 ## Sequence
 
@@ -43,3 +44,4 @@ Analysis: [README](../../../analysis/use-cases/createDashboard/README.md)
 | --- | --- |
 | `local_multidash_dash` | create |
 | `block_instances`, `block_positions` | create |
+| Log of the site | create (`dashboard_created`) |

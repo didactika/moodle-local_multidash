@@ -11,6 +11,7 @@ state "foldSection" as foldSection {
   [*] -down[bold]-> SectionOpen : Usuario: abre el panel
   SectionOpen -down[bold]-> SectionFolded : Usuario: selecciona la línea
   SectionFolded -up[dashed]-> SectionOpen : Usuario: vuelve a seleccionar la línea A1
+  SectionFolded -right[dashed]-> SectionFolded : error: [sin guardar] A2
   SectionFolded -down[bold]-> [*] : Sistema: la conserva plegada
 }
 

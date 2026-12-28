@@ -9,6 +9,7 @@ participant "duplicate_dashboard" as ws
 participant "manager" as manager
 participant "block_pages" as blocks
 database "Base de datos de Moodle" as db
+participant "Registro de Moodle" as log
 
 A -> list : Duplicar
 list -> ws : id
@@ -16,6 +17,7 @@ ws -> manager : duplicate(dashboard, ownerid)
 manager -> db : copia, desactivada en el sitio
 manager -> blocks : copy(dashboard, copy)
 blocks -> db : copias de los bloques
+manager -> log : dashboard_created
 alt copiado
   ws --> list : primera página de su lista
   list --> A : la copia en la lista

@@ -19,7 +19,7 @@ Design: [README](../../../design/use-cases/foldSection/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `fold::init` | AMD module | `amd/src/fold.js:38` | yes |
+| `fold::init` | AMD module | `amd/src/fold.js:39` | yes |
 | `preferences::collapsible` | method | `classes/preferences.php:70` | yes |
 | `preferences::collapsed` | method | `classes/preferences.php:81` | yes |
 | `preferences::clean_collapsed` | method | `classes/preferences.php:143` | yes |
@@ -29,4 +29,4 @@ Design: [README](../../../design/use-cases/foldSection/README.md)
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
 | The folded sections follow the setting | main flow | `tests/resolver_test.php:150` | passing |
-| No automated test | A1 |  | not run |
+| No automated test | A1, A2 |  | not run |

@@ -20,9 +20,10 @@ Design: [README](../../../design/use-cases/changeDashboardStatus/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `set_enabled::execute` | web service | `classes/external/set_enabled.php:54` | yes |
-| `access::can_toggle` | method | `classes/access.php:240` | yes |
-| `manager::set_enabled` | method | `classes/dashboard/manager.php:147` | yes |
+| `access::can_toggle` | method | `classes/access.php:255` | yes |
+| `manager::set_enabled` | method | `classes/dashboard/manager.php:156` | yes |
 | `follow` | AMD module | `amd/src/list.js:260` | yes |
+| `dashboard_updated` | event | `classes/event/dashboard_updated.php:26` | yes |
 
 ## Tests
 
@@ -32,4 +33,5 @@ Design: [README](../../../design/use-cases/changeDashboardStatus/README.md)
 | A manager changes the list of the site | main flow | `tests/external/dashboards_test.php:52` | passing |
 | The standard dashboard is protected | A1 | `tests/manager_test.php:119` | passing |
 | A personal dashboard is always enabled | RN-017 | `tests/external/dashboards_test.php:201` | passing |
+| The log of the site is told of each change | RN-018 | `tests/manager_test.php:237` | passing |
 | No automated test | A2 |  | not run |

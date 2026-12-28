@@ -64,6 +64,7 @@ Moodle announces that a role, a cohort or a person was deleted. The plugin remov
 | RN-003 | A person matches an audience when they match any of its rules. A role counts wherever it is assigned: system, category or course. A rule of a kind no plugin offers matches nobody. |
 | RN-009 | Deleting a dashboard deletes its blocks, its audience and the choices that point to it. |
 | RN-012 | When Moodle deletes a role, a cohort or a user, the rules that name it are deleted; a deleted user also loses their personal dashboards. |
+| RN-018 | Creating, changing and deleting a dashboard, of the site or personal, is written to the log of the site, with who did it. Moving it in its list is not. |
 
 ## Specification
 

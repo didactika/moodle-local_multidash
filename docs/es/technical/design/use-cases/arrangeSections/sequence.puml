@@ -10,6 +10,7 @@ participant "manager" as manager
 participant "layout" as layout
 participant "block_pages" as blocks
 database "Base de datos de Moodle" as db
+participant "Registro de Moodle" as log
 
 opt A1, A3 12 secciones, o solo una
   tools -> tools : añadir o quitar desactivado
@@ -25,6 +26,7 @@ layout --> manager : moves
 manager -> db : sections
 manager -> blocks : relocate(moves)
 blocks -> db : región de cada bloque
+manager -> log : dashboard_updated
 alt guardado
   ws --> tools : secciones guardadas
   tools --> A : la disposición

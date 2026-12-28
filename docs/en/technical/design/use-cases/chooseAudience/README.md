@@ -20,10 +20,11 @@ Analysis: [README](../../../analysis/use-cases/chooseAudience/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `audience_form::process_dynamic_submission` | form | `classes/form/audience_form.php:109` |
-| `manager::assign` | method | `classes/dashboard/manager.php:132` |
+| `manager::assign` | method | `classes/dashboard/manager.php:140` |
 | `assignment_store::set` | method | `classes/audience/assignment_store.php:53` |
 | `registry::types` | method | `classes/audience/type/registry.php:38` |
 | `showModalForm` | AMD module | `amd/src/local/common/modalform.js:59` |
+| `dashboard_updated` | event | `classes/event/dashboard_updated.php:26` |
 
 ## Sequence
 
@@ -40,3 +41,4 @@ Analysis: [README](../../../analysis/use-cases/chooseAudience/README.md)
 | Table or entity | Operation |
 | --- | --- |
 | `local_multidash_assign` | delete and create |
+| Log of the site | create (`dashboard_updated`) |

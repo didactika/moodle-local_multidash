@@ -20,9 +20,10 @@ Design: [README](../../../design/use-cases/duplicateDashboard/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `duplicate_dashboard::execute` | web service | `classes/external/duplicate_dashboard.php:52` | yes |
-| `manager::duplicate` | method | `classes/dashboard/manager.php:169` | yes |
+| `manager::duplicate` | method | `classes/dashboard/manager.php:178` | yes |
 | `block_pages::copy` | method | `classes/dashboard/block_pages.php:40` | yes |
 | `follow` | AMD module | `amd/src/list.js:260` | yes |
+| `dashboard_created` | event | `classes/event/dashboard_created.php:26` | yes |
 
 ## Tests
 
@@ -32,4 +33,5 @@ Design: [README](../../../design/use-cases/duplicateDashboard/README.md)
 | A manager changes the list of the site | main flow | `tests/external/dashboards_test.php:52` | passing |
 | A person changes only their own | RN-007 | `tests/external/dashboards_test.php:82` | passing |
 | The standard dashboard is protected | RN-006 | `tests/manager_test.php:119` | passing |
+| The log of the site is told of each change | RN-018 | `tests/manager_test.php:237` | passing |
 | No automated test | A1 |  | not run |

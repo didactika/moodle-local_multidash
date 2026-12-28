@@ -21,9 +21,10 @@ Análisis: [README](../../../analysis/use-cases/editDashboardDetails/README.md)
 | --- | --- | --- |
 | `details_form::process_dynamic_submission` | formulario | `classes/form/details_form.php:93` |
 | `details_form::validation` | método | `classes/form/details_form.php:64` |
-| `manager::update` | método | `classes/dashboard/manager.php:101` |
-| `store::update` | método | `classes/dashboard/store.php:265` |
+| `manager::update` | método | `classes/dashboard/manager.php:108` |
+| `store::update` | método | `classes/dashboard/store.php:266` |
 | `showModalForm` | módulo AMD | `amd/src/local/common/modalform.js:59` |
+| `dashboard_updated` | evento | `classes/event/dashboard_updated.php:26` |
 
 ## Secuencia
 
@@ -39,4 +40,5 @@ Análisis: [README](../../../analysis/use-cases/editDashboardDetails/README.md)
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_multidash_dash` | actualización (`name`, `description`) |
+| `local_multidash_dash` | actualización (`name`, `description`, `descriptionformat`) |
+| Registro del sitio | creación (`dashboard_updated`) |

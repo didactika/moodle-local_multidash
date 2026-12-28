@@ -20,6 +20,7 @@ package "dashboard" as ns_dashboard {
   }
   class store {
     +find(id): dashboard
+    +owned_by(userid): dashboard[]
     +matching(list, userid, search, ...): dashboard[]
     +create(data, ownerid): dashboard
     +update(id, data): dashboard
@@ -57,7 +58,14 @@ package "dashboard" as ns_dashboard {
   }
 }
 
+package "event" {
+  abstract class dashboard_event {
+    +{static} for_dashboard(dashboard)
+  }
+}
+
 manager -down-> store
+manager -left-> dashboard_event
 manager -right-> block_pages
 store -down-> dashboard
 block_pages -down-> dashboard
@@ -66,7 +74,7 @@ dashboard *-down- layout
 layout "1" *-down- "1..12" section
 
 legend
-  Not drawn: assignment_store, resolver
+  Not drawn: assignment_store, resolver, the three events that extend dashboard_event
 end legend
 
 @enduml

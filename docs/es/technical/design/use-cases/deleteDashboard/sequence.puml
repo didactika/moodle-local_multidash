@@ -9,6 +9,7 @@ participant "delete_dashboard" as ws
 participant "access" as access
 participant "manager" as manager
 database "Base de datos de Moodle" as db
+participant "Registro de Moodle" as log
 
 A -> list : Eliminar
 list --> A : pide confirmación
@@ -18,6 +19,7 @@ alt confirma
   ws -> access : require_delete(dashboard)
   ws -> manager : delete(dashboard)
   manager -> db : bloques, reglas, elecciones, panel
+  manager -> log : dashboard_deleted
   ws --> list : primera página de la lista
   opt A2 sin eliminar
     ws --> list : error

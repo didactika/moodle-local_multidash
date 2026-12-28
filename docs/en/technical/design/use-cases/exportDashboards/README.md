@@ -20,7 +20,7 @@ Analysis: [README](../../../analysis/use-cases/exportDashboards/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `export.php` | page | `export.php:57` |
-| `access::can_export` | method | `classes/access.php:187` |
+| `access::can_export` | method | `classes/access.php:202` |
 | `exporter::export` | method | `classes/exchange/exporter.php:49` |
 | `exporter::filename` | method | `classes/exchange/exporter.php:90` |
 | `audience_type::export_target` | method | `classes/audience/type/audience_type.php:112` |

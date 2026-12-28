@@ -9,6 +9,7 @@ participant "import_form" as form
 participant "import_dashboards" as ws
 participant "importer" as importer
 participant "manager" as manager
+participant "Registro de Moodle" as log
 
 A -> dialog : elige un fichero
 dialog -> form : fichero de borrador, scope
@@ -26,9 +27,11 @@ ws -> importer : import(include, replacements, enable)
 alt válido
   loop cada panel
     importer -> manager : create(data, ownerid)
+    manager -> log : dashboard_created
     importer -> importer : añade sus bloques
     opt puede elegir quién lo ve (si no, A3)
       importer -> manager : assign(dashboard, audience)
+      manager -> log : dashboard_updated
     end
   end
   ws --> dialog : creados y primera página

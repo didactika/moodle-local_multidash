@@ -20,11 +20,12 @@ Análisis: [README](../../../analysis/use-cases/deleteDashboard/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `delete_dashboard::execute` | servicio web | `classes/external/delete_dashboard.php:55` |
-| `access::require_delete` | método | `classes/access.php:279` |
-| `manager::delete` | método | `classes/dashboard/manager.php:199` |
+| `access::require_delete` | método | `classes/access.php:294` |
+| `manager::delete` | método | `classes/dashboard/manager.php:209` |
 | `block_pages::delete_all` | método | `classes/dashboard/block_pages.php:230` |
 | `resolver::forget` | método | `classes/audience/resolver.php:209` |
 | `follow` | módulo AMD | `amd/src/list.js:260` |
+| `dashboard_deleted` | evento | `classes/event/dashboard_deleted.php:26` |
 
 ## Secuencia
 
@@ -43,3 +44,4 @@ Análisis: [README](../../../analysis/use-cases/deleteDashboard/README.md)
 | `local_multidash_dash`, `local_multidash_assign` | eliminación |
 | `block_instances`, `block_positions` | eliminación |
 | `user_preferences` | eliminación (`local_multidash_current`) |
+| Registro del sitio | creación (`dashboard_deleted`) |
