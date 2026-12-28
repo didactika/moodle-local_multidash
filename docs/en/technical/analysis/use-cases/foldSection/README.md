@@ -29,6 +29,7 @@ Requirements: [README](../../../requirements/use-cases/foldSection/README.md)
 | ID | Classes and messages that handle it |
 | --- | --- |
 | A1 | `updateCollapsed` takes the section out of the folded ones. |
+| A2 | `updateCollapsed` fails and the view shows the error; the section stays as it is. |
 
 ## Collaboration
 

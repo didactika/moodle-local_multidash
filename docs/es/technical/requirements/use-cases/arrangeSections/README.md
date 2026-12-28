@@ -73,6 +73,7 @@ Cómo se hace: [Organizar secciones y columnas](page:guides/managers/arrange-sec
 | --- | --- |
 | RN-004 | Una disposición tiene de 1 a 12 secciones; una sección tiene de 1 a 4 columnas sobre una cuadrícula de 12, cada una de al menos 2 de ancho. Las anchuras que no cumplen esto se reparten por igual entre el mismo número de columnas. |
 | RN-005 | Un cambio de disposición nunca elimina un bloque: los bloques de una columna que desaparece van a la última columna que queda en su sección; los de una sección que desaparece, a la primera columna de la sección de arriba o, si no la hay, de la primera sección. |
+| RN-018 | Crear, cambiar y eliminar un panel, del sitio o personal, se escribe en el registro del sitio, con quién lo hizo. Moverlo en su lista no. |
 
 ## Especificación
 

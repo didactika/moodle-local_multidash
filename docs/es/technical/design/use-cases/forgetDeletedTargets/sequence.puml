@@ -9,6 +9,7 @@ participant "assignment_store" as rules
 participant "manager" as manager
 participant "resolver" as resolver
 database "Base de datos de Moodle" as db
+participant "Registro de Moodle" as log
 
 A -> observer : role_deleted, cohort_deleted o user_deleted
 observer -> rules : delete_target(type, id)
@@ -18,6 +19,7 @@ opt A1 una persona
   loop cada panel personal
     manager -> resolver : forget(id)
     manager -> db : elimina el panel
+    manager -> log : dashboard_deleted
   end
 end
 

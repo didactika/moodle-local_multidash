@@ -46,7 +46,7 @@ Cómo se hace: [Usar sus paneles](page:guides/use-your-dashboards).
 ## Postcondiciones
 
 - Éxito: la sección está plegada y sigue así la próxima vez.
-- Fallo: la sección se pliega, pero la próxima vez está como estaba.
+- Fallo: la sección se pliega y se avisa a la persona; la próxima vez está como estaba.
 
 ## Flujo principal
 
@@ -60,6 +60,7 @@ Cómo se hace: [Usar sus paneles](page:guides/use-your-dashboards).
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
 | A1 | 1 | La sección estaba plegada. | Muestra sus bloques y olvida que estaba plegada. | Fin |
+| A2 | 2 | La sección no se puede guardar. | Avisa a la persona; la sección queda como la dejó. | Fin |
 
 ## Reglas de negocio
 

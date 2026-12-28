@@ -19,7 +19,7 @@ Análisis: [README](../../../analysis/use-cases/foldSection/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `fold::init` | módulo AMD | `amd/src/fold.js:38` |
+| `fold::init` | módulo AMD | `amd/src/fold.js:39` |
 | `preferences::collapsible` | método | `classes/preferences.php:70` |
 | `preferences::collapsed` | método | `classes/preferences.php:81` |
 | `preferences::clean_collapsed` | método | `classes/preferences.php:143` |
@@ -32,7 +32,7 @@ Análisis: [README](../../../analysis/use-cases/foldSection/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| preferencia `local_multidash_collapsed` | secciones plegadas por panel, en JSON | el valor tal como queda | un valor que no se puede leer se deja fuera |
+| preferencia `local_multidash_collapsed` | secciones plegadas por panel, en JSON | el valor tal como queda | un valor que no se puede leer se deja fuera; una llamada que falla se muestra a la persona |
 
 ## Datos que toca
 

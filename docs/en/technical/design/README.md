@@ -12,7 +12,7 @@ sourceOfTruth: code
 Multiple dashboards is a Moodle local plugin with three layers:
 
 - **Entry points**: the pages (`view.php`, `manage.php`, `mine.php`, `report.php`, `edit.php`, `copy.php`, `export.php`), nine web service functions, three dynamic forms, the callbacks of three hooks, three event observers, and the AMD modules of the lists and of edit mode.
-- **Services**: `dashboard\manager` changes dashboards; `dashboard\block_pages` handles their blocks; `audience\resolver` decides who sees what; `exchange\exporter` and `exchange\importer` carry dashboards between sites; `audience\type\*` define the kinds of audience; `access` holds every permission check.
+- **Services**: `dashboard\manager` changes dashboards; `dashboard\block_pages` handles their blocks; `audience\resolver` decides who sees what; `exchange\exporter` and `exchange\importer` carry dashboards between sites; `audience\type\*` define the kinds of audience; `access` holds every permission check; `event\dashboard_*` are what is written to the log of the site.
 - **Persistence**: two tables, `local_multidash_dash` and `local_multidash_assign`, a session cache, and the block instances and user preferences of Moodle.
 
 Three decisions shape the design: the blocks are those of Moodle (DEC-001), a region is named after its section (DEC-002) and each kind of audience is one condition of a single query (DEC-003). Their reasons are in the [decision log](../quality/decision-log.md).

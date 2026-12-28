@@ -22,9 +22,10 @@ Diseño: [README](../../../design/use-cases/designDashboard/README.md)
 | `save_design::execute` | servicio web | `classes/external/save_design.php:69` | sí |
 | `style::clean` | método | `classes/dashboard/style.php:50` | sí |
 | `style::colour` | método | `classes/dashboard/style.php:79` | sí |
-| `manager::update` | método | `classes/dashboard/manager.php:101` | sí |
+| `manager::update` | método | `classes/dashboard/manager.php:108` | sí |
 | `keepDesign` | módulo AMD | `amd/src/edit.js:581` | sí |
 | `local/edit/design` | módulo AMD | `amd/src/local/edit/design.js` | sí |
+| `dashboard_updated` | evento | `classes/event/dashboard_updated.php:26` | sí |
 
 ## Pruebas
 
@@ -33,4 +34,5 @@ Diseño: [README](../../../design/use-cases/designDashboard/README.md)
 | Qué colores se aceptan | RN-014, A1 | `tests/dashboard/style_test.php:33` | pasa |
 | Cómo se escribe un color en la página | RN-014 | `tests/dashboard/style_test.php:47` | pasa |
 | La anchura de la página de un panel | flujo principal | `tests/output/view_page_test.php:146` | pasa |
+| El registro del sitio recibe cada cambio | RN-018 | `tests/manager_test.php:237` | pasa |
 | Sin prueba automática | A2, A3, A4 |  | sin ejecutar |

@@ -23,10 +23,12 @@ Diseño: [README](../../../design/use-cases/forgetDeletedTargets/README.md)
 | `observer::cohort_deleted` | observador | `classes/observer.php:45` | sí |
 | `observer::user_deleted` | observador | `classes/observer.php:54` | sí |
 | `assignment_store::delete_target` | método | `classes/audience/assignment_store.php:96` | sí |
-| `manager::delete_owned_by` | método | `classes/dashboard/manager.php:218` | sí |
+| `manager::delete_owned_by` | método | `classes/dashboard/manager.php:229` | sí |
+| `dashboard_deleted` | evento | `classes/event/dashboard_deleted.php:26` | sí |
 
 ## Pruebas
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| Los roles, cohortes y personas eliminados se olvidan | flujo principal, A1 | `tests/manager_test.php:238` | pasa |
+| Los roles, cohortes y personas eliminados se olvidan | flujo principal, A1 | `tests/manager_test.php:295` | pasa |
+| El registro del sitio recibe cada cambio | RN-018 | `tests/manager_test.php:237` | pasa |

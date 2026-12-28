@@ -21,10 +21,12 @@ Analysis: [README](../../../analysis/use-cases/importDashboards/README.md)
 | --- | --- | --- |
 | `import_form::process_dynamic_submission` | form | `classes/form/import_form.php:100` |
 | `import_dashboards::execute` | web service | `classes/external/import_dashboards.php:67` |
-| `importer::plan` | method | `classes/exchange/importer.php:142` |
-| `importer::import` | method | `classes/exchange/importer.php:213` |
+| `importer::plan` | method | `classes/exchange/importer.php:143` |
+| `importer::import` | method | `classes/exchange/importer.php:215` |
 | `audience_type::find_target` | method | `classes/audience/type/audience_type.php:122` |
 | `startImport` | AMD module | `amd/src/local/list/importer.js:219` |
+| `dashboard_created` | event | `classes/event/dashboard_created.php:26` |
+| `dashboard_updated` | event | `classes/event/dashboard_updated.php:26` |
 
 ## Sequence
 
@@ -44,3 +46,4 @@ Analysis: [README](../../../analysis/use-cases/importDashboards/README.md)
 | `local_multidash_dash`, `local_multidash_assign` | create |
 | `block_instances`, `block_positions` | create |
 | draft files of the person | read |
+| Log of the site | create (`dashboard_created`, `dashboard_updated`) |

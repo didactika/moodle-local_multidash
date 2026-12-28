@@ -22,6 +22,9 @@ package "dashboard" as ns_dashboard {
   class store
   class block_pages
 }
+package "event" as ns_event {
+  class dashboard_event
+}
 package "audience" as ns_audience {
   class resolver
   class assignment_store
@@ -43,6 +46,7 @@ manager -down-> store
 manager -right-> block_pages
 manager -down-> resolver
 manager -down-> assignment_store
+manager -down-> dashboard_event
 resolver -right-> registry
 
 legend

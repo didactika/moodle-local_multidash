@@ -20,10 +20,11 @@ Design: [README](../../../design/use-cases/chooseAudience/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `audience_form::process_dynamic_submission` | form | `classes/form/audience_form.php:109` | yes |
-| `manager::assign` | method | `classes/dashboard/manager.php:132` | yes |
+| `manager::assign` | method | `classes/dashboard/manager.php:140` | yes |
 | `assignment_store::set` | method | `classes/audience/assignment_store.php:53` | yes |
 | `registry::types` | method | `classes/audience/type/registry.php:38` | yes |
 | `showModalForm` | AMD module | `amd/src/local/common/modalform.js:59` | yes |
+| `dashboard_updated` | event | `classes/event/dashboard_updated.php:26` | yes |
 
 ## Tests
 
@@ -33,4 +34,5 @@ Design: [README](../../../design/use-cases/chooseAudience/README.md)
 | The dashboards available by every kind of audience | RN-003 | `tests/resolver_test.php:45` | passing |
 | The standard dashboard is protected | RN-006 | `tests/manager_test.php:119` | passing |
 | Only the roles people hold are offered | main flow | `tests/audience/role_test.php:45` | passing |
+| The log of the site is told of each change | RN-018 | `tests/manager_test.php:237` | passing |
 | No automated test | A2, A3 |  | not run |

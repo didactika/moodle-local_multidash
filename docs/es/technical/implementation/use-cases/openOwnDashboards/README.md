@@ -19,7 +19,7 @@ Diseño: [README](../../../design/use-cases/openOwnDashboards/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `mine.php` | página | `mine.php:43` | sí |
+| `mine.php` | página | `mine.php:42` | sí |
 | `get_dashboards::execute` | servicio web | `classes/external/get_dashboards.php:62` | sí |
 | `store::matching` | método | `classes/dashboard/store.php:109` | sí |
 | `follow` | módulo AMD | `amd/src/list.js:260` | sí |
@@ -30,4 +30,5 @@ Diseño: [README](../../../design/use-cases/openOwnDashboards/README.md)
 | --- | --- | --- | --- |
 | La lista personal se busca y se pagina | flujo principal | `tests/external/dashboards_test.php:345` | pasa |
 | Una persona no puede cambiar los paneles de otras | RN-007 | `tests/external/dashboards_test.php:105` | pasa |
+| Enumerarlos exige la capacidad de ver | flujo principal | `tests/external/dashboards_test.php:434` | pasa |
 | Sin prueba automática | A1, A2 |  | sin ejecutar |

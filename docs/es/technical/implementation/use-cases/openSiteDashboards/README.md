@@ -32,5 +32,5 @@ Diseño: [README](../../../design/use-cases/openSiteDashboards/README.md)
 | --- | --- | --- | --- |
 | La lista del sitio se busca, se filtra y se pagina | flujo principal, A2 | `tests/external/dashboards_test.php:297` | pasa |
 | Cada fila cuenta sus bloques | flujo principal | `tests/external/dashboards_test.php:380` | pasa |
-| La lista del sitio exige su capacidad | precondición | `tests/external/dashboards_test.php:408` | pasa |
+| La lista del sitio exige su capacidad | precondición | `tests/external/dashboards_test.php:451` | pasa |
 | Sin prueba automática | A1, A3 |  | sin ejecutar |

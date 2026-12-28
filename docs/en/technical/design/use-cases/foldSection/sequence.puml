@@ -18,5 +18,9 @@ end
 fold -> core : local_multidash_collapsed
 core -> prefs : clean_collapsed(value)
 core -> db : folded sections by dashboard
+opt A2 not kept
+  core --> fold : error
+  fold --> A : message
+end
 
 @enduml

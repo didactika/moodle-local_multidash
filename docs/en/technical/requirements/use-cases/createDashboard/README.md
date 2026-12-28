@@ -69,6 +69,8 @@ How it is done: [Create a dashboard](page:guides/managers/create-a-dashboard).
 | --- | --- |
 | RN-004 | A layout has from 1 to 12 sections; a section has from 1 to 4 columns on a grid of 12, each at least 2 wide. Widths that break this are split evenly among the same number of columns. |
 | RN-017 | A personal dashboard is always enabled: only the dashboards of the site are enabled and disabled. |
+| RN-018 | Creating, changing and deleting a dashboard, of the site or personal, is written to the log of the site, with who did it. Moving it in its list is not. |
+| RN-019 | A description keeps the format it was written in, also when the dashboard is copied or imported. |
 
 ## Specification
 

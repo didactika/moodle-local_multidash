@@ -9,6 +9,7 @@ participant "duplicate_dashboard" as ws
 participant "manager" as manager
 participant "block_pages" as blocks
 database "Moodle database" as db
+participant "Moodle log" as log
 
 A -> list : Duplicate
 list -> ws : id
@@ -16,6 +17,7 @@ ws -> manager : duplicate(dashboard, ownerid)
 manager -> db : copy, disabled for the site
 manager -> blocks : copy(dashboard, copy)
 blocks -> db : copies of the blocks
+manager -> log : dashboard_created
 alt copied
   ws --> list : first page of its list
   list --> A : the copy in the list

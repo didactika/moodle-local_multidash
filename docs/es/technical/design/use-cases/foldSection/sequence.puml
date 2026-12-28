@@ -18,5 +18,9 @@ end
 fold -> core : local_multidash_collapsed
 core -> prefs : clean_collapsed(value)
 core -> db : secciones plegadas por panel
+opt A2 sin guardar
+  core --> fold : error
+  fold --> A : mensaje
+end
 
 @enduml

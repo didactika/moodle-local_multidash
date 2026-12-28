@@ -9,6 +9,7 @@ participant "details_form" as form
 participant "manager" as manager
 participant "store" as store
 database "local_multidash_dash" as dash
+participant "Registro de Moodle" as log
 
 A -> tools : Nombre y descripción
 tools -> form : id
@@ -20,7 +21,8 @@ alt guarda
   end
   form -> manager : update(dashboard, data)
   manager -> store : update(id, data)
-  store -> dash : name, description
+  store -> dash : name, description, descriptionformat
+  manager -> log : dashboard_updated
   form --> tools : name, description
   tools --> A : los nuevos en el panel
 else A2 cierra

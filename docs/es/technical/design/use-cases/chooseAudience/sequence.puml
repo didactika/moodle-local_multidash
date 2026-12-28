@@ -9,6 +9,7 @@ participant "audience_form" as form
 participant "registry" as registry
 participant "manager" as manager
 database "local_multidash_assign" as assign
+participant "Registro de Moodle" as log
 
 opt A1 nadie lo ve y termina la edición
   list -> list : pregunta antes de salir
@@ -22,6 +23,7 @@ alt guarda
   A -> form : todos, o destinos (A2 ninguno)
   form -> manager : assign(dashboard, audience)
   manager -> assign : sustituye las filas
+  manager -> log : dashboard_updated
   form --> list : nobody
   list --> A : la nueva audiencia
 else A3 cierra

@@ -70,6 +70,7 @@ How it is done: [Design a dashboard](page:guides/managers/design).
 | ID | Rule |
 | --- | --- |
 | RN-014 | A colour is one of the six named colours or a custom property of the theme, written `var:--name`, both following the theme, or a custom colour, written `#rrggbb`, which stays the same. |
+| RN-018 | Creating, changing and deleting a dashboard, of the site or personal, is written to the log of the site, with who did it. Moving it in its list is not. |
 
 ## Specification
 

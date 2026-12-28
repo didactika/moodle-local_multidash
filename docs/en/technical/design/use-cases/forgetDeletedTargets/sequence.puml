@@ -9,6 +9,7 @@ participant "assignment_store" as rules
 participant "manager" as manager
 participant "resolver" as resolver
 database "Moodle database" as db
+participant "Moodle log" as log
 
 A -> observer : role_deleted, cohort_deleted or user_deleted
 observer -> rules : delete_target(type, id)
@@ -18,6 +19,7 @@ opt A1 a person
   loop each personal dashboard
     manager -> resolver : forget(id)
     manager -> db : deletes the dashboard
+    manager -> log : dashboard_deleted
   end
 end
 

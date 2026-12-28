@@ -68,6 +68,8 @@ Cómo se hace: [Crear un panel](page:guides/managers/create-a-dashboard).
 | --- | --- |
 | RN-006 | **Panel de Moodle** nunca se elimina, se copia, se exporta, recibe una audiencia ni lo edita el plugin; se ordena, se activa y se desactiva como los demás. |
 | RN-007 | Un panel personal solo lo cambia su dueño. Quien tiene `local/multidash:viewothers` lo ve y lo previsualiza, y solo lo elimina si además tiene `local/multidash:managesite`. |
+| RN-018 | Crear, cambiar y eliminar un panel, del sitio o personal, se escribe en el registro del sitio, con quién lo hizo. Moverlo en su lista no. |
+| RN-019 | Una descripción conserva el formato en el que se escribió, también cuando el panel se copia o se importa. |
 
 ## Especificación
 

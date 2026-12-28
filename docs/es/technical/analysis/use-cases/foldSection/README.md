@@ -29,6 +29,7 @@ Requisitos: [README](../../../requirements/use-cases/foldSection/README.md)
 | ID | Clases y mensajes que lo atienden |
 | --- | --- |
 | A1 | `updateCollapsed` quita la sección de las plegadas. |
+| A2 | `updateCollapsed` falla y la vista muestra el error; la sección queda como está. |
 
 ## Colaboración
 

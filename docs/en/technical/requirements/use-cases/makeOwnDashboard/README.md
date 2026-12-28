@@ -68,6 +68,8 @@ How it is done: [Make your own dashboards](page:guides/your-own-dashboards).
 | --- | --- |
 | RN-006 | **Moodle dashboard** is never deleted, copied, exported, given an audience or edited by the plugin; it is ordered, enabled and disabled like the others. |
 | RN-008 | A copy of a dashboard of the site goes to the end of the list, disabled and without audience; a personal copy is enabled. |
+| RN-018 | Creating, changing and deleting a dashboard, of the site or personal, is written to the log of the site, with who did it. Moving it in its list is not. |
+| RN-019 | A description keeps the format it was written in, also when the dashboard is copied or imported. |
 
 ## Specification
 

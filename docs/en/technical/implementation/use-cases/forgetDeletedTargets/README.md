@@ -23,10 +23,12 @@ Design: [README](../../../design/use-cases/forgetDeletedTargets/README.md)
 | `observer::cohort_deleted` | observer | `classes/observer.php:45` | yes |
 | `observer::user_deleted` | observer | `classes/observer.php:54` | yes |
 | `assignment_store::delete_target` | method | `classes/audience/assignment_store.php:96` | yes |
-| `manager::delete_owned_by` | method | `classes/dashboard/manager.php:218` | yes |
+| `manager::delete_owned_by` | method | `classes/dashboard/manager.php:229` | yes |
+| `dashboard_deleted` | event | `classes/event/dashboard_deleted.php:26` | yes |
 
 ## Tests
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| Deleted roles, cohorts and people are forgotten | main flow, A1 | `tests/manager_test.php:238` | passing |
+| Deleted roles, cohorts and people are forgotten | main flow, A1 | `tests/manager_test.php:295` | passing |
+| The log of the site is told of each change | RN-018 | `tests/manager_test.php:237` | passing |

@@ -31,4 +31,5 @@ Design: [README](../../../design/use-cases/reviewAllDashboards/README.md)
 | --- | --- | --- | --- |
 | Every dashboard is searched, filtered and paged | main flow, A2 | `tests/external/dashboards_test.php:247` | passing |
 | Each row counts its blocks | main flow | `tests/external/dashboards_test.php:380` | passing |
+| The dashboards of the site come first, then the personal ones, newest first | main flow | `tests/external/dashboards_test.php:409` | passing |
 | No automated test | A1 |  | not run |

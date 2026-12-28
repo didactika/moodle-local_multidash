@@ -71,6 +71,7 @@ How it is done: [Choose who sees a dashboard](page:guides/managers/choose-who-se
 | RN-003 | A person matches an audience when they match any of its rules. A role counts wherever it is assigned: system, category or course. A rule of a kind no plugin offers matches nobody. |
 | RN-006 | **Moodle dashboard** is never deleted, copied, exported, given an audience or edited by the plugin; it is ordered, enabled and disabled like the others. |
 | RN-015 | While nobody can see a dashboard of the site, leaving edit mode asks who can see it first. |
+| RN-018 | Creating, changing and deleting a dashboard, of the site or personal, is written to the log of the site, with who did it. Moving it in its list is not. |
 
 ## Specification
 

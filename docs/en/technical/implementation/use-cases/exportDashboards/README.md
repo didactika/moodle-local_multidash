@@ -20,7 +20,7 @@ Design: [README](../../../design/use-cases/exportDashboards/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `export.php` | page | `export.php:57` | yes |
-| `access::can_export` | method | `classes/access.php:187` | yes |
+| `access::can_export` | method | `classes/access.php:202` | yes |
 | `exporter::export` | method | `classes/exchange/exporter.php:49` | yes |
 | `exporter::filename` | method | `classes/exchange/exporter.php:90` | yes |
 | `audience_type::export_target` | method | `classes/audience/type/audience_type.php:112` | yes |

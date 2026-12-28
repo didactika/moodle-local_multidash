@@ -51,7 +51,7 @@ Cómo se hace: [Revisar todos los paneles](page:guides/managers/all-dashboards).
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre **Todos los paneles**. | Muestra la primera página de la lista, con el número de paneles de cada tipo. |
+| 1 | Abre **Todos los paneles**. | Muestra la primera página de la lista, con el número de paneles de cada tipo: primero los del sitio, en su orden, y después los personales, del más reciente al más antiguo. |
 | 2 | Busca por nombre o dueño, o filtra por **Del sitio** o **Personales**. | Muestra los paneles que coinciden. |
 
 ## Flujos alternativos

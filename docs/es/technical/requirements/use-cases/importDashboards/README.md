@@ -40,7 +40,7 @@ Cómo se hace: [Importar y exportar paneles](page:guides/managers/import-and-exp
 
 ## Precondiciones
 
-- El editor tiene `local/multidash:import`, y `local/multidash:managesite` para **Paneles del sitio** o `local/multidash:manageown` para **Mis paneles**.
+- El editor tiene `local/multidash:import`, y `local/multidash:managesite` para **Paneles del sitio** o `local/multidash:manageown` y `local/multidash:view` para **Mis paneles**.
 
 ## Postcondiciones
 
@@ -70,8 +70,10 @@ Cómo se hace: [Importar y exportar paneles](page:guides/managers/import-and-exp
 
 | ID | Regla |
 | --- | --- |
-| RN-010 | Un fichero de importación contiene de 1 a 50 paneles, hasta 4 MB, y una versión de formato que no es más reciente que el plugin; de cada panel se leen los 100 primeros bloques. No se crea nada antes de la revisión. |
-| RN-011 | Al importar, los roles se buscan por nombre corto, las cohortes por ID o nombre y las personas por nombre de usuario. Un destino que no se encuentra se sustituye por una de las opciones de su tipo o se deja fuera. |
+| RN-010 | Un fichero de importación contiene de 1 a 50 paneles, hasta 4 MB, y una versión de formato que no es más reciente que el plugin; de cada panel se leen los 100 primeros bloques. No se crea nada antes de la revisión. Un valor del fichero de un tipo erróneo toma su valor por defecto. |
+| RN-011 | Al importar, los roles se buscan por nombre corto, las cohortes por ID o nombre y las personas por nombre de usuario. Un destino que no se encuentra se sustituye por una de las opciones de su tipo o se deja fuera. Un destino encontrado se muestra con el nombre que tiene en este sitio. |
+| RN-018 | Crear, cambiar y eliminar un panel, del sitio o personal, se escribe en el registro del sitio, con quién lo hizo. Moverlo en su lista no. |
+| RN-019 | Una descripción conserva el formato en el que se escribió, también cuando el panel se copia o se importa. |
 
 ## Especificación
 

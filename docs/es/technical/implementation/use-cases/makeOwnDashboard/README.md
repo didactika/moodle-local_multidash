@@ -20,9 +20,10 @@ Diseño: [README](../../../design/use-cases/makeOwnDashboard/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `copy.php` | página | `copy.php:49` | sí |
-| `manager::duplicate` | método | `classes/dashboard/manager.php:169` | sí |
+| `manager::duplicate` | método | `classes/dashboard/manager.php:178` | sí |
 | `block_pages::copy` | método | `classes/dashboard/block_pages.php:40` | sí |
 | `resolver::choose` | método | `classes/audience/resolver.php:145` | sí |
+| `dashboard_created` | evento | `classes/event/dashboard_created.php:26` | sí |
 
 ## Pruebas
 
@@ -30,4 +31,5 @@ Diseño: [README](../../../design/use-cases/makeOwnDashboard/README.md)
 | --- | --- | --- | --- |
 | Una persona hace su propia copia de un panel y la abre | flujo principal | `tests/behat/dashboards.feature:77` | pasa |
 | Duplicar copia el diseño, la disposición y los bloques | RN-008 | `tests/manager_test.php:157` | pasa |
+| El registro del sitio recibe cada cambio | RN-018 | `tests/manager_test.php:237` | pasa |
 | Sin prueba automática | A1, A2 |  | sin ejecutar |

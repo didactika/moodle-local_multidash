@@ -20,6 +20,7 @@ sourceOfTruth: code
 | DEC-007 | 2026-12-14 | A column without blocks gives its room to the others, unless its section keeps empty columns. | With empty columns kept, the section looks the same with or without its blocks; it is a choice and is off by default. |
 | DEC-008 | 2026-12-15 | A colour can also be a custom one, which does not follow the theme. | The reason is not written down: Q-008. |
 | DEC-009 | 2026-12-16 | The lists are searched, filtered and paged on the server. | They stay quick with many dashboards. |
+| DEC-010 | 2026-12-28 | Creating, changing and deleting a dashboard are events of Moodle, all of them in the system context; moving it in its list is not one. | The capabilities of the plugin are of the whole site, and a dashboard outlives the context of its owner. |
 
 ## Discarded
 

@@ -9,6 +9,7 @@ participant "dashboard_form" as form
 participant "manager" as manager
 participant "block_pages" as blocks
 database "Base de datos de Moodle" as db
+participant "Registro de Moodle" as log
 
 A -> page : scope
 page -> form : muestra el formulario
@@ -19,6 +20,7 @@ alt válido
   manager -> db : panel nuevo
   manager -> blocks : add_welcome(), copy_standard()
   blocks -> db : bloques
+  manager -> log : dashboard_created
   opt A3 personal
     page -> page : resolver::choose()
   end
