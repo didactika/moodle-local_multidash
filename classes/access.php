@@ -155,6 +155,21 @@ class access {
     }
 
     /**
+     * Stop unless the person may open the list of a scope and work in it: the capability of the scope and, for their own
+     * dashboards, using dashboards too.
+     *
+     * @param string $scope One of the SCOPE constants.
+     * @throws \required_capability_exception When they may not.
+     */
+    public static function require_scope(string $scope): void {
+        $context = \context_system::instance();
+        require_capability(self::scope_capability($scope), $context);
+        if ($scope === self::SCOPE_OWN) {
+            require_capability('local/multidash:view', $context);
+        }
+    }
+
+    /**
      * Whether a person may import dashboards from a file into a list: the dashboards of the site or their own. The file
      * brings blocks with their settings and texts, so importing has a capability of its own.
      *

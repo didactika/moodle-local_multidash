@@ -13,6 +13,10 @@ order: 30
 | Bloques de Moodle | Los bloques de cada panel, como instancias de bloque del contexto del sistema (paneles del sitio) o del contexto de usuario del dueño (paneles personales) | Dibujar el panel |
 | Preferencias de usuario | `local_multidash_current` (el panel elegido), `local_multidash_remember` (**Recordar mi elección**) y `local_multidash_collapsed` (las secciones plegadas) | Conservar las elecciones de cada persona |
 
+## El registro del sitio
+
+Crear, cambiar y eliminar un panel, también uno propio, queda escrito en el registro de Moodle: quién lo hizo, el nombre del panel y, si es personal, su dueño. Un cambio es el de sus ajustes, su disposición, quién puede verlo o si está activado; moverlo en su lista, elegir un panel y plegar secciones no se registran. Moodle conserva estas entradas, y las elimina, igual que el resto de su registro.
+
 ## Cuándo se elimina
 
 - Cuando se elimina un usuario, se eliminan sus paneles personales y las reglas que lo nombraban.

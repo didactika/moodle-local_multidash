@@ -111,7 +111,8 @@ class store {
 
         [$where, $params] = self::search_where($list, $userid, $search);
         $where .= ' AND ' . (self::FILTER_WHERE[$filter] ?? '1 = 1');
-        $order = $list === 'all' ? 'CASE WHEN d.ownerid IS NULL THEN 0 ELSE 1 END, d.sortorder ASC, d.id DESC'
+        $order = $list === 'all' ? 'CASE WHEN d.ownerid IS NULL THEN 0 ELSE 1 END, ' .
+            'CASE WHEN d.ownerid IS NULL THEN d.sortorder ELSE 0 END, CASE WHEN d.ownerid IS NULL THEN d.id ELSE -d.id END'
             : 'd.sortorder ASC, d.id ASC';
         $sql = 'SELECT d.*
                   FROM {' . self::TABLE . '} d
