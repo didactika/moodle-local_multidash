@@ -1,0 +1,30 @@
+{
+  "name": "row-menu",
+  "path": "/local/multidash/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "tr:has(a:text-is(\"Study\")) [data-menu-toggle]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "[data-region=list] .card",
+    "tr:has(a:text-is(\"Study\")) .dropdown-menu.show"
+  ],
+  "callouts": [
+    {
+      "selector": "tr:has(a:text-is(\"Study\")) [data-menu-toggle]",
+      "side": "left"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1150
+  }
+}

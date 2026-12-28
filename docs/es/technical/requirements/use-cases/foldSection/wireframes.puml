@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Espacio del estudiante</b>
+  --
+  v Sección 1
+  { {+ Línea de tiempo } | {+ Calendario } }
+  --
+  > Sección 2
+  --
+}
+@endsalt

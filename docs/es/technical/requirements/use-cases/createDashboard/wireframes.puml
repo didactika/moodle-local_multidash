@@ -1,0 +1,15 @@
+@startsalt
+{+
+  <b>Nuevo panel</b>
+  {
+    Nombre * | "Espacio del estudiante      "
+    Descripción | {SI
+      Lo que necesita para sus cursos
+      .
+    }
+    Estado | [X] Activado
+  }
+  --
+  {[Crear y añadir bloques] | [Cancelar] }
+}
+@endsalt

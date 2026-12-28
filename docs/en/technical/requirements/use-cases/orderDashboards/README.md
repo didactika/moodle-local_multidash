@@ -1,8 +1,8 @@
 ---
 id: UC-004
 name: orderDashboards
-title: Order, enable and disable the dashboards
-actor: Administrator
+title: Order the dashboards
+actor: Editor
 package: Administration
 status: draft
 origin: code
@@ -10,9 +10,11 @@ sourceOfTruth: code
 requirement: RF-004
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-004 Order, enable and disable the dashboards
+# UC-004 Order the dashboards
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -22,9 +24,9 @@ extends:
 
 | Field | Value |
 | --- | --- |
-| Actor | Administrator |
+| Actor | Editor |
 | Package | Administration |
-| Goal | Decide which dashboard is found first and which ones are seen at all. |
+| Goal | Decide which dashboard people find first. |
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-004 |
@@ -32,40 +34,42 @@ extends:
 
 ## Context
 
-The order of **Site dashboards** is the order of **Change dashboard**, and a person who can see several starts with the first. An administrator drags rows, or moves them with the arrow keys, and enables or disables them.
+The order of **Site dashboards** decides which dashboard a person finds before choosing one. In **My dashboards** it decides the order in which the owner sees their own.
+
+How it is done: [Manage the list of dashboards](page:guides/managers/manage-the-list).
 
 ## Preconditions
 
-- The administrator holds `local/multidash:managesite`.
-- No search or filter is applied, for ordering.
+- The editor may change the dashboard; **Moodle dashboard** is ordered with `local/multidash:managesite`.
+- The list is not narrowed by a search or a filter.
 
 ## Postconditions
 
-- Success: the new order or status is saved and the list is drawn again.
-- Failure: the list stays as it was and an error is shown.
+- Success: the dashboard is in its new place.
+- Failure: the order stays as it was.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Drags a row by its handle, or presses the up or down arrow key on it. | Computes how many places it moves. |
-| 2 |  | Saves the move through the web service. |
-| 3 |  | Answers with the list in its new order and draws it. |
+| 1 | Drags the handle of a row to another place. | Shows the row in its new place. |
+| 2 |  | Saves the order and draws the list again. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | A search or a filter is applied. | The handles are disabled. | End |
-| A2 | 1 | The administrator selects **Disable** or **Enable** in **More actions**. | Saves the status; a disabled dashboard is seen by nobody (RN-001). | End |
-| A3 | 2 | The server refuses. | Shows the error and keeps the list. | Step 1 |
+| A1 | 1 | The editor uses the up and down arrow keys on the handle. | Moves the row one place. | Step 2 |
+| A2 | 1 | The list is searched or filtered. | Disables the handles. | End |
+| A3 | 2 | The change cannot be saved. | Says so and draws the list as it was. | Step 1 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-001 | A person sees the dashboards of the site that are enabled and whose audience they match, **Moodle dashboard** while it is enabled, and their own dashboards: those of the site first, in the order of the list, then their own. |
+| RN-002 | The dashboard a person finds is the one chosen in this session; otherwise the remembered one, when the site and the person remember and it is still available; otherwise the first one. Without `local/multidash:switch` it is always the first one. |
 | RN-006 | **Moodle dashboard** is never deleted, copied, exported, given an audience or edited by the plugin; it is ordered, enabled and disabled like the others. |
+| RN-007 | A personal dashboard is changed only by its owner. Whoever has `local/multidash:viewothers` sees and previews it, and deletes it only if they also have `local/multidash:managesite`. |
 
 ## Specification
 

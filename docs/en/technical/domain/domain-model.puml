@@ -10,6 +10,7 @@ top to bottom direction
 package "Level 1 - Core" <<level1>> {
   class Dashboard {
     name
+    description
     ownerid
     standard
     enabled
@@ -18,32 +19,65 @@ package "Level 1 - Core" <<level1>> {
 }
 
 package "Level 2 - Structural" <<level2>> {
-  class Layout
-  class AudienceRule
-  class Block
+  class Layout {
+    width
+    drawer
+  }
+  class AudienceRule {
+    targettype
+    targetid
+  }
+  class Block {
+    region
+    weight
+  }
 }
 
 package "Level 3 - Detail" <<level3>> {
-  class Section
-  class Design
-  class AudienceType
-  class Choice
+  class Section {
+    id
+    widths
+    keepgaps
+  }
+  class Design {
+    showtitle
+    showdescription
+    surface
+    density
+    accent
+  }
+  class AudienceType {
+    name
+  }
+  class Choice {
+    current
+    remember
+    collapsed
+  }
 }
 
 package "Level 4 - Support" <<level4>> {
-  class ExchangeFile
-  class Settings
+  class ExchangeFile {
+    format
+    version
+    dashboards
+  }
+  class Settings {
+    replacedashboard
+    remembercurrent
+    collapsiblesections
+  }
 }
 
 Dashboard "1" *-down- "1" Layout : is laid out by
-Dashboard "1" *-down- "1" Design : is styled by
-Dashboard "1" o-down- "0..*" AudienceRule : is given by
 Dashboard "1" *-down- "0..*" Block : holds
-Layout "1" *-down- "1..12" Section : splits into
-Block "0..*" -down- "0..1" Section : sits in a column of
+Dashboard "1" o-down- "0..*" AudienceRule : is given by
+Dashboard "1" *-down- "1" Design : is styled by
+Layout "1" *-down- "1..12" Section : is split into
+Block "0..*" -down- "0..1" Section : sits in
 AudienceRule "0..*" -down- "1" AudienceType : is of
-Choice "0..*" -down- "1" Dashboard : points to
-ExchangeFile ..> Dashboard : creates
-Settings ..> Choice : decides whether it is kept
+Choice "0..*" -up- "0..1" Dashboard : points to
+ExchangeFile "0..*" .up.> "1..50" Dashboard : carries
+Settings "1" .up.> "0..*" Choice : decides whether it is kept
 
 @enduml

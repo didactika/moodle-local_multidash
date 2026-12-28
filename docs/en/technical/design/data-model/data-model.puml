@@ -2,10 +2,13 @@
 !theme plain
 hide empty members
 hide circle
-skinparam linetype ortho
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 70
+top to bottom direction
 
 entity "local_multidash_dash" as dash {
-  * id : int
+  * id : int <<PK>>
   --
   * name : char(255)
   description : text
@@ -28,7 +31,7 @@ entity "local_multidash_dash" as dash {
 }
 
 entity "local_multidash_assign" as assign {
-  * id : int
+  * id : int <<PK>>
   --
   * dashboardid : int <<FK>>
   * targettype : char(40)
@@ -37,23 +40,29 @@ entity "local_multidash_assign" as assign {
 }
 
 entity "block_instances (Moodle)" as bi {
-  * id : int
+  * id : int <<PK>>
   --
-  * pagetypepattern = my-index
-  * subpagepattern = mdash-<id>
-  * parentcontextid : system or user context
-  defaultregion : md-<section>-<column> or side-pre
+  * pagetypepattern : my-index
+  * subpagepattern : mdash-<id>
+  * parentcontextid : int
+  defaultregion : char
 }
 
 entity "user_preferences (Moodle)" as up {
-  * name : local_multidash_current,
-    local_multidash_remember,
-    local_multidash_collapsed
+  * userid : int
+  * name : char(255)
+  --
   * value
 }
 
-dash ||--o{ assign : is given by
-dash ||--o{ bi : holds
-dash ||--o{ up : is chosen in
+dash ||-down-o{ assign : is given by
+dash ||-down-o{ bi : holds
+dash |o-down-o{ up : is chosen in
+
+note bottom of up
+  local_multidash_current
+  local_multidash_remember
+  local_multidash_collapsed
+end note
 
 @enduml

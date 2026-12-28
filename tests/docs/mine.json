@@ -1,0 +1,33 @@
+{
+  "name": "mine",
+  "session": {
+    "username": "mdstudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/mine.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "#page-header",
+    "#region-main"
+  ],
+  "callouts": [
+    {
+      "selector": "[data-region=page-header] a.btn-primary"
+    },
+    {
+      "selector": "[data-action=search]"
+    },
+    {
+      "selector": "tbody tr:first-child [data-region=row-handle]",
+      "side": "left"
+    },
+    {
+      "selector": "tbody tr:first-child [data-menu-toggle]",
+      "side": "left"
+    }
+  ]
+}

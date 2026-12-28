@@ -1,8 +1,9 @@
 @startsalt
-{
-  {<b>Study (copy)</b> | . | [Change dashboard v] }
-  {+ This is your own copy: "Study (copy)". Change it as you like. }
-  {+ Welcome }
-  {+ Course overview | Timeline }
+{+
+  <b>Espacio del estudiante</b> | . | [Cambiar de panel v]
+  . | . | {+ Opciones del panel
+  <b>Hacer mi propia copia</b>
+  Gestionar
+  Mis paneles }
 }
 @endsalt

@@ -1,13 +1,13 @@
 ---
 id: UC-012
 name: forgetDeletedTargets
-title: Olvidar los roles, las cohortes y las personas eliminados
+title: Olvidar los roles, cohortes y personas eliminados
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-012 Olvidar los roles, las cohortes y las personas eliminados — realización del diseño
+# UC-012 Olvidar los roles, cohortes y personas eliminados — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -22,8 +22,8 @@ Análisis: [README](../../../analysis/use-cases/forgetDeletedTargets/README.md)
 | `observer::role_deleted` | observador | `classes/observer.php:36` |
 | `observer::cohort_deleted` | observador | `classes/observer.php:45` |
 | `observer::user_deleted` | observador | `classes/observer.php:54` |
-| `assignment_store::delete_target` | repositorio | `classes/audience/assignment_store.php:96` |
-| `manager::delete_owned_by` | servicio | `classes/dashboard/manager.php:218` |
+| `assignment_store::delete_target` | método | `classes/audience/assignment_store.php:96` |
+| `manager::delete_owned_by` | método | `classes/dashboard/manager.php:218` |
 
 ## Secuencia
 
@@ -33,12 +33,12 @@ Análisis: [README](../../../analysis/use-cases/forgetDeletedTargets/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `\core\event\role_deleted`, `cohort_deleted`, `user_deleted` | el id del destino | ninguna | ninguno |
+| `observer::user_deleted(user_deleted $event)` | el evento de Moodle | `void` | ninguno |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
 | `local_multidash_assign` | eliminación |
-| `local_multidash_dash` | eliminación (personales) |
-| `block_instances` | eliminación |
+| `local_multidash_dash` | eliminación, para una persona |
+| `user_preferences` | eliminación (`local_multidash_current`) |

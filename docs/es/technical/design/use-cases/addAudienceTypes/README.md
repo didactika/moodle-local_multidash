@@ -19,9 +19,9 @@ Análisis: [README](../../../analysis/use-cases/addAudienceTypes/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `audience_types` | gancho | `classes/hook/audience_types.php` |
-| `registry::types` | registro | `classes/audience/type/registry.php:38` |
-| `audience_type` | clase abstracta | `classes/audience/type/audience_type.php` |
+| `audience_types::add` | gancho | `classes/hook/audience_types.php:40` |
+| `registry::types` | método | `classes/audience/type/registry.php:38` |
+| `audience_type` | clase | `classes/audience/type/audience_type.php:35` |
 
 ## Secuencia
 
@@ -31,10 +31,11 @@ Análisis: [README](../../../analysis/use-cases/addAudienceTypes/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `\local_multidash\hook\audience_types::add(audience_type)` | un tipo de audiencia | ninguna | nombre no válido u ocupado (se omite) |
+| `audience_types::add(audience_type $type)` | un tipo de audiencia | `void` | ninguno; mensaje para desarrolladores si el nombre no es válido |
+| `audience_type::match_sql(string $targetfield, int $userid)` | campo del destino y persona | condición SQL y parámetros | ninguno |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_multidash_assign` | lectura y escritura de las reglas del nuevo tipo (`targettype`) |
+| `local_multidash_assign` | lectura (`targettype`) |

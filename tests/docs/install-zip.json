@@ -1,0 +1,21 @@
+{
+  "name": "install-zip",
+  "session": {
+    "username": "mdadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/admin/tool/installaddon/index.php?lang={lang}",
+  "crop": [
+    "#page-header",
+    "#region-main"
+  ],
+  "callouts": [
+    {
+      "selector": "#fitem_id_zipfile input[type=button], input[name=zipfilechoose]",
+      "side": "left"
+    },
+    {
+      "selector": "#id_submitbutton"
+    }
+  ]
+}

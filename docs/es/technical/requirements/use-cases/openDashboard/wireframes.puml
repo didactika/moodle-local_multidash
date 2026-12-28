@@ -1,10 +1,10 @@
 @startsalt
-{
-  {Example Campus | Home | <b>Dashboard</b> | My courses }
-  ==
-  {<b>Study</b> | . | [Change dashboard v] }
-  Your courses and what is due.
-  {+ Welcome }
-  {+ Course overview | Timeline }
+{+
+  <b>Espacio del estudiante</b> | . | [Cambiar de panel v]
+  Lo que necesita para sus cursos | . | .
+  --- | --- | ---
+  {+ <b>Línea de tiempo</b>
+  Nada pendiente } | . | {+ <b>Calendario</b>
+  Diciembre de 2026 }
 }
 @endsalt

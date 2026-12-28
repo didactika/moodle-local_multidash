@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Name and description of "Student space"</b>
+  {
+    Name * | "Student space      "
+    Description | {SI
+      What you need for your courses
+      .
+    }
+  }
+  --
+  {[Cancel] | [Save changes] }
+}
+@endsalt

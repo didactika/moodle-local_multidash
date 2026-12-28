@@ -1,28 +1,47 @@
 ---
-title: Inicio rápido
-summary: Cree un panel para los estudiantes, dele dos secciones y actívelo.
+title: Crear un primer panel
+summary: Cree un panel para los estudiantes, dele dos secciones y permita que lo vean.
 order: 20
 ---
 
-Esta tarea lleva unos diez minutos. Crea un panel para los estudiantes del sitio.
+Esta tarea lleva unos diez minutos. Necesita las capacidades `local/multidash:managesite` y `local/multidash:assign`, que los gestores tienen por defecto, y el plugin [instalado](page:getting-started/installation).
 
-<Steps>
+## 1. Créelo
+
 1. Vaya a **Administración del sitio > Apariencia > Varios paneles > Paneles del sitio** y seleccione **Nuevo panel**.
-2. Escriba un **Nombre**, como *Study*, y una **Descripción**. Mantenga marcado **Activado** y seleccione **Crear y añadir bloques**.
-3. El panel se abre en modo de edición con los bloques del panel estándar. Seleccione **Añadir una sección** y elija **Dos columnas iguales**.
-4. Arrastre por su asa los bloques que desee a las nuevas columnas, y añada bloques nuevos con **Agregar un bloque**.
-5. Seleccione el botón de confirmación al final de la barra. Mientras nadie pueda ver el panel, se llama **Siguiente: quién puede verlo** y abre la audiencia: elija **Roles**, seleccione *Estudiante* y pulse **Guardar cambios**.
-</Steps>
+2. Escriba un **Nombre** (1), como *Orientation*, y una **Descripción** (2).
+3. Mantenga marcado **Activado** (3).
+4. Seleccione **Crear y añadir bloques** (4).
 
-<Screenshot src="asset:edit-mode.webp" alt="El panel Study en modo de edición, con la barra del panel junto a su título y las herramientas de cada sección" caption="El panel en modo de edición." url="/local/multidash/view.php" />
+<Screenshot src="asset:es/new.png" alt="El formulario Nuevo panel, con Nombre (1), Descripción (2), Estado (3) y Crear y añadir bloques (4)" caption="El formulario de un panel nuevo." url="/local/multidash/edit.php" />
 
-La barra junto al título abre **Diseño**, **Nombre y descripción** y **Quién puede verlo**, y **Listo** sale del modo de edición. Cada sección tiene un asa para moverla, **Columnas** para dividirla y un botón para quitarla; **Agregar un bloque** y **Añadir una sección** añaden lo que dicen sus nombres. Cada parte se explica en [Organizar secciones y columnas](page:guides/arrange-sections).
+El panel se abre en modo de edición con un bloque de **Bienvenida** y los bloques del Área personal por defecto del sitio.
 
-Por último, vuelva a **Paneles del sitio** y arrastre *Study* por encima de **Panel de Moodle**. Quien puede ver varios paneles empieza por el primero de la lista, y **Panel de Moodle** está activado para todos. La próxima vez que un estudiante abra el **Área personal**, verá *Study*.
+## 2. Dele columnas
+
+1. Seleccione **Añadir una sección** y elija **Dos columnas iguales**.
+2. Arrastre por su asa de movimiento los bloques que desee a las nuevas columnas, y añada bloques nuevos con **Añadir un bloque**.
+
+[Organizar secciones y columnas](page:guides/managers/arrange-sections) explica cada control.
+
+## 3. Elija quién lo ve
+
+1. Seleccione el botón de confirmación al final de la barra. Mientras nadie pueda ver el panel, se llama **Siguiente: quién puede verlo**.
+2. Seleccione **Solo las personas que elija** (1).
+3. En **Roles** (2), elija *Estudiante*.
+4. Seleccione **Guardar cambios** (3).
+
+<Screenshot src="asset:es/audience.png" alt="El diálogo Quién puede ver, con Solo las personas que elija (1), el campo Roles (2) y Guardar cambios (3)" caption="Elija a las personas." url="/local/multidash/manage.php" />
+
+## 4. Póngalo primero
+
+Vuelva a **Paneles del sitio** y arrastre su panel por encima de **Panel de Moodle**. Quien puede ver varios paneles empieza por el primero de la lista, y **Panel de Moodle** está activado para todos.
+
+La próxima vez que un estudiante abra el **Área personal**, verá su panel.
 
 > [!TIP]
-> Para ver el panel como un estudiante sin acceder como uno de ellos, abra **Paneles del sitio** y seleccione la lupa de su fila: **Vista previa** lo muestra sin cambiar la elección de nadie.
+> Para ver el panel como un estudiante sin acceder como uno de ellos, abra **Paneles del sitio** y seleccione el botón de vista previa de su fila. No cambia la elección de nadie.
 
 ## A continuación
 
-Lea [Qué panel ve cada persona](page:concepts/who-sees-which-dashboard) para entender qué ocurre cuando alguien puede ver varios paneles, y [Gestionar la lista de paneles](page:guides/manage-the-list) para ordenarlos.
+Lea [Qué panel ve cada persona](page:concepts/who-sees-which-dashboard) y [Gestionar la lista de paneles](page:guides/managers/manage-the-list) para ordenarlos.

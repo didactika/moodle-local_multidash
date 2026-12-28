@@ -2,21 +2,20 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "orderDashboards" as orderDashboards {
-  state "List" as List
-  state "Moving" as Moving
-
-  [*] --> List : Administrator opens Site dashboards
-  List --> Moving : Administrator drags a row or presses an arrow key
-  Moving --> List : System saves the order and draws the list
-  List --> List : System enables or disables a dashboard
-  List --> [*] : Administrator leaves
-
-  note on link
-    Administrator: moves, enables or disables
-    System: saves and answers with the list
-  end note
+  state "List open" as ListOpen
+  state "Saving the order" as SavingOrder
+  state saved <<choice>>
+  [*] -down[bold]-> ListOpen : Editor: opens the list
+  ListOpen -down[bold]-> SavingOrder : Editor: drags a row
+  ListOpen -down[dashed]-> SavingOrder : Editor: uses the arrow keys A1
+  ListOpen -right[dotted]-> [*] : [searched or filtered] A2
+  SavingOrder -down[bold]-> saved : System: saves the order
+  saved -down[bold]-> [*] : [saved]
+  saved -up[dashed]-> ListOpen : error: [not saved] A3
 }
 
 @enduml

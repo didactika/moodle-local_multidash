@@ -20,10 +20,10 @@ Análisis: [README](../../../analysis/use-cases/designDashboard/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `save_design::execute` | servicio web | `classes/external/save_design.php:69` |
-| `style` | comprobaciones de valores | `classes/dashboard/style.php` |
-| `local/edit/design.js` | AMD | `amd/src/local/edit/design.js` |
-| `local/edit/themecolours.js` | AMD | `amd/src/local/edit/themecolours.js` |
-| `design_panel.mustache` | plantilla | `templates/edit/design_panel.mustache` |
+| `style::clean` | método | `classes/dashboard/style.php:50` |
+| `style::colour` | método | `classes/dashboard/style.php:79` |
+| `manager::update` | método | `classes/dashboard/manager.php:101` |
+| `keepDesign` | módulo AMD | `amd/src/edit.js:581` |
 
 ## Secuencia
 
@@ -33,10 +33,10 @@ Análisis: [README](../../../analysis/use-cases/designDashboard/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `local_multidash_save_design(id, showtitle, showdescription, width, drawer, surface, density, accent)` | el diseño | el diseño tal como se guardó | sin capacidad, Panel de Moodle |
+| `local_multidash_save_design` | `id`, `design` | el diseño tal como queda | falta la capacidad; **Panel de Moodle** |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_multidash_dash` | actualización (showtitle, showdescription, width, drawer, surface, density, accent) |
+| `local_multidash_dash` | actualización (`showtitle`, `showdescription`, `surface`, `density`, `accent`, `width`, `drawer`) |

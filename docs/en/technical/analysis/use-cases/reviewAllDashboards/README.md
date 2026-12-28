@@ -1,13 +1,13 @@
 ---
 id: UC-011
 name: reviewAllDashboards
-title: Review every dashboard
+title: Review all dashboards
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-011 Review every dashboard — analysis realization
+# UC-011 Review all dashboards — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,17 @@ Requirements: [README](../../../requirements/use-cases/reviewAllDashboards/READM
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Report | boundary | Search, filters and rows. |
-| List services | control | Read the list of scope all. |
-| Dashboard manager | control | Deletes. |
-| Dashboard | entity | Any dashboard. |
+| ReviewAllDashboardsView | boundary | The report with its search, filters and pages. |
+| DashboardController | control | Reads and changes dashboards, after checking who asks. |
+| Dashboard | entity | A page of blocks, of the site or personal. |
+| AudienceRule | entity | One target that may see a dashboard of the site. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `findMatching` answers nothing and the view offers to clear. |
+| A2 | `listDashboards` answers with the page asked for and the total. |
 
 ## Collaboration
 
@@ -30,4 +37,4 @@ Requirements: [README](../../../requirements/use-cases/reviewAllDashboards/READM
 
 ## Notes
 
-The report cannot be ordered: the order belongs to each list.
+The list only reads. Previewing (UC-023) and deleting (UC-017) are use cases of their own, with their own permissions.

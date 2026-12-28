@@ -1,0 +1,66 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+
+package "audience" as ns_audience {
+  class resolver {
+    +available(userid): dashboard[]
+    +is_available(dashboard, userid): bool
+    +current(userid): dashboard
+    +choose(userid, dashboard)
+    +remember(userid, remember)
+    +forget(dashboardid)
+  }
+  class assignment_store {
+    +get(dashboardid): audience
+    +set(dashboardid, audience)
+    +delete_for_dashboard(dashboardid)
+    +delete_target(type, targetid)
+  }
+  class audience {
+    +everyone(): bool
+    +ids(type): int[]
+    +is_empty(): bool
+  }
+  package "type" as ns_type {
+    class registry {
+      +{static} types(): audience_type[]
+      +{static} get(name): audience_type
+    }
+    abstract class audience_type {
+      +name(): string
+      +match_sql(targetfield, userid): array
+      +export_target(id): array
+      +find_target(key): int
+      +replacement_choices(): array
+    }
+    class everyone
+    class role
+    class cohort
+    class user
+  }
+}
+class preferences
+class "hook\audience_types" as hook {
+  +add(type)
+}
+
+resolver -down-> registry
+resolver -right-> preferences
+assignment_store -down-> audience
+registry -down-> audience_type
+registry -right-> hook
+audience_type <|-down- everyone
+audience_type <|-down- role
+audience_type <|-down- cohort
+audience_type <|-down- user
+
+legend
+  Not drawn: dashboard, store
+end legend
+
+@enduml

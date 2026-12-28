@@ -19,9 +19,9 @@ Analysis: [README](../../../analysis/use-cases/addAudienceTypes/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `audience_types` | hook | `classes/hook/audience_types.php` |
-| `registry::types` | registry | `classes/audience/type/registry.php:38` |
-| `audience_type` | abstract class | `classes/audience/type/audience_type.php` |
+| `audience_types::add` | hook | `classes/hook/audience_types.php:40` |
+| `registry::types` | method | `classes/audience/type/registry.php:38` |
+| `audience_type` | class | `classes/audience/type/audience_type.php:35` |
 
 ## Sequence
 
@@ -31,10 +31,11 @@ Analysis: [README](../../../analysis/use-cases/addAudienceTypes/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `\local_multidash\hook\audience_types::add(audience_type)` | a kind of audience | none | invalid or taken name (left out) |
+| `audience_types::add(audience_type $type)` | a kind of audience | `void` | none; developer message when the name is not valid |
+| `audience_type::match_sql(string $targetfield, int $userid)` | field of the target and person | SQL condition and parameters | none |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_assign` | read and write rules of the new kind (`targettype`) |
+| `local_multidash_assign` | read (`targettype`) |

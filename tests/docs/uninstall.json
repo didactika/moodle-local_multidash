@@ -1,0 +1,19 @@
+{
+  "name": "uninstall",
+  "session": {
+    "username": "mdadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/admin/plugins.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": "tr:has-text(\"local_multidash\")",
+  "callouts": [
+    {
+      "selector": "tr:has-text(\"local_multidash\") a[href*=\"uninstall=local_multidash\"]"
+    }
+  ]
+}

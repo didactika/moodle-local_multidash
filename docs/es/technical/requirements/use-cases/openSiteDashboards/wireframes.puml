@@ -1,0 +1,12 @@
+@startsalt
+{+
+  { <b>Paneles del sitio</b> | . | [Importar] | [Exportar todos] | [Nuevo panel] }
+  { Buscar paneles | "          " | [Activados 5] | [Desactivados 1] }
+  {#
+    Orden | Nombre | Disposición | Quién puede verlo | Estado
+    :: | Espacio del estudiante | 2 secciones | Estudiante | Activado
+    :: | Panel de Moodle | Se edita en Moodle | Todos | Activado
+  }
+  { Filas por página: 12 | Página 1 de 1 }
+}
+@endsalt

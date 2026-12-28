@@ -1,0 +1,32 @@
+{
+  "kind": "plugin",
+  "slug": "local-multidash",
+  "title": { "en": "Multiple dashboards", "es": "Varios paneles" },
+  "summary": {
+    "en": "Give each group of people a dashboard of its own, and let people change between the dashboards they can see.",
+    "es": "Dé a cada grupo de personas un panel propio y permita que cada persona cambie entre los paneles que puede ver."
+  },
+  "directory": { "published": "auto", "url": null },
+  "redirects": {
+    "guides/create-a-dashboard": "guides/managers/create-a-dashboard",
+    "guides/arrange-sections": "guides/managers/arrange-sections",
+    "guides/design": "guides/managers/design",
+    "guides/choose-who-sees-it": "guides/managers/choose-who-sees-it",
+    "guides/manage-the-list": "guides/managers/manage-the-list",
+    "guides/all-dashboards": "guides/managers/all-dashboards",
+    "guides/import-and-export": "guides/managers/import-and-export",
+    "reference/extend-audiences": "guides/developers/add-kinds-of-audience",
+    "reference/settings-and-capabilities": "reference/settings",
+    "technical/requirements/use-cases/managedashboards": "technical/requirements/use-cases/createdashboard",
+    "technical/analysis/use-cases/managedashboards": "technical/analysis/use-cases/createdashboard",
+    "technical/design/use-cases/managedashboards": "technical/design/use-cases/createdashboard",
+    "technical/implementation/use-cases/managedashboards": "technical/implementation/use-cases/createdashboard"
+  },
+  "standard": {
+    "actors": ["managers", "administrators", "developers"],
+    "paths": { "getting-started/first-steps": "getting-started/quick-start" },
+    "external": ["technical"],
+    "brand": "didactika",
+    "languages": ["en", "es"]
+  }
+}

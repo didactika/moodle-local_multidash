@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Editor" as A_Editor
+
+rectangle "local_multidash" {
+  package "Intercambio" {
+    usecase "Exportar paneles" as UC_exportDashboards
+    usecase "Importar paneles" as UC_importDashboards
+  }
+}
+
+A_Editor --> UC_exportDashboards
+A_Editor --> UC_importDashboards
+
+legend
+  No dibujados: 20 casos de uso de otros paquetes
+end legend
+
+@enduml

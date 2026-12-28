@@ -1,9 +1,9 @@
 @startsalt
-{
-  {(::) Section 1 | . | [Columns v] | [x] }
-  {+ [+ Add a block] }
-  {. | [+ Add a section] | .}
-  {(::) Section 2 | . | [Columns v] | [x] }
-  {+ [+ Add a block] | <b>|</b> | [+ Add a block] }
+{+
+  :: Sección 1 | . | [Columnas v] | [x]
+  {+ Línea de tiempo } | <-> | {+ Calendario } | .
+  . | [+ Añadir una sección] | . | .
+  :: Sección 2 | . | [Columnas v] | [x]
+  {+ Cursos } | . | . | .
 }
 @endsalt

@@ -7,31 +7,36 @@ sourceOfTruth: code
 
 # Code map
 
-| Path | What it holds | Use cases |
-| --- | --- | --- |
-| `view.php` | A dashboard, its menu, edit mode and preview. | UC-001, UC-002, UC-005, UC-006 |
-| `manage.php`, `mine.php`, `report.php` | The three lists. | UC-003, UC-004, UC-008, UC-011 |
-| `edit.php` | The form of a new dashboard. | UC-003, UC-008 |
-| `copy.php` | Make my own copy. | UC-008 |
-| `export.php` | The download of a file of dashboards. | UC-009 |
-| `settings.php` | The category, the pages and the settings of the plugin. | UC-001 |
-| `classes/dashboard/` | `dashboard`, `layout`, `section`, `style`, `store`, `manager`, `block_pages`. | UC-003 to UC-008 |
-| `classes/audience/` | `resolver`, `audience`, `assignment_store` and the kinds in `type/`. | UC-001, UC-002, UC-007, UC-013 |
-| `classes/exchange/` | `exporter` and `importer`. | UC-009, UC-010 |
-| `classes/external/` | The nine web service functions and `list_result`. | UC-004 to UC-006, UC-010, UC-011 |
-| `classes/form/` | `dashboard_form`, `details_form`, `audience_form`, `import_form`. | UC-003, UC-007, UC-010 |
-| `classes/output/` | `view_page`, `edit_tools`, `manage_page`, `dashboard_list`, `page_text`. | UC-001, UC-004, UC-005, UC-011 |
-| `classes/hook/audience_types.php` | The hook for other plugins. | UC-013 |
-| `classes/hook_callbacks.php` | The answers to the hooks of Moodle. | UC-001 |
-| `classes/observer.php` | The answers to the deletions of Moodle. | UC-012 |
-| `classes/access.php`, `classes/preferences.php` | Who may do what, and what each person keeps. | all |
-| `classes/privacy/provider.php` | The Privacy API. | UC-012 |
-| `amd/src/repository.js` | Every web service call of the pages. | all |
-| `amd/src/selectors.js` | The elements the scripts look for, by page. | all |
-| `amd/src/list.js`, `amd/src/local/list/` | The lists and the import dialog. | UC-004, UC-010, UC-011 |
-| `amd/src/edit.js`, `amd/src/local/edit/` | Edit mode: sections, columns and the design panel. | UC-005, UC-006 |
-| `amd/src/fold.js`, `amd/src/switcher.js` | Folding sections and **Remember my choice** of **Change dashboard**. | UC-001, UC-002 |
-| `amd/src/local/common/` | Drag and keys, menus, dialogs, tables, tooltips, texts. | all |
-| `templates/` | Mustache templates of `view`, `edit` and `list`. | all |
-| `db/` | `install.xml`, `access.php`, `services.php`, `hooks.php`, `events.php`. | all |
-| `tests/` | PHPUnit tests and the Behat feature. | all |
+| Model element | Kind | Code location | Verified |
+| --- | --- | --- | --- |
+| Dashboard | entity | `classes/dashboard/dashboard.php:30` | yes |
+| Layout | entity | `classes/dashboard/layout.php:30` | yes |
+| Section | entity | `classes/dashboard/section.php:29` | yes |
+| Design | entity | `classes/dashboard/style.php:29` | yes |
+| Block | entity | `classes/dashboard/block_pages.php:29` | yes |
+| AudienceRule | entity | `classes/audience/audience.php:29` | yes |
+| AudienceType | entity | `classes/audience/type/audience_type.php:35` | yes |
+| Choice | entity | `classes/preferences.php:33` | yes |
+| ExchangeFile | entity | `classes/exchange/exporter.php:36` | yes |
+| Settings | entity | `settings.php:45` | yes |
+| DashboardController | class | `classes/dashboard/manager.php:34` | yes |
+| ChoiceController | class | `classes/audience/resolver.php:36` | yes |
+| LayoutController | class | `classes/dashboard/manager.php:122` | yes |
+| BlockController | class | `classes/dashboard/block_pages.php:29` | yes |
+| DesignController | class | `classes/dashboard/style.php:50` | yes |
+| AudienceRuleController | class | `classes/audience/assignment_store.php:27` | yes |
+| AudienceTypeController | class | `classes/audience/type/registry.php:29` | yes |
+| ExchangeFileController | class | `classes/exchange/importer.php:44` | yes |
+| Permission checks | class | `classes/access.php:28` | yes |
+| Page of a dashboard | class | `classes/output/view_page.php:46` | yes |
+| Page of a list | class | `classes/output/manage_page.php:34` | yes |
+| Rows of a list | class | `classes/output/dashboard_list.php:35` | yes |
+| Tools of edit mode | class | `classes/output/edit_tools.php:33` | yes |
+| Personal data | class | `classes/privacy/provider.php:42` | yes |
+| `local_multidash_dash` | table | `db/install.xml:7` | yes |
+| `local_multidash_assign` | table | `db/install.xml:38` | yes |
+| Lists, in the browser | module | `amd/src/list.js:59` | yes |
+| Edit mode, in the browser | module | `amd/src/edit.js:184` | yes |
+| Menu, in the browser | module | `amd/src/switcher.js:71` | yes |
+| Folding, in the browser | module | `amd/src/fold.js:38` | yes |
+| Calls to the server | module | `amd/src/repository.js:44` | yes |

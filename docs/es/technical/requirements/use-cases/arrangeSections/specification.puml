@@ -2,21 +2,22 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "arrangeSections" as arrangeSections {
-  state "Editing" as Editing
-  state "Saving" as Saving
-
-  [*] --> Editing : Editor turns edit mode on
-  Editing --> Saving : Editor adds, splits, resizes, moves or removes a section
-  Saving --> Editing : System saves the sections and moves the blocks
-  Saving --> Editing : System refuses and restores the layout
-  Editing --> [*] : Editor selects Done
-
-  note on link
-    Editor: changes the layout
-    System: cleans, saves and moves the blocks
-  end note
+  state "Editando la disposición" as EditingLayout
+  state "Confirmando la eliminación" as ConfirmingRemoval
+  state "Guardando las secciones" as SavingSections
+  state saved <<choice>>
+  [*] -down[bold]-> EditingLayout : Editor: activa el modo edición
+  EditingLayout -down[bold]-> SavingSections : Editor: añade, divide o arrastra\nflechas A5, columnas vacías A6
+  EditingLayout -right[dashed]-> ConfirmingRemoval : Editor: quita una sección A2
+  ConfirmingRemoval -down[dashed]-> SavingSections : Editor: confirma A2
+  SavingSections -down[bold]-> saved : Sistema: corrige, guarda y mueve los bloques
+  saved -down[bold]-> [*] : [guardado]
+  saved -left[dashed]-> EditingLayout : error: [sin guardar] A4
+  EditingLayout -left[dotted]-> [*] : [12 secciones: no se añade otra] A1\n[1 sección: no se quita] A3
 }
 
 @enduml

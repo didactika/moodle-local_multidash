@@ -4,14 +4,23 @@ summary: Dé a cada grupo de personas su propio panel y permita que cada persona
 order: 1
 ---
 
-Multiple dashboards (`local_multidash`) es un plugin local de Moodle que sustituye la única Área personal de Moodle por tantos paneles como necesite el sitio. Un panel es una página de bloques con un nombre, una disposición en secciones y columnas, y un diseño. Los administradores preparan paneles para los estudiantes, para los profesores, para una cohorte o para una lista de personas; cada persona abre el que le corresponde y cambia a cualquier otro que pueda ver. Las personas también pueden hacer sus propios paneles.
+Varios paneles (`local_multidash`) es un plugin local de Moodle que sustituye la única Área personal de Moodle por tantos paneles como necesite el sitio. Un panel es una página de bloques con un nombre, una disposición en secciones y columnas, y un diseño. Los administradores preparan paneles para los estudiantes, para los profesores, para una cohorte o para una lista de personas; cada persona abre el que le corresponde y cambia a cualquier otro que pueda ver. Las personas también pueden hacer sus propios paneles.
 
-<Screenshot src="asset:view.webp" alt="Un panel llamado Study, con su descripción, el botón Cambiar de panel y dos secciones de bloques: Welcome arriba, y Vista general de cursos y Línea de tiempo debajo" caption="Un panel con dos secciones: una columna arriba y dos columnas debajo." url="/my/" />
+<Screenshot src="asset:es/home.png" alt="El panel Study, con su descripción, el botón Cambiar de panel, el bloque Welcome y, debajo, Vista general de curso y Línea de tiempo" caption="Un panel con dos secciones: una columna arriba y dos columnas debajo." url="/my/" />
 
 El nombre del panel es el título de la página, con su descripción debajo. **Cambiar de panel** abre otro panel que la persona puede ver, y el botón del borde derecho abre el cajón de bloques, donde Moodle guarda bloques en el lateral de la página.
 
 > [!NOTE]
 > El Área personal estándar de Moodle se conserva. Aparece en la lista como **Panel de Moodle**, cada persona la sigue organizando como antes y quien no tiene ningún otro panel la conserva. Al desinstalar el plugin, queda como estaba.
+
+## Para quién es
+
+- **Todas las personas** usan los paneles, cambian entre ellos y, donde el sitio lo permite, hacen los suyos.
+- **Los gestores** preparan los paneles del sitio y eligen quién los ve.
+- **Los administradores** instalan el plugin, fijan sus opciones y conceden permisos.
+- **Los desarrolladores** añaden tipos de audiencia y llaman a los servicios web.
+
+El plugin funciona en Moodle 4.5 a 5.3: consulte [Compatibilidad](page:reference/compatibility).
 
 ## Encuentre su camino
 
@@ -19,9 +28,9 @@ Elija la ruta que corresponda a lo que desea hacer. Cada una enumera las página
 
 <div class="d-paths">
 <Path title="Uso los paneles" icon="dashboard-rounded" time="5 min" goal="Cambiar entre sus paneles, conservar el que prefiera y hacer los suyos propios." pages={['guides/use-your-dashboards', 'guides/your-own-dashboards']} />
-<Path title="Preparo paneles para otras personas" icon="admin-panel-settings-rounded" time="25 min" goal="Instalar el plugin, crear un panel, darle bloques y una disposición, y elegir quién lo ve." pages={['getting-started/installation', 'getting-started/quick-start', 'guides/create-a-dashboard', 'guides/arrange-sections', 'guides/design', 'guides/choose-who-sees-it', 'guides/manage-the-list']} />
-<Path title="Traslado paneles entre sitios" icon="sync-alt-rounded" time="10 min" goal="Exportar paneles de un sitio e importarlos en otro." pages={['guides/import-and-export', 'reference/file-format']} />
-<Path title="Desarrollo sobre él o lo reviso" icon="code-rounded" time="40 min" goal="Entender cómo se elige un panel, cómo se guardan sus bloques y cómo está construido el plugin." pages={['concepts/who-sees-which-dashboard', 'concepts/sections-columns-and-blocks', 'reference/extend-audiences', 'reference/web-services', 'technical/index']} />
+<Path title="Preparo paneles para otras personas" icon="admin-panel-settings-rounded" time="25 min" goal="Instalar el plugin, crear un panel, darle bloques y una disposición, y elegir quién lo ve." pages={['getting-started/installation', 'getting-started/quick-start', 'guides/managers/create-a-dashboard', 'guides/managers/arrange-sections', 'guides/managers/design', 'guides/managers/choose-who-sees-it', 'guides/managers/manage-the-list']} />
+<Path title="Traslado paneles entre sitios" icon="sync-alt-rounded" time="10 min" goal="Exportar paneles de un sitio e importarlos en otro." pages={['guides/managers/import-and-export', 'reference/file-format']} />
+<Path title="Desarrollo sobre él o lo reviso" icon="code-rounded" time="40 min" goal="Entender cómo se elige un panel, cómo se guardan sus bloques y cómo está construido el plugin." pages={['concepts/who-sees-which-dashboard', 'concepts/sections-columns-and-blocks', 'guides/developers/add-kinds-of-audience', 'reference/web-services', 'technical/index']} />
 </div>
 
 ## Cómo se organiza esta documentación
@@ -30,13 +39,13 @@ Elija la ruta que corresponda a lo que desea hacer. Cada una enumera las página
   <Feature icon="rocket-launch-rounded" title="Primeros pasos" href="page:getting-started/installation">Instale el plugin y prepare un primer panel.</Feature>
   <Feature icon="lightbulb-rounded" title="Conceptos" href="page:concepts/who-sees-which-dashboard">Qué panel ve cada persona y cómo encajan las secciones, las columnas y los bloques.</Feature>
   <Feature icon="task-alt-rounded" title="Guías" href="page:guides/use-your-dashboards">Una tarea por página, con capturas numeradas.</Feature>
-  <Feature icon="menu-book-rounded" title="Referencia" href="page:reference/settings-and-capabilities">Los ajustes, las capacidades, el formato del fichero, los servicios web y el gancho.</Feature>
+  <Feature icon="menu-book-rounded" title="Referencia" href="page:reference/settings">Ajustes, permisos, privacidad, el formato del fichero, los servicios web y la compatibilidad.</Feature>
   <Feature icon="schema-rounded" title="Documentación técnica" href="page:technical">El modelo de dominio, los casos de uso, el análisis, el diseño y un mapa del código.</Feature>
 </FeatureGrid>
 
 ## Por qué existe
 
-Moodle da a todos la misma Área personal, y cada persona tiene que organizarla por su cuenta. Un estudiante y un profesor necesitan cosas distintas en su primera página, y un sitio suele querer una página para un programa o para una cohorte. Multiple dashboards permite que el sitio prepare esas páginas una sola vez, con los bloques que Moodle ya tiene, y que dé cada una a las personas a las que va dirigida.
+Moodle da a todos la misma Área personal, y cada persona tiene que organizarla por su cuenta. Un estudiante y un profesor necesitan cosas distintas en su primera página, y un sitio suele querer una página para un programa o para una cohorte. Varios paneles permite que el sitio prepare esas páginas una sola vez, con los bloques que Moodle ya tiene, y que dé cada una a las personas a las que va dirigida.
 
 ## Qué hace
 

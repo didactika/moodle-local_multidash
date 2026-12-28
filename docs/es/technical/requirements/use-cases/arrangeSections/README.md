@@ -10,6 +10,8 @@ sourceOfTruth: code
 requirement: RF-005
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-005 Organizar secciones y columnas
@@ -28,15 +30,17 @@ extends:
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-005 |
-| Entidades del dominio | Layout, Section, Block |
+| Entidades del dominio | Dashboard, Layout, Section, Block |
 
 ## Contexto
 
-En el modo edición cada sección tiene un asa, un menú **Columnas** y un botón para quitarla; entre las secciones está **Añadir una sección**; entre dos columnas hay una línea que se puede arrastrar. Cada cambio se guarda al momento, y los bloques siguen a las columnas.
+En el modo edición cada sección tiene un asa, un menú **Columnas** y un botón para quitarla. Entre dos secciones está **Añadir una sección** y, entre dos columnas, una línea que se arrastra. Cada cambio se guarda al momento, y los bloques siguen a las columnas.
+
+Cómo se hace: [Organizar secciones y columnas](page:guides/managers/arrange-sections).
 
 ## Precondiciones
 
-- El editor puede cambiar el panel: `local/multidash:managesite`, si es un panel del sitio, o su dueño con `local/multidash:manageown`.
+- El editor puede cambiar el panel.
 - El modo edición está activado.
 
 ## Postcondiciones
@@ -48,19 +52,20 @@ En el modo edición cada sección tiene un asa, un menú **Columnas** y un botó
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Selecciona **Añadir una sección** y una división, u otra división en **Columnas**, o arrastra una línea o una sección. | Construye la nueva lista de secciones. |
-| 2 |  | La guarda mediante el servicio web, que la depura (RN-004). |
+| 1 | Añade una sección, elige otras columnas, o arrastra una línea o una sección. | Muestra el cambio en el panel. |
+| 2 |  | Corrige las secciones (RN-004) y las guarda. |
 | 3 |  | Mueve los bloques de las columnas y secciones que han desaparecido (RN-005). |
-| 4 |  | Dibuja de nuevo las secciones, conservando el foco. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | El panel ya tiene 12 secciones. | **Añadir una sección** está desactivado. | Fin |
-| A2 | 1 | El editor quita una sección y confirma. | Indica adónde van sus bloques y la quita. | Paso 2 |
-| A3 | 1 | El panel tiene una sola sección. | Quitar está desactivado. | Fin |
-| A4 | 2 | El servidor lo rechaza. | Muestra el error y dibuja la disposición como estaba. | Paso 1 |
+| A1 | 1 | El panel ya tiene 12 secciones. | Desactiva **Añadir una sección**. | Fin |
+| A2 | 1 | El editor quita una sección. | Indica adónde van sus bloques y pide confirmación cuando tiene alguno; después la quita. | Paso 2 |
+| A3 | 1 | El panel tiene una sola sección. | Desactiva el botón para quitarla. | Fin |
+| A4 | 2 | El cambio no se puede guardar. | Lo indica y muestra la disposición como estaba. | Paso 1 |
+| A5 | 1 | El editor usa las flechas sobre el asa de una sección o sobre la línea entre dos columnas. | Mueve la sección un lugar o la línea una unidad de la cuadrícula. | Paso 2 |
+| A6 | 1 | El editor activa o desactiva **Mantener columnas vacías**. | Conserva el espacio de las columnas vacías o lo reparte entre las demás. | Paso 2 |
 
 ## Reglas de negocio
 

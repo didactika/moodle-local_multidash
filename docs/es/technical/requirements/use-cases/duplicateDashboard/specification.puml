@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "duplicateDashboard" as duplicateDashboard {
+  state "Lista abierta" as ListOpen
+  state "Copiando" as Copying
+  state copied <<choice>>
+  state "Copia en la lista" as CopyListed
+  [*] -down[bold]-> ListOpen
+  ListOpen -down[bold]-> Copying : Editor: selecciona Duplicar
+  Copying -down[bold]-> copied : Sistema: copia el panel y sus bloques
+  copied -down[bold]-> CopyListed : [copiado]
+  copied -right[dashed]-> [*] : error: [sin copiar] A1
+  CopyListed -down[bold]-> [*]
+}
+
+@enduml

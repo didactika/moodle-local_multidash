@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Usuario" as actor1
+
+package "Paneles" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "RememberChoiceView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ChoiceController" as ChoiceController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Choice" as Choice
+    entity "Settings" as Settings
+  }
+}
+
+actor1 -down-> view : 1: cambia la casilla
+view -down-> ChoiceController : 2: rememberChoice(remember)
+ChoiceController -down-> Settings : 3: checkRemembers()
+ChoiceController -down-> Choice : 4: updateRemember(remember)
+
+@enduml

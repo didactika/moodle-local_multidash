@@ -1,0 +1,10 @@
+@startsalt
+{+
+  { <b>Mis paneles</b> | . | [Exportar todos] | [Nuevo panel] }
+  { Buscar en sus paneles | "          " }
+  {#
+    Orden | Nombre | Disposición | Bloques | Último cambio
+    :: | Mi semana | 1 sección | 3 | Hoy
+  }
+}
+@endsalt

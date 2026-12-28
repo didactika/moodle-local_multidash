@@ -1,7 +1,7 @@
 ---
 id: UC-008
 name: makeOwnDashboard
-title: Hacerse un panel propio
+title: Hacer una copia personal de un panel
 actor: User
 package: Dashboards
 status: draft
@@ -10,9 +10,11 @@ sourceOfTruth: code
 requirement: RF-008
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-008 Hacerse un panel propio
+# UC-008 Hacer una copia personal de un panel
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -24,47 +26,47 @@ extends:
 | --- | --- |
 | Actor | Usuario |
 | Paquete | Paneles |
-| Objetivo | Copiar un panel o empezar uno nuevo que solo ve uno mismo. |
+| Objetivo | Empezar un panel propio a partir de uno que la persona ya usa. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-008 |
-| Entidades del dominio | Dashboard, Block |
+| Entidades del dominio | Dashboard, Block, Choice |
 
 ## Contexto
 
-Una persona autorizada a hacerse sus propios paneles selecciona **Hacer mi propia copia** en **Cambiar de panel**, o **Nuevo panel** en **Mis paneles**. Sus paneles se enumeran después de los del sitio.
+**Hacer mi propia copia**, en el menú de un panel del sitio, lo copia con su disposición, su diseño y sus bloques. Solo quien hace la copia la ve y la cambia.
+
+Cómo se hace: [Hacer sus propios paneles](page:guides/your-own-dashboards).
 
 ## Precondiciones
 
-- La persona tiene `local/multidash:manageown` y `local/multidash:view`.
+- La persona tiene `local/multidash:manageown`.
+- El panel es uno que la persona puede ver y no es **Panel de Moodle** (RN-006).
 
 ## Postcondiciones
 
-- Éxito: existe un panel personal, activado, y es el actual.
+- Éxito: la copia existe, está activada y está abierta (RN-008).
 - Fallo: no se crea nada.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Selecciona **Hacer mi propia copia** en un panel. | Lo copia con sus bloques como panel personal de la persona (RN-008). |
-| 2 |  | Convierte la copia en el panel actual y la abre con un aviso. |
-| 3 | La cambia en el modo edición. | Guarda como en [UC-005](../arrangeSections/README.md) y [UC-006](../designDashboard/README.md). |
+| 1 | Selecciona **Hacer mi propia copia**. | Copia el panel y sus bloques para la persona (RN-008). |
+| 2 |  | Convierte la copia en el panel en uso y la abre, indicando su nombre. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | La persona selecciona **Nuevo panel** en **Mis paneles**. | Crea un panel personal a partir de los bloques del Área personal predeterminada y lo abre en modo edición. | Paso 3 |
-| A2 | 1 | La persona está en **Panel de Moodle**. | No se ofrece **Hacer mi propia copia** (RN-006). | Fin |
-| A3 | 3 | La persona ordena, duplica, exporta o elimina en **Mis paneles**. | Lo hace solo sobre sus propios paneles (RN-007). | Fin |
+| A1 | 1 | El panel ya no está disponible, o es **Panel de Moodle**. | Indica que el panel no es uno que la persona pueda ver y no copia nada. | Fin |
+| A2 | 2 | La persona no puede cambiar de panel. | Abre la copia sin convertirla en el panel en uso. | Fin |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
 | RN-006 | **Panel de Moodle** nunca se elimina, se copia, se exporta, recibe una audiencia ni lo edita el plugin; se ordena, se activa y se desactiva como los demás. |
-| RN-007 | Un panel personal solo lo cambia su dueño. Quien tiene `local/multidash:viewothers` lo ve y lo previsualiza, y solo lo elimina si además tiene `local/multidash:managesite`. |
 | RN-008 | Una copia de un panel del sitio va al final de la lista, desactivada y sin audiencia; una copia personal queda activada. |
 
 ## Especificación

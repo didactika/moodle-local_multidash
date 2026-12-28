@@ -1,11 +1,16 @@
 @startsalt
-{
-  <b>Who can see it</b>
-  Whoever matches any of these sees the dashboard.
-  [ ] Everyone
-  Roles   | {[x Student] | "Search" }
-  Cohorts | "Search"
-  People  | "Search"
-  [Cancel] | [Save changes]
+{+
+  <b>Quién puede ver «Espacio del estudiante»</b>
+  --
+  () Todas las personas que pueden usar paneles
+  (X) Solo las personas que elija
+  {
+    Roles | ^Estudiante^
+    Cohortes | ^Primer curso^
+    Personas | ^Nada elegido^
+  }
+  Lo ve quien cumpla cualquiera de estas opciones.
+  --
+  {[Cancelar] | [Guardar cambios] }
 }
 @endsalt

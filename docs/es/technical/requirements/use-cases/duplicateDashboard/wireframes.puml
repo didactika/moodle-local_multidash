@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Paneles del sitio</b>
+  {#
+    Nombre | Estado | Más acciones
+    Espacio del estudiante | Activado | [<b>Duplicar</b>]
+    Espacio del estudiante (copia) | Desactivado | [Duplicar]
+  }
+}
+@endsalt

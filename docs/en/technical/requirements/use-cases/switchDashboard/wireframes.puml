@@ -1,13 +1,16 @@
 @startsalt
-{
-  {<b>Study</b> | . | [Change dashboard v] }
-  {^ . | {
-    <b>YOUR DASHBOARDS</b>
-    Moodle dashboard
-    <b>Study</b>
-    Scholarships
-    Campus
-    [X] Remember my choice
-  } }
+{+
+  <b>Change dashboard</b>
+  --
+  From the site
+  (X) Student space
+  () Moodle dashboard
+  Mine
+  () My week
+  --
+  [X] Remember my choice
+  --
+  Make my own copy
+  My dashboards
 }
 @endsalt

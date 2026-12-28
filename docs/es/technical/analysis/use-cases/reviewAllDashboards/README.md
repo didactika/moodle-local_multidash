@@ -19,10 +19,17 @@ Requisitos: [README](../../../requirements/use-cases/reviewAllDashboards/README.
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Informe | frontera | Búsqueda, filtros y filas. |
-| Servicios de la lista | control | Leen la lista de ámbito `all`. |
-| Gestor de paneles | control | Elimina. |
-| Panel | entidad | Cualquier panel. |
+| ReviewAllDashboardsView | frontera | El informe con su búsqueda, sus filtros y sus páginas. |
+| DashboardController | control | Lee y cambia los paneles tras comprobar quién lo pide. |
+| Dashboard | entidad | Una página de bloques, del sitio o personal. |
+| AudienceRule | entidad | Un destino que puede ver un panel del sitio. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `findMatching` no responde nada y la vista ofrece borrar. |
+| A2 | `listDashboards` responde con la página pedida y el total. |
 
 ## Colaboración
 
@@ -30,4 +37,4 @@ Requisitos: [README](../../../requirements/use-cases/reviewAllDashboards/README.
 
 ## Notas
 
-El informe no se puede ordenar: el orden pertenece a cada lista.
+La lista solo lee. Previsualizar (UC-023) y eliminar (UC-017) son casos de uso propios, con sus propios permisos.

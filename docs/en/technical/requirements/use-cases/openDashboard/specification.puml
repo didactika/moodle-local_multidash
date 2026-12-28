@@ -2,23 +2,22 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "openDashboard" as openDashboard {
-  state "Resolving" as Resolving
-  state "Standard" as Standard
-  state "Shown" as Shown
-
-  [*] --> Resolving : User opens Dashboard
-  Resolving --> Standard : System finds no dashboard of the plugin, or Moodle dashboard
-  Resolving --> Shown : System sends the person to their dashboard
-  Shown --> Shown : User folds or opens a section
-  Shown --> [*] : User leaves
-  Standard --> [*] : User leaves
-
-  note on link
-    User: opens Dashboard
-    System: finds and draws their dashboard
-  end note
+  state "Finding the dashboard" as FindingDashboard
+  state found <<choice>>
+  state "Dashboard open" as DashboardOpen
+  state "Standard Dashboard" as StandardOpen
+  [*] -down[bold]-> FindingDashboard : User: opens Dashboard
+  FindingDashboard -down[bold]-> found : System: finds the dashboard of the person
+  found -down[bold]-> DashboardOpen : [there is one]
+  found -down[dashed]-> StandardOpen : [none] A1\n[the site keeps the standard one] A2
+  found -up[dashed]-> FindingDashboard : error: [the address is not available] A4
+  DashboardOpen -down[bold]-> [*] : User: uses the blocks
+  StandardOpen -down-> [*]
+  DashboardOpen -left[dashed]-> DashboardOpen : [sections can be folded] A3
 }
 
 @enduml

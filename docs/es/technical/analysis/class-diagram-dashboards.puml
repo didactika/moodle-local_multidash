@@ -1,0 +1,57 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Paneles" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary OpenDashboardView
+    boundary SwitchDashboardView
+    boundary MakeOwnDashboardView
+    boundary OpenOwnDashboardsView
+    boundary RememberChoiceView
+    boundary FoldSectionView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ChoiceController
+    control DashboardController
+    control BlockController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity AudienceRule
+    entity Choice
+    entity Dashboard
+    entity Layout
+    entity Block
+    entity Settings
+    entity Section
+  }
+}
+
+OpenDashboardView -down-> ChoiceController
+ChoiceController -down-> AudienceRule
+ChoiceController -down-> Choice
+ChoiceController -down-> Dashboard
+OpenDashboardView -down-> DashboardController
+DashboardController -down-> Layout
+SwitchDashboardView -down-> ChoiceController
+MakeOwnDashboardView -down-> DashboardController
+DashboardController -down-> Dashboard
+DashboardController -right-> BlockController
+BlockController -down-> Block
+MakeOwnDashboardView -down-> ChoiceController
+OpenOwnDashboardsView -down-> DashboardController
+RememberChoiceView -down-> ChoiceController
+ChoiceController -down-> Settings
+FoldSectionView -down-> ChoiceController
+ChoiceController -down-> Section
+OpenDashboardView -[hidden]down- RememberChoiceView
+SwitchDashboardView -[hidden]down- FoldSectionView
+
+legend
+  No dibujadas: las clases de otros paquetes
+end legend
+
+@enduml

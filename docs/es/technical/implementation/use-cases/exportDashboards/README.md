@@ -19,13 +19,16 @@ Diseño: [README](../../../design/use-cases/exportDashboards/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| Página de exportación | página | `export.php` | sí |
-| `exporter` | clase | `classes/exchange/exporter.php` | sí |
-| `export_target` | métodos | `classes/audience/type/` | sí |
+| `export.php` | página | `export.php:57` | sí |
+| `access::can_export` | método | `classes/access.php:187` | sí |
+| `exporter::export` | método | `classes/exchange/exporter.php:49` | sí |
+| `exporter::filename` | método | `classes/exchange/exporter.php:90` | sí |
+| `audience_type::export_target` | método | `classes/audience/type/audience_type.php:112` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Ida y vuelta | flujo principal | `tests/exchange/exchange_test.php` |
-| Los paneles propios no incluyen la audiencia | flujo principal | `tests/exchange/exchange_test.php` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Los paneles exportados se importan iguales | flujo principal | `tests/exchange/exchange_test.php:85` | pasa |
+| El panel estándar está protegido | RN-006 | `tests/manager_test.php:119` | pasa |
+| Sin prueba automática | A1, A2, A3 |  | sin ejecutar |

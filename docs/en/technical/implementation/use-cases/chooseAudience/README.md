@@ -19,16 +19,18 @@ Design: [README](../../../design/use-cases/chooseAudience/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `audience_form` | dynamic form | `classes/form/audience_form.php` | yes |
-| `audience` | value object | `classes/audience/audience.php` | yes |
-| `assignment_store` | class | `classes/audience/assignment_store.php` | yes |
-| Kinds of audience | classes | `classes/audience/type/` | yes |
-| Dialog | AMD | `amd/src/local/common/modalform.js` | yes |
+| `audience_form::process_dynamic_submission` | form | `classes/form/audience_form.php:109` | yes |
+| `manager::assign` | method | `classes/dashboard/manager.php:132` | yes |
+| `assignment_store::set` | method | `classes/audience/assignment_store.php:53` | yes |
+| `registry::types` | method | `classes/audience/type/registry.php:38` | yes |
+| `showModalForm` | AMD module | `amd/src/local/common/modalform.js:59` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Dashboards by every kind of audience | RN-003 | `tests/resolver_test.php` |
-| Core types | main flow | `tests/audience/registry_test.php` |
-| The administrator creates a dashboard, edits it and lets everyone see it | main flow, A1 | `tests/behat/dashboards.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| The administrator creates a dashboard, edits it and lets everyone see it | main flow, A1 | `tests/behat/dashboards.feature:89` | passing |
+| The dashboards available by every kind of audience | RN-003 | `tests/resolver_test.php:45` | passing |
+| The standard dashboard is protected | RN-006 | `tests/manager_test.php:119` | passing |
+| Only the roles people hold are offered | main flow | `tests/audience/role_test.php:45` | passing |
+| No automated test | A2, A3 |  | not run |

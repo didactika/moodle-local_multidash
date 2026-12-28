@@ -3,17 +3,22 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-participant "Moodle" as moodle
+actor "System" as A
 participant "observer" as observer
-participant "assignment_store" as store
+participant "assignment_store" as rules
 participant "manager" as manager
-database "local_multidash_assign" as assign
-database "local_multidash_dash" as dash
+participant "resolver" as resolver
+database "Moodle database" as db
 
-moodle -> observer : user_deleted(id)
-observer -> store : delete_target(user, id)
-store -> assign : delete rules of that person
-observer -> manager : delete_owned_by(id)
-manager -> dash : delete personal dashboards and their blocks
+A -> observer : role_deleted, cohort_deleted or user_deleted
+observer -> rules : delete_target(type, id)
+rules -> db : deletes the rules
+opt A1 a person
+  observer -> manager : delete_owned_by(userid)
+  loop each personal dashboard
+    manager -> resolver : forget(id)
+    manager -> db : deletes the dashboard
+  end
+end
 
 @enduml

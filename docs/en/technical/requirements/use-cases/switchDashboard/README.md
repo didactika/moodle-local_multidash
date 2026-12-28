@@ -10,6 +10,8 @@ sourceOfTruth: code
 requirement: RF-002
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-002 Change dashboard
@@ -24,7 +26,7 @@ extends:
 | --- | --- |
 | Actor | User |
 | Package | Dashboards |
-| Goal | Open another of the dashboards one can see, and keep the choice. |
+| Goal | Move from the dashboard in use to another one the person can see. |
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-002 |
@@ -32,40 +34,40 @@ extends:
 
 ## Context
 
-A person who can see several dashboards opens **Change dashboard** on the dashboard and picks another. The choice holds for the session and, when the site and the person allow it, for the next sessions.
+The menu **Change dashboard** lists the dashboards of the person, those **From the site** and **Mine**. The one they select is the one they find while their session lasts, and the next time when their choice is kept (UC-021).
+
+How it is done: [Use your dashboards](page:guides/use-your-dashboards).
 
 ## Preconditions
 
-- The person holds `local/multidash:view` and `local/multidash:switch`.
+- The person has `local/multidash:switch`.
 - The person can see more than one dashboard.
 
 ## Postconditions
 
-- Success: the chosen dashboard is shown and kept as the current one.
-- Failure: the current dashboard does not change.
+- Success: the chosen dashboard is open and is the one in use.
+- Failure: the dashboard in use does not change.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Selects **Change dashboard**. | Lists the dashboards the person can see, marking the current one. |
-| 2 | Picks a dashboard. | Checks that the person can see it and keeps it as the choice of the session. |
-| 3 |  | Keeps it in the preferences of the person when the site and the person remember (RN-002). |
-| 4 |  | Draws the chosen dashboard. |
+| 1 | Opens **Change dashboard**. | Shows the dashboards of the person, with the one in use marked. |
+| 2 | Selects a dashboard. | Keeps the choice in the session, and for later when choices are kept (RN-002). |
+| 3 |  | Opens the dashboard. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | The dashboard is no longer available to the person. | Goes back to the current dashboard, with a warning that the dashboard does not exist or is not one they can see. | End |
-| A2 | 1 | The person turns **Remember my choice** off or on. | Saves the preference without leaving the page, and the menu stays open. When off, forgets the remembered choice; when on, remembers the dashboard in use. | Step 1 |
-| A3 | 1 | The person picks **Moodle dashboard**. | Shows the standard Dashboard of Moodle, with the menu. | End |
+| A1 | 2 | The person selects **Moodle dashboard**. | Keeps the choice and opens the standard Dashboard. | End |
+| A2 | 2 | The dashboard is no longer available to the person. | Opens the dashboard the person should find, with a warning. | End |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-001 | A person sees the dashboards of the site that are enabled and whose audience they match, **Moodle dashboard** while it is enabled, and their own dashboards: those of the site first, in the order of the list, then their own. |
+| RN-001 | A person sees the dashboards of the site that are enabled and whose audience they match, **Moodle dashboard** while it is enabled, and their own dashboards while they may manage them: those of the site first, in the order of the list, then their own. |
 | RN-002 | The dashboard a person finds is the one chosen in this session; otherwise the remembered one, when the site and the person remember and it is still available; otherwise the first one. Without `local/multidash:switch` it is always the first one. |
 
 ## Specification

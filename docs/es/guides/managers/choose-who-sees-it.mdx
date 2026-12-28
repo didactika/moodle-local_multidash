@@ -1,0 +1,36 @@
+---
+title: Elegir quién ve un panel
+summary: Dé un panel del sitio a todos, a algunos roles, a algunas cohortes o a algunas personas.
+order: 40
+---
+
+Para los gestores y quien tenga `local/multidash:assign`. Cada panel del sitio tiene su propia audiencia.
+
+1. Abra la audiencia desde **Paneles del sitio**, con el botón de personas de la fila, o desde el panel en modo de edición, con **Quién puede verlo**.
+2. Seleccione **Todos** o **Solo las personas que elija** (1).
+3. Con **Solo las personas que elija**, rellene **Roles** (2), **Cohortes** o **Personas**. Escriba para buscar.
+4. Seleccione **Guardar cambios** (3).
+
+<Screenshot src="asset:es/audience.png" alt="El diálogo Quién puede ver, con Solo las personas que elija (1), el campo Roles (2) y Guardar cambios (3)" caption="Lo ve quien cumpla cualquiera de estas opciones." url="/local/multidash/manage.php" />
+
+Una persona que cumpla cualquiera de las opciones ve el panel, siempre que esté activado. La lista muestra la audiencia en **Quién puede verlo**, con una etiqueta por cada opción; cuando hay muchas, una etiqueta **+N** indica cuántas más hay.
+
+- **Roles**: las personas que tienen alguno de estos roles en cualquier parte del sitio: en todo el sitio, en una categoría o en un curso. *Usuario identificado* es todo el mundo, así que elija **Todos** en su lugar, e *Invitado* no es nadie, por lo que no se ofrece ninguno.
+- **Cohortes**: los miembros de estas cohortes.
+- **Personas**: estas personas, por su nombre.
+
+## Ejemplos
+
+| Desea | Elija |
+|---|---|
+| Todos los estudiantes de cualquier curso | **Roles**: *Estudiante* |
+| Los profesores, con o sin permiso de edición | **Roles**: *Profesor* y *Profesor sin permiso de edición* |
+| Las personas de un programa | **Cohortes**: la cohorte de ese programa |
+| Un grupo piloto | **Personas**: las personas del piloto |
+| Todo el mundo | **Todos** |
+
+## Nadie todavía
+
+Un panel para el que no se ha elegido a nadie muestra la etiqueta de aviso **Nadie todavía** en la lista, y nadie lo ve. En modo de edición, un aviso lo indica, y **Listo** se llama **Siguiente: quién puede verlo**.
+
+**Panel de Moodle** es para todos mientras esté activado, y su audiencia no se puede cambiar. Los paneles personales son solo para su dueño. Otros plugins pueden añadir más tipos de audiencia: consulte [Añadir tipos de audiencia](page:guides/developers/add-kinds-of-audience).

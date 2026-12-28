@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as A
+participant "list.js" as list
+participant "set_enabled" as ws
+participant "access" as access
+participant "manager" as manager
+database "local_multidash_dash" as dash
+
+A -> list : Activar o Desactivar (A1 también Panel de Moodle)
+list -> ws : id, enabled
+ws -> access : can_toggle(dashboard)
+ws -> manager : set_enabled(dashboard, enabled)
+manager -> dash : enabled
+alt guardado
+  ws --> list : primera página de su lista
+  list --> A : el nuevo estado
+else A2 sin guardar
+  ws --> list : error
+  list --> A : mensaje
+end
+
+@enduml

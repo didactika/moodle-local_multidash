@@ -3,23 +3,31 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "User" as actor
-participant "/my/index.php" as my
+actor "User" as A
 participant "hook_callbacks" as hook
+participant "view.php" as page
 participant "resolver" as resolver
-database "local_multidash_dash\nlocal_multidash_assign" as tables
-participant "view.php" as view
-participant "view_page" as page
+participant "view_page" as view
+database "local_multidash_dash" as dash
 
-actor -> my : opens Dashboard
-my -> hook : after_config
+A -> hook : opens Dashboard
 hook -> resolver : current(userid)
-resolver -> tables : enabled dashboards whose rules match, and own ones
-tables --> resolver : dashboards in order
-resolver --> hook : the dashboard to find
-hook --> actor : redirect to view.php
-actor -> view : GET
-view -> page : export_for_template()
-page --> actor : sections, columns, blocks and menu
+resolver -> dash : enabled, audience matched, or own
+dash --> resolver : dashboards
+resolver --> hook : dashboard
+alt a dashboard to go to
+  hook --> A : redirect to the dashboard
+  A -> page : id
+  opt A4 not available
+    page --> A : current dashboard, with a warning
+  end
+  page -> view : sections, blocks, menu
+  opt A3 sections can be folded
+    view -> view : folded()
+  end
+  view --> A : the dashboard
+else A1 none, or Moodle dashboard / A2 setting off
+  hook --> A : the standard Dashboard
+end
 
 @enduml

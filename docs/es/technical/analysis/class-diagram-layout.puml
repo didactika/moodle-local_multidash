@@ -1,0 +1,42 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Disposición" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary ArrangeSectionsView
+    boundary DesignDashboardView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control LayoutController
+    control BlockController
+    control DesignController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity Section
+    entity Layout
+    entity Block
+    entity Design
+    entity Dashboard
+  }
+}
+
+ArrangeSectionsView -down-> LayoutController
+LayoutController -down-> Section
+LayoutController -down-> Layout
+LayoutController -right-> BlockController
+BlockController -down-> Block
+DesignDashboardView -down-> DesignController
+DesignController -down-> Design
+DesignController -down-> Dashboard
+DesignController -down-> Layout
+
+
+legend
+  No dibujadas: las clases de otros paquetes
+end legend
+
+@enduml

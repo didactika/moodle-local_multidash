@@ -3,23 +3,34 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Editor" as actor
-participant "edit.js" as js
+actor "Editor" as A
+participant "edit.js" as tools
 participant "save_sections" as ws
 participant "manager" as manager
 participant "layout" as layout
 participant "block_pages" as blocks
-database "local_multidash_dash" as dash
-database "block_positions" as bp
+database "Moodle database" as db
 
-actor -> js : chooses Two equal columns for Section 1
-js -> ws : id, sections [{id, widths}]
+opt A1, A3 12 sections, or only one
+  tools -> tools : adding or removing disabled
+end
+A -> tools : changes the layout (A5, A6)
+opt A2 removes a section
+  tools -> A : asks to confirm
+end
+tools -> ws : id, sections
 ws -> manager : set_sections(dashboard, sections)
-manager -> layout : from_data(), relocations(new)
-manager -> dash : sections
+manager -> layout : relocations(new)
+layout --> manager : moves
+manager -> db : sections
 manager -> blocks : relocate(moves)
-blocks -> bp : region of each moved block
-ws --> js : sections as kept
-js --> actor : the sections drawn again
+blocks -> db : region of each block
+alt saved
+  ws --> tools : sections as kept
+  tools --> A : the layout
+else A4 not saved
+  ws --> tools : error
+  tools --> A : message and the layout as it was
+end
 
 @enduml

@@ -1,0 +1,36 @@
+---
+title: Choose who sees a dashboard
+summary: Give a dashboard of the site to everyone, to some roles, to some cohorts or to some people.
+order: 40
+---
+
+For managers and whoever else has `local/multidash:assign`. Each dashboard of the site has its own audience.
+
+1. Open the audience from **Site dashboards**, with the people button of the row, or from the dashboard in edit mode, with **Who can see it**.
+2. Select **Everyone**, or **Only the people I choose** (1).
+3. With **Only the people I choose**, fill in **Roles** (2), **Cohorts** or **People**. Type to search.
+4. Select **Save changes** (3).
+
+<Screenshot src="asset:en/audience.png" alt="The dialog Who can see, with Only the people I choose (1), the field Roles (2) and Save changes (3)" caption="Whoever matches any of these sees the dashboard." url="/local/multidash/manage.php" />
+
+A person who matches any of the choices sees the dashboard, as long as it is enabled. The list shows the audience in **Who can see it**, with a chip for each choice; when there are many, a **+N** chip says how many more.
+
+- **Roles**: the people who have one of these roles anywhere in the site: in the whole site, in a category or in a course. *Authenticated user* is everyone, so choose **Everyone** instead, and *Guest* is nobody, so neither is offered.
+- **Cohorts**: the members of these cohorts.
+- **People**: these people, by name.
+
+## Examples
+
+| You want | Choose |
+|---|---|
+| Every student of any course | **Roles**: *Student* |
+| The teachers, editing or not | **Roles**: *Teacher* and *Non-editing teacher* |
+| The people of one programme | **Cohorts**: the cohort of that programme |
+| A pilot group | **People**: the people of the pilot |
+| Everybody | **Everyone** |
+
+## Nobody yet
+
+A dashboard nobody has been chosen for shows the warning chip **Nobody yet** in the list, and nobody sees it. In edit mode, a notice says so, and **Done** is called **Next: who can see it**.
+
+**Moodle dashboard** is for everyone while it is enabled, and its audience cannot be changed. Personal dashboards are only for their owner. Other plugins can add more kinds of audience: see [Add kinds of audience](page:guides/developers/add-kinds-of-audience).

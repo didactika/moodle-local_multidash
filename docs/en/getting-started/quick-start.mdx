@@ -1,28 +1,47 @@
 ---
-title: Quick start
-summary: Create a dashboard for students, give it two sections and enable it.
+title: Create a first dashboard
+summary: Create a dashboard for students, give it two sections and let them see it.
 order: 20
 ---
 
-This task takes about ten minutes. It creates a dashboard for the students of the site.
+This task takes about ten minutes. You need the capabilities `local/multidash:managesite` and `local/multidash:assign`, which managers have by default, and the plugin [installed](page:getting-started/installation).
 
-<Steps>
+## 1. Create it
+
 1. Go to **Site administration > Appearance > Multiple dashboards > Site dashboards** and select **New dashboard**.
-2. Write a **Name**, such as *Study*, and a **Description**. Keep **Enabled** checked and select **Create and add blocks**.
-3. The dashboard opens in edit mode with the blocks of the standard dashboard. Select **Add a section** and choose **Two equal columns**.
-4. Drag the blocks you want into the new columns by their handle, and add new blocks with **Add a block**.
-5. Select the check button at the end of the bar. While nobody can see the dashboard it is called **Next: who can see it** and opens the audience: choose **Roles**, pick *Student* and select **Save changes**.
-</Steps>
+2. Write a **Name** (1), such as *Orientation*, and a **Description** (2).
+3. Keep **Enabled** checked (3).
+4. Select **Create and add blocks** (4).
 
-<Screenshot src="asset:edit-mode.webp" alt="The dashboard Study in edit mode, with the bar of the dashboard next to its title and the tools of each section" caption="The dashboard in edit mode." url="/local/multidash/view.php" />
+<Screenshot src="asset:en/new.png" alt="The form New dashboard, with Name (1), Description (2), Status (3) and Create and add blocks (4)" caption="The form of a new dashboard." url="/local/multidash/edit.php" />
 
-The bar next to the title opens **Design**, **Name and description** and **Who can see it**, and **Done** leaves edit mode. Each section has a handle to move it, **Columns** to split it and a button to remove it; **Add a block** and **Add a section** add what their names say. Every part is explained in [Arrange sections and columns](page:guides/arrange-sections).
+The dashboard opens in edit mode with a **Welcome** block and the blocks of the default Dashboard of the site.
 
-Last, go back to **Site dashboards** and drag *Study* above **Moodle dashboard**. Someone who can see several dashboards starts with the first one of the list, and **Moodle dashboard** is enabled for everyone. The next time a student opens **Dashboard**, they see *Study*.
+## 2. Give it columns
+
+1. Select **Add a section** and choose **Two equal columns**.
+2. Drag the blocks you want into the new columns by their move handle, and add new blocks with **Add a block**.
+
+[Arrange sections and columns](page:guides/managers/arrange-sections) explains every control.
+
+## 3. Choose who sees it
+
+1. Select the check button at the end of the bar. While nobody can see the dashboard it is called **Next: who can see it**.
+2. Select **Only the people I choose** (1).
+3. In **Roles** (2), pick *Student*.
+4. Select **Save changes** (3).
+
+<Screenshot src="asset:en/audience.png" alt="The dialog Who can see, with Only the people I choose (1), the field Roles (2) and Save changes (3)" caption="Choose the people." url="/local/multidash/manage.php" />
+
+## 4. Put it first
+
+Go back to **Site dashboards** and drag your dashboard above **Moodle dashboard**. Someone who can see several dashboards starts with the first one of the list, and **Moodle dashboard** is enabled for everyone.
+
+The next time a student opens **Dashboard**, they see your dashboard.
 
 > [!TIP]
-> To see the dashboard as a student without logging in as one, open **Site dashboards** and select the magnifying glass of its row: **Preview** shows it without changing anyone's choice.
+> To see the dashboard as a student without logging in as one, open **Site dashboards** and select the preview button of its row. It does not change anyone's choice.
 
 ## Next
 
-Read [Which dashboard each person sees](page:concepts/who-sees-which-dashboard) to understand what happens when someone can see several dashboards, and [Manage the list of dashboards](page:guides/manage-the-list) to order them.
+Read [Which dashboard each person sees](page:concepts/who-sees-which-dashboard), and [Manage the list of dashboards](page:guides/managers/manage-the-list) to order them.

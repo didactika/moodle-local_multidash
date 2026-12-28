@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Auditor" as actor1
+
+package "Administración" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "PreviewDashboardView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DashboardController" as DashboardController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+    entity "Layout" as Layout
+    entity "Block" as Block
+  }
+}
+
+actor1 -down-> view : 1: pide una vista previa
+view -down-> DashboardController : 2: previewDashboard(dashboard)
+DashboardController -down-> Dashboard : 3: checkPreview(person)
+DashboardController -down-> Layout : 4: readSections()
+DashboardController -down-> Block : 5: readLocked()
+
+@enduml

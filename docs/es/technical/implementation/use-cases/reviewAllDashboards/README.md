@@ -19,15 +19,16 @@ Diseño: [README](../../../design/use-cases/reviewAllDashboards/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| Página del informe | página | `report.php` | sí |
-| `dashboard_list` | clase | `classes/output/dashboard_list.php` | sí |
-| `get_dashboards`, `delete_dashboard` | servicios web | `classes/external/` | sí |
-| Lista | AMD | `amd/src/list.js`, `amd/src/local/list/` | sí |
+| `report.php` | página | `report.php:39` | sí |
+| `get_dashboards::execute` | servicio web | `classes/external/get_dashboards.php:62` | sí |
+| `dashboard_list::page` | método | `classes/output/dashboard_list.php:63` | sí |
+| `store::matching` | método | `classes/dashboard/store.php:109` | sí |
+| `follow` | módulo AMD | `amd/src/list.js:260` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Un gestor cambia la lista del sitio | flujo principal | `tests/external/dashboards_test.php` |
-| Eliminar | A1 | `tests/manager_test.php` |
-| Ver los de otros no elimina nada sin gestionar el sitio | A1, RN-007 | `tests/external/dashboards_test.php` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Todos los paneles se buscan, se filtran y se paginan | flujo principal, A2 | `tests/external/dashboards_test.php:247` | pasa |
+| Cada fila cuenta sus bloques | flujo principal | `tests/external/dashboards_test.php:380` | pasa |
+| Sin prueba automática | A1 |  | sin ejecutar |

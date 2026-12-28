@@ -7,34 +7,41 @@ sourceOfTruth: code
 
 # Catálogo de requisitos
 
+Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que alguien la confirme (Q-004).
+
 ## Funcionales
 
-| ID | Requisito | Prioridad | Origen | Casos de uso |
-| --- | --- | --- | --- | --- |
-| RF-001 | Cada persona encuentra, al abrir el Área personal, el panel pensado para ella, dibujado con sus secciones, columnas, bloques y diseño. | Debe | `classes/hook_callbacks.php`, `classes/audience/resolver.php` | UC-001 |
-| RF-002 | Una persona que puede ver varios paneles cambia entre ellos, y la elección se puede conservar para las sesiones siguientes. | Debe | `classes/audience/resolver.php`, `classes/preferences.php`, `classes/external/set_remember.php` | UC-002 |
-| RF-003 | Un administrador crea, renombra, duplica y elimina los paneles del sitio; uno nuevo empieza con los bloques del Área personal predeterminada. | Debe | `classes/dashboard/manager.php` | UC-003 |
-| RF-004 | Un administrador ordena, activa y desactiva los paneles del sitio; el orden decide cuál se encuentra primero. | Debe | `classes/external/move_dashboard.php`, `classes/external/set_enabled.php` | UC-004 |
-| RF-005 | Un panel se dispone en hasta 12 secciones de 1 a 4 columnas, cuyas anchuras se eligen o se arrastran; los bloques siguen la disposición. | Debe | `classes/dashboard/layout.php`, `amd/src/edit.js`, `amd/src/local/edit/` | UC-005 |
-| RF-006 | Un panel tiene un diseño: título, descripción, anchura de la página, cajón de bloques, marco de los bloques, espacio y un color del tema. | Debería | `classes/external/save_design.php` | UC-006 |
-| RF-007 | Un panel del sitio se asigna a todos, a roles, a cohortes o a personas. | Debe | `classes/form/audience_form.php` | UC-007 |
-| RF-008 | Una persona autorizada copia un panel o empieza uno nuevo que solo ve ella, y los gestiona en Mis paneles. | Debería | `copy.php`, `mine.php` | UC-008 |
-| RF-009 | Los paneles se exportan a un fichero JSON con sus bloques, su diseño y su audiencia. | Debería | `classes/exchange/exporter.php` | UC-009 |
-| RF-010 | Los paneles se importan desde un fichero tras revisar lo que le falta al sitio. | Debería | `classes/exchange/importer.php` | UC-010 |
-| RF-011 | Quien está autorizado ve, previsualiza y elimina todos los paneles, incluidos los personales. | Debería | `report.php` | UC-011 |
-| RF-012 | Eliminar un rol, una cohorte o un usuario en Moodle quita lo que apuntaba a él. | Debe | `classes/observer.php` | UC-012 |
-| RF-013 | Otros plugins añaden tipos de audiencia mediante un gancho. | Podría | `classes/hook/audience_types.php` | UC-013 |
-| RF-014 | Los paneles pueden ser la página de inicio del sitio. | Podría | `classes/hook_callbacks.php` | UC-001 |
-| RF-015 | Cada persona puede plegar las secciones, según lo permita el sitio. | Podría | `amd/src/fold.js`, `classes/preferences.php` | UC-001 |
-| RF-016 | Cada acción de las listas y del modo edición es una función de servicio web. | Debería | `db/services.php` | UC-004, UC-005, UC-006, UC-010, UC-011 |
+| ID | Requisito | Prioridad | Origen | Confirmado por | Casos de uso |
+| --- | --- | --- | --- | --- | --- |
+| RF-001 | Cada persona encuentra, al abrir el Área personal, el panel pensado para ella, con sus secciones, bloques y diseño. | Debe | `classes/hook_callbacks.php:43`, `classes/audience/resolver.php:125` | Q-004 | UC-001 |
+| RF-002 | Una persona que puede ver varios paneles cambia entre ellos, y decide si la elección se conserva para la próxima vez. | Debe | `classes/audience/resolver.php:145`, `classes/external/set_remember.php:53` | Q-004 | UC-002, UC-021 |
+| RF-003 | Quien puede cambiar una lista de paneles los crea, renombra, duplica y elimina; uno nuevo empieza con los bloques del Área personal estándar. | Debe | `classes/dashboard/manager.php:78`, `classes/dashboard/manager.php:169`, `classes/dashboard/manager.php:199` | Q-004 | UC-014, UC-015, UC-016, UC-017 |
+| RF-004 | Los paneles se ordenan, y los del sitio se activan y se desactivan; el orden decide cuál se encuentra primero. | Debe | `classes/external/move_dashboard.php:54`, `classes/external/set_enabled.php:54` | Q-004 | UC-004, UC-018 |
+| RF-005 | Un panel se dispone en hasta 12 secciones de 1 a 4 columnas, cuyas anchuras se eligen o se arrastran; los bloques siguen la disposición. | Debe | `classes/dashboard/layout.php:32`, `classes/dashboard/section.php:34` | Q-004 | UC-005 |
+| RF-006 | Un panel tiene un diseño: título, descripción, anchura de la página, cajón de bloques, marco de los bloques, espacio entre ellos y color. | Debería | `classes/external/save_design.php:69` | Q-004 | UC-006 |
+| RF-007 | Un panel del sitio se asigna a todos, a roles, a cohortes o a personas. | Debe | `classes/form/audience_form.php:109` | Q-004 | UC-007 |
+| RF-008 | Una persona autorizada copia un panel o empieza uno nuevo que solo ella usa, y los gestiona en **Mis paneles**. | Debería | `classes/dashboard/manager.php:169`, `classes/output/manage_page.php:34` | Q-004 | UC-008, UC-020 |
+| RF-009 | Los paneles se exportan a un fichero con sus bloques, su diseño y su audiencia. | Debería | `classes/exchange/exporter.php:49` | Q-004 | UC-009 |
+| RF-010 | Los paneles se importan desde un fichero tras revisar lo que le falta al sitio. | Debería | `classes/exchange/importer.php:142`, `classes/exchange/importer.php:213` | Q-004 | UC-010 |
+| RF-011 | Quien está autorizado ve, previsualiza y elimina todos los paneles, incluidos los personales. | Debería | `classes/access.php:106`, `classes/access.php:118` | Q-004 | UC-011, UC-017, UC-023 |
+| RF-012 | Eliminar un rol, una cohorte o una persona en Moodle quita lo que apuntaba a ello. | Debe | `classes/observer.php:30` | Q-004 | UC-012 |
+| RF-013 | Otros plugins añaden tipos de audiencia. | Podría | `classes/hook/audience_types.php:31` | Q-004 | UC-013 |
+| RF-014 | Los paneles pueden ser la página de inicio del sitio. | Podría | `classes/hook_callbacks.php:129` | Q-004 | UC-001 |
+| RF-015 | Cada persona pliega las secciones de un panel, cuando el sitio lo permite. | Podría | `classes/preferences.php:70` | Q-004 | UC-022 |
+| RF-016 | Las acciones de las listas y de la página son funciones de servicio web, a las que también puede llamar un sistema externo. | Debería | `db/services.php:27` | Q-004 | UC-004, UC-005, UC-006, UC-010, UC-016, UC-017, UC-018, UC-019, UC-021 |
+| RF-017 | Las tres listas se buscan, se filtran y se leen página a página. | Debería | `classes/output/dashboard_list.php:63` | Q-004 | UC-011, UC-019, UC-020 |
 
 ## No funcionales
 
 | ID | Atributo de calidad | Requisito | Medida | Prioridad |
 | --- | --- | --- | --- | --- |
-| RNF-001 | Compatibilidad | El plugin funciona en Moodle 4.5 a 5.2 (línea `MOODLE_405_STABLE`) y en 5.3 (`main`). | CI en los dos extremos de cada línea | Debe |
-| RNF-002 | Rendimiento | Los paneles de una persona se leen en una sola consulta, sea cual sea el número de tipos de audiencia. | Una consulta en `resolver::available` | Debe |
-| RNF-003 | Accesibilidad | Todo lo que se arrastra también se puede hacer con el teclado: las secciones, las filas y las líneas entre columnas se mueven con las teclas de flecha. | Behat con teclas | Debe |
-| RNF-004 | Privacidad | El plugin declara, exporta y elimina los datos personales que conserva. | Pruebas del proveedor de privacidad | Debe |
-| RNF-005 | Temas | Los colores proceden solo del tema, y el plugin nunca cambia el marcado de Moodle. | Revisión | Debe |
-| RNF-006 | Localización | Todo texto es una cadena de idioma, en inglés, español, portugués, italiano y francés. | Paquetes de idioma | Debería |
+| RNF-001 | Compatibilidad | El plugin funciona en Moodle 4.5 a 5.2, con PostgreSQL y MariaDB. | 10 trabajos de pruebas automáticas pasan en Moodle 4.5 y 5.2, con PHP 8.1 a 8.4. | Debe |
+| RNF-002 | Rendimiento | Los paneles de una persona se leen de una vez, sea cual sea el número de tipos de audiencia. | 1 consulta, sea cual sea el número de tipos (`classes/audience/resolver.php:56`). El límite de tiempo está abierto: Q-002. | Debe |
+| RNF-003 | Accesibilidad | Todo lo que se arrastra se mueve también con las flechas: las filas de una lista, las secciones y las líneas entre columnas. | 3 de 3 cosas que se arrastran; 1, las filas, tiene prueba automática. El nivel de conformidad está abierto: Q-003. | Debe |
+| RNF-004 | Privacidad | El plugin declara, exporta y elimina los datos personales que conserva. | 2 tablas y 3 preferencias declaradas; pasan 4 pruebas del proveedor. | Debe |
+| RNF-005 | Temas | Un panel sigue al tema del sitio: los 6 colores con nombre y las propiedades personalizadas del tema cambian con él. Solo un color personalizado se mantiene igual (RN-014). | 6 colores con nombre; pasan 2 pruebas de los colores. | Debe |
+| RNF-006 | Localización | Todos los textos de la interfaz están traducidos al inglés, español, portugués, italiano y francés. | 5 idiomas con 278 textos cada uno. | Debería |
+
+## Reglas de negocio
+
+Las reglas están en el [modelo de dominio](../domain/README.md); cada caso de uso repite las que aplica.

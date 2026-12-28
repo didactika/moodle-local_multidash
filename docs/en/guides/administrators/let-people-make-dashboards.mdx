@@ -1,0 +1,17 @@
+---
+title: Let people make their own dashboards
+summary: Give the capability to create personal dashboards to the roles you choose.
+order: 20
+---
+
+For site administrators. By default only managers have `local/multidash:manageown`.
+
+1. Go to **Site administration > Users > Permissions > Define roles** and select the edit icon of the role, such as **Authenticated user**, or create a role.
+2. In the filter, type `multidash`.
+3. Check **Allow** for `local/multidash:manageown` (1).
+4. Select **Save changes**.
+5. If you created a role, assign it to the people in **Site administration > Users > Permissions > Assign system roles**.
+
+<Screenshot src="asset:en/role-capability.png" alt="The capability local/multidash:manageown set to Allow (1) in a role" caption="The capability that lets people make dashboards." url="/admin/roles/define.php" />
+
+The people with the role find **Make my own copy** and **My dashboards** in **Change dashboard**: see [Make your own dashboards](page:guides/your-own-dashboards).

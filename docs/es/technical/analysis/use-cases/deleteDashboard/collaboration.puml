@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Editor" as actor1
+actor "Auditor" as actor2
+
+package "Administración" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "DeleteDashboardView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DashboardController" as DashboardController
+    control "BlockController" as BlockController
+    control "ChoiceController" as ChoiceController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+    entity "Block" as Block
+    entity "AudienceRule" as AudienceRule
+    entity "Choice" as Choice
+  }
+}
+
+actor1 -down-> view : 1: confirma
+actor2 -down-> view : 2: confirma
+view -down-> DashboardController : 3: deleteDashboard(dashboard)
+DashboardController -right-> BlockController : 4: deleteBlocks(dashboard)
+BlockController -down-> Block : 5: delete()
+DashboardController -down-> AudienceRule : 6: deleteByDashboard(dashboard)
+DashboardController -left-> ChoiceController : 7: forgetDashboard(dashboard)
+ChoiceController -down-> Choice : 8: forgetDashboard(dashboard)
+DashboardController -down-> Dashboard : 9: delete()
+
+@enduml

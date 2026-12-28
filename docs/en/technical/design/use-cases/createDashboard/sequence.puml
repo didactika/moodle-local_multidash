@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as A
+participant "edit.php" as page
+participant "dashboard_form" as form
+participant "manager" as manager
+participant "block_pages" as blocks
+database "Moodle database" as db
+
+A -> page : scope
+page -> form : shows the form
+A -> form : name, description, status
+alt valid
+  form --> page : data
+  page -> manager : create(data, ownerid)
+  manager -> db : new dashboard
+  manager -> blocks : add_welcome(), copy_standard()
+  blocks -> db : blocks
+  opt A3 personal
+    page -> page : resolver::choose()
+  end
+  page --> A : the dashboard in edit mode
+else A1 no name
+  form --> A : asks for the name
+else A2 cancels
+  page --> A : the list
+end
+
+@enduml

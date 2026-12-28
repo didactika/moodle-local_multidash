@@ -3,22 +3,28 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "User" as actor
-participant "switcher.mustache" as menu
-participant "view.php" as view
+actor "Usuario" as A
+participant "menú" as menu
+participant "view.php" as page
 participant "resolver" as resolver
-participant "preferences" as prefs
-database "user_preferences" as table
+database "caché de sesión" as session
+database "user_preferences" as prefs
 
-actor -> menu : picks a dashboard
-menu -> view : GET id, choose=1, sesskey
-view -> resolver : choose(userid, dashboard)
-resolver -> prefs : remembers(userid)
-alt remembered
-  resolver -> table : set local_multidash_current
-else not remembered
-  resolver -> table : unset local_multidash_current
+A -> menu : selecciona un panel
+menu -> page : id, choose, sesskey
+page -> resolver : is_available(dashboard, userid)
+alt disponible
+  page -> resolver : choose(userid, dashboard)
+  resolver -> session : current
+  opt las elecciones se conservan
+    resolver -> prefs : local_multidash_current
+  end
+  page --> A : el panel
+  opt A1 Panel de Moodle
+    page --> A : redirección al Área personal estándar
+  end
+else A2 no disponible
+  page --> A : panel actual, con un aviso
 end
-view --> actor : the chosen dashboard
 
 @enduml

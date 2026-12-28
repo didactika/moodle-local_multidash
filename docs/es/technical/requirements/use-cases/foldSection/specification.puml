@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "foldSection" as foldSection {
+  state "Sección abierta" as SectionOpen
+  state "Sección plegada" as SectionFolded
+  [*] -down[bold]-> SectionOpen : Usuario: abre el panel
+  SectionOpen -down[bold]-> SectionFolded : Usuario: selecciona la línea
+  SectionFolded -up[dashed]-> SectionOpen : Usuario: vuelve a seleccionar la línea A1
+  SectionFolded -down[bold]-> [*] : Sistema: la conserva plegada
+}
+
+@enduml

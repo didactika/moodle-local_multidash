@@ -1,10 +1,12 @@
 @startsalt
-{
+{+
   <b>All dashboards</b>
-  {[6 All] | [5 Site] | [1 Personal]}
-  "Search by name or owner"
-  {# Name | Owner | Layout | Blocks | Who can see it | Status | Last changed | .
-  Study | Site | 2 sections | 4 | Student | Enabled | 8/12/26 | [Preview] [Delete]
-  Study (copy) | Elena | 2 sections | 4 | Only its owner | Enabled | 8/12/26 | [Preview] [Delete] }
+  { Search by name or owner | "          " | [Site 6] | [Personal 12] }
+  {#
+    Name | Owner | Blocks | Who can see it | Status
+    Student space | Site | 4 | Everyone | Enabled
+    My week | A teacher | 3 | Only its owner | Enabled
+  }
+  { Rows per page: 12 | Page 1 of 2 | [>] }
 }
 @endsalt

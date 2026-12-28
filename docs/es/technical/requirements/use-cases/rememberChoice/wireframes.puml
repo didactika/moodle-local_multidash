@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Cambiar de panel</b>
+  --
+  (X) Espacio del estudiante
+  () Espacio del profesor
+  --
+  [X] Recordar mi elección
+}
+@endsalt

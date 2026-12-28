@@ -1,0 +1,43 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Audiencia" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary ChooseAudienceView
+    boundary MoodleEvents
+    boundary AudienceTypesApi
+  }
+  rectangle "Control" <<controlLayer>> {
+    control AudienceRuleController
+    control AudienceTypeController
+    control DashboardController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity AudienceType
+    entity AudienceRule
+    entity Dashboard
+    entity Choice
+  }
+}
+
+ChooseAudienceView -down-> AudienceTypeController
+AudienceTypeController -down-> AudienceType
+ChooseAudienceView -down-> AudienceRuleController
+AudienceRuleController -down-> AudienceRule
+AudienceRuleController -down-> Dashboard
+MoodleEvents -down-> AudienceRuleController
+MoodleEvents -down-> DashboardController
+DashboardController -down-> Dashboard
+DashboardController -down-> Choice
+AudienceTypesApi -down-> AudienceTypeController
+
+
+legend
+  No dibujadas: las clases de otros paquetes
+end legend
+
+@enduml

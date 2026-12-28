@@ -19,13 +19,10 @@ Analysis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `view.php?id=…&choose=1` | page | `view.php` |
-| `resolver::choose` | service | `classes/audience/resolver.php:145` |
-| `resolver::remember` | service | `classes/audience/resolver.php:168` |
-| `preferences::remembers` | service | `classes/preferences.php:61` |
-| `view_page::menu_html` | renderable | `classes/output/view_page.php:228` |
-| `local_multidash_set_remember` | web service | `classes/external/set_remember.php` |
-| `local_multidash/switcher` | AMD module | `amd/src/switcher.js` |
+| `view.php` | page | `view.php:41` |
+| `view_page` (menu) | renderable | `classes/output/view_page.php:350` |
+| `resolver::choose` | method | `classes/audience/resolver.php:145` |
+| `resolver::is_available` | method | `classes/audience/resolver.php:115` |
 
 ## Sequence
 
@@ -35,13 +32,12 @@ Analysis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `GET /local/multidash/view.php?id&choose=1&sesskey` | the id of the dashboard | the dashboard chosen | invalid sesskey, dashboard not available |
-| `local_multidash_set_remember(remember)` | whether to remember | `{remember}`, without leaving the page | the site does not remember, no `view` |
-| `GET /local/multidash/view.php?remember=0|1&sesskey` | whether to remember, without JavaScript | the same dashboard | invalid sesskey |
+| `view.php?id=&choose=1&sesskey=` | id of an available dashboard | the dashboard | invalid session key; no `local/multidash:switch` |
+| `resolver::choose(int $userid, dashboard $dashboard)` | person and dashboard | `void` | `error_notavailable` |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `user_preferences` | write (`local_multidash_current`, `local_multidash_remember`) |
-| `$SESSION` | write (choice of the session) |
+| session cache `current` | update |
+| `user_preferences` (`local_multidash_current`) | update, when choices are kept |

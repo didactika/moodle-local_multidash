@@ -1,18 +1,34 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "User" as User <<actor>>
-class "Dashboard menu" as Dashboardmenu <<boundary>>
-class "Dashboard manager" as Dashboardmanager <<control>>
-class "Dashboard" as Dashboard <<entity>>
-class "Resolver" as Resolver <<control>>
+actor "Usuario" as actor1
 
-User --> Dashboardmenu : 1: Make my own copy
-Dashboardmenu --> Dashboardmanager : 2: duplicate(dashboard, owner)
-Dashboardmanager --> Dashboard : 3: stores the copy
-Dashboardmenu --> Resolver : 4: choose(copy)
+package "Paneles" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "MakeOwnDashboardView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DashboardController" as DashboardController
+    control "BlockController" as BlockController
+    control "ChoiceController" as ChoiceController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+    entity "Block" as Block
+    entity "Choice" as Choice
+  }
+}
+
+actor1 -down-> view : 1: pide una copia
+view -down-> DashboardController : 2: copyDashboard(dashboard, owner)
+DashboardController -down-> Dashboard : 3: createCopy(owner)
+DashboardController -right-> BlockController : 4: copyBlocks(from, to)
+BlockController -down-> Block : 5: createCopy()
+view -down-> ChoiceController : 6: chooseDashboard(copy)
+ChoiceController -down-> Choice : 7: keepCurrent(copy)
 
 @enduml

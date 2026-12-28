@@ -1,0 +1,36 @@
+---
+title: Manage the list of dashboards
+summary: Order, search, enable, disable, duplicate, export and delete the dashboards of the site.
+order: 50
+---
+
+For managers and whoever else has `local/multidash:managesite`. Go to **Site administration > Appearance > Multiple dashboards > Site dashboards**.
+
+<Screenshot src="asset:en/manage.png" alt="The page Site dashboards with New dashboard (1), the search (2), the status filters (3) and the list (4)" caption="The dashboards of the site." url="/local/multidash/manage.php" />
+
+1. **New dashboard**, next to **Import** and **Export all**.
+2. **Search dashboards** narrows the list as you type, by the words of the name or the description.
+3. **All**, **Enabled** and **Disabled**, each with how many there are; the button beside them clears the search and the filter.
+4. The list: each row shows the name and the description, the layout, the number of blocks, **Who can see it**, the status and the actions **Edit**, **Preview**, **Who can see it** and **More actions**.
+
+The list fits the window: it scrolls inside its card, and **Rows per page**, under it, chooses how many rows it shows.
+
+## Order the dashboards
+
+1. Drag a row by the handle at its start, or focus the handle and press the up and down arrow keys.
+2. Clear the search and the filter first: while one is applied, the handles are disabled.
+
+The order of the list is the order of **Change dashboard**, and **someone who can see several dashboards starts with the first one**. **Moodle dashboard** has a place in the order like any other.
+
+## Use the other actions
+
+1. Select **More actions** (1) in the row.
+2. Choose **Disable** or **Enable** (a disabled dashboard is seen by nobody, but keeps its blocks and audience), **Duplicate** (a copy at the end of the list, disabled and seen by nobody), **Export** or **Delete**.
+
+<Screenshot src="asset:en/row-menu.png" alt="The button More actions (1) of a row, with its menu open: Disable, Duplicate, Export and Delete" caption="The actions that are not used every day." url="/local/multidash/manage.php" />
+
+**Delete** removes the dashboard and its blocks, after you confirm. The people who were using it go back to another dashboard they can see, or to the standard one. It cannot be undone.
+
+## Moodle dashboard
+
+The row **Moodle dashboard**, with the badge **Moodle**, is the standard Dashboard of Moodle. It can be moved, enabled and disabled, but not duplicated, exported or deleted, and its audience is everyone. **Edit** opens the **Default Dashboard page** of Moodle, for whoever may change it. Whoever edits it from **Dashboard** changes a copy of their own; the page says so to whoever may change the default one, with a link to it. When it is disabled, nobody finds it in **Change dashboard**; whoever has no other dashboard still gets the standard Dashboard.

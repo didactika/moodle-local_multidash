@@ -19,13 +19,15 @@ Design: [README](../../../design/use-cases/addAudienceTypes/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `audience_types` | hook | `classes/hook/audience_types.php` | yes |
-| `registry` | class | `classes/audience/type/registry.php` | yes |
-| `audience_type` | abstract class | `classes/audience/type/audience_type.php` | yes |
+| `audience_types::add` | hook | `classes/hook/audience_types.php:40` | yes |
+| `registry::types` | method | `classes/audience/type/registry.php:38` | yes |
+| `audience_type` | class | `classes/audience/type/audience_type.php:35` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Type from another plugin | main flow | `tests/audience/registry_test.php` |
-| Invalid name | A1, RN-013 | `tests/audience/registry_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| A kind added by another plugin | main flow | `tests/audience/registry_test.php:54` | passing |
+| The four kinds the plugin brings | main flow | `tests/audience/registry_test.php:45` | passing |
+| A kind with an invalid name | A1, RN-013 | `tests/audience/registry_test.php:80` | passing |
+| No automated test | A2 |  | not run |

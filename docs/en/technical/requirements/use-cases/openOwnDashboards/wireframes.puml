@@ -1,0 +1,10 @@
+@startsalt
+{+
+  { <b>My dashboards</b> | . | [Export all] | [New dashboard] }
+  { Search your dashboards | "          " }
+  {#
+    Order | Name | Layout | Blocks | Last changed
+    :: | My week | 1 section | 3 | Today
+  }
+}
+@endsalt

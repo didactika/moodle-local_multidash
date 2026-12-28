@@ -10,6 +10,8 @@ sourceOfTruth: code
 requirement: RF-006
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-006 Design a dashboard
@@ -28,11 +30,13 @@ extends:
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-006 |
-| Domain entities | Dashboard, Design |
+| Domain entities | Dashboard, Design, Layout |
 
 ## Context
 
-In edit mode, **Design** opens a panel at the side of the page; on a wide screen the page makes room for it, as it does for the drawers of Moodle. The dashboard shows most choices as they are made; nothing is kept until **Save changes**.
+In edit mode, **Design** opens a panel at the side of the page. Most options are seen on the dashboard as they are chosen; nothing is saved until **Save changes**.
+
+How it is done: [Design a dashboard](page:guides/managers/design).
 
 ## Preconditions
 
@@ -49,16 +53,17 @@ In edit mode, **Design** opens a panel at the side of the page; on a wide screen
 | Step | Actor | System |
 | --- | --- | --- |
 | 1 | Selects **Design**. | Opens the panel with the current design. |
-| 2 | Changes title, description, page width, block drawer, blocks frame, spacing or colour. | Shows the change on the dashboard, or notes it will be seen once saved. |
-| 3 | Selects **Save changes**. | Saves the design through the web service (RN-014). |
-| 4 |  | Closes the panel; reloads when the drawer or the title changed. |
+| 2 | Changes the options. | Shows each change on the dashboard, or says that it will be seen once saved. |
+| 3 | Selects **Save changes**. | Checks and saves the design (RN-014), and closes the panel. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
 | A1 | 2 | The editor selects **Custom colour**. | Opens the colour picker of the browser and shows the colour chosen. | Step 2 |
-| A2 | 3 | The editor selects **Cancel**. | Puts the dashboard back as it was. | End |
+| A2 | 2 | The editor selects **Cancel**. | Shows the dashboard as it was. | End |
+| A3 | 3 | The change cannot be saved. | Says so and keeps the panel open. | Step 2 |
+| A4 | 3 | The title or the block drawer changed. | Loads the page again. | End |
 
 ## Business rules
 
@@ -75,3 +80,13 @@ Behaviour source of truth: [specification.puml](./specification.puml)
 ## Wireframes
 
 ![Wireframes](./wireframes.svg)
+
+| Field | Goes to |
+| --- | --- |
+| Page | `Layout.width` |
+| Block drawer | `Layout.drawer` |
+| Show the name as the title of the page | `Design.showtitle` |
+| Show the description | `Design.showdescription` |
+| Blocks | `Design.surface` |
+| Space between blocks | `Design.density` |
+| Colour | `Design.accent` |

@@ -19,17 +19,18 @@ Design: [README](../../../design/use-cases/designDashboard/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `save_design` | web service | `classes/external/save_design.php` | yes |
-| `style` | class | `classes/dashboard/style.php` | yes |
-| Design panel | AMD | `amd/src/local/edit/design.js` | yes |
-| Colours of the theme | AMD | `amd/src/local/edit/themecolours.js` | yes |
-| Design styles | SCSS | `scss/_dashboard.scss` | yes |
+| `save_design::execute` | web service | `classes/external/save_design.php:69` | yes |
+| `style::clean` | method | `classes/dashboard/style.php:50` | yes |
+| `style::colour` | method | `classes/dashboard/style.php:79` | yes |
+| `manager::update` | method | `classes/dashboard/manager.php:101` | yes |
+| `keepDesign` | AMD module | `amd/src/edit.js:581` | yes |
+| `local/edit/design` | AMD module | `amd/src/local/edit/design.js` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Width class | main flow | `tests/output/view_page_test.php` |
-| Round trip of the design in a file | RN-014 | `tests/exchange/exchange_test.php` |
-| A colour is a named colour, `var:--name` or `#rrggbb`, and what the page draws | RN-014 | `tests/dashboard/style_test.php` |
-| The administrator creates a dashboard, edits it and lets everyone see it | main flow | `tests/behat/dashboards.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| Which colours are accepted | RN-014, A1 | `tests/dashboard/style_test.php:33` | passing |
+| How a colour is written on the page | RN-014 | `tests/dashboard/style_test.php:47` | passing |
+| The page width of a dashboard | main flow | `tests/output/view_page_test.php:146` | passing |
+| No automated test | A2, A3, A4 |  | not run |

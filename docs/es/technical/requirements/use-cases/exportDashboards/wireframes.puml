@@ -1,8 +1,10 @@
 @startsalt
-{
-  <b>Site dashboards</b>
-  [Import] | [<b>Export all</b>] | [+ New dashboard]
-  {# Name | . | .
-  Study | . | [... > Export] }
+{+
+  <b>Paneles del sitio</b> | . | [Exportar todos]
+  {#
+    Nombre | Estado | .
+    Espacio del estudiante | Activado | [Exportar]
+    Espacio del profesor | Activado | [Exportar]
+  } | . | .
 }
 @endsalt

@@ -1,0 +1,29 @@
+---
+title: Permisos
+summary: Todas las capacidades del plugin, sus roles por defecto y lo que permiten.
+order: 20
+---
+
+Todas las capacidades se comprueban en el contexto del sistema.
+
+| Capacidad | Roles por defecto | Permite al usuario |
+|---|---|---|
+| `local/multidash:view` | Usuario identificado | Usar los paneles que se le asignan |
+| `local/multidash:switch` | Usuario identificado | Cambiar entre los paneles que puede ver, con **Cambiar de panel** |
+| `local/multidash:manageown` | Gestor | Crear paneles propios, copiar el que usa y cambiarlos, ordenarlos, duplicarlos, exportarlos y eliminarlos en **Mis paneles** |
+| `local/multidash:managesite` | Gestor | Crear, cambiar, ordenar, activar, desactivar, duplicar, exportar y eliminar los paneles del sitio. Con `viewothers`, también eliminar los paneles personales de otras personas |
+| `local/multidash:assign` | Gestor | Elegir quién puede ver cada panel del sitio |
+| `local/multidash:import` | Gestor | Importar paneles desde un fichero a las listas que gestiona: **Paneles del sitio** con `managesite`, **Mis paneles** con `manageown` |
+| `local/multidash:viewothers` | Gestor | Ver y previsualizar todos los paneles en **Todos los paneles**, también los personales. Por sí sola no cambia nada |
+
+> [!TIP]
+> Para que alguien diseñe los paneles del sitio sin ver los paneles personales de nadie, dele `managesite` sin `viewothers`. Para mantener a las personas en el primer panel que les da el sitio, prohíba `switch`.
+
+## Páginas
+
+| Página | Dirección | Requiere |
+|---|---|---|
+| Un panel | `/local/multidash/view.php` | `local/multidash:view` |
+| Paneles del sitio | `/local/multidash/manage.php` | `local/multidash:managesite` |
+| Todos los paneles | `/local/multidash/report.php` | `local/multidash:viewothers` |
+| Mis paneles | `/local/multidash/mine.php` | `local/multidash:manageown` y `local/multidash:view` |

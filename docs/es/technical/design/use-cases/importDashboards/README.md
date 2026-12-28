@@ -19,11 +19,12 @@ Análisis: [README](../../../analysis/use-cases/importDashboards/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `import_form` | formulario dinámico | `classes/form/import_form.php:32` |
-| `importer::plan` | servicio | `classes/exchange/importer.php:142` |
+| `import_form::process_dynamic_submission` | formulario | `classes/form/import_form.php:100` |
 | `import_dashboards::execute` | servicio web | `classes/external/import_dashboards.php:67` |
-| `importer::import` | servicio | `classes/exchange/importer.php:213` |
-| `local/list/importer.js` | AMD | `amd/src/local/list/importer.js` |
+| `importer::plan` | método | `classes/exchange/importer.php:142` |
+| `importer::import` | método | `classes/exchange/importer.php:213` |
+| `audience_type::find_target` | método | `classes/audience/type/audience_type.php:122` |
+| `startImport` | módulo AMD | `amd/src/local/list/importer.js:219` |
 
 ## Secuencia
 
@@ -33,13 +34,13 @@ Análisis: [README](../../../analysis/use-cases/importDashboards/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `core_form_dynamic_form(\local_multidash\form\import_form)` | el fichero en un área de borrador | el plan de la importación | fichero no válido, versión más reciente, demasiados paneles |
-| `local_multidash_import_dashboards(scope, draftid, include, replacements, enable)` | las elecciones de la revisión | los nombres creados y la primera página de la lista | sin capacidad, sustitución no válida |
+| `import_form` | `scope`, `draftid` | el plan: paneles, destinos, notas | `import_invalid`, `import_newer`, `import_count` |
+| `local_multidash_import_dashboards` | `scope`, `draftid`, `include`, `replacements`, `enable` | paneles creados y la primera página de la lista | falta la capacidad; sustitución que no es una opción |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_multidash_dash` | inserción |
-| `local_multidash_assign` | inserción |
-| `block_instances`, `block_positions` | inserción |
+| `local_multidash_dash`, `local_multidash_assign` | creación |
+| `block_instances`, `block_positions` | creación |
+| ficheros de borrador de la persona | lectura |

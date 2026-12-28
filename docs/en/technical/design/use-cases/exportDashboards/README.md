@@ -19,9 +19,11 @@ Analysis: [README](../../../analysis/use-cases/exportDashboards/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `export.php` | page | `export.php` |
-| `exporter::export` | service | `classes/exchange/exporter.php:49` |
-| `exporter::filename` | service | `classes/exchange/exporter.php:90` |
+| `export.php` | page | `export.php:57` |
+| `access::can_export` | method | `classes/access.php:187` |
+| `exporter::export` | method | `classes/exchange/exporter.php:49` |
+| `exporter::filename` | method | `classes/exchange/exporter.php:90` |
+| `audience_type::export_target` | method | `classes/audience/type/audience_type.php:112` |
 
 ## Sequence
 
@@ -31,10 +33,12 @@ Analysis: [README](../../../analysis/use-cases/exportDashboards/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `GET /local/multidash/export.php?id|scope&sesskey` | one dashboard or a list | the JSON file | no capability |
+| `export.php?id=&sesskey=`, `export.php?scope=&sesskey=` | one dashboard, or the list `site` or `own` | a JSON file | `error_notavailable` |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_dash`, `local_multidash_assign`, `block_instances`, `block_positions`, `files` | read |
+| `local_multidash_dash`, `local_multidash_assign` | read |
+| `block_instances`, `block_positions` | read |
+| `role`, `cohort`, `user` | read |

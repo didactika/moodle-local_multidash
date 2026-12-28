@@ -2,23 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "importDashboards" as importDashboards {
-  state "File" as File
-  state "Review" as Review
-  state "Result" as Result
-
-  [*] --> File : Administrator selects Import
-  File --> File : System refuses the file
-  File --> Review : System reads the file
-  Review --> File : Administrator chooses another file
-  Review --> Result : System creates the dashboards chosen
-  Result --> [*] : Administrator closes
-
-  note on link
-    Administrator: reviews the file
-    System: creates only what was chosen
-  end note
+  state "Choosing the file" as ChoosingFile
+  state valid <<choice>>
+  state "Reviewing" as Reviewing
+  state "Creating the dashboards" as CreatingDashboards
+  state created <<choice>>
+  state "Result shown" as ResultShown
+  [*] -down[bold]-> ChoosingFile : Editor: selects Import
+  ChoosingFile -down[bold]-> valid : Editor: selects Read the file
+  valid -up[dashed]-> ChoosingFile : error: [refused] A1
+  valid -down[bold]-> Reviewing : [valid]
+  Reviewing -up[dashed]-> ChoosingFile : Choose another file A4
+  Reviewing -down[bold]-> CreatingDashboards : Editor: chooses and selects Import
+  CreatingDashboards -down[bold]-> created : System: creates them, without audience in A3
+  created -up[dashed]-> Reviewing : error: [replacement not valid] A2
+  created -down[bold]-> ResultShown : [created]
+  ResultShown -down[bold]-> [*]
+  Reviewing -right[dashed]-> Reviewing : [a block is left out] A5
 }
 
 @enduml

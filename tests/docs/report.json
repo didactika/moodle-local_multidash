@@ -1,0 +1,29 @@
+{
+  "name": "report",
+  "path": "/local/multidash/report.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "#page-header",
+    "#region-main"
+  ],
+  "callouts": [
+    {
+      "selector": "[data-action=search]"
+    },
+    {
+      "selector": "[data-region=chips]"
+    },
+    {
+      "selector": "[data-region=list] .card",
+      "side": "left"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1150
+  }
+}

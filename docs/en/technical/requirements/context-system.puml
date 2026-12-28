@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+title Context - System
+
+state "TARGET_DELETED" as TARGET_DELETED
+state "RULES_FORGOTTEN" as RULES_FORGOTTEN
+
+[*] -down-> TARGET_DELETED
+TARGET_DELETED -down-> RULES_FORGOTTEN : forgetDeletedTargets
+RULES_FORGOTTEN -down-> [*]
+
+@enduml

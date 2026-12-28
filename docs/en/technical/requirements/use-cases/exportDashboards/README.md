@@ -10,6 +10,8 @@ sourceOfTruth: code
 requirement: RF-009
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-009 Export dashboards
@@ -24,39 +26,42 @@ extends:
 | --- | --- |
 | Actor | Editor |
 | Package | Exchange |
-| Goal | Save dashboards, with their blocks and audience, in a file. |
+| Goal | Keep dashboards, with their blocks and audience, in a file. |
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-009 |
-| Domain entities | Dashboard, Block, Audience rule, Exchange file |
+| Domain entities | Dashboard, Block, AudienceRule, ExchangeFile |
 
 ## Context
 
-**Export all** saves every dashboard of a list; **Export** in a row saves one. The file describes the targets of the audience by what identifies them on any site.
+**Export all** keeps every dashboard of a list; **Export**, on a row, keeps one. The file names the targets of the audience by what identifies them on any site.
+
+How it is done: [Import and export dashboards](page:guides/managers/import-and-export).
 
 ## Preconditions
 
-- The editor may change the dashboards exported.
+- The editor may change the dashboards that are exported.
 
 ## Postconditions
 
-- Success: a JSON file is downloaded.
-- Failure: nothing is downloaded and the error is shown.
+- Success: the editor has the file.
+- Failure: there is no file and the reason is shown.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Selects **Export all** or **Export**. | Reads the dashboards of the list, leaving out **Moodle dashboard** (RN-006). |
-| 2 |  | Writes, for each one, its fields, layout, design, blocks and audience. |
-| 3 |  | Sends the file, named after the dashboard or *dashboards*, with the date. |
+| 1 | Selects **Export all** or **Export**. | Reads the dashboards, leaving out **Moodle dashboard** (RN-006). |
+| 2 |  | Writes the name, the layout, the design, the blocks and the audience of each one (RN-011). |
+| 3 | Saves the file. |  |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | A kind of audience cannot be exported. | Leaves its rules out. | Step 3 |
-| A2 | 2 | A block has files. | Marks it with `files: true`; the files are not in the file. | Step 3 |
+| A1 | 1 | None of the dashboards may be exported. | Says that the dashboard is not available. | End |
+| A2 | 2 | A block has files, such as images. | Notes that it had them; the files do not travel. | Step 3 |
+| A3 | 2 | A target cannot be named on another site. | Leaves its rule out. | Step 3 |
 
 ## Business rules
 

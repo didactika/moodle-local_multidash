@@ -3,17 +3,23 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-participant "resolver / form / exporter" as caller
+actor "Integration" as A
 participant "registry" as registry
-participant "hook manager" as hooks
 participant "audience_types" as hook
-participant "local_example callback" as plugin
+participant "audience_type" as type
 
-caller -> registry : types()
-registry -> hook : add(everyone, role, cohort, user)
-registry -> hooks : dispatch(hook)
-hooks -> plugin : audience_types(hook)
-plugin -> hook : add(new team())
-registry --> caller : kinds by name
+registry -> hook : dispatches the hook
+hook -> A : callback
+A -> hook : add(type)
+hook -> type : name()
+alt valid name
+  hook --> registry : the kinds
+  registry -> type : match_sql(), add_picker(), export_target()
+else A1 not valid or taken
+  hook -> hook : left out
+end
+opt A2 its plugin was removed
+  registry -> registry : get(name) = null
+end
 
 @enduml

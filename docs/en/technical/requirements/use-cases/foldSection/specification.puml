@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "foldSection" as foldSection {
+  state "Section open" as SectionOpen
+  state "Section folded" as SectionFolded
+  [*] -down[bold]-> SectionOpen : User: opens the dashboard
+  SectionOpen -down[bold]-> SectionFolded : User: selects the line
+  SectionFolded -up[dashed]-> SectionOpen : User: selects the line again A1
+  SectionFolded -down[bold]-> [*] : System: keeps it folded
+}
+
+@enduml

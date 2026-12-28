@@ -1,0 +1,34 @@
+{
+  "name": "own-copy-menu",
+  "session": {
+    "username": "mdstudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/view.php?lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "[data-region=local_multidash-switcher] > button"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "padding": {
+    "left": 4,
+    "bottom": 4
+  },
+  "crop": [
+    "[data-region=local_multidash-switcher] > button",
+    "[data-region=local_multidash-switcher] .dropdown-menu"
+  ],
+  "callouts": [
+    {
+      "selector": "[data-region=local_multidash-switcher] > button"
+    },
+    {
+      "selector": "[data-region=local_multidash-switcher] a.dropdown-item[href*=\"copy.php\"]",
+      "side": "right"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "edit-mode",
+  "path": "/local/multidash/view.php?lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "input[name=\"setmode\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=local_multidash-section-tools], [data-region=local_multidash-section-bar]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "callouts": [
+    {
+      "selector": "[data-region=local_multidash-edit-actions]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=local_multidash-section-bar] >> visible=true >> nth=1",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=local_multidash-column] >> visible=true >> nth=1 >> [data-key=addblock]"
+    },
+    {
+      "selector": "[data-focus=insert] >> visible=true >> nth=1"
+    },
+    {
+      "selector": "[data-region=local_multidash-resize] >> visible=true >> nth=0"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

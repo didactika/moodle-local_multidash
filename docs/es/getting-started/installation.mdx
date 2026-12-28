@@ -1,21 +1,31 @@
 ---
 title: Instalación
-summary: Requisitos y cómo instalar el plugin desde una versión publicada o desde Git.
+summary: Requisitos y cómo instalar, actualizar y quitar el plugin.
 order: 10
 ---
 
-**Requisitos:** Moodle 4.5 a 5.2, con la versión de PHP que requiera su versión de Moodle, y un tema basado en Boost. Moodle 5.3 tiene una línea propia con las mismas funciones.
+Esta página es para los administradores del sitio.
+
+## Requisitos
+
+Moodle 4.5 a 5.2, con la versión de PHP que requiera su versión de Moodle, y un tema basado en Boost. Moodle 5.3 tiene una línea propia con las mismas funciones.
 
 | Moodle | Rama | Versiones |
 |---|---|---|
 | 4.5 a 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
 | 5.3 | `main` | `X.Y.Z-m503` |
 
-<Tabs>
-  <TabItem label="Desde una versión publicada">
-    Descargue el ZIP de la última versión, vaya a **Administración del sitio > Extensiones > Instalar extensiones**, suba el fichero y siga las indicaciones.
-  </TabItem>
-  <TabItem label="Desde Git">
+## Instalar desde una versión publicada
+
+1. Descargue el ZIP de la versión para su Moodle. Vaya a **Administración del sitio > Extensiones > Instalar extensiones** y seleccione **Seleccione un archivo...** (1) para elegir el ZIP.
+2. Seleccione **Instalar extensión desde el archivo ZIP** (2) y siga las indicaciones.
+
+<Screenshot src="asset:es/install-zip.png" alt="El instalador de extensiones con el botón para elegir el archivo (1) y el botón para instalar desde el archivo ZIP (2)" caption="Instalar desde un fichero ZIP." url="/admin/tool/installaddon/index.php" />
+
+## Instalar desde Git
+
+El plugin va en `local/multidash` en Moodle 4.5 y 5.0, y en `public/local/multidash` en Moodle 5.1 y 5.2, que sirven su código desde la carpeta `public`.
+
 ```bash
 cd /path/to/moodle
 # Moodle 4.5 and 5.0
@@ -24,17 +34,31 @@ git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_multida
 git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_multidash.git public/local/multidash
 php admin/cli/upgrade.php
 ```
-  </TabItem>
-</Tabs>
 
 ## Qué hace la instalación
 
 - Añade la categoría **Administración del sitio > Apariencia > Varios paneles**, con las páginas **Paneles del sitio**, **Todos los paneles** y **Ajustes**.
 - Incluye en la lista el Área personal estándar de Moodle como **Panel de Moodle**, activado para todos. No cambia nada para nadie hasta que se activa un panel del sitio y se asigna a algunas personas.
-- Concede las capacidades a los roles de la tabla de [Ajustes y capacidades](page:reference/settings-and-capabilities#capacidades): todo usuario identificado puede usar los paneles que se le asignan y cambiar entre ellos; los gestores pueden prepararlos.
+- Concede las capacidades a los roles indicados en [Permisos](page:reference/permissions): todo usuario identificado puede usar los paneles que se le asignan y cambiar entre ellos; los gestores pueden prepararlos.
 
-El siguiente paso es [preparar un primer panel](page:getting-started/quick-start).
+## Actualizar
 
-## Desinstalación
+1. Sustituya los ficheros del plugin por los de la nueva versión, subiendo su ZIP como se indica arriba o con `git pull` en la carpeta del plugin.
+2. Termine la actualización en **Administración del sitio** o con `php admin/cli/upgrade.php`.
 
-La desinstalación elimina los paneles del plugin, sus bloques, quién podía verlos y lo que eligió cada persona, como el panel que usaba y las secciones que plegó. El Área personal estándar de Moodle, y lo que cada persona puso en ella, se quedan como estaban.
+## Quitar
+
+> [!CAUTION]
+> La desinstalación elimina los paneles del plugin, sus bloques, quién podía verlos y lo que eligió cada persona, como el panel que usaba y las secciones que plegó. No se puede deshacer.
+
+1. Vaya a **Administración del sitio > Extensiones > Vista general de extensiones**, busque **Varios paneles** y seleccione **Desinstalar** (1).
+2. Lea el aviso y seleccione **Continuar**.
+3. Elimine la carpeta `local/multidash`, o `public/local/multidash` en Moodle 5.1 y 5.2.
+
+<Screenshot src="asset:es/uninstall.png" alt="La fila de Varios paneles en la vista general de extensiones, con el enlace Desinstalar (1)" caption="Quitar el plugin." url="/admin/plugins.php" />
+
+El Área personal estándar de Moodle, y lo que cada persona puso en ella, se quedan como estaban.
+
+## Siguiente paso
+
+[Cree un primer panel](page:getting-started/quick-start).

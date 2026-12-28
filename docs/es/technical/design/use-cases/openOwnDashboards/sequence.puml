@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Usuario" as A
+participant "mine.php" as page
+participant "list.js" as list
+participant "get_dashboards" as ws
+participant "dashboard_list" as rows
+database "local_multidash_dash" as dash
+
+A -> page : Mis paneles
+page --> list : scope own
+list -> ws : scope, search, page, perpage
+ws -> rows : page(own, userid, ...)
+rows -> dash : los de la persona
+ws --> list : una página
+alt alguno
+  list --> A : las filas
+else A1 ninguno
+  list --> A : Nuevo panel
+end
+opt A2 ninguno coincide
+  list --> A : borrar la búsqueda
+end
+
+@enduml

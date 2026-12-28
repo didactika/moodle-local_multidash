@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Paneles del sitio</b>
+  {#
+    Nombre | Estado | .
+    Espacio del estudiante | Activado | [Desactivar]
+    Espacio del profesor | Desactivado | [Activar]
+  }
+}
+@endsalt

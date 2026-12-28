@@ -19,13 +19,15 @@ Diseño: [README](../../../design/use-cases/addAudienceTypes/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `audience_types` | gancho | `classes/hook/audience_types.php` | sí |
-| `registry` | clase | `classes/audience/type/registry.php` | sí |
-| `audience_type` | clase abstracta | `classes/audience/type/audience_type.php` | sí |
+| `audience_types::add` | gancho | `classes/hook/audience_types.php:40` | sí |
+| `registry::types` | método | `classes/audience/type/registry.php:38` | sí |
+| `audience_type` | clase | `classes/audience/type/audience_type.php:35` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Tipo de otro plugin | flujo principal | `tests/audience/registry_test.php` |
-| Nombre no válido | A1, RN-013 | `tests/audience/registry_test.php` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Un tipo añadido por otro plugin | flujo principal | `tests/audience/registry_test.php:54` | pasa |
+| Los cuatro tipos que trae el plugin | flujo principal | `tests/audience/registry_test.php:45` | pasa |
+| Un tipo con un nombre no válido | A1, RN-013 | `tests/audience/registry_test.php:80` | pasa |
+| Sin prueba automática | A2 |  | sin ejecutar |

@@ -10,6 +10,8 @@ sourceOfTruth: code
 requirement: RF-002
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-002 Cambiar de panel
@@ -24,7 +26,7 @@ extends:
 | --- | --- |
 | Actor | Usuario |
 | Paquete | Paneles |
-| Objetivo | Abrir otro de los paneles que uno puede ver y conservar la elección. |
+| Objetivo | Pasar del panel en uso a otro que la persona puede ver. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-002 |
@@ -32,40 +34,40 @@ extends:
 
 ## Contexto
 
-Una persona que puede ver varios paneles abre **Cambiar de panel** en el panel y elige otro. La elección se mantiene durante la sesión y, cuando el sitio y la persona lo permiten, en las sesiones siguientes.
+El menú **Cambiar de panel** enumera los paneles de la persona, los **Del sitio** y los **Míos**. El que selecciona es el que encuentra mientras dura su sesión, y también la próxima vez cuando su elección se conserva (UC-021).
+
+Cómo se hace: [Usar sus paneles](page:guides/use-your-dashboards).
 
 ## Precondiciones
 
-- La persona tiene `local/multidash:view` y `local/multidash:switch`.
+- La persona tiene `local/multidash:switch`.
 - La persona puede ver más de un panel.
 
 ## Postcondiciones
 
-- Éxito: se muestra el panel elegido y se conserva como el actual.
-- Fallo: el panel actual no cambia.
+- Éxito: el panel elegido está abierto y es el que está en uso.
+- Fallo: el panel en uso no cambia.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Selecciona **Cambiar de panel**. | Enumera los paneles que la persona puede ver y marca el actual. |
-| 2 | Elige un panel. | Comprueba que la persona puede verlo y lo conserva como la elección de la sesión. |
-| 3 |  | Lo guarda en las preferencias de la persona cuando el sitio y la persona recuerdan la elección (RN-002). |
-| 4 |  | Dibuja el panel elegido. |
+| 1 | Abre **Cambiar de panel**. | Muestra los paneles de la persona, con el que está en uso marcado. |
+| 2 | Selecciona un panel. | Guarda la elección en la sesión, y para más adelante cuando las elecciones se conservan (RN-002). |
+| 3 |  | Abre el panel. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | El panel ya no está disponible para la persona. | Vuelve al panel actual, con un aviso de que el panel no existe o no es uno de los que puede ver. | Fin |
-| A2 | 1 | La persona desactiva o activa **Recordar mi elección**. | Guarda la preferencia sin salir de la página, y el menú sigue abierto. Si queda desactivada, olvida la elección recordada; si queda activada, recuerda el panel en uso. | Paso 1 |
-| A3 | 1 | La persona elige **Panel de Moodle**. | Muestra el Área personal estándar de Moodle, con el menú. | Fin |
+| A1 | 2 | La persona selecciona **Panel de Moodle**. | Guarda la elección y abre el Área personal estándar. | Fin |
+| A2 | 2 | El panel ya no está disponible para la persona. | Abre el panel que la persona debe encontrar, con un aviso. | Fin |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-001 | Una persona ve los paneles del sitio que están activados y a cuya audiencia pertenece, **Panel de Moodle** mientras esté activado, y sus propios paneles: primero los del sitio, en el orden de la lista, y después los suyos. |
+| RN-001 | Una persona ve los paneles del sitio que están activados y a cuya audiencia pertenece, **Panel de Moodle** mientras esté activado, y sus propios paneles mientras pueda gestionarlos: primero los del sitio, en el orden de la lista, y después los suyos. |
 | RN-002 | El panel que encuentra una persona es el elegido en esta sesión; si no, el recordado, cuando el sitio y la persona recuerdan la elección y sigue disponible; si no, el primero. Sin `local/multidash:switch` siempre es el primero. |
 
 ## Especificación

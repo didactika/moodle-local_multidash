@@ -3,19 +3,32 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Editor" as actor
-participant "edit/design.js" as js
+actor "Editor" as A
+participant "edit.js" as tools
 participant "save_design" as ws
 participant "style" as style
+participant "manager" as manager
 database "local_multidash_dash" as dash
 
-actor -> js : Design
-js --> actor : panel with the current design
-actor -> js : Custom 80 %, Thin outline, Save changes
-js -> ws : id, showtitle, showdescription, width, drawer, surface, density, accent
-ws -> style : value(property, value)
-ws -> dash : update the design
-ws --> js : the design as kept
-js --> actor : the dashboard with the new design
+A -> tools : selects Design
+loop each option
+  A -> tools : changes it (A1 custom colour)
+  tools --> A : seen on the dashboard
+end
+alt saves
+  tools -> ws : id, design
+  ws -> style : clean(property, value)
+  ws -> manager : update(dashboard, design)
+  manager -> dash : design
+  ws --> tools : design as kept
+  opt A4 title or block drawer changed
+    tools -> tools : loads the page again
+  end
+  opt A3 not saved
+    tools --> A : message; the panel stays open
+  end
+else A2 cancels
+  tools --> A : the design as it was
+end
 
 @enduml

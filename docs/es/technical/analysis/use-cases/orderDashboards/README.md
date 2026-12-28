@@ -1,13 +1,13 @@
 ---
 id: UC-004
 name: orderDashboards
-title: Ordenar, activar y desactivar los paneles
+title: Ordenar los paneles
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-004 Ordenar, activar y desactivar los paneles — realización del análisis
+# UC-004 Ordenar los paneles — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,17 @@ Requisitos: [README](../../../requirements/use-cases/orderDashboards/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Lista de paneles | frontera | Filas con un asa y un menú de acciones. |
-| Servicios de la lista | control | Llaman a los servicios web y dibujan la respuesta. |
-| Gestor de paneles | control | Mueve y activa paneles. |
-| Panel | entidad | Su orden y su estado. |
+| OrderDashboardsView | frontera | La lista, con un asa en cada fila. |
+| DashboardController | control | Lee y cambia los paneles tras comprobar quién lo pide. |
+| Dashboard | entidad | Una página de bloques, del sitio o personal. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | La vista envía `moveDashboard` con un lugar arriba o abajo. |
+| A2 | La vista desactiva las asas; no se envía ningún mensaje. |
+| A3 | La vista dibuja de nuevo el orden que conserva `Dashboard`. |
 
 ## Colaboración
 
@@ -30,4 +37,4 @@ Requisitos: [README](../../../requirements/use-cases/orderDashboards/README.md)
 
 ## Notas
 
-Cada escritura responde con la lista tal como queda después del cambio, de modo que la página nunca pregunta dos veces.
+Un movimiento se indica como un número de lugares, no como una lista nueva, de modo que dos personas que ordenan a la vez no se deshacen los cambios.

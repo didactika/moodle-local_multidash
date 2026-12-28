@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Mi semana</b>
+  {+ (i) Vista previa: así se ve el panel.
+  No es uno de los paneles que usted usa. }
+  { {+ Línea de tiempo } | {+ Calendario } }
+}
+@endsalt

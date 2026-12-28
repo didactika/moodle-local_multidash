@@ -1,0 +1,21 @@
+{
+  "name": "own-copy",
+  "session": {
+    "username": "mdstudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/view.php?lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "[data-region=local_multidash-switcher] > button"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=local_multidash-switcher] a.dropdown-item[href*=\"copy.php\"]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ]
+}

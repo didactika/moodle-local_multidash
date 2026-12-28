@@ -1,18 +1,34 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "Editor" as Editor <<actor>>
-class "List of dashboards" as Listofdashboards <<boundary>>
-class "Exporter" as Exporter <<control>>
-class "Audience types" as Audiencetypes <<control>>
-class "Exchange file" as Exchangefile <<entity>>
+actor "Editor" as actor1
 
-Editor --> Listofdashboards : 1: Export all
-Listofdashboards --> Exporter : 2: export(dashboards)
-Exporter --> Audiencetypes : 3: export_target(id)
-Exporter --> Exchangefile : 4: writes
+package "Intercambio" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ExportDashboardsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ExchangeFileController" as ExchangeFileController
+    control "AudienceTypeController" as AudienceTypeController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+    entity "Block" as Block
+    entity "AudienceRule" as AudienceRule
+    entity "ExchangeFile" as ExchangeFile
+  }
+}
+
+actor1 -down-> view : 1: pide el fichero
+view -down-> ExchangeFileController : 2: exportDashboards(dashboards)
+ExchangeFileController -down-> Dashboard : 3: readDashboard()
+ExchangeFileController -down-> Block : 4: readSettings()
+ExchangeFileController -down-> AudienceRule : 5: listRules()
+ExchangeFileController -right-> AudienceTypeController : 6: nameTarget(target)
+ExchangeFileController -down-> ExchangeFile : 7: addDashboard(data)
 
 @enduml

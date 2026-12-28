@@ -1,0 +1,27 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+actor "Integración" as A_Integration
+actor "Sistema" as A_System
+
+rectangle "local_multidash" {
+  package "Audiencia" {
+    usecase "Elegir quién ve un panel" as UC_chooseAudience
+    usecase "Olvidar los roles, cohortes y personas eliminados" as UC_forgetDeletedTargets
+    usecase "Añadir tipos de audiencia" as UC_addAudienceTypes
+  }
+}
+
+A_Administrator --> UC_chooseAudience
+A_System --> UC_forgetDeletedTargets
+A_Integration --> UC_addAudienceTypes
+
+legend
+  No dibujados: 19 casos de uso de otros paquetes
+end legend
+
+@enduml

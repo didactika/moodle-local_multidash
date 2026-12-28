@@ -10,6 +10,8 @@ sourceOfTruth: code
 requirement: RF-013
 includes:
 extends:
+entryPoints:
+interface: api
 ---
 
 # UC-013 Add kinds of audience
@@ -24,40 +26,40 @@ extends:
 | --- | --- |
 | Actor | Integration |
 | Package | Audience |
-| Goal | Let another plugin offer its own kind of audience. |
-| Type | Secondary, real |
-| Level | Subfunction |
+| Goal | Let another plugin give dashboards to people by its own criterion. |
+| Type | Secondary, essential |
+| Level | User goal |
 | Requirement | RF-013 |
-| Domain entities | Audience type, Audience rule |
+| Domain entities | AudienceType |
 
 ## Context
 
-Another plugin registers a callback for the hook `\local_multidash\hook\audience_types` and adds a subclass of `audience_type`. The new kind appears in **Who can see it**, in the lists and in the files.
+When the plugin gathers the kinds of audience it asks the other plugins for theirs. Each one says who matches, how its targets are chosen and how they travel to another site.
+
+How it is done: [Add kinds of audience](page:guides/developers/add-kinds-of-audience).
 
 ## Preconditions
 
-- The other plugin is installed and its callback is registered in `db/hooks.php`.
+- The other plugin is installed.
 
 ## Postconditions
 
-- Success: the kind is offered everywhere the core kinds are.
-- Failure: the kind is left out and a debugging message says why.
+- Success: the kind is offered in **Who can see it** and its rules match people.
+- Failure: the kind is left out and the others keep working.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Registers a callback for the hook. |  |
-| 2 |  | Dispatches the hook the first time the kinds are needed. |
-| 3 | Adds its kind with `add()`. | Checks its name (RN-013) and keeps it after the core kinds. |
-| 4 |  | Uses it in the dialog, the resolver, the lists, the export and the import. |
+| 1 | Gives its kind of audience. | Checks its name (RN-013) and adds it to the others. |
+| 2 |  | Uses it to choose, match and export the audience. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 3 | The name is not valid or is taken. | Leaves the kind out with a debugging message. | End |
-| A2 | 4 | The plugin is removed later. | Keeps its rules, which match nobody (RN-003). | End |
+| A1 | 1 | The name is not valid or is taken. | Leaves the kind out, and tells the developer when the name is not valid. | End |
+| A2 | 2 | The other plugin was removed. | Keeps its rules, which match nobody (RN-003). | End |
 
 ## Business rules
 
@@ -71,7 +73,3 @@ Another plugin registers a callback for the hook `\local_multidash\hook\audience
 Behaviour source of truth: [specification.puml](./specification.puml)
 
 ![Specification](./specification.svg)
-
-## Wireframes
-
-![Wireframes](./wireframes.svg)

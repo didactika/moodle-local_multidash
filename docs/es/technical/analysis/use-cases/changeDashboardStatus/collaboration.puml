@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Administrador" as actor1
+
+package "Administración" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ChangeDashboardStatusView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DashboardController" as DashboardController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+  }
+}
+
+actor1 -down-> view : 1: activa o desactiva
+view -down-> DashboardController : 2: changeStatus(dashboard, enabled)
+DashboardController -down-> Dashboard : 3: update(enabled)
+
+@enduml

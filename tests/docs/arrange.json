@@ -1,0 +1,40 @@
+{
+  "name": "arrange",
+  "path": "/local/multidash/view.php?lang={lang}",
+  "output": "video",
+  "viewport": {
+    "width": 1024,
+    "height": 640
+  },
+  "actions": [
+    {
+      "action": "click",
+      "selector": "input[name=\"setmode\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=local_multidash-section-bar]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-focus=insert] >> visible=true >> nth=1"
+    },
+    {
+      "action": "click",
+      "selector": {
+        "en": "[data-menu=insert] .dropdown-menu.show :text-is(\"Two equal columns\")",
+        "es": "[data-menu=insert] .dropdown-menu.show :text-is(\"Dos columnas iguales\")"
+      }
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "waitForStable",
+      "selector": "[data-region=local_multidash-sections]"
+    }
+  ]
+}

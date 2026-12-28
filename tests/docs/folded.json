@@ -1,0 +1,24 @@
+{
+  "name": "folded",
+  "session": {
+    "username": "mdstudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/view.php?lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "[data-action=local_multidash-fold] >> nth=0"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "callouts": [
+    {
+      "selector": "[data-action=local_multidash-fold] >> nth=0",
+      "side": "right"
+    }
+  ],
+  "before": "node tests/docs/data/seed.mjs --fold"
+}

@@ -19,16 +19,18 @@ Diseño: [README](../../../design/use-cases/chooseAudience/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `audience_form` | formulario dinámico | `classes/form/audience_form.php` | sí |
-| `audience` | objeto de valor | `classes/audience/audience.php` | sí |
-| `assignment_store` | clase | `classes/audience/assignment_store.php` | sí |
-| Tipos de audiencia | clases | `classes/audience/type/` | sí |
-| Diálogo | AMD | `amd/src/local/common/modalform.js` | sí |
+| `audience_form::process_dynamic_submission` | formulario | `classes/form/audience_form.php:109` | sí |
+| `manager::assign` | método | `classes/dashboard/manager.php:132` | sí |
+| `assignment_store::set` | método | `classes/audience/assignment_store.php:53` | sí |
+| `registry::types` | método | `classes/audience/type/registry.php:38` | sí |
+| `showModalForm` | módulo AMD | `amd/src/local/common/modalform.js:59` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Paneles por cada tipo de audiencia | RN-003 | `tests/resolver_test.php` |
-| Tipos del núcleo | flujo principal | `tests/audience/registry_test.php` |
-| El administrador crea un panel, lo edita y deja que todos lo vean | flujo principal, A1 | `tests/behat/dashboards.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| El administrador crea un panel, lo edita y deja que todos lo vean | flujo principal, A1 | `tests/behat/dashboards.feature:89` | pasa |
+| Los paneles disponibles con cada tipo de audiencia | RN-003 | `tests/resolver_test.php:45` | pasa |
+| El panel estándar está protegido | RN-006 | `tests/manager_test.php:119` | pasa |
+| Solo se ofrecen los roles que alguien tiene | flujo principal | `tests/audience/role_test.php:45` | pasa |
+| Sin prueba automática | A2, A3 |  | sin ejecutar |

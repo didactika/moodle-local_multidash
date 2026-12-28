@@ -19,10 +19,17 @@ Requisitos: [README](../../../requirements/use-cases/switchDashboard/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Menú del panel | frontera | Enumera los paneles y la casilla **Recordar mi elección**. |
-| Resolvedor | control | Comprueba la elección y la conserva. |
-| Preferencias | control | Indica si el sitio y la persona recuerdan la elección. |
-| Elección | entidad | El panel elegido, en la sesión y en las preferencias. |
+| SwitchDashboardView | frontera | El menú con los paneles de la persona. |
+| ChoiceController | control | Encuentra los paneles de una persona y conserva lo que elige. |
+| Dashboard | entidad | Una página de bloques, del sitio o personal. |
+| Choice | entidad | Lo que eligió una persona: el panel en uso, si se conserva y las secciones plegadas. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `ChoiceController` guarda el estándar y la vista abre el Área personal estándar. |
+| A2 | `checkAvailable` responde que no; la elección no se guarda. |
 
 ## Colaboración
 
@@ -30,4 +37,4 @@ Requisitos: [README](../../../requirements/use-cases/switchDashboard/README.md)
 
 ## Notas
 
-La sesión conserva la elección aunque no se recuerde nada, de modo que una persona puede cambiar de panel libremente durante una visita.
+La elección de la sesión y la conservada son dos atributos de `Choice`: la primera existe siempre tras cambiar; la segunda, solo cuando el sitio y la persona lo quieren.

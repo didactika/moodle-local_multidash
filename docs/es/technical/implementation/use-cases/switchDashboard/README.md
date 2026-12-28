@@ -19,22 +19,18 @@ Diseño: [README](../../../design/use-cases/switchDashboard/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `resolver::choose` | método | `classes/audience/resolver.php` | sí |
-| `resolver::remember` | método | `classes/audience/resolver.php` | sí |
-| `set_remember` | servicio web | `classes/external/set_remember.php` | sí |
-| Casilla **Recordar mi elección** | módulo AMD | `amd/src/switcher.js` | sí |
-| `preferences` | clase | `classes/preferences.php` | sí |
-| `view_page::menu_html` | método | `classes/output/view_page.php` | sí |
-| Menú | Mustache | `templates/view/switcher.mustache` | sí |
-| Página del panel | página | `view.php` | sí |
+| `view.php` | página | `view.php:41` | sí |
+| `view_page` (menú) | renderable | `classes/output/view_page.php:350` | sí |
+| `resolver::choose` | método | `classes/audience/resolver.php:145` | sí |
+| `resolver::is_available` | método | `classes/audience/resolver.php:115` | sí |
+| `templates/view/switcher` | plantilla | `templates/view/switcher.mustache` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| El panel actual sigue la elección | flujo principal | `tests/resolver_test.php` |
-| La elección solo se recuerda cuando está permitido | A2, RN-002 | `tests/resolver_test.php` |
-| Sin `switch`, el primero | RN-002 | `tests/resolver_test.php` |
-| El interruptor guarda u olvida el panel en uso; nada que cambiar cuando el sitio no recuerda; requiere `view` | A2 | `tests/external/set_remember_test.php` |
-| Una persona conserva el que elige | flujo principal | `tests/behat/dashboards.feature` |
-| Una persona que recibe un solo panel no tiene a cuál cambiar | precondición | `tests/behat/dashboards.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Una persona va al primer panel que recibe y conserva el que elige | flujo principal | `tests/behat/dashboards.feature:31` | pasa |
+| Quien recibe un solo panel no tiene a cuál cambiar | precondición | `tests/behat/dashboards.feature:42` | pasa |
+| El panel en uso sigue la elección | RN-002 | `tests/resolver_test.php:82` | pasa |
+| La elección se conserva solo cuando se permite | RN-002 | `tests/resolver_test.php:109` | pasa |
+| Sin prueba automática | A1, A2 |  | sin ejecutar |

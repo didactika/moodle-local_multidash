@@ -22,8 +22,8 @@ Analysis: [README](../../../analysis/use-cases/forgetDeletedTargets/README.md)
 | `observer::role_deleted` | observer | `classes/observer.php:36` |
 | `observer::cohort_deleted` | observer | `classes/observer.php:45` |
 | `observer::user_deleted` | observer | `classes/observer.php:54` |
-| `assignment_store::delete_target` | repository | `classes/audience/assignment_store.php:96` |
-| `manager::delete_owned_by` | service | `classes/dashboard/manager.php:218` |
+| `assignment_store::delete_target` | method | `classes/audience/assignment_store.php:96` |
+| `manager::delete_owned_by` | method | `classes/dashboard/manager.php:218` |
 
 ## Sequence
 
@@ -33,12 +33,12 @@ Analysis: [README](../../../analysis/use-cases/forgetDeletedTargets/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `\core\event\role_deleted`, `cohort_deleted`, `user_deleted` | the id of the target | none | none |
+| `observer::user_deleted(user_deleted $event)` | the event of Moodle | `void` | none |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
 | `local_multidash_assign` | delete |
-| `local_multidash_dash` | delete (personal) |
-| `block_instances` | delete |
+| `local_multidash_dash` | delete, for a person |
+| `user_preferences` | delete (`local_multidash_current`) |

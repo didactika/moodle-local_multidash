@@ -1,21 +1,37 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "Administrator" as Administrator <<actor>>
-class "Import dialog" as Importdialog <<boundary>>
-class "Import form" as Importform <<control>>
-class "Importer" as Importer <<control>>
-class "Audience types" as Audiencetypes <<control>>
-class "Dashboard manager" as Dashboardmanager <<control>>
+actor "Editor" as actor1
 
-Administrator --> Importdialog : 1: file
-Importdialog --> Importform : 2: draft area
-Importform --> Importer : 3: plan()
-Importer --> Audiencetypes : 4: find_target, replacement_choices
-Importdialog --> Importer : 5: import(include, replacements, enable)
-Importer --> Dashboardmanager : 6: create, assign, blocks
+package "Exchange" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ImportDashboardsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ExchangeFileController" as ExchangeFileController
+    control "AudienceTypeController" as AudienceTypeController
+    control "DashboardController" as DashboardController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "ExchangeFile" as ExchangeFile
+    entity "Dashboard" as Dashboard
+    entity "Block" as Block
+    entity "AudienceRule" as AudienceRule
+  }
+}
+
+actor1 -down-> view : 1: chooses the file and what to create
+view -down-> ExchangeFileController : 2: reviewFile(file)
+ExchangeFileController -down-> ExchangeFile : 3: readDashboards()
+ExchangeFileController -left-> AudienceTypeController : 4: findTarget(name)
+view -down-> ExchangeFileController : 5: importDashboards(chosen, replacements)
+ExchangeFileController -right-> DashboardController : 6: createDashboard(data)
+DashboardController -down-> Dashboard : 7: create(data)
+DashboardController -down-> Block : 8: create(settings)
+DashboardController -down-> AudienceRule : 9: replaceAll(rules)
 
 @enduml

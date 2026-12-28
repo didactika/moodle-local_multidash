@@ -19,19 +19,26 @@ Design: [README](../../../design/use-cases/importDashboards/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `importer` | class | `classes/exchange/importer.php` | yes |
-| `import_form` | dynamic form | `classes/form/import_form.php` | yes |
-| `import_dashboards` | web service | `classes/external/import_dashboards.php` | yes |
-| Import dialog | AMD | `amd/src/local/list/importer.js` | yes |
-| Templates | Mustache | `templates/list/import_*.mustache` | yes |
+| `import_form::process_dynamic_submission` | form | `classes/form/import_form.php:100` | yes |
+| `import_dashboards::execute` | web service | `classes/external/import_dashboards.php:67` | yes |
+| `importer::plan` | method | `classes/exchange/importer.php:142` | yes |
+| `importer::import` | method | `classes/exchange/importer.php:213` | yes |
+| `audience_type::find_target` | method | `classes/audience/type/audience_type.php:122` | yes |
+| `startImport` | AMD module | `amd/src/local/list/importer.js:219` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Round trip | main flow | `tests/exchange/exchange_test.php` |
-| Missing parts are replaced or left out | RN-011 | `tests/exchange/exchange_test.php` |
-| A replacement must be a choice | A2 | `tests/exchange/exchange_test.php` |
-| Only chosen dashboards are created | main flow | `tests/exchange/exchange_test.php` |
-| Refused files | A1, RN-010 | `tests/exchange/exchange_test.php` |
-| The administrator imports dashboards from a file in steps | main flow | `tests/behat/dashboards.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| The administrator imports dashboards from a file in steps | main flow | `tests/behat/dashboards.feature:133` | passing |
+| Exported dashboards are imported the same | main flow | `tests/exchange/exchange_test.php:85` | passing |
+| Accepts a file of dashboards | main flow | `tests/form/import_form_test.php:77` | passing |
+| Files that are refused | A1, RN-010 | `tests/exchange/exchange_test.php:266` | passing |
+| Asks for the file when none was chosen | A1 | `tests/form/import_form_test.php:60` | passing |
+| Says when a file is not one of dashboards | A1 | `tests/form/import_form_test.php:67` | passing |
+| A replacement must be one of the choices | A2 | `tests/exchange/exchange_test.php:168` | passing |
+| Personal dashboards leave the audience out | A3 | `tests/exchange/exchange_test.php:183` | passing |
+| The blocks follow the rules of Add a block | A5 | `tests/exchange/exchange_test.php:212` | passing |
+| Missing targets are replaced or left out | RN-011 | `tests/exchange/exchange_test.php:130` | passing |
+| Only the chosen dashboards are created | main flow | `tests/exchange/exchange_test.php:247` | passing |
+| No automated test | A4 |  | not run |

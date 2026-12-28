@@ -19,9 +19,16 @@ Requisitos: [README](../../../requirements/use-cases/addAudienceTypes/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Gancho | frontera | El punto donde otros plugins añaden tipos. |
-| Registro | control | Reúne los tipos del núcleo y los añadidos. |
-| Tipo de audiencia | entidad | Un tipo: su nombre, su etiqueta, su selector, su criterio de coincidencia y su intercambio. |
+| AudienceTypesApi | frontera | El lugar donde los demás plugins entregan sus tipos. |
+| AudienceTypeController | control | Reúne los tipos de audiencia propios y los de otros plugins. |
+| AudienceType | entidad | Un tipo de audiencia y la forma en que incluye a las personas. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `checkName` lo rechaza y `AudienceTypeController` no lo añade. |
+| A2 | `AudienceTypeController` ya no tiene el tipo, así que nadie cumple sus reglas. |
 
 ## Colaboración
 
@@ -29,4 +36,4 @@ Requisitos: [README](../../../requirements/use-cases/addAudienceTypes/README.md)
 
 ## Notas
 
-Los tipos del núcleo van primero, de modo que otro plugin no puede ocupar sus nombres.
+Los cuatro tipos del plugin se añaden de la misma forma que los de otros, de modo que no tienen ninguna ventaja sobre ellos.

@@ -1,0 +1,21 @@
+---
+title: Revisar todos los paneles
+summary: Vea todos los paneles del sitio y todos los personales, previsualice cualquiera y elimine los que no deban estar.
+order: 70
+---
+
+Para los gestores y quien tenga `local/multidash:viewothers`. Es el único lugar donde se ven los paneles personales de otras personas.
+
+1. Vaya a **Administración del sitio > Apariencia > Varios paneles > Todos los paneles**.
+2. Use **Buscar por nombre o dueño** (1): cada palabra se busca en el nombre, la descripción o el nombre completo del dueño.
+3. Muestre **Todos**, **Del sitio** o **Personales** (2).
+4. En la lista (3), use **Editar**, **Vista previa**, **Quién puede verlo** (solo paneles del sitio) o **Eliminar**.
+
+<Screenshot src="asset:es/report.png" alt="El informe Todos los paneles con la búsqueda (1), los filtros Todos, Del sitio y Personales (2) y la lista (3)" caption="Todos los paneles del sitio, incluidos los personales." url="/local/multidash/report.php" />
+
+Cada fila muestra el dueño (**Sitio**, o el nombre de quien lo hizo), los bloques, **Quién puede verlo**, el estado y el último cambio. Una acción que no puede realizar aparece desactivada: **Editar** y **Eliminar** de un panel del sitio requieren `local/multidash:managesite`, y también **Eliminar** un panel personal.
+
+El servidor busca y pagina el informe, que muestra 12, 24, 48 o 96 filas por página. No se puede reordenar: el orden de los paneles del sitio se fija en **Paneles del sitio**, y cada persona ordena los suyos.
+
+> [!NOTE]
+> Eliminar un panel personal lo elimina también para su dueño, con sus bloques. No se puede deshacer.

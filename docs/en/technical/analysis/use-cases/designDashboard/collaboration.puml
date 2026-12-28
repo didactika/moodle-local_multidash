@@ -1,18 +1,30 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "Editor" as Editor <<actor>>
-class "Design panel" as Designpanel <<boundary>>
-class "Theme colours" as Themecolours <<control>>
-class "Style" as Style <<control>>
-class "Dashboard" as Dashboard <<entity>>
+actor "Editor" as actor1
 
-Editor --> Designpanel : 1: chooses
-Designpanel --> Themecolours : 2: colours of the theme
-Designpanel --> Style : 3: save_design(values)
-Style --> Dashboard : 4: stores
+package "Layout" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "DesignDashboardView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DesignController" as DesignController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+    entity "Design" as Design
+    entity "Layout" as Layout
+  }
+}
+
+actor1 -down-> view : 1: chooses and saves
+view -down-> DesignController : 2: saveDesign(design)
+DesignController -down-> Design : 3: cleanValues()
+DesignController -down-> Dashboard : 4: updateDesign(design)
+DesignController -down-> Layout : 5: updatePage(width, drawer)
 
 @enduml

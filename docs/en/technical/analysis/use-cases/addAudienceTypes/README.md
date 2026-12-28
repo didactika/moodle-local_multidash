@@ -19,9 +19,16 @@ Requirements: [README](../../../requirements/use-cases/addAudienceTypes/README.m
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Hook | boundary | The point where other plugins add kinds. |
-| Registry | control | Collects the core kinds and the added ones. |
-| Audience type | entity | A kind: its name, label, picker, match and exchange. |
+| AudienceTypesApi | boundary | The place where other plugins give their kinds. |
+| AudienceTypeController | control | Gathers the kinds of audience of Moodle and of other plugins. |
+| AudienceType | entity | A kind of audience and the way it matches people. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `checkName` refuses it and `AudienceTypeController` does not add it. |
+| A2 | `AudienceTypeController` no longer has the kind, so nobody matches its rules. |
 
 ## Collaboration
 
@@ -29,4 +36,4 @@ Requirements: [README](../../../requirements/use-cases/addAudienceTypes/README.m
 
 ## Notes
 
-The core kinds go first, so another plugin cannot take their names.
+The four kinds of the plugin are added in the same way as those of others, so they have no advantage over them.

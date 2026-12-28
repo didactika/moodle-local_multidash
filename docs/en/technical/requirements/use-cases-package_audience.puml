@@ -1,0 +1,27 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Integration" as A_Integration
+actor "System" as A_System
+
+rectangle "local_multidash" {
+  package "Audience" {
+    usecase "Choose who sees a dashboard" as UC_chooseAudience
+    usecase "Forget deleted roles, cohorts and people" as UC_forgetDeletedTargets
+    usecase "Add kinds of audience" as UC_addAudienceTypes
+  }
+}
+
+A_Administrator --> UC_chooseAudience
+A_System --> UC_forgetDeletedTargets
+A_Integration --> UC_addAudienceTypes
+
+legend
+  Not drawn: 19 use cases of other packages
+end legend
+
+@enduml

@@ -2,23 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "importDashboards" as importDashboards {
-  state "File" as File
-  state "Review" as Review
-  state "Result" as Result
-
-  [*] --> File : Administrator selects Import
-  File --> File : System refuses the file
-  File --> Review : System reads the file
-  Review --> File : Administrator chooses another file
-  Review --> Result : System creates the dashboards chosen
-  Result --> [*] : Administrator closes
-
-  note on link
-    Administrator: reviews the file
-    System: creates only what was chosen
-  end note
+  state "Eligiendo el fichero" as ChoosingFile
+  state valid <<choice>>
+  state "Revisando" as Reviewing
+  state "Creando los paneles" as CreatingDashboards
+  state created <<choice>>
+  state "Resultado mostrado" as ResultShown
+  [*] -down[bold]-> ChoosingFile : Editor: selecciona Importar
+  ChoosingFile -down[bold]-> valid : Editor: selecciona Leer el fichero
+  valid -up[dashed]-> ChoosingFile : error: [rechazado] A1
+  valid -down[bold]-> Reviewing : [válido]
+  Reviewing -up[dashed]-> ChoosingFile : Elegir otro fichero A4
+  Reviewing -down[bold]-> CreatingDashboards : Editor: elige y selecciona Importar
+  CreatingDashboards -down[bold]-> created : Sistema: los crea, sin audiencia en A3
+  created -up[dashed]-> Reviewing : error: [sustitución no válida] A2
+  created -down[bold]-> ResultShown : [creados]
+  ResultShown -down[bold]-> [*]
+  Reviewing -right[dashed]-> Reviewing : [un bloque se deja fuera] A5
 }
 
 @enduml

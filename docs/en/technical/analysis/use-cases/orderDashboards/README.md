@@ -1,13 +1,13 @@
 ---
 id: UC-004
 name: orderDashboards
-title: Order, enable and disable the dashboards
+title: Order the dashboards
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-004 Order, enable and disable the dashboards — analysis realization
+# UC-004 Order the dashboards — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,17 @@ Requirements: [README](../../../requirements/use-cases/orderDashboards/README.md
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| List of dashboards | boundary | Rows with a handle and a menu of actions. |
-| List services | control | Call the web services and draw the answer. |
-| Dashboard manager | control | Moves and enables dashboards. |
-| Dashboard | entity | Its order and its status. |
+| OrderDashboardsView | boundary | The list, with a handle on each row. |
+| DashboardController | control | Reads and changes dashboards, after checking who asks. |
+| Dashboard | entity | A page of blocks, of the site or personal. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | The view sends `moveDashboard` with one place up or down. |
+| A2 | The view disables the handles; no message is sent. |
+| A3 | The view draws again the order that `Dashboard` keeps. |
 
 ## Collaboration
 
@@ -30,4 +37,4 @@ Requirements: [README](../../../requirements/use-cases/orderDashboards/README.md
 
 ## Notes
 
-Each write answers with the list as it is after the change, so the page never asks twice.
+A move is said as a number of places, not as a new list, so two people ordering at the same time do not undo each other.

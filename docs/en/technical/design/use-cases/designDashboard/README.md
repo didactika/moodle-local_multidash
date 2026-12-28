@@ -20,10 +20,10 @@ Analysis: [README](../../../analysis/use-cases/designDashboard/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `save_design::execute` | web service | `classes/external/save_design.php:69` |
-| `style` | value checks | `classes/dashboard/style.php` |
-| `local/edit/design.js` | AMD | `amd/src/local/edit/design.js` |
-| `local/edit/themecolours.js` | AMD | `amd/src/local/edit/themecolours.js` |
-| `design_panel.mustache` | template | `templates/edit/design_panel.mustache` |
+| `style::clean` | method | `classes/dashboard/style.php:50` |
+| `style::colour` | method | `classes/dashboard/style.php:79` |
+| `manager::update` | method | `classes/dashboard/manager.php:101` |
+| `keepDesign` | AMD module | `amd/src/edit.js:581` |
 
 ## Sequence
 
@@ -33,10 +33,10 @@ Analysis: [README](../../../analysis/use-cases/designDashboard/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_multidash_save_design(id, showtitle, showdescription, width, drawer, surface, density, accent)` | the design | the design as kept | no capability, Moodle dashboard |
+| `local_multidash_save_design` | `id`, `design` | the design as kept | no capability; **Moodle dashboard** |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_dash` | update (showtitle, showdescription, width, drawer, surface, density, accent) |
+| `local_multidash_dash` | update (`showtitle`, `showdescription`, `surface`, `density`, `accent`, `width`, `drawer`) |

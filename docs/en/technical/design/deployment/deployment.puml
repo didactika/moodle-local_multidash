@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+top to bottom direction
+
+node "Browser of the person" as browser {
+  component "AMD modules" as front
+}
+node "Web server with PHP" as server {
+  component "Moodle 4.5 - 5.2" as moodle
+  component "local_multidash" as plugin
+}
+database "Database of Moodle" as db
+storage "Session store of Moodle" as sessions
+
+front -down-> plugin : HTTPS
+moodle -right-> plugin : loads
+plugin -down-> db : tables, blocks, preferences
+plugin -down-> sessions : dashboard chosen
+
+@enduml

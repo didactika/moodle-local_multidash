@@ -1,0 +1,15 @@
+@startsalt
+{+
+  <b>New dashboard</b>
+  {
+    Name * | "Student space      "
+    Description | {SI
+      What you need for your courses
+      .
+    }
+    Status | [X] Enabled
+  }
+  --
+  {[Create and add blocks] | [Cancel] }
+}
+@endsalt

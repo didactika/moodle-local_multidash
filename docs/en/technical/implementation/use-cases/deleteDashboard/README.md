@@ -1,0 +1,39 @@
+---
+id: UC-017
+name: deleteDashboard
+title: Delete a dashboard
+status: draft
+origin: code
+sourceOfTruth: code
+---
+
+# UC-017 Delete a dashboard — implementation
+
+| Overview | Requirements | Analysis | Design | Implementation | Tests |
+| --- | --- | --- | --- | --- | --- |
+| [Use cases](../../../requirements/use-case-overview.svg) | [Requirements](../../../requirements/use-cases/deleteDashboard/README.md) | [Analysis](../../../analysis/use-cases/deleteDashboard/README.md) | [Design](../../../design/use-cases/deleteDashboard/README.md) | **Implementation** | [Tests](../../../implementation/use-cases/deleteDashboard/README.md#tests) |
+
+Design: [README](../../../design/use-cases/deleteDashboard/README.md)
+
+## Code
+
+| Element | Kind | Location | Verified |
+| --- | --- | --- | --- |
+| `delete_dashboard::execute` | web service | `classes/external/delete_dashboard.php:55` | yes |
+| `access::require_delete` | method | `classes/access.php:279` | yes |
+| `manager::delete` | method | `classes/dashboard/manager.php:199` | yes |
+| `block_pages::delete_all` | method | `classes/dashboard/block_pages.php:230` | yes |
+| `resolver::forget` | method | `classes/audience/resolver.php:209` | yes |
+| `follow` | AMD module | `amd/src/list.js:260` | yes |
+
+## Tests
+
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| The administrator orders, disables and deletes dashboards from the list | main flow | `tests/behat/dashboards.feature:58` | passing |
+| Deleting removes blocks, rules and choices | RN-009 | `tests/manager_test.php:196` | passing |
+| A person cannot change the dashboards of others | RN-007 | `tests/external/dashboards_test.php:105` | passing |
+| Seeing the dashboards of others does not allow deleting them | RN-007 | `tests/external/dashboards_test.php:138` | passing |
+| The standard dashboard is protected | RN-006 | `tests/manager_test.php:119` | passing |
+| Each change answers with the list it belongs to | main flow | `tests/external/dashboards_test.php:224` | passing |
+| No automated test | A1, A2 |  | not run |

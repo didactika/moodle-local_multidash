@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "User" as actor1
+
+package "Dashboards" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "OpenOwnDashboardsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DashboardController" as DashboardController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+  }
+}
+
+actor1 -down-> view : 1: opens the list
+view -down-> DashboardController : 2: listDashboards(search, page)
+DashboardController -down-> Dashboard : 3: findOwned(person, search)
+
+@enduml

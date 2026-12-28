@@ -19,10 +19,20 @@ Requirements: [README](../../../requirements/use-cases/designDashboard/README.md
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Design panel | boundary | The choices and their preview. |
-| Theme colours | control | Lists the colours the theme defines and works out what a colour draws, for the custom colour and its check. |
-| Style | control | Checks each value. |
-| Dashboard | entity | Keeps the design. |
+| DesignDashboardView | boundary | The panel with the options and the dashboard that shows them. |
+| DesignController | control | Checks each value of the design. |
+| Dashboard | entity | A page of blocks, of the site or personal. |
+| Design | entity | Title, frame, spacing and colour of a dashboard. |
+| Layout | entity | Sections, page width and block drawer of a dashboard. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | The view gives a colour that stays the same to `Design`. |
+| A2 | The view draws the saved design again; nothing is sent. |
+| A3 | The view keeps what was chosen, to try again. |
+| A4 | The view loads the dashboard again with the saved design. |
 
 ## Collaboration
 
@@ -30,4 +40,4 @@ Requirements: [README](../../../requirements/use-cases/designDashboard/README.md
 
 ## Notes
 
-The colours are read from the custom properties of the theme in the page, so the design follows the theme. A custom colour, chosen with the colour picker of the browser, stays the same whatever the theme.
+The title and the block drawer belong to the page around the dashboard, which is why they are not shown until they are saved.

@@ -19,10 +19,21 @@ Requisitos: [README](../../../requirements/use-cases/exportDashboards/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Lista de paneles | frontera | Los botones de exportación. |
-| Exportador | control | Escribe el fichero. |
-| Tipos de audiencia | control | Describen cada destino. |
-| Fichero de intercambio | entidad | El fichero JSON. |
+| ExportDashboardsView | frontera | La lista, con **Exportar todos** y **Exportar**. |
+| ExchangeFileController | control | Escribe y lee el fichero de intercambio. |
+| AudienceTypeController | control | Reúne los tipos de audiencia propios y los de otros plugins. |
+| Dashboard | entidad | Una página de bloques, del sitio o personal. |
+| Block | entidad | Un bloque colocado en una columna o en el cajón de bloques. |
+| AudienceRule | entidad | Un destino que puede ver un panel del sitio. |
+| ExchangeFile | entidad | El fichero que lleva paneles entre sitios. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `ExchangeFileController` no encuentra nada que escribir y la vista lo indica. |
+| A2 | `readSettings` indica que el bloque tiene ficheros; `ExchangeFile` lo anota. |
+| A3 | `nameTarget` no responde nada y la regla no se escribe. |
 
 ## Colaboración
 
@@ -30,4 +41,4 @@ Requisitos: [README](../../../requirements/use-cases/exportDashboards/README.md)
 
 ## Notas
 
-El formato lleva una versión, de modo que un plugin más antiguo rechaza un fichero más reciente.
+Cada tipo de audiencia decide cómo se nombran sus destinos fuera del sitio, de modo que un tipo añadido por otro plugin también viaja.

@@ -1,13 +1,13 @@
 ---
 id: UC-011
 name: reviewAllDashboards
-title: Review every dashboard
+title: Review all dashboards
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-011 Review every dashboard — implementation
+# UC-011 Review all dashboards — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,16 @@ Design: [README](../../../design/use-cases/reviewAllDashboards/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| Report page | page | `report.php` | yes |
-| `dashboard_list` | class | `classes/output/dashboard_list.php` | yes |
-| `get_dashboards`, `delete_dashboard` | web services | `classes/external/` | yes |
-| List | AMD | `amd/src/list.js`, `amd/src/local/list/` | yes |
+| `report.php` | page | `report.php:39` | yes |
+| `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` | yes |
+| `dashboard_list::page` | method | `classes/output/dashboard_list.php:63` | yes |
+| `store::matching` | method | `classes/dashboard/store.php:109` | yes |
+| `follow` | AMD module | `amd/src/list.js:260` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| A manager changes the site list | main flow | `tests/external/dashboards_test.php` |
-| Delete | A1 | `tests/manager_test.php` |
-| Seeing others deletes nothing without managing the site | A1, RN-007 | `tests/external/dashboards_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| Every dashboard is searched, filtered and paged | main flow, A2 | `tests/external/dashboards_test.php:247` | passing |
+| Each row counts its blocks | main flow | `tests/external/dashboards_test.php:380` | passing |
+| No automated test | A1 |  | not run |

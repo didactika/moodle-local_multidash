@@ -1,0 +1,16 @@
+{
+  "name": "preview",
+  "path": "/local/multidash/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "tr:has(a:text-is(\"Scholarships\")) [data-action=\"t/preview\"]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ]
+}

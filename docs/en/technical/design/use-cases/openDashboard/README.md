@@ -19,11 +19,13 @@ Analysis: [README](../../../analysis/use-cases/openDashboard/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `hook_callbacks::after_config` | hook callback | `classes/hook_callbacks.php:43` |
-| `resolver::available` | service | `classes/audience/resolver.php:56` |
-| `resolver::current` | service | `classes/audience/resolver.php:125` |
+| `hook_callbacks::after_config` | hook | `classes/hook_callbacks.php:43` |
+| `hook_callbacks::before_http_headers` | hook | `classes/hook_callbacks.php:76` |
+| `hook_callbacks::extend_default_homepage` | hook | `classes/hook_callbacks.php:129` |
+| `view.php` | page | `view.php:75` |
+| `resolver::available` | method | `classes/audience/resolver.php:56` |
+| `resolver::current` | method | `classes/audience/resolver.php:125` |
 | `view_page` | renderable | `classes/output/view_page.php:46` |
-| `view.php` | page | `view.php` |
 
 ## Sequence
 
@@ -33,13 +35,13 @@ Analysis: [README](../../../analysis/use-cases/openDashboard/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `GET /local/multidash/view.php` | `id` (optional), `choose`, `edit`, `remember` | the page of the dashboard | not logged in, dashboard not available |
+| `resolver::current(int $userid)` | id of the person | `?dashboard` | none; `null` when nothing is available |
+| `view.php?id=` | id of a dashboard | the page | warning `error_notavailable` and redirect |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_dash` | read |
-| `local_multidash_assign` | read |
+| `local_multidash_dash`, `local_multidash_assign` | read |
 | `user_preferences` | read |
-| `block_instances`, `block_positions` | read |
+| `block_instances`, `block_positions` | read, by the blocks of Moodle |

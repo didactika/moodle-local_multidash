@@ -1,23 +1,34 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "User" as User <<actor>>
-class "Dashboard hook" as Dashboardhook <<control>>
-class "Resolver" as Resolver <<control>>
-class "Audience types" as Audiencetypes <<control>>
-class "Audience rule" as Audiencerule <<entity>>
-class "Dashboard" as Dashboard <<entity>>
-class "Dashboard page" as Dashboardpage <<boundary>>
+actor "User" as actor1
 
-User --> Dashboardhook : 1: opens /my/
-Dashboardhook --> Resolver : 2: current(user)
-Resolver --> Audiencetypes : 3: rules the person matches
-Resolver --> Audiencerule : 4: reads
-Resolver --> Dashboard : 5: reads
-Dashboardhook --> Dashboardpage : 6: redirect
-Dashboardpage --> Dashboard : 7: layout, design, blocks
+package "Dashboards" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "OpenDashboardView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ChoiceController" as ChoiceController
+    control "DashboardController" as DashboardController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+    entity "Layout" as Layout
+    entity "AudienceRule" as AudienceRule
+    entity "Choice" as Choice
+  }
+}
+
+actor1 -down-> view : 1: opens Dashboard
+view -down-> ChoiceController : 2: findCurrent(person)
+ChoiceController -down-> AudienceRule : 3: matchPerson(person)
+ChoiceController -down-> Choice : 4: readChoice(person)
+ChoiceController -down-> Dashboard : 5: listAvailable(person)
+view -down-> DashboardController : 6: drawDashboard(dashboard)
+DashboardController -down-> Layout : 7: readSections()
 
 @enduml

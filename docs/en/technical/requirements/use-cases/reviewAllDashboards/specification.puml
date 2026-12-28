@@ -2,22 +2,20 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "reviewAllDashboards" as reviewAllDashboards {
-  state "Report" as Report
-  state "Preview" as Preview
-
-  [*] --> Report : Auditor opens All dashboards
-  Report --> Report : System filters and searches
-  Report --> Preview : Auditor selects Preview
-  Preview --> Report : Auditor goes back
-  Report --> Report : System deletes a dashboard after confirming
-  Report --> [*] : Auditor leaves
-
-  note on link
-    Auditor: reviews
-    System: lists, previews and deletes
-  end note
+  state "List open" as ListOpen
+  state matches <<choice>>
+  state "Results shown" as ResultsShown
+  state "Nothing found" as NothingFound
+  [*] -down[bold]-> ListOpen : Auditor: opens All dashboards
+  ListOpen -down[bold]-> matches : Auditor: searches, filters or changes page (A2)
+  matches -down[bold]-> ResultsShown : [some]
+  matches -right[dashed]-> NothingFound : [none] A1
+  NothingFound -up[dashed]-> ListOpen : Auditor: clears the search A1
+  ResultsShown -down[bold]-> [*]
 }
 
 @enduml

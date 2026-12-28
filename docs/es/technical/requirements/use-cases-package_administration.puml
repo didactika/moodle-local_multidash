@@ -1,0 +1,40 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+actor "Auditor" as A_Auditor
+actor "Editor" as A_Editor
+
+rectangle "local_multidash" {
+  package "Administración" {
+    usecase "Ordenar los paneles" as UC_orderDashboards
+    usecase "Revisar todos los paneles" as UC_reviewAllDashboards
+    usecase "Crear un panel" as UC_createDashboard
+    usecase "Cambiar el nombre y la descripción" as UC_editDashboardDetails
+    usecase "Duplicar un panel" as UC_duplicateDashboard
+    usecase "Eliminar un panel" as UC_deleteDashboard
+    usecase "Activar o desactivar un panel" as UC_changeDashboardStatus
+    usecase "Abrir los paneles del sitio" as UC_openSiteDashboards
+    usecase "Previsualizar un panel" as UC_previewDashboard
+  }
+}
+
+A_Editor --> UC_orderDashboards
+A_Auditor --> UC_reviewAllDashboards
+A_Editor --> UC_createDashboard
+A_Editor --> UC_editDashboardDetails
+A_Editor --> UC_duplicateDashboard
+A_Editor --> UC_deleteDashboard
+A_Auditor --> UC_deleteDashboard
+A_Administrator --> UC_changeDashboardStatus
+A_Administrator --> UC_openSiteDashboards
+A_Auditor --> UC_previewDashboard
+
+legend
+  No dibujados: 13 casos de uso de otros paquetes
+end legend
+
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Auditor" as A_Auditor
+actor "Editor" as A_Editor
+
+rectangle "local_multidash" {
+  package "Administration" {
+    usecase "Order the dashboards" as UC_orderDashboards
+    usecase "Review all dashboards" as UC_reviewAllDashboards
+    usecase "Create a dashboard" as UC_createDashboard
+    usecase "Change the name and the description" as UC_editDashboardDetails
+    usecase "Duplicate a dashboard" as UC_duplicateDashboard
+    usecase "Delete a dashboard" as UC_deleteDashboard
+    usecase "Enable or disable a dashboard" as UC_changeDashboardStatus
+    usecase "Open the dashboards of the site" as UC_openSiteDashboards
+    usecase "Preview a dashboard" as UC_previewDashboard
+  }
+}
+
+A_Editor --> UC_orderDashboards
+A_Auditor --> UC_reviewAllDashboards
+A_Editor --> UC_createDashboard
+A_Editor --> UC_editDashboardDetails
+A_Editor --> UC_duplicateDashboard
+A_Editor --> UC_deleteDashboard
+A_Auditor --> UC_deleteDashboard
+A_Administrator --> UC_changeDashboardStatus
+A_Administrator --> UC_openSiteDashboards
+A_Auditor --> UC_previewDashboard
+
+legend
+  Not drawn: 13 use cases of other packages
+end legend
+
+@enduml

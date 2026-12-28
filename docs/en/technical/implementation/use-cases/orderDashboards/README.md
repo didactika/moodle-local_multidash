@@ -1,13 +1,13 @@
 ---
 id: UC-004
 name: orderDashboards
-title: Order, enable and disable the dashboards
+title: Order the dashboards
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-004 Order, enable and disable the dashboards — implementation
+# UC-004 Order the dashboards — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,17 +19,19 @@ Design: [README](../../../design/use-cases/orderDashboards/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `move_dashboard`, `set_enabled` | web services | `classes/external/` | yes |
-| `list_result` | class | `classes/external/list_result.php` | yes |
-| `manager::move`, `manager::set_enabled` | methods | `classes/dashboard/manager.php` | yes |
-| Drag and keys | AMD | `amd/src/local/common/dragsort.js` | yes |
-| List | AMD | `amd/src/list.js`, `amd/src/local/list/view.js` | yes |
+| `move_dashboard::execute` | web service | `classes/external/move_dashboard.php:54` | yes |
+| `manager::move` | method | `classes/dashboard/manager.php:157` | yes |
+| `store::move` | method | `classes/dashboard/store.php:291` | yes |
+| `access::require_order` | method | `classes/access.php:267` | yes |
+| `drag` | AMD module | `amd/src/list.js:324` | yes |
+| `startDrag` | AMD module | `amd/src/local/common/dragsort.js:66` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Move | main flow | `tests/manager_test.php` |
-| A manager changes the site list | main flow, A2 | `tests/external/dashboards_test.php` |
-| The site list needs managesite | precondition | `tests/external/dashboards_test.php` |
-| The administrator orders, disables and deletes dashboards from the list | main flow, A2 | `tests/behat/dashboards.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| The administrator orders, disables and deletes dashboards from the list | main flow, A1 | `tests/behat/dashboards.feature:58` | passing |
+| Moving changes the order | main flow | `tests/manager_test.php:217` | passing |
+| A person changes only their own | RN-007 | `tests/external/dashboards_test.php:82` | passing |
+| A person cannot change the dashboards of others | RN-007 | `tests/external/dashboards_test.php:105` | passing |
+| No automated test | A2, A3 |  | not run |

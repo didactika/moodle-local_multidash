@@ -1,13 +1,13 @@
 ---
 id: UC-011
 name: reviewAllDashboards
-title: Review every dashboard
+title: Review all dashboards
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-011 Review every dashboard — design realization
+# UC-011 Review all dashboards — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,11 @@ Analysis: [README](../../../analysis/use-cases/reviewAllDashboards/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `report.php` | page | `report.php` |
+| `report.php` | page | `report.php:39` |
 | `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` |
-| `dashboard_list` | builder | `classes/output/dashboard_list.php` |
-| `delete_dashboard::execute` | web service | `classes/external/delete_dashboard.php:55` |
+| `dashboard_list::page` | method | `classes/output/dashboard_list.php:63` |
+| `store::matching` | method | `classes/dashboard/store.php:109` |
+| `follow` | AMD module | `amd/src/list.js:260` |
 
 ## Sequence
 
@@ -32,12 +33,10 @@ Analysis: [README](../../../analysis/use-cases/reviewAllDashboards/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_multidash_get_dashboards(scope, search, filter, page, perpage)` | `all`, the words searched for, `site` or `own`, the page and its size | the rows of the page, how many match, how many match each filter and the list | no capability |
-| `local_multidash_delete_dashboard(id, scope)` | the id, `all` | the first page of the list | no capability, Moodle dashboard |
+| `local_multidash_get_dashboards` | `scope` = `all`, `search`, `filter`, `page`, `perpage` | `rows`, `total`, `page`, `counts`, `exportable` | no `local/multidash:viewothers` |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_dash` | read, delete |
-| `block_instances` | delete |
+| `local_multidash_dash`, `local_multidash_assign`, `user` | read |

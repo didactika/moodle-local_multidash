@@ -1,0 +1,13 @@
+{
+  "name": "home",
+  "session": {
+    "username": "mdstudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/view.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ]
+}

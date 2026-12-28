@@ -1,14 +1,20 @@
 @startsalt
-{
-  <b>Design of the dashboard</b>
-  [X] Show the name as the title of the page
-  [X] Show the description
-  Page | (o) Whole page | ( ) Narrower | ( ) Custom
-  Width: 80 % of the page
-  [X] Block drawer
-  Blocks | ( ) As the site draws them | (o) Thin outline
-  Space between blocks | (o) Comfortable | ( ) Compact
-  Colour | [Custom colour] | (o) primary | ( ) secondary | ( ) teal
-  [Cancel] | [Save changes]
+{+
+  <b>Diseño del panel</b>
+  --
+  <b>Título y descripción</b>
+  [X] Mostrar el nombre como título de la página
+  [ ] Mostrar la descripción
+  Página
+  {(X) Más estrecho | () Toda la página }
+  [X] Cajón de bloques
+  Bloques
+  {(X) Contorno fino | () Sombra suave }
+  Espacio entre bloques
+  {(X) Holgado | () Compacto }
+  Color
+  {(X) Principal del sitio | () Color personalizado }
+  --
+  {[Cancelar] | [Guardar cambios] }
 }
 @endsalt

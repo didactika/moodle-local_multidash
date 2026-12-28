@@ -1,0 +1,62 @@
+{
+  "name": "audience",
+  "path": "/local/multidash/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "tr:has(a:text-is(\"Study\")) [data-action=audience]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show .modal-content"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": ".modal.show .modal-content [id^=fitem_id_targets_role] .form-autocomplete-downarrow"
+    },
+    {
+      "action": "click",
+      "selector": ".modal.show .modal-content [id^=fitem_id_targets_role] li[data-value=\"5\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show .modal-content [id^=fitem_id_targets_role] .form-autocomplete-selection [data-value=\"5\"]"
+    },
+    {
+      "action": "click",
+      "selector": ".modal.show .modal-content .modal-title"
+    },
+    {
+      "action": "waitForHidden",
+      "selector": ".modal.show .modal-content [id^=fitem_id_targets_role] .form-autocomplete-suggestions"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": ".modal.show .modal-content",
+  "callouts": [
+    {
+      "selector": ".modal.show .modal-content label:has(input[name=everyone][value=\"0\"])",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show .modal-content [id^=fitem_id_targets_role]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show .modal-content .modal-footer [data-action=save]",
+      "side": "bottom"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  }
+}

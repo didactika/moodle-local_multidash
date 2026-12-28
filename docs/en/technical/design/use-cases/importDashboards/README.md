@@ -19,11 +19,12 @@ Analysis: [README](../../../analysis/use-cases/importDashboards/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `import_form` | dynamic form | `classes/form/import_form.php:32` |
-| `importer::plan` | service | `classes/exchange/importer.php:142` |
+| `import_form::process_dynamic_submission` | form | `classes/form/import_form.php:100` |
 | `import_dashboards::execute` | web service | `classes/external/import_dashboards.php:67` |
-| `importer::import` | service | `classes/exchange/importer.php:213` |
-| `local/list/importer.js` | AMD | `amd/src/local/list/importer.js` |
+| `importer::plan` | method | `classes/exchange/importer.php:142` |
+| `importer::import` | method | `classes/exchange/importer.php:213` |
+| `audience_type::find_target` | method | `classes/audience/type/audience_type.php:122` |
+| `startImport` | AMD module | `amd/src/local/list/importer.js:219` |
 
 ## Sequence
 
@@ -33,13 +34,13 @@ Analysis: [README](../../../analysis/use-cases/importDashboards/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `core_form_dynamic_form(\local_multidash\form\import_form)` | the file in a draft area | the plan of the import | invalid file, newer version, too many dashboards |
-| `local_multidash_import_dashboards(scope, draftid, include, replacements, enable)` | the choices of the review | the names created and the first page of the list | no capability, invalid replacement |
+| `import_form` | `scope`, `draftid` | the plan: dashboards, targets, notes | `import_invalid`, `import_newer`, `import_count` |
+| `local_multidash_import_dashboards` | `scope`, `draftid`, `include`, `replacements`, `enable` | created dashboards and the first page of the list | no capability; replacement that is not a choice |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_dash` | insert |
-| `local_multidash_assign` | insert |
-| `block_instances`, `block_positions` | insert |
+| `local_multidash_dash`, `local_multidash_assign` | create |
+| `block_instances`, `block_positions` | create |
+| draft files of the person | read |

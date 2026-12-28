@@ -1,0 +1,29 @@
+---
+title: Permissions
+summary: Every capability of the plugin, its default roles and what it allows.
+order: 20
+---
+
+All the capabilities are checked in the system context.
+
+| Capability | Default roles | Allows the user to |
+|---|---|---|
+| `local/multidash:view` | Authenticated user | Use the dashboards they are given |
+| `local/multidash:switch` | Authenticated user | Change between the dashboards they can see, with **Change dashboard** |
+| `local/multidash:manageown` | Manager | Create dashboards of their own, copy the one they use, and change, order, duplicate, export and delete them in **My dashboards** |
+| `local/multidash:managesite` | Manager | Create, change, order, enable, disable, duplicate, export and delete the dashboards of the site. With `viewothers`, also delete the personal dashboards of others |
+| `local/multidash:assign` | Manager | Choose who can see each dashboard of the site |
+| `local/multidash:import` | Manager | Import dashboards from a file into the lists they manage: **Site dashboards** with `managesite`, **My dashboards** with `manageown` |
+| `local/multidash:viewothers` | Manager | See and preview every dashboard in **All dashboards**, personal ones included. It changes nothing by itself |
+
+> [!TIP]
+> To let someone design the dashboards of the site without seeing anyone's personal dashboards, give them `managesite` without `viewothers`. To keep people on the first dashboard the site gives them, prevent `switch`.
+
+## Pages
+
+| Page | Address | Needs |
+|---|---|---|
+| A dashboard | `/local/multidash/view.php` | `local/multidash:view` |
+| Site dashboards | `/local/multidash/manage.php` | `local/multidash:managesite` |
+| All dashboards | `/local/multidash/report.php` | `local/multidash:viewothers` |
+| My dashboards | `/local/multidash/mine.php` | `local/multidash:manageown` and `local/multidash:view` |

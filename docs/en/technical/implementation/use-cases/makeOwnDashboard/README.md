@@ -1,13 +1,13 @@
 ---
 id: UC-008
 name: makeOwnDashboard
-title: Make a dashboard of one's own
+title: Make a personal copy of a dashboard
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Make a dashboard of one's own — implementation
+# UC-008 Make a personal copy of a dashboard — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,15 @@ Design: [README](../../../design/use-cases/makeOwnDashboard/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| Copy page | page | `copy.php` | yes |
-| My dashboards | page | `mine.php` | yes |
-| `manager::duplicate` | method | `classes/dashboard/manager.php` | yes |
-| `access::can_manage_own` | method | `classes/access.php` | yes |
+| `copy.php` | page | `copy.php:49` | yes |
+| `manager::duplicate` | method | `classes/dashboard/manager.php:169` | yes |
+| `block_pages::copy` | method | `classes/dashboard/block_pages.php:40` | yes |
+| `resolver::choose` | method | `classes/audience/resolver.php:145` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Duplicate | main flow | `tests/manager_test.php` |
-| A person changes only their own | A3, RN-007 | `tests/external/dashboards_test.php` |
-| A person makes their own copy of a dashboard with a text block and opens it | main flow | `tests/behat/dashboards.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| A person makes their own copy of a dashboard and opens it | main flow | `tests/behat/dashboards.feature:77` | passing |
+| Duplicating copies the design, the layout and the blocks | RN-008 | `tests/manager_test.php:157` | passing |
+| No automated test | A1, A2 |  | not run |

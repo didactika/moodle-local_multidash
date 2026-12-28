@@ -2,20 +2,23 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "chooseAudience" as chooseAudience {
-  state "Dialog" as Dialog
-  state "Saved" as Saved
-
-  [*] --> Dialog : Administrator selects Who can see it
-  Dialog --> Saved : System replaces the rules
-  Dialog --> [*] : Administrator cancels
-  Saved --> [*] : System shows the audience in the list
-
-  note on link
-    Administrator: chooses who
-    System: replaces the rules
-  end note
+  state "Eligiendo personas" as ChoosingPeople
+  state "Guardando las reglas" as SavingRules
+  state chosen <<choice>>
+  state "Audiencia guardada" as AudienceSet
+  state "Nadie lo ve" as NobodySees
+  [*] -down[bold]-> ChoosingPeople : Administrador: selecciona Quién puede verlo\no termina de editar (A1)
+  ChoosingPeople -down[bold]-> SavingRules : Administrador: guarda los cambios
+  ChoosingPeople -right[dotted]-> [*] : cerrar A3
+  SavingRules -down[bold]-> chosen : Sistema: sustituye las reglas
+  chosen -down[bold]-> AudienceSet : [alguien]
+  chosen -down[dashed]-> NobodySees : [nada elegido] A2
+  AudienceSet -down[bold]-> [*]
+  NobodySees -down-> [*]
 }
 
 @enduml

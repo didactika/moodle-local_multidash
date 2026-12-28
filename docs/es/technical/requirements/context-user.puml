@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+title Contexto - Usuario
+
+state "PANEL_EN_USO" as DASHBOARD_IN_USE
+state "ELECCION_CONSERVADA" as CHOICE_KEPT
+state "COPIA_EN_USO" as COPY_IN_USE
+state "LISTA_PERSONAL_ABIERTA" as PERSONAL_LIST_SHOWN
+
+[*] -down-> DASHBOARD_IN_USE : openDashboard
+DASHBOARD_IN_USE --> DASHBOARD_IN_USE : switchDashboard
+DASHBOARD_IN_USE -down-> COPY_IN_USE : makeOwnDashboard
+DASHBOARD_IN_USE -down-> PERSONAL_LIST_SHOWN : openOwnDashboards
+DASHBOARD_IN_USE -down-> CHOICE_KEPT : rememberChoice
+COPY_IN_USE -down-> [*]
+PERSONAL_LIST_SHOWN -down-> [*]
+CHOICE_KEPT -down-> [*]
+
+@enduml
