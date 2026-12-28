@@ -99,7 +99,7 @@ Every capability is checked in the system context.
 
 ### Privacy and backup
 
-- **Privacy:** the plugin stores the dashboards each person made, the dashboards a person was given by name, who last changed each dashboard, and each person's choices: the dashboard they use, whether it is remembered and the sections they folded. The Privacy API exports and deletes this data.
+- **Privacy:** the plugin stores the dashboards each person made, the dashboards a person was given by name, who last changed each dashboard, and each person's choices: the dashboard they use, whether it is remembered and the sections they folded. The Privacy API exports and deletes this data. Creating, changing and deleting a dashboard is also written to the log of the site, with who did it.
 - **Backup:** dashboards belong to the site or to a person, not to a course, so they are not part of course backups. Use **Export** and **Import** to copy them to another site.
 
 ## Development

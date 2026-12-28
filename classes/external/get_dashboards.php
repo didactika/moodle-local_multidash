@@ -71,7 +71,7 @@ class get_dashboards extends external_api {
         $context = \context_system::instance();
         self::validate_context($context);
         $scope = access::clean_scope($params['scope']);
-        require_capability(access::scope_capability($scope), $context);
+        access::require_scope($scope);
 
         return list_result::page($scope, $params['search'], $params['filter'], $params['page'], $params['perpage']);
     }

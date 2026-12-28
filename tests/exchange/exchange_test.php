@@ -258,6 +258,90 @@ final class exchange_test extends \advanced_testcase {
     }
 
     /**
+     * The format of a description is kept whether the file has its number as an integer or as a text.
+     */
+    public function test_description_format_is_kept(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        [$file] = $this->exported();
+        $file['dashboards'][0]['descriptionformat'] = (int) FORMAT_MARKDOWN;
+        $file['dashboards'][] = ['descriptionformat' => (string) FORMAT_PLAIN] + $file['dashboards'][0];
+        $file['dashboards'][] = ['descriptionformat' => [FORMAT_PLAIN]] + $file['dashboards'][0];
+
+        $created = (new importer(json_encode($file), access::SCOPE_SITE))->import([0, 1, 2], [], false);
+
+        $this->assertSame(
+            [(int) FORMAT_MARKDOWN, (int) FORMAT_PLAIN, (int) FORMAT_HTML],
+            array_map(static fn(dashboard $dashboard): int => $dashboard->descriptionformat, $created)
+        );
+    }
+
+    /**
+     * A value of a type that cannot be used takes the default, and the kind of an unknown rule is left for the page to escape.
+     */
+    public function test_values_of_a_wrong_type_take_the_default(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        [$file] = $this->exported();
+        foreach (['enabled', 'showtitle', 'showdescription'] as $field) {
+            $file['dashboards'][0][$field] = [];
+        }
+        $file['dashboards'][0]['layout']['drawer'] = [];
+        $file['dashboards'][0]['audience'] = [
+            ['type' => 'cohort', 'key' => ['example'], 'label' => ['example']],
+            ['type' => 'example & type', 'key' => '1', 'label' => 'Example'],
+        ];
+        $names = array_column($file['dashboards'][0]['blocks'], 'name');
+        foreach (['weight', 'visible', 'files'] as $field) {
+            $file['dashboards'][0]['blocks'][array_search('calendar_month', $names, true)][$field] = ['example'];
+        }
+
+        $importer = new importer(json_encode($file), access::SCOPE_SITE);
+        $plan = $importer->plan();
+        $this->assertTrue($plan['dashboards'][0]['enabled']);
+        $samename = get_string('import_warn_samename', 'local_multidash', 'Example study');
+        $this->assertSame(
+            [get_string('import_warn_type', 'local_multidash', 'example & type')],
+            array_values(array_diff($plan['dashboards'][0]['warnings'], [$samename]))
+        );
+        $this->assertFalse($plan['targets'][0]['found']);
+
+        $copy = $importer->import([0], [], false)[0];
+        $this->assertTrue($copy->showtitle);
+        $this->assertTrue($copy->showdescription);
+        $this->assertTrue($copy->layout->drawer);
+        $conditions = ['subpagepattern' => $copy->subpage(), 'blockname' => 'calendar_month'];
+        $block = $DB->get_record('block_instances', $conditions, '*', MUST_EXIST);
+        $this->assertSame(0, (int) $block->defaultweight);
+        $this->assertFalse($DB->record_exists('block_positions', ['blockinstanceid' => $block->id, 'visible' => 0]));
+    }
+
+    /**
+     * A target found on this site is shown with the name it has here, and one that is not found with the name of the file.
+     */
+    public function test_found_targets_have_the_name_of_this_site(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        [$file] = $this->exported();
+        foreach ($file['dashboards'][0]['audience'] as &$rule) {
+            $rule['label'] = 'Name on the other site';
+        }
+        unset($rule);
+        $file['dashboards'][0]['audience'][] = ['type' => 'cohort', 'key' => 'idnumber:example-gone', 'label' => 'Example gone'];
+        $studentrole = (int) \core\di::get(\moodle_database::class)->get_field('role', 'id', ['shortname' => 'student']);
+
+        $targets = (new importer(json_encode($file), access::SCOPE_SITE))->plan()['targets'];
+
+        $this->assertSame(
+            [(new \local_multidash\audience\type\role())->target_names([$studentrole])[$studentrole], 'Example cohort',
+                'Example gone'],
+            array_column($targets, 'label')
+        );
+    }
+
+    /**
      * Files that are not of dashboards, from a newer plugin, or with no dashboards or too many, are refused.
      *
      * @param string $content The file.

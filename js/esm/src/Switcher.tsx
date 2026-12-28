@@ -11,24 +11,10 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {useEffect} from 'react';
-import {requireAsync} from '@moodle/lms/core/amd';
 import {whilePending} from './engine/pending';
+import {report} from './engine/report';
 import {holdTooltipsToPointer} from './engine/tooltip';
 import {setRemember} from './repository';
-
-interface NotificationModule {
-    exception(error: unknown): void;
-}
-
-/**
- * Show what went wrong, as Moodle does.
- *
- * @param error The error.
- */
-const report = async(error: unknown): Promise<void> => {
-    const module = await requireAsync<NotificationModule | {default: NotificationModule}>('core/notification');
-    ('default' in module ? module.default : module).exception(error);
-};
 
 /**
  * Show the check on or off, with its link turning it the other way, for whoever opens it in a new tab.

@@ -13,14 +13,10 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect } from "react";
-import { requireAsync } from "@moodle/lms/core/amd";
 import { whilePending } from "./engine/pending";
+import { report } from "./engine/report";
 import { holdTooltipsToPointer } from "./engine/tooltip";
 import { setRemember } from "./repository";
-const report = /* @__PURE__ */ __name(async (error) => {
-  const module = await requireAsync("core/notification");
-  ("default" in module ? module.default : module).exception(error);
-}, "report");
 const show = /* @__PURE__ */ __name((item, on) => {
   item.setAttribute("aria-checked", String(on));
   const url = new URL(item.href);

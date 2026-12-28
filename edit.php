@@ -35,10 +35,7 @@ $scope = optional_param('scope', access::SCOPE_SITE, PARAM_ALPHA) === access::SC
 
 require_login(null, false);
 $context = context_system::instance();
-require_capability(access::scope_capability($scope), $context);
-if ($scope === access::SCOPE_OWN) {
-    require_capability('local/multidash:view', $context);
-}
+access::require_scope($scope);
 $site = $scope === access::SCOPE_SITE;
 
 $listurl = new moodle_url($site ? '/local/multidash/manage.php' : '/local/multidash/mine.php');

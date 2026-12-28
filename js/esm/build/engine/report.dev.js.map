@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "sources": ["../../src/engine/report.ts"],
+  "sourceRoot": "../../../../../../sources/public/local/multidash/js/esm/build",
+  "sourcesContent": ["/**\n * This file is part of Moodle - https://moodle.org/\n * Moodle is free software under the GNU General Public License, version 3 or later.\n *\n * Tells the person that something failed, with the dialog of Moodle for errors.\n *\n * @module     local_multidash/engine/report\n * @copyright  2026 Didactika.org\n * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later\n */\nimport {requireAsync} from '@moodle/lms/core/amd';\n\n/** The module of Moodle that shows errors. */\ninterface NotificationModule {\n    exception(error: unknown): void;\n}\n\n/**\n * Show what went wrong, as Moodle does.\n *\n * @param error The error.\n * @returns Resolves once it is shown.\n */\nexport const report = async(error: unknown): Promise<void> => {\n    const module = await requireAsync<NotificationModule | {default: NotificationModule}>('core/notification');\n    ('default' in module ? module.default : module).exception(error);\n};\n"],
+  "mappings": ";;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAUA,SAAQ,oBAAmB;AAapB,MAAM,SAAS,8BAAM,UAAkC;AAC1D,QAAM,SAAS,MAAM,aAAiE,mBAAmB;AACzG,GAAC,aAAa,SAAS,OAAO,UAAU,QAAQ,UAAU,KAAK;AACnE,GAHsB;",
+  "names": []
+}

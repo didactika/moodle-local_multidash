@@ -17,9 +17,11 @@ const PAGE = ['a', 'b'].map((id) => `<div data-region="local_multidash-section" 
 
 describe('FoldSections', () => {
     const setUserPreference = jest.fn();
+    const exception = jest.fn();
 
     beforeEach(() => {
         mockAmdModule('core_user/repository', {setUserPreference: setUserPreference.mockResolvedValue(undefined)});
+        mockAmdModule('core/notification', {exception});
         mockAmdModule('bootstrap', {});
         const page = document.createElement('div');
         page.innerHTML = PAGE;
@@ -45,5 +47,17 @@ describe('FoldSections', () => {
 
         expect(screen.getByText('Blocks a')).toBeVisible();
         await waitFor(() => expect(setUserPreference).toHaveBeenLastCalledWith('collapsed', null));
+    });
+
+    it('stays as it was left and says why when it cannot be kept', async() => {
+        const error = new Error('no');
+        setUserPreference.mockRejectedValue(error);
+        render(<FoldSections id={4} preference="collapsed" folded={{}} />);
+
+        fireEvent.click(screen.getByRole('button', {name: 'Section a'}));
+
+        await waitFor(() => expect(exception).toHaveBeenCalledWith(error));
+        expect(screen.getByText('Blocks a')).not.toBeVisible();
+        expect(screen.getByRole('button', {name: 'Section a'})).toHaveAttribute('aria-expanded', 'false');
     });
 });
