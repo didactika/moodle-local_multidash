@@ -68,7 +68,8 @@ $clear = static function () use ($DB, $manager, $store, &$ids): void {
     [$insql, $params] = $DB->get_in_or_equal($mine, SQL_PARAMS_NAMED);
     $records = $DB->get_fieldset_select(store::TABLE, 'id', "standard = 0 AND (ownerid $insql)", $params);
     [$insql, $params] = $DB->get_in_or_equal($mine, SQL_PARAMS_NAMED);
-    $records = array_merge($records, $DB->get_fieldset_select(store::TABLE, 'id', "ownerid IS NULL AND standard = 0 AND usermodified $insql", $params));
+    $own = "ownerid IS NULL AND standard = 0 AND usermodified $insql";
+    $records = array_merge($records, $DB->get_fieldset_select(store::TABLE, 'id', $own, $params));
     foreach ($records as $id) {
         $manager->delete($store->get((int) $id));
     }
@@ -173,14 +174,26 @@ if (!$DB->record_exists('assign', ['course' => $city])) {
 \core\session\manager::set_user(get_complete_user_data('id', $ids['mdmanager']));
 
 $blocks = new block_pages();
-$make = static function (string $name, string $description, ?int $ownerid, array $widths, array $contents, bool $welcome, bool $enabled) use ($manager, $blocks): dashboard {
+$make = static function (
+    string $name,
+    string $description,
+    ?int $ownerid,
+    array $widths,
+    array $contents,
+    bool $welcome,
+    bool $enabled
+) use (
+    $manager,
+    $blocks
+): dashboard {
     $dashboard = $manager->create((object) [
         'name' => $name,
         'description' => "<p>$description</p>",
         'descriptionformat' => FORMAT_HTML,
         'enabled' => $enabled,
     ], $ownerid, manager::START_EMPTY);
-    $dashboard = $manager->set_sections($dashboard, array_map(static fn(array $columns): array => ['id' => '', 'widths' => $columns], $widths));
+    $sections = array_map(static fn(array $columns): array => ['id' => '', 'widths' => $columns], $widths);
+    $dashboard = $manager->set_sections($dashboard, $sections);
     if ($welcome) {
         $blocks->add_welcome($dashboard);
     }
@@ -191,15 +204,43 @@ $make = static function (string $name, string $description, ?int $ownerid, array
     return $dashboard;
 };
 
-$study = $make('Study', 'Your courses and what is due.', null, [[12], [8, 4]],
-    [['myoverview', 1, 0], ['timeline', 1, 1], ['calendar_upcoming', null, 0]], true, true);
-$teaching = $make('Teaching', 'The courses you teach and what needs grading.', null, [[6, 6]],
-    [['myoverview', 0, 0], ['timeline', 0, 1]], false, true);
+$study = $make(
+    'Study',
+    'Your courses and what is due.',
+    null,
+    [[12], [8, 4]],
+    [['myoverview', 1, 0], ['timeline', 1, 1], ['calendar_upcoming', null, 0]],
+    true,
+    true
+);
+$teaching = $make(
+    'Teaching',
+    'The courses you teach and what needs grading.',
+    null,
+    [[6, 6]],
+    [['myoverview', 0, 0], ['timeline', 0, 1]],
+    false,
+    true
+);
 $make('Scholarships', 'Calls, dates and documents.', null, [[12]], [['calendar_upcoming', 0, 0]], true, false);
-$campus = $make('Campus', 'News and events of the campus.', null, [[8, 4]],
-    [['calendar_month', 0, 0], ['calendar_upcoming', 0, 1]], false, true);
-$make('My week', 'What I plan to finish this week.', $ids['mdstudent'], [[6, 6]],
-    [['timeline', 0, 0], ['calendar_month', 0, 1]], false, true);
+$campus = $make(
+    'Campus',
+    'News and events of the campus.',
+    null,
+    [[8, 4]],
+    [['calendar_month', 0, 0], ['calendar_upcoming', 0, 1]],
+    false,
+    true
+);
+$make(
+    'My week',
+    'What I plan to finish this week.',
+    $ids['mdstudent'],
+    [[6, 6]],
+    [['timeline', 0, 0], ['calendar_month', 0, 1]],
+    false,
+    true
+);
 
 $manager->assign($study, new audience(['cohort' => [$cohorts['md-northfield']]]));
 $manager->assign($teaching, new audience(['user' => [$ids['mdteacher'], $ids['mdmanager']]]));
