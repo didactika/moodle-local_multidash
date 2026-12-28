@@ -20,9 +20,9 @@ Design: [README](../../../design/use-cases/orderDashboards/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `move_dashboard::execute` | web service | `classes/external/move_dashboard.php:54` | yes |
-| `manager::move` | method | `classes/dashboard/manager.php:157` | yes |
-| `store::move` | method | `classes/dashboard/store.php:291` | yes |
-| `access::require_order` | method | `classes/access.php:267` | yes |
+| `manager::move` | method | `classes/dashboard/manager.php:166` | yes |
+| `store::move` | method | `classes/dashboard/store.php:292` | yes |
+| `access::require_order` | method | `classes/access.php:282` | yes |
 | `Dashboards` | React component | `js/esm/src/Dashboards.tsx:183` | yes |
 | `startDrag` | function | `js/esm/src/engine/dragsort.ts:58` | yes |
 

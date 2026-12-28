@@ -20,9 +20,10 @@ Design: [README](../../../design/use-cases/duplicateDashboard/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `duplicate_dashboard::execute` | web service | `classes/external/duplicate_dashboard.php:52` | yes |
-| `manager::duplicate` | method | `classes/dashboard/manager.php:169` | yes |
+| `manager::duplicate` | method | `classes/dashboard/manager.php:178` | yes |
 | `block_pages::copy` | method | `classes/dashboard/block_pages.php:40` | yes |
 | `Dashboards` | React component | `js/esm/src/Dashboards.tsx:43` | yes |
+| `dashboard_created` | event | `classes/event/dashboard_created.php:26` | yes |
 
 ## Tests
 
@@ -33,3 +34,4 @@ Design: [README](../../../design/use-cases/duplicateDashboard/README.md)
 | A person changes only their own | RN-007 | `tests/external/dashboards_test.php:83` | passing |
 | The standard dashboard is protected | RN-006 | `tests/manager_test.php:120` | passing |
 | A change that fails is said and the list stays as it was | A1 | `js/esm/tests/Dashboards.test.tsx:194` | passing |
+| The log of the site is told of each change | RN-018 | `tests/manager_test.php:238` | passing |

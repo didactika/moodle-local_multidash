@@ -17,6 +17,7 @@ package "local_multidash" {
   component "Dashboards\nclasses/dashboard" as dashboards
   component "Audience\nclasses/audience" as audience
   interface "audience_types" as hook
+  component "Events\nclasses/event" as changes
 }
 package "Moodle" {
   component "Hooks and events" as events
@@ -40,6 +41,8 @@ exchange -down-> audience
 dashboards -right-> audience
 dashboards -down-> blocks
 dashboards -down-> db
+dashboards -down-> changes
+changes -down-> events
 audience -down-> prefs
 audience -down-> db
 hook -up- audience : offers

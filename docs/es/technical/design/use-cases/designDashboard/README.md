@@ -22,9 +22,10 @@ Análisis: [README](../../../analysis/use-cases/designDashboard/README.md)
 | `save_design::execute` | servicio web | `classes/external/save_design.php:69` |
 | `style::clean` | método | `classes/dashboard/style.php:50` |
 | `style::colour` | método | `classes/dashboard/style.php:79` |
-| `manager::update` | método | `classes/dashboard/manager.php:101` |
+| `manager::update` | método | `classes/dashboard/manager.php:108` |
 | `EditTools` (`keepDesign`) | componente de React | `js/esm/src/EditTools.tsx:212` |
 | `DesignPanel` | componente de React | `js/esm/src/components/edit/DesignPanel.tsx:192` |
+| `dashboard_updated` | evento | `classes/event/dashboard_updated.php:26` |
 
 ## Secuencia
 
@@ -41,3 +42,4 @@ Análisis: [README](../../../analysis/use-cases/designDashboard/README.md)
 | Tabla o entidad | Operación |
 | --- | --- |
 | `local_multidash_dash` | actualización (`showtitle`, `showdescription`, `surface`, `density`, `accent`, `width`, `drawer`) |
+| Registro del sitio | creación (`dashboard_updated`) |

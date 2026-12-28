@@ -20,9 +20,10 @@ Diseño: [README](../../../design/use-cases/changeDashboardStatus/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `set_enabled::execute` | servicio web | `classes/external/set_enabled.php:54` | sí |
-| `access::can_toggle` | método | `classes/access.php:240` | sí |
-| `manager::set_enabled` | método | `classes/dashboard/manager.php:147` | sí |
+| `access::can_toggle` | método | `classes/access.php:255` | sí |
+| `manager::set_enabled` | método | `classes/dashboard/manager.php:156` | sí |
 | `Dashboards` | componente de React | `js/esm/src/Dashboards.tsx:43` | sí |
+| `dashboard_updated` | evento | `classes/event/dashboard_updated.php:26` | sí |
 
 ## Pruebas
 
@@ -33,3 +34,4 @@ Diseño: [README](../../../design/use-cases/changeDashboardStatus/README.md)
 | El panel estándar está protegido | A1 | `tests/manager_test.php:120` | pasa |
 | Un panel personal está siempre activado | RN-017 | `tests/external/dashboards_test.php:202` | pasa |
 | Un cambio que falla se avisa y la lista queda como estaba | A2 | `js/esm/tests/Dashboards.test.tsx:194` | pasa |
+| El registro del sitio recibe cada cambio | RN-018 | `tests/manager_test.php:238` | pasa |

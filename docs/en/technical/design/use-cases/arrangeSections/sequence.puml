@@ -10,6 +10,7 @@ participant "manager" as manager
 participant "layout" as layout
 participant "block_pages" as blocks
 database "Moodle database" as db
+participant "Moodle log" as log
 
 opt A1, A3 12 sections, or only one
   tools -> tools : adding or removing disabled
@@ -25,6 +26,7 @@ layout --> manager : moves
 manager -> db : sections
 manager -> blocks : relocate(moves)
 blocks -> db : region of each block
+manager -> log : dashboard_updated
 alt saved
   ws --> tools : sections as kept
   tools --> A : the layout

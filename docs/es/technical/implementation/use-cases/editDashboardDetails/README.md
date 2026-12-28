@@ -21,13 +21,15 @@ Diseño: [README](../../../design/use-cases/editDashboardDetails/README.md)
 | --- | --- | --- | --- |
 | `details_form::process_dynamic_submission` | formulario | `classes/form/details_form.php:93` | sí |
 | `details_form::validation` | método | `classes/form/details_form.php:64` | sí |
-| `manager::update` | método | `classes/dashboard/manager.php:101` | sí |
-| `store::update` | método | `classes/dashboard/store.php:265` | sí |
+| `manager::update` | método | `classes/dashboard/manager.php:108` | sí |
+| `store::update` | método | `classes/dashboard/store.php:266` | sí |
 | `showModalForm` | función | `js/esm/src/engine/modalform.ts:63` | sí |
+| `dashboard_updated` | evento | `classes/event/dashboard_updated.php:26` | sí |
 
 ## Pruebas
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
 | El nombre y la descripción se cambian en un diálogo sobre el panel | flujo principal | `tests/behat/dashboards.feature:106` | pasa |
+| El registro del sitio recibe cada cambio | RN-018 | `tests/manager_test.php:238` | pasa |
 | Sin prueba automática | A1, A2 |  | sin ejecutar |

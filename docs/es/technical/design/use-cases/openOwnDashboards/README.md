@@ -19,7 +19,7 @@ Análisis: [README](../../../analysis/use-cases/openOwnDashboards/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `mine.php` | página | `mine.php:44` |
+| `mine.php` | página | `mine.php:43` |
 | `get_dashboards::execute` | servicio web | `classes/external/get_dashboards.php:62` |
 | `store::matching` | método | `classes/dashboard/store.php:109` |
 | `Dashboards` | componente de React | `js/esm/src/Dashboards.tsx:43` |
@@ -32,7 +32,7 @@ Análisis: [README](../../../analysis/use-cases/openOwnDashboards/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `local_multidash_get_dashboards` | `scope` = `own`, `search`, `page`, `perpage` | `rows`, `total`, `page`, `counts`, `exportable` | falta `local/multidash:manageown` |
+| `local_multidash_get_dashboards` | `scope` = `own`, `search`, `page`, `perpage` | `rows`, `total`, `page`, `counts`, `exportable` | falta `local/multidash:manageown` o `local/multidash:view` |
 
 ## Datos que toca
 

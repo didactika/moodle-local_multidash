@@ -20,10 +20,11 @@ Diseño: [README](../../../design/use-cases/chooseAudience/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `audience_form::process_dynamic_submission` | formulario | `classes/form/audience_form.php:109` | sí |
-| `manager::assign` | método | `classes/dashboard/manager.php:132` | sí |
+| `manager::assign` | método | `classes/dashboard/manager.php:140` | sí |
 | `assignment_store::set` | método | `classes/audience/assignment_store.php:53` | sí |
 | `registry::types` | método | `classes/audience/type/registry.php:38` | sí |
 | `showModalForm` | función | `js/esm/src/engine/modalform.ts:63` | sí |
+| `dashboard_updated` | evento | `classes/event/dashboard_updated.php:26` | sí |
 
 ## Pruebas
 
@@ -33,4 +34,5 @@ Diseño: [README](../../../design/use-cases/chooseAudience/README.md)
 | Los paneles disponibles con cada tipo de audiencia | RN-003 | `tests/resolver_test.php:46` | pasa |
 | El panel estándar está protegido | RN-006 | `tests/manager_test.php:120` | pasa |
 | Solo se ofrecen los roles que alguien tiene | flujo principal | `tests/audience/role_test.php:45` | pasa |
+| El registro del sitio recibe cada cambio | RN-018 | `tests/manager_test.php:238` | pasa |
 | Sin prueba automática | A2, A3 |  | sin ejecutar |

@@ -20,13 +20,14 @@ Analysis: [README](../../../analysis/use-cases/arrangeSections/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `save_sections::execute` | web service | `classes/external/save_sections.php:57` |
-| `manager::set_sections` | method | `classes/dashboard/manager.php:122` |
+| `manager::set_sections` | method | `classes/dashboard/manager.php:130` |
 | `layout::relocations` | method | `classes/dashboard/layout.php:209` |
 | `section::clean_widths` | method | `classes/dashboard/section.php:118` |
 | `block_pages::relocate` | method | `classes/dashboard/block_pages.php:212` |
 | `EditTools` (`keep`) | React component | `js/esm/src/EditTools.tsx:178` |
 | `SectionTools` | React component | `js/esm/src/components/edit/SectionTools.tsx:56` |
 | `ResizeHandle` | React component | `js/esm/src/components/edit/ResizeHandle.tsx:48` |
+| `dashboard_updated` | event | `classes/event/dashboard_updated.php:26` |
 
 ## Sequence
 
@@ -44,3 +45,4 @@ Analysis: [README](../../../analysis/use-cases/arrangeSections/README.md)
 | --- | --- |
 | `local_multidash_dash` | update (`sections`) |
 | `block_instances`, `block_positions` | update (region of the moved blocks) |
+| Log of the site | create (`dashboard_updated`) |
