@@ -30,7 +30,7 @@ $functions = [
         'description' => 'The dashboards of the site, or the ones the person made.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/multidash:managesite, local/multidash:manageown, local/multidash:viewothers',
+        'capabilities' => 'local/multidash:managesite, local/multidash:manageown, local/multidash:view, local/multidash:viewothers',
     ],
     'local_multidash_set_enabled' => [
         'classname' => \local_multidash\external\set_enabled::class,
