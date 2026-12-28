@@ -1,0 +1,60 @@
+---
+title: Arrange sections and columns
+summary: Add, move, split and remove sections, change the width of columns and place the blocks.
+order: 20
+---
+
+For managers, and for people who arrange dashboards of their own. Open the dashboard and turn **Edit mode** on, or select **Edit** in its row of the list. Read [Sections, columns and blocks](page:concepts/sections-columns-and-blocks) for the limits and for what happens to the blocks.
+
+<Screenshot src="asset:en/edit-mode.png" alt="A dashboard in edit mode with the bar (1), the tools of a section (2), Add a block (3), Add a section (4) and the line between columns (5)" caption="Edit mode." url="/local/multidash/view.php" />
+
+1. The bar of the dashboard: **Design**, **Name and description**, **Who can see it** (dashboards of the site, with `local/multidash:assign`) and **Done**. While nobody can see the dashboard, **Done** is called **Next: who can see it**.
+2. The tools of a section: the handle to move it (drag it, or focus it and press the up and down arrow keys), **Columns** and the button to remove it.
+3. **Add a block** puts a block of Moodle in a column.
+4. **Add a section** adds a section at that place.
+5. The line between two columns changes their width: drag it, or focus it and press the left and right arrow keys.
+
+Every change to sections and columns is saved at once.
+
+## Add a section
+
+1. Select **Add a section** (1) where the section has to go.
+2. Choose its columns. A dashboard has at most 12 sections; when it is full, the button is disabled.
+
+<Screenshot src="asset:en/insert.png" alt="The menu of Add a section (1), open, with the splits a new section can have" caption="A new section starts with the columns you choose." url="/local/multidash/view.php" />
+
+The video adds a section with two equal columns.
+
+1. Turn **Edit mode** on.
+2. Select **Add a section**.
+3. Choose **Two equal columns**.
+
+<video controls preload="metadata" width="1024" height="640" poster="asset:en/arrange-poster.png" aria-label="Turn on edit mode, select Add a section and choose Two equal columns"><source src="asset:en/arrange.mp4" type="video/mp4" /><a href="asset:en/arrange.mp4">Video: add a section</a></video>
+
+## Change the columns of a section
+
+1. Select **Columns** (1) in the tools of the section and choose a split.
+2. Check **Keep empty columns** (2) to make a column with no blocks keep its room out of edit mode, instead of giving it to the other columns.
+
+<Screenshot src="asset:en/columns.png" alt="The Columns menu of a section (1), open, with the splits offered and the check Keep empty columns (2)" caption="Choose a split." url="/local/multidash/view.php" />
+
+When a section gets fewer columns, the blocks of the columns that are gone move to the last column left.
+
+## Remove a section
+
+1. Select the remove button in the tools of the section.
+2. Select **Remove** (1). The dialog says where the blocks of the section go: to the section above, or to the section below when it is the first one.
+
+<Screenshot src="asset:en/remove-section.png" alt="The dialog Remove Section 1, which says its blocks move to the section below, with the button Remove (1)" caption="Removing a section never deletes its blocks." url="/local/multidash/view.php" />
+
+The remove button is disabled while the dashboard has only one section.
+
+## Add and move blocks
+
+Blocks are added and moved as on any page of Moodle: **Add a block** in a column, drag a block by its move handle or use **Move** in its menu, and configure, hide or delete it with its menu. With the block drawer on, blocks can also go to the drawer.
+
+## Check the result
+
+Select **Done** to see the dashboard as people see it. From the list, **Preview** shows any dashboard without changing which one you use.
+
+<Screenshot src="asset:en/preview.png" alt="A dashboard shown as a preview, with a notice on top that says it is not one of the dashboards you use" caption="A preview of a dashboard." url="/local/multidash/view.php" />

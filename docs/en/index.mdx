@@ -6,12 +6,21 @@ order: 1
 
 Multiple dashboards (`local_multidash`) is a Moodle local plugin that replaces the single Dashboard of Moodle with as many dashboards as the site needs. A dashboard is a page of blocks with a name, a layout of sections and columns, and a design. Administrators prepare dashboards for students, teachers, a cohort or a list of people; each person opens the one meant for them and changes to any other they can see. People can also make dashboards of their own.
 
-<Screenshot src="asset:view.webp" alt="A dashboard called Study, with its description, the Change dashboard button and two sections of blocks: Welcome on top, Course overview and Timeline under it" caption="A dashboard with two sections: one column on top and two columns under it." url="/my/" />
+<Screenshot src="asset:en/home.png" alt="The dashboard Study, with its description, the Change dashboard button, the Welcome block and, under it, Course overview and Timeline" caption="A dashboard with two sections: one column on top and two columns under it." url="/my/" />
 
 The name of the dashboard is the title of the page, with its description under it. **Change dashboard** opens another dashboard the person can see, and the button at the right edge opens the block drawer, where Moodle keeps blocks at the side of the page.
 
 > [!NOTE]
 > The standard Dashboard of Moodle is kept. It appears in the list as **Moodle dashboard**, each person still arranges it as before, and whoever has no other dashboard keeps it. Uninstalling the plugin leaves it as it was.
+
+## Who it is for
+
+- **Everyone** uses the dashboards, changes between them and, where the site allows it, makes their own.
+- **Managers** prepare the dashboards of the site and choose who sees them.
+- **Administrators** install the plugin, set its options and give permissions.
+- **Developers** add kinds of audience and call the web services.
+
+The plugin runs on Moodle 4.5 to 5.3: see [Compatibility](page:reference/compatibility).
 
 ## Find your way
 
@@ -19,9 +28,9 @@ Pick the route that matches what you want to do. Each one lists the pages to rea
 
 <div class="d-paths">
 <Path title="I use the dashboards" icon="dashboard-rounded" time="5 min" goal="Change between your dashboards, keep the one you like and make your own." pages={['guides/use-your-dashboards', 'guides/your-own-dashboards']} />
-<Path title="I prepare dashboards for others" icon="admin-panel-settings-rounded" time="25 min" goal="Install the plugin, create a dashboard, give it blocks and a layout, and choose who sees it." pages={['getting-started/installation', 'getting-started/quick-start', 'guides/create-a-dashboard', 'guides/arrange-sections', 'guides/design', 'guides/choose-who-sees-it', 'guides/manage-the-list']} />
-<Path title="I move dashboards between sites" icon="sync-alt-rounded" time="10 min" goal="Export dashboards from one site and import them in another." pages={['guides/import-and-export', 'reference/file-format']} />
-<Path title="I build on it or review it" icon="code-rounded" time="40 min" goal="Understand how a dashboard is chosen, how its blocks are kept and how the plugin is built." pages={['concepts/who-sees-which-dashboard', 'concepts/sections-columns-and-blocks', 'reference/extend-audiences', 'reference/web-services', 'technical/index']} />
+<Path title="I prepare dashboards for others" icon="admin-panel-settings-rounded" time="25 min" goal="Install the plugin, create a dashboard, give it blocks and a layout, and choose who sees it." pages={['getting-started/installation', 'getting-started/quick-start', 'guides/managers/create-a-dashboard', 'guides/managers/arrange-sections', 'guides/managers/design', 'guides/managers/choose-who-sees-it', 'guides/managers/manage-the-list']} />
+<Path title="I move dashboards between sites" icon="sync-alt-rounded" time="10 min" goal="Export dashboards from one site and import them in another." pages={['guides/managers/import-and-export', 'reference/file-format']} />
+<Path title="I build on it or review it" icon="code-rounded" time="40 min" goal="Understand how a dashboard is chosen, how its blocks are kept and how the plugin is built." pages={['concepts/who-sees-which-dashboard', 'concepts/sections-columns-and-blocks', 'guides/developers/add-kinds-of-audience', 'reference/web-services', 'technical/index']} />
 </div>
 
 ## How this documentation is organised
@@ -30,7 +39,7 @@ Pick the route that matches what you want to do. Each one lists the pages to rea
   <Feature icon="rocket-launch-rounded" title="Getting started" href="page:getting-started/installation">Install the plugin and prepare a first dashboard.</Feature>
   <Feature icon="lightbulb-rounded" title="Concepts" href="page:concepts/who-sees-which-dashboard">Which dashboard each person sees, and how sections, columns and blocks fit together.</Feature>
   <Feature icon="task-alt-rounded" title="Guides" href="page:guides/use-your-dashboards">One task per page, with numbered screenshots.</Feature>
-  <Feature icon="menu-book-rounded" title="Reference" href="page:reference/settings-and-capabilities">Settings, capabilities, the file format, the web services and the hook.</Feature>
+  <Feature icon="menu-book-rounded" title="Reference" href="page:reference/settings">Settings, permissions, privacy, the file format, the web services and compatibility.</Feature>
   <Feature icon="schema-rounded" title="Technical documentation" href="page:technical">The domain model, use cases, analysis, design and a map to the code.</Feature>
 </FeatureGrid>
 

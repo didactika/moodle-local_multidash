@@ -1,0 +1,46 @@
+{
+  "name": "role-capability",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/admin/roles/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "tr:has-text(\"Dashboard author\") a[href*=\"action=edit\"]"
+    },
+    {
+      "action": "fill",
+      "selector": "#defineroletablecapabilitysearch",
+      "value": "multidash"
+    },
+    {
+      "action": "press",
+      "selector": "#defineroletablecapabilitysearch",
+      "key": "End"
+    },
+    {
+      "action": "pause",
+      "ms": 1500
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "padding": {
+    "bottom": 0
+  },
+  "crop": [
+    "#defineroletablecapabilitysearch",
+    "tr:has(.cap-name:text-is(\"local/multidash:assign\"))",
+    "tr:has(.cap-name:text-is(\"local/multidash:viewothers\"))"
+  ],
+  "callouts": [
+    {
+      "selector": "tr:has(.cap-name:text-is(\"local/multidash:manageown\")) td.allow label",
+      "side": "right"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "import-file",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdmanager",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-action=import]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show .fp-btn-choose, .modal.show .fp-btn-add, .modal.show .filepicker-filename input[type=button], .modal.show input[type=button]"
+    },
+    {
+      "action": "click",
+      "selector": ".modal.show input[type=button][name$=\"choose\"], .modal.show .fp-btn-choose, .modal.show .filemanager input[type=button], .modal.show input[type=button]"
+    },
+    {
+      "action": "click",
+      "selector": {
+        "en": ".file-picker .fp-repo:has-text(\"Private files\")",
+        "es": ".file-picker .fp-repo:has-text(\"Archivos privados\")"
+      }
+    },
+    {
+      "action": "click",
+      "selector": ".file-picker .fp-file:has-text(\"dashboards-example.json\")"
+    },
+    {
+      "action": "click",
+      "selector": ".file-picker .fp-select-confirm"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": ".modal.show .modal-content",
+  "callouts": [
+    {
+      "selector": ".modal.show .modal-content .filepicker-filelist, .modal.show .modal-content .filepicker-container",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show .modal-content .modal-footer .btn-primary",
+      "side": "bottom"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  }
+}

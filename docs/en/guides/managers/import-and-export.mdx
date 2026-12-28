@@ -1,0 +1,60 @@
+---
+title: Import and export dashboards
+summary: Copy dashboards, with their blocks, design and audience, from one site to another.
+order: 60
+---
+
+For managers and whoever else has `local/multidash:import` and `local/multidash:managesite`. A file of dashboards holds what is needed to create them again: the name, the description, the sections and columns, the design, the blocks with their settings and, for dashboards of the site, who can see them. It is a JSON file; see [File format](page:reference/file-format).
+
+## Export
+
+- **Export all**, on top of **Site dashboards** or **My dashboards**, saves every dashboard of that list.
+- **Export**, in **More actions** of a row, saves one dashboard.
+
+The file is called after the dashboard, or *dashboards* when it holds several, followed by the date, such as `study-20261209.json`. **Moodle dashboard** is never exported.
+
+> [!NOTE]
+> Files used by blocks, such as the images of a Text block, cannot travel in the file. The import says which blocks had files, so that they are added again.
+
+## Import
+
+**Import** is on top of **Site dashboards**, and on top of **My dashboards** for whoever may also make their own. It opens a dialog with three steps: **File**, **Review** and **Result**.
+
+### 1. File
+
+1. Choose the file (1), up to 4 MB and with up to 50 dashboards.
+2. Select **Read the file** (2). Nothing is created yet.
+
+<Screenshot src="asset:en/import-file.png" alt="The first step of the import, with the chosen file dashboards-example.json (1) and the button Read the file (2)" caption="Choose a file of dashboards." url="/local/multidash/manage.php" />
+
+### 2. Review
+
+1. Clear the check of a dashboard (1) to leave it out.
+2. Read the warnings (2) of each dashboard.
+3. Under **Not found on this site**, choose what replaces a role, cohort or person this site does not have (3), or **Leave out**.
+4. Turn **Enable the dashboards now** on (4) if they should be seen at once. Off, they are created disabled.
+5. Select **Import**, with the number of dashboards chosen (5).
+
+<Screenshot src="asset:en/import-review.png" alt="The review step with a dashboard check (1), its warnings (2), a missing cohort (3), Enable the dashboards now (4) and Import (5)" caption="Check what will not come across as it was." url="/local/multidash/manage.php" />
+
+A block is left out with a warning when it is not installed on this site, when you could not add it by hand, or when it is a second one of a block a page has only one of. A block that had files needs them added again. A dashboard with the same name as one of this site is kept next to it. A role is found by its short name, a cohort by its ID (or its name when it has none) and a person by their username. A dashboard left without anyone is created, but nobody sees it until you choose who can. **Choose another file** goes back to the first step.
+
+### 3. Result
+
+The last step says how many dashboards were created, their names, and whether they are disabled. The new dashboards go to the end of the list.
+
+<Screenshot src="asset:en/import-result.png" alt="The result of the import, with the number of dashboards created and their names" caption="The dashboards created." url="/local/multidash/manage.php" />
+
+## What is left out
+
+| In the file | On import |
+|---|---|
+| A block not installed on this site | Left out, with a warning |
+| A block you may not add, or a second one of a block a page has only one of | Left out, with a warning |
+| The files of a block | Not in the file; add them again |
+| A role, cohort or person this site does not have | Replaced or left out, as you choose |
+| A kind of audience no plugin of this site offers | Left out, with a warning |
+| Who could see a personal dashboard | Personal dashboards are only for whoever imports them |
+| Who can see, when you may not choose it | Left empty: someone with `local/multidash:assign` chooses it later |
+
+A file exported by a newer version of the plugin is refused: update this site first.

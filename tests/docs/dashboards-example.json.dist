@@ -1,0 +1,41 @@
+{
+    "format": "local_multidash",
+    "version": 1,
+    "exported": 1796000000,
+    "dashboards": [
+        {
+            "name": "Library",
+            "description": "<p>Loans, opening hours and study rooms.</p>",
+            "descriptionformat": 1,
+            "enabled": true,
+            "showtitle": true,
+            "showdescription": true,
+            "layout": {"sections": [{"id": "main", "widths": [8, 4]}], "drawer": true, "width": "full"},
+            "audience": [{"type": "cohort", "key": "example-evening", "label": "Northfield evening group"}],
+            "blocks": [
+                {"name": "calendar_month", "region": "md-main-a", "weight": 0, "visible": true, "config": null, "files": false},
+                {"name": "example_loans", "region": "md-main-b", "weight": 0, "visible": true, "config": null, "files": false}
+            ],
+            "surface": "outlined",
+            "density": "comfortable",
+            "accent": "primary"
+        },
+        {
+            "name": "Exams",
+            "description": "<p>Exam dates and rooms.</p>",
+            "descriptionformat": 1,
+            "enabled": true,
+            "showtitle": true,
+            "showdescription": true,
+            "layout": {"sections": [{"id": "main", "widths": [6, 6]}], "drawer": false, "width": "full"},
+            "audience": [{"type": "role", "key": "student", "label": "Student"}],
+            "blocks": [
+                {"name": "timeline", "region": "md-main-a", "weight": 0, "visible": true, "config": null, "files": false},
+                {"name": "calendar_upcoming", "region": "md-main-b", "weight": 0, "visible": true, "config": null, "files": false}
+            ],
+            "surface": "theme",
+            "density": "comfortable",
+            "accent": "primary"
+        }
+    ]
+}

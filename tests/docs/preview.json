@@ -1,0 +1,21 @@
+{
+  "name": "preview",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdmanager",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "tr:has(a:text-is(\"Scholarships\")) [data-action=\"t/preview\"]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ]
+}

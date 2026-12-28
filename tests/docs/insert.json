@@ -1,0 +1,43 @@
+{
+  "name": "insert",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdmanager",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/view.php?lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "input[name=\"setmode\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=local_multidash-section-tools], [data-region=local_multidash-section-bar]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-focus=insert] >> nth=1"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "[data-menu=insert] .dropdown-menu.show",
+    "[data-focus=insert] >> nth=1"
+  ],
+  "callouts": [
+    {
+      "selector": "[data-focus=insert] >> nth=1",
+      "side": "right"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

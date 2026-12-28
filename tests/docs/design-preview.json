@@ -1,0 +1,54 @@
+{
+  "name": "design-preview",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdmanager",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/view.php?lang={lang}",
+  "output": "video",
+  "viewport": {
+    "width": 1024,
+    "height": 640
+  },
+  "actions": [
+    {
+      "action": "click",
+      "selector": "input[name=\"setmode\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-action=local_multidash-design]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-action=local_multidash-design]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=local_multidash-design]"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=local_multidash-design] [data-key=surface][data-value=outlined]"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=local_multidash-design] [data-key=density][data-value=compact]"
+    },
+    {
+      "action": "click",
+      "selector": "[data-region=local_multidash-design] [data-action=design-save]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "pause",
+      "ms": 1500
+    }
+  ]
+}

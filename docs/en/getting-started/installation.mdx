@@ -1,21 +1,31 @@
 ---
 title: Installation
-summary: Requirements, and how to install the plugin from a release or from Git.
+summary: Requirements, and how to install, update and remove the plugin.
 order: 10
 ---
 
-**Requirements:** Moodle 4.5 to 5.2, with the PHP version your Moodle release requires, and a theme based on Boost. Moodle 5.3 has a line of its own with the same features.
+This page is for site administrators.
+
+## Requirements
+
+Moodle 4.5 to 5.2, with the PHP version your Moodle release requires, and a theme based on Boost. Moodle 5.3 has a line of its own with the same features.
 
 | Moodle | Branch | Releases |
 |---|---|---|
 | 4.5 to 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
 | 5.3 | `main` | `X.Y.Z-m503` |
 
-<Tabs>
-  <TabItem label="From a release">
-    Download the latest release ZIP, go to **Site administration > Plugins > Install plugins**, upload the file and follow the prompts.
-  </TabItem>
-  <TabItem label="From Git">
+## Install from a release
+
+1. Download the release ZIP for your Moodle version. Go to **Site administration > Plugins > Install plugins** and select **Choose a file...** (1) to pick the ZIP.
+2. Select **Install plugin from the ZIP file** (2) and follow the prompts.
+
+<Screenshot src="asset:en/install-zip.png" alt="The plugin installer with the Choose a file button (1) and the Install plugin from the ZIP file button (2)" caption="Install from a ZIP file." url="/admin/tool/installaddon/index.php" />
+
+## Install from Git
+
+The plugin goes in `local/multidash` on Moodle 4.5 and 5.0, and in `public/local/multidash` on Moodle 5.1 and 5.2, which serve their code from the `public` folder.
+
 ```bash
 cd /path/to/moodle
 # Moodle 4.5 and 5.0
@@ -24,17 +34,31 @@ git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_multida
 git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_multidash.git public/local/multidash
 php admin/cli/upgrade.php
 ```
-  </TabItem>
-</Tabs>
 
 ## What the installation does
 
 - It adds the category **Site administration > Appearance > Multiple dashboards**, with the pages **Site dashboards**, **All dashboards** and **Settings**.
 - It lists the standard Dashboard of Moodle as **Moodle dashboard**, enabled for everyone. Nothing changes for anyone until a dashboard of the site is enabled and given to some people.
-- It gives the capabilities to the roles in the table of [Settings and capabilities](page:reference/settings-and-capabilities#capabilities): every authenticated user may use and change between the dashboards they are given; managers may prepare them.
+- It gives the capabilities to the roles listed in [Permissions](page:reference/permissions): every authenticated user may use and change between the dashboards they are given; managers may prepare them.
 
-The next step is to [prepare a first dashboard](page:getting-started/quick-start).
+## Update
 
-## Uninstall
+1. Replace the files of the plugin with those of the new release, by uploading its ZIP as above or with `git pull` in the plugin folder.
+2. Finish the upgrade in **Site administration** or with `php admin/cli/upgrade.php`.
 
-Uninstalling deletes the dashboards of the plugin, their blocks, who could see them and what each person chose, such as the dashboard they were using and the sections they folded. The standard Dashboard of Moodle, and what each person put on it, stay as they were.
+## Remove
+
+> [!CAUTION]
+> Uninstalling deletes the dashboards of the plugin, their blocks, who could see them and what each person chose, such as the dashboard they were using and the sections they folded. It cannot be undone.
+
+1. Go to **Site administration > Plugins > Plugins overview**, find **Multiple dashboards** and select **Uninstall** (1).
+2. Read the warning and select **Continue**.
+3. Delete the folder `local/multidash`, or `public/local/multidash` on Moodle 5.1 and 5.2.
+
+<Screenshot src="asset:en/uninstall.png" alt="The row of Multiple dashboards in the plugins overview, with the Uninstall link (1)" caption="Remove the plugin." url="/admin/plugins.php" />
+
+The standard Dashboard of Moodle, and what each person put on it, stay as they were.
+
+## Next step
+
+[Create a first dashboard](page:getting-started/quick-start).

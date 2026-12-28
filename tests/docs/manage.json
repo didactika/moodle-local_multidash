@@ -1,0 +1,38 @@
+{
+  "name": "manage",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdmanager",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "#page-header",
+    "#region-main"
+  ],
+  "callouts": [
+    {
+      "selector": "[data-region=page-header] a.btn-primary",
+      "side": "left"
+    },
+    {
+      "selector": "[data-action=search]"
+    },
+    {
+      "selector": "[data-region=chips]"
+    },
+    {
+      "selector": "[data-region=list] .card",
+      "side": "left"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1150
+  }
+}

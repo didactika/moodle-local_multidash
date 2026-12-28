@@ -1,0 +1,31 @@
+{
+  "name": "view",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdstudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/view.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "callouts": [
+    {
+      "selector": ".page-header-headings h1",
+      "side": "right"
+    },
+    {
+      "selector": "[data-region=local_multidash-switcher] > button"
+    },
+    {
+      "selector": "[data-region=local_multidash-sections]",
+      "side": "left"
+    },
+    {
+      "selector": ".drawer-toggler.drawer-right-toggle",
+      "side": "left"
+    }
+  ]
+}

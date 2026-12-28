@@ -1,0 +1,40 @@
+{
+  "name": "new",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdmanager",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/edit.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "fill",
+      "selector": "#id_name",
+      "value": "Orientation"
+    }
+  ],
+  "crop": [
+    "#page-header",
+    "#region-main"
+  ],
+  "callouts": [
+    {
+      "selector": "#id_name"
+    },
+    {
+      "selector": "#fitem_id_description_editor .editor_tiny, #fitem_id_description_editor .tox-tinymce, #id_description_editoreditable",
+      "side": "left"
+    },
+    {
+      "selector": "#id_enabled",
+      "side": "right"
+    },
+    {
+      "selector": "#id_submitbutton",
+      "side": "right"
+    }
+  ]
+}

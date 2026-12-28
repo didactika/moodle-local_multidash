@@ -1,0 +1,27 @@
+{
+  "name": "settings",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/admin/settings.php?section=local_multidash_settings&lang={lang}",
+  "crop": [
+    "#page-header",
+    "#region-main"
+  ],
+  "callouts": [
+    {
+      "selector": "#id_s_local_multidash_replacedashboard",
+      "side": "left"
+    },
+    {
+      "selector": "#id_s_local_multidash_remembercurrent",
+      "side": "left"
+    },
+    {
+      "selector": "#id_s_local_multidash_collapsiblesections",
+      "side": "left"
+    }
+  ]
+}

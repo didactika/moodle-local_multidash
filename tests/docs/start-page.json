@@ -1,0 +1,29 @@
+{
+  "name": "start-page",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/admin/settings.php?section=navigation&lang={lang}",
+  "actions": [
+    {
+      "action": "select",
+      "selector": "#id_s__defaulthomepage",
+      "value": "/local/multidash/view.php"
+    }
+  ],
+  "crop": [
+    "#admin-defaulthomepage"
+  ],
+  "padding": {
+    "top": 8,
+    "bottom": 0
+  },
+  "callouts": [
+    {
+      "selector": "#id_s__defaulthomepage",
+      "side": "right"
+    }
+  ]
+}

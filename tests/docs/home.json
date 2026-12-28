@@ -1,0 +1,14 @@
+{
+  "name": "home",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "mdstudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/local/multidash/view.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ]
+}
