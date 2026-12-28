@@ -19,6 +19,9 @@ namespace local_multidash\dashboard;
 use local_multidash\audience\assignment_store;
 use local_multidash\audience\audience;
 use local_multidash\audience\resolver;
+use local_multidash\event\dashboard_created;
+use local_multidash\event\dashboard_deleted;
+use local_multidash\event\dashboard_updated;
 
 /**
  * What happens to a dashboard as a whole: it is created with or without blocks, laid out again with its blocks moved to the
@@ -26,6 +29,9 @@ use local_multidash\audience\resolver;
  * was using it.
  *
  * Permissions are checked by whoever calls: a page, a form or a web service.
+ *
+ * Creating, changing and removing a dashboard is written to the log of the site, once the change is made; moving it in its
+ * list is not.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org
@@ -87,6 +93,7 @@ class manager {
         }
         $transaction->allow_commit();
         $this->resolver->reset();
+        $this->record(dashboard_created::class, $dashboard);
         return $dashboard;
     }
 
@@ -109,6 +116,7 @@ class manager {
         }
         $transaction->allow_commit();
         $this->resolver->reset();
+        $this->record(dashboard_updated::class, $updated);
         return $updated;
     }
 
@@ -135,6 +143,7 @@ class manager {
         }
         $this->assignments->set($dashboard->id, $audience);
         $this->resolver->reset();
+        $this->record(dashboard_updated::class, $dashboard);
     }
 
     /**
@@ -188,6 +197,7 @@ class manager {
         $this->blocks->copy($dashboard, $copy);
         $transaction->allow_commit();
         $this->resolver->reset();
+        $this->record(dashboard_created::class, $copy);
         return $copy;
     }
 
@@ -208,6 +218,7 @@ class manager {
         $this->resolver->forget($dashboard->id);
         $this->store->delete($dashboard->id);
         $transaction->allow_commit();
+        $this->record(dashboard_deleted::class, $dashboard);
     }
 
     /**
@@ -216,12 +227,21 @@ class manager {
      * @param int $userid Id of the person.
      */
     public function delete_owned_by(int $userid): void {
-        global $DB;
-
         // The context of the person is gone by now, and their blocks with it, so only the records are left.
-        foreach ($DB->get_fieldset_select(store::TABLE, 'id', 'ownerid = :ownerid', ['ownerid' => $userid]) as $id) {
-            $this->resolver->forget((int) $id);
-            $this->store->delete((int) $id);
+        foreach ($this->store->owned_by($userid) as $dashboard) {
+            $this->resolver->forget($dashboard->id);
+            $this->store->delete($dashboard->id);
+            $this->record(dashboard_deleted::class, $dashboard);
         }
+    }
+
+    /**
+     * Write to the log of the site what happened to a dashboard.
+     *
+     * @param string $event The class of the event, one of the dashboard events of the plugin.
+     * @param dashboard $dashboard The dashboard.
+     */
+    private function record(string $event, dashboard $dashboard): void {
+        $event::for_dashboard($dashboard)->trigger();
     }
 }

@@ -404,6 +404,49 @@ final class dashboards_test extends \advanced_testcase {
     }
 
     /**
+     * The list of every dashboard has the ones of the site first, in their order, then the personal ones, newest first,
+     * whatever place each one has in the list of its owner.
+     */
+    public function test_every_dashboard_is_ordered(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        /** @var \local_multidash_generator $dashboards */
+        $dashboards = $generator->get_plugin_generator('local_multidash');
+        $dashboards->remove_standard();
+        $this->setAdminUser();
+        $first = $generator->create_user();
+        $second = $generator->create_user();
+        $dashboards->create_dashboard(['name' => 'Site one']);
+        $dashboards->create_dashboard(['name' => 'Oldest', 'ownerid' => $first->id]);
+        $dashboards->create_dashboard(['name' => 'Older', 'ownerid' => $first->id]);
+        $dashboards->create_dashboard(['name' => 'Newest', 'ownerid' => $second->id]);
+        $last = $dashboards->create_dashboard(['name' => 'Site two']);
+        \local_multidash\dashboard\manager::instance()->move($last, -1);
+
+        $this->assertSame(
+            ['Site two', 'Site one', 'Newest', 'Older', 'Oldest'],
+            array_column(self::call(get_dashboards::class, ['all']), 'name')
+        );
+    }
+
+    /**
+     * A person who may make dashboards of their own but not use dashboards cannot list them, as their page refuses them.
+     */
+    public function test_own_list_needs_view(): void {
+        $this->resetAfterTest();
+        $person = $this->getDataGenerator()->create_user();
+        $userrole = (int) \core\di::get(\moodle_database::class)->get_field('role', 'id', ['shortname' => 'user']);
+        $system = \context_system::instance();
+        assign_capability('local/multidash:manageown', CAP_ALLOW, $userrole, $system->id, true);
+        assign_capability('local/multidash:view', CAP_PROHIBIT, $userrole, $system->id, true);
+        $this->setUser($person);
+
+        $this->expectException(\required_capability_exception::class);
+        $this->expectExceptionMessage(get_capability_string('local/multidash:view'));
+        self::call(get_dashboards::class, ['own']);
+    }
+
+    /**
      * Nobody else lists the dashboards of the site.
      */
     public function test_site_list_needs_manage(): void {

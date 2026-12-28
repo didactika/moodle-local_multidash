@@ -78,7 +78,7 @@ class import_dashboards extends external_api {
         self::validate_context($context);
         $scope = access::clean_scope($params['scope']);
         require_capability('local/multidash:import', $context);
-        require_capability(access::scope_capability($scope), $context);
+        access::require_scope($scope);
         access::require_import($scope);
 
         $chosen = [];

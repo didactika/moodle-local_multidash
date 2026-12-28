@@ -233,6 +233,63 @@ final class manager_test extends \advanced_testcase {
     }
 
     /**
+     * The log of the site is told when a dashboard is created, changed or removed, with its owner when it is personal.
+     */
+    public function test_events(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $person = $this->getDataGenerator()->create_user();
+        $manager = manager::instance();
+        $sink = $this->redirectEvents();
+        $taken = static function () use ($sink): array {
+            $events = array_values(array_filter(
+                $sink->get_events(),
+                static fn(\core\event\base $event): bool => $event instanceof event\dashboard_event
+            ));
+            $sink->clear();
+            return $events;
+        };
+
+        $site = $manager->create((object) ['name' => 'Study'], null, manager::START_EMPTY);
+        [$created] = $taken();
+        $this->assertInstanceOf(event\dashboard_created::class, $created);
+        $this->assertSame('c', $created->crud);
+        $this->assertSame($site->id, $created->objectid);
+        $this->assertSame(store::TABLE, $created->objecttable);
+        $this->assertNull($created->relateduserid);
+        $this->assertSame('Study', $created->other['name']);
+        $this->assertSame((int) get_admin()->id, (int) $created->userid);
+        $this->assertEquals(new \moodle_url('/local/multidash/view.php', ['id' => $site->id]), $created->get_url());
+        $this->assertStringContainsString("'Study'", $created->get_description());
+
+        $manager->update($site, (object) ['name' => 'Study hall']);
+        $manager->set_enabled($site, false);
+        $manager->assign($site, new audience\audience(['all' => [0]]));
+        $updated = $taken();
+        $this->assertSame(array_fill(0, 3, event\dashboard_updated::class), array_map('get_class', $updated));
+        $this->assertSame('Study hall', $updated[0]->other['name']);
+
+        $own = $manager->duplicate($site, (int) $person->id);
+        [$copied] = $taken();
+        $this->assertInstanceOf(event\dashboard_created::class, $copied);
+        $this->assertSame((int) $person->id, $copied->relateduserid);
+
+        $manager->delete($own);
+        [$deleted] = $taken();
+        $this->assertInstanceOf(event\dashboard_deleted::class, $deleted);
+        $this->assertSame('d', $deleted->crud);
+        $this->assertSame((int) $person->id, $deleted->relateduserid);
+        $this->assertEquals(new \moodle_url('/local/multidash/report.php'), $deleted->get_url());
+
+        $manager->create((object) ['name' => 'Left behind'], (int) $person->id, manager::START_EMPTY);
+        $taken();
+        $manager->delete_owned_by((int) $person->id);
+        [$removed] = $taken();
+        $this->assertInstanceOf(event\dashboard_deleted::class, $removed);
+        $this->assertSame('Left behind', $removed->other['name']);
+    }
+
+    /**
      * Deleting a cohort, a role or a person takes them out of who gets each dashboard, and a person who is deleted loses
      * the dashboards they made.
      */

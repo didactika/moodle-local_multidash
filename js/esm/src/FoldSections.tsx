@@ -4,7 +4,7 @@
  *
  * Folding the sections of a dashboard, when the site lets them be folded. The server draws every section open or folded as
  * the person left it, with a button over it; a click folds or opens the section and keeps, as a user preference, the sections
- * folded on every dashboard.
+ * folded on every dashboard. When they cannot be kept, the person is told and the section stays as they left it.
  *
  * @module     local_multidash/FoldSections
  * @copyright  2026 Didactika.org
@@ -12,6 +12,7 @@
  */
 import {useEffect, useRef} from 'react';
 import {whilePending} from './engine/pending';
+import {report} from './engine/report';
 import {holdTooltipsToPointer} from './engine/tooltip';
 import {setPreference} from './repository';
 
@@ -53,7 +54,7 @@ const FoldSections = ({id, preference, folded}: FoldSectionsProps) => {
             }
             all.current = next;
             const value = Object.keys(next).length > 0 ? JSON.stringify(next) : null;
-            void whilePending('sections:fold', () => setPreference(preference, value)).catch(() => undefined);
+            void whilePending('sections:fold', () => setPreference(preference, value)).catch(report);
         };
         document.addEventListener('click', toggle);
         return () => document.removeEventListener('click', toggle);

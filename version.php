@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_multidash';
-$plugin->version = 2026121700;
+$plugin->version = 2026121701;
 $plugin->requires = 2026100500;
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.0.0-m503';
+$plugin->release = '1.1.0-m503';
 $plugin->supported = [503, 503];
