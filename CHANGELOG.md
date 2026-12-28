@@ -18,6 +18,22 @@ when you cut that release, and start a fresh "## [Unreleased]" above it.
 
 ## [Unreleased]
 
+## [1.1.0-m405] - 2026-12-28
+
+### Added
+
+- Events in the log of the site when a dashboard is created, changed or deleted, with who did it: the dashboards of the site and the ones people make for themselves.
+
+### Fixed
+
+- **All dashboards** lists the personal dashboards newest first, as described, whatever place each one has in the list of its owner.
+- A description keeps the format it was written in, also when it is copied or imported; it was always stored as HTML.
+- In an import, a value of a wrong type in a file takes the default.
+- An import no longer shows the name of an unknown kind of audience with its special characters escaped twice.
+- The review of an import shows each role, cohort or person found on the site with the name it has there.
+- The web service that lists one's own dashboards asks for `local/multidash:view`, as **My dashboards** does.
+- When a folded section cannot be saved, the person is told.
+
 ## [1.0.0-m405] - 2026-12-17
 
 First public release.

@@ -13,6 +13,10 @@ order: 30
 | Blocks of Moodle | The blocks of each dashboard, as block instances of the system context (dashboards of the site) or of the user context of the owner (personal dashboards) | To draw the dashboard |
 | User preferences | `local_multidash_current` (the dashboard chosen), `local_multidash_remember` (**Remember my choice**) and `local_multidash_collapsed` (the folded sections) | To keep each person's choices |
 
+## The log of the site
+
+Creating, changing and deleting a dashboard, one's own included, is written to the log of Moodle: who did it, the name of the dashboard and, for a personal one, its owner. A change is one of its settings, its layout, who can see it or whether it is enabled; moving it in its list, choosing a dashboard and folding sections are not logged. Moodle keeps these entries, and deletes them, as it does the rest of its log.
+
 ## When it is deleted
 
 - When a user is deleted, their personal dashboards are deleted, and so are the rules that named them.

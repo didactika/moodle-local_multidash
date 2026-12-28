@@ -16,13 +16,14 @@
 /**
  * Folding the sections of a dashboard, when the site lets them be folded. The server draws every section open or folded as
  * the person left it, with a button over it; a click folds or opens the section and keeps, as a user preference, the sections
- * folded on every dashboard.
+ * folded on every dashboard. When they cannot be kept, the person is told and the section stays as they left it.
  *
  * @module     local_multidash/fold
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import {exception as displayException} from 'core/notification';
 import {setUserPreference} from 'core_user/repository';
 import {whilePending} from './local/common/pending';
 import {holdTooltipsToPointer} from './local/common/tooltips';
@@ -60,6 +61,6 @@ export const init = (id, preference, folded) => {
         }
         all = next;
         whilePending('fold:save',
-            setUserPreference(preference, Object.keys(next).length > 0 ? JSON.stringify(next) : null).catch(() => undefined));
+            setUserPreference(preference, Object.keys(next).length > 0 ? JSON.stringify(next) : null).catch(displayException));
     });
 };

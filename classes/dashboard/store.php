@@ -30,7 +30,7 @@ class store {
     /** @var string The table of the dashboards. */
     public const TABLE = 'local_multidash_dash';
 
-    /** @var int[] The formats a description can be written in. */
+    /** @var string[] The formats a description can be written in. */
     private const FORMATS = [FORMAT_MOODLE, FORMAT_HTML, FORMAT_PLAIN, FORMAT_MARKDOWN];
 
     /** @var int Most words of a search that are searched for; the rest are left out. */
@@ -111,7 +111,8 @@ class store {
 
         [$where, $params] = self::search_where($list, $userid, $search);
         $where .= ' AND ' . (self::FILTER_WHERE[$filter] ?? '1 = 1');
-        $order = $list === 'all' ? 'CASE WHEN d.ownerid IS NULL THEN 0 ELSE 1 END, d.sortorder ASC, d.id DESC'
+        $order = $list === 'all' ? 'CASE WHEN d.ownerid IS NULL THEN 0 ELSE 1 END, ' .
+            'CASE WHEN d.ownerid IS NULL THEN d.sortorder ELSE 0 END, CASE WHEN d.ownerid IS NULL THEN d.id ELSE -d.id END'
             : 'd.sortorder ASC, d.id ASC';
         $sql = 'SELECT d.*
                   FROM {' . self::TABLE . '} d
@@ -330,11 +331,11 @@ class store {
      * @return \stdClass The fields to store.
      */
     private function clean(\stdClass $data): \stdClass {
+        $format = (string) ($data->descriptionformat ?? FORMAT_HTML);
         $record = (object) ([
             'name' => \core_text::substr(trim((string) ($data->name ?? '')), 0, 255),
             'description' => trim((string) ($data->description ?? '')),
-            'descriptionformat' => in_array((int) ($data->descriptionformat ?? FORMAT_HTML), self::FORMATS, true)
-                ? (int) $data->descriptionformat : FORMAT_HTML,
+            'descriptionformat' => (int) (in_array($format, self::FORMATS, true) ? $format : FORMAT_HTML),
             'showtitle' => (int) (bool) ($data->showtitle ?? true),
             'showdescription' => (int) (bool) ($data->showdescription ?? true),
         ] + layout::from_data($data)->to_record());

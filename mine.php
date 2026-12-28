@@ -29,8 +29,7 @@ require_once(__DIR__ . '/../../config.php');
 
 require_login(null, false);
 $context = context_system::instance();
-require_capability('local/multidash:manageown', $context);
-require_capability('local/multidash:view', $context);
+access::require_scope(access::SCOPE_OWN);
 
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/multidash/mine.php'));

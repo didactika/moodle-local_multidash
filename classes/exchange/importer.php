@@ -137,7 +137,8 @@ class importer {
      * What importing the file would do, for the person to review before it is done.
      *
      * @return array dashboards (each with index, name, description, sections, blocks, enabled, audience and warnings),
-     * targets (each with ref, type, label, found and the choices to replace it) and notes about the whole file.
+     * targets (each with ref, type, label, found and the choices to replace it; the label is the name the target has on this
+     * site or, when it is not found, the one of the file) and notes about the whole file.
      */
     public function plan(): array {
         $names = array_map(
@@ -182,11 +183,12 @@ class importer {
                     $choices[] = ['id' => (int) $id, 'label' => $label];
                 }
             }
+            $here = $target['id'] === null ? null : ($type->target_names([$target['id']])[$target['id']] ?? null);
             $targets[] = [
                 'ref' => $ref,
                 'type' => $target['type'],
                 'typelabel' => $type->label(),
-                'label' => $target['label'],
+                'label' => $here ?? $target['label'],
                 'found' => $target['id'] !== null,
                 'choices' => $choices,
             ];
@@ -321,14 +323,13 @@ class importer {
         $checked = [
             'name' => \core_text::substr(clean_param(trim($source['name']), PARAM_TEXT), 0, 255),
             'description' => clean_text(is_string($source['description'] ?? null) ? $source['description'] : '', FORMAT_HTML),
-            'descriptionformat' => in_array($source['descriptionformat'] ?? null, [FORMAT_HTML, FORMAT_MOODLE, FORMAT_PLAIN,
-                FORMAT_MARKDOWN], true) ? $source['descriptionformat'] : FORMAT_HTML,
-            'enabled' => (bool) ($source['enabled'] ?? true),
-            'showtitle' => (bool) ($source['showtitle'] ?? true),
-            'showdescription' => (bool) ($source['showdescription'] ?? true),
+            'descriptionformat' => self::text_format($source['descriptionformat'] ?? null),
+            'enabled' => self::flag($source['enabled'] ?? null, true),
+            'showtitle' => self::flag($source['showtitle'] ?? null, true),
+            'showdescription' => self::flag($source['showdescription'] ?? null, true),
             'layout' => layout::from_data([
                 'sections' => is_array($layout['sections'] ?? null) ? $layout['sections'] : null,
-                'drawer' => (bool) ($layout['drawer'] ?? true),
+                'drawer' => self::flag($layout['drawer'] ?? null, true),
                 'width' => is_string($layout['width'] ?? null) ? $layout['width'] : '',
             ]),
             'audience' => [],
@@ -341,12 +342,13 @@ class importer {
         foreach (is_array($source['audience'] ?? null) ? $source['audience'] : [] as $rule) {
             $type = is_array($rule) && is_string($rule['type'] ?? null) ? registry::get($rule['type']) : null;
             if ($type === null) {
-                $checked['unknown'][] = is_array($rule) && is_string($rule['type'] ?? null) ? s($rule['type']) : '?';
+                $checked['unknown'][] = is_array($rule) && is_string($rule['type'] ?? null)
+                    ? clean_param($rule['type'], PARAM_TEXT) : '?';
                 continue;
             }
             $checked['audience'][] = [
                 'type' => $type->name(),
-                'key' => is_scalar($rule['key'] ?? null) ? (string) $rule['key'] : '',
+                'key' => is_string($rule['key'] ?? null) || is_int($rule['key'] ?? null) ? (string) $rule['key'] : '',
                 'label' => clean_param(is_string($rule['label'] ?? null) ? $rule['label'] : '', PARAM_TEXT),
             ];
         }
@@ -362,13 +364,35 @@ class importer {
             $checked['blocks'][] = [
                 'name' => $block['name'],
                 'region' => $region,
-                'weight' => max(-1000, min(1000, (int) ($block['weight'] ?? 0))),
-                'visible' => (bool) ($block['visible'] ?? true),
+                'weight' => is_numeric($block['weight'] ?? null) ? (int) max(-1000, min(1000, $block['weight'])) : 0,
+                'visible' => self::flag($block['visible'] ?? null, true),
                 'config' => is_array($block['config'] ?? null) ? $block['config'] : null,
-                'files' => (bool) ($block['files'] ?? false),
+                'files' => self::flag($block['files'] ?? null, false),
             ];
         }
         return $checked;
+    }
+
+    /**
+     * A yes or no of the file, written as a boolean, a number or a text.
+     *
+     * @param mixed $value The value as the file has it.
+     * @param bool $default What it is when it is missing or of another type.
+     * @return bool
+     */
+    private static function flag(mixed $value, bool $default): bool {
+        return is_bool($value) || is_int($value) || is_string($value) ? (bool) $value : $default;
+    }
+
+    /**
+     * The format of a description of the file, one of the FORMAT constants of Moodle written as a number or as a text.
+     *
+     * @param mixed $value The value as the file has it.
+     * @return int The format, HTML when the value is not one of them.
+     */
+    private static function text_format(mixed $value): int {
+        $format = is_int($value) || is_string($value) ? (string) $value : '';
+        return (int) (in_array($format, [FORMAT_HTML, FORMAT_MOODLE, FORMAT_PLAIN, FORMAT_MARKDOWN], true) ? $format : FORMAT_HTML);
     }
 
     /**
