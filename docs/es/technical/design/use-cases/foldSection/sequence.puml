@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Usuario" as A
+participant "FoldSections" as fold
+participant "Preferencias de usuario de Moodle" as core
+participant "preferences" as prefs
+database "user_preferences" as db
+
+A -> fold : selecciona la línea
+alt estaba abierta
+  fold --> A : oculta los bloques
+else A1 estaba plegada
+  fold --> A : muestra los bloques
+end
+fold -> core : local_multidash_collapsed
+core -> prefs : clean_collapsed(value)
+core -> db : secciones plegadas por panel
+
+@enduml

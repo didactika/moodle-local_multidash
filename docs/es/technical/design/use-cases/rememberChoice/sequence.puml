@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Usuario" as A
+participant "Switcher" as menu
+participant "set_remember" as ws
+participant "resolver" as resolver
+database "user_preferences" as prefs
+
+A -> menu : Recordar mi elección
+menu --> A : la casilla cambiada
+menu -> ws : remember
+ws -> resolver : remember(userid, remember)
+alt activada
+  resolver -> prefs : conserva el panel en uso
+else A1 desactivada
+  resolver -> prefs : olvida el conservado
+end
+opt A2 sin guardar
+  ws --> menu : error
+  menu --> A : mensaje y la casilla como estaba
+end
+
+@enduml

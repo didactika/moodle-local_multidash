@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as A
+participant "EditTools" as tools
+participant "save_sections" as ws
+participant "manager" as manager
+participant "layout" as layout
+participant "block_pages" as blocks
+database "Moodle database" as db
+
+opt A1, A3 12 sections, or only one
+  tools -> tools : adding or removing disabled
+end
+A -> tools : changes the layout (A5, A6)
+opt A2 removes a section
+  tools -> A : asks to confirm
+end
+tools -> ws : id, sections
+ws -> manager : set_sections(dashboard, sections)
+manager -> layout : relocations(new)
+layout --> manager : moves
+manager -> db : sections
+manager -> blocks : relocate(moves)
+blocks -> db : region of each block
+alt saved
+  ws --> tools : sections as kept
+  tools --> A : the layout
+else A4 not saved
+  ws --> tools : error
+  tools --> A : message and the layout as it was
+end
+
+@enduml

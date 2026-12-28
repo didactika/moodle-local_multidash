@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as A
+participant "EditTools" as tools
+participant "save_sections" as ws
+participant "manager" as manager
+participant "layout" as layout
+participant "block_pages" as blocks
+database "Base de datos de Moodle" as db
+
+opt A1, A3 12 secciones, o solo una
+  tools -> tools : añadir o quitar desactivado
+end
+A -> tools : cambia la disposición (A5, A6)
+opt A2 quita una sección
+  tools -> A : pide confirmación
+end
+tools -> ws : id, sections
+ws -> manager : set_sections(dashboard, sections)
+manager -> layout : relocations(new)
+layout --> manager : moves
+manager -> db : sections
+manager -> blocks : relocate(moves)
+blocks -> db : región de cada bloque
+alt guardado
+  ws --> tools : secciones guardadas
+  tools --> A : la disposición
+else A4 sin guardar
+  ws --> tools : error
+  tools --> A : mensaje y la disposición como estaba
+end
+
+@enduml

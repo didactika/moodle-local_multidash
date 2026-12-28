@@ -6,5 +6,13 @@
     "en": "Give each group of people a dashboard of its own, and let people change between the dashboards they can see.",
     "es": "Dé a cada grupo de personas un panel propio y permita que cada persona cambie entre los paneles que puede ver."
   },
-  "directory": { "published": "auto", "url": null }
+  "directory": { "published": "auto", "url": null },
+  "standard": {
+    "actors": ["managers", "administrators", "developers"],
+    "paths": { "getting-started/first-steps": "getting-started/quick-start" },
+    "external": ["technical"],
+    "brand": "didactika",
+    "languages": ["en", "es"],
+    "base": "origin/MOODLE_405_STABLE"
+  }
 }

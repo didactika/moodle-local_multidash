@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as A
+participant "Dashboards" as list
+participant "move_dashboard" as ws
+participant "manager" as manager
+participant "store" as store
+database "local_multidash_dash" as dash
+
+opt A2 buscada o filtrada
+  list -> list : asas desactivadas
+end
+alt arrastrada
+  A -> list : arrastra una fila
+else A1 teclado
+  A -> list : flecha
+end
+list -> ws : id, places
+ws -> manager : move(dashboard, places)
+manager -> store : move(id, places)
+store -> dash : sortorder
+alt guardado
+  ws --> list : primera página de la lista
+  list --> A : el nuevo orden
+else A3 sin guardar
+  ws --> list : error
+  list --> A : mensaje y el orden como estaba
+end
+
+@enduml

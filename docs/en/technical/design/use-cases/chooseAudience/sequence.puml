@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrator" as A
+participant "Dashboards / EditTools" as list
+participant "audience_form" as form
+participant "registry" as registry
+participant "manager" as manager
+database "local_multidash_assign" as assign
+
+opt A1 nobody sees it and editing ends
+  list -> list : asks before leaving
+end
+A -> list : Who can see it
+list -> form : id
+form -> registry : types()
+registry --> form : kinds of audience
+form --> A : dialog with the current rules
+alt saves
+  A -> form : everyone, or targets (A2 none)
+  form -> manager : assign(dashboard, audience)
+  manager -> assign : replaces the rows
+  form --> list : nobody
+  list --> A : the new audience
+else A3 closes
+  A -> form : closes the dialog
+end
+
+@enduml

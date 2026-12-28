@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as A
+participant "EditTools" as tools
+participant "save_design" as ws
+participant "style" as style
+participant "manager" as manager
+database "local_multidash_dash" as dash
+
+A -> tools : selects Design
+loop each option
+  A -> tools : changes it (A1 custom colour)
+  tools --> A : seen on the dashboard
+end
+alt saves
+  tools -> ws : id, design
+  ws -> style : clean(property, value)
+  ws -> manager : update(dashboard, design)
+  manager -> dash : design
+  ws --> tools : design as kept
+  opt A4 title or block drawer changed
+    tools -> tools : loads the page again
+  end
+  opt A3 not saved
+    tools --> A : message; the panel stays open
+  end
+else A2 cancels
+  tools --> A : the design as it was
+end
+
+@enduml

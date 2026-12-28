@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Auditor" as A
+participant "report.php" as page
+participant "Dashboards" as list
+participant "get_dashboards" as ws
+participant "dashboard_list" as rows
+database "local_multidash_dash" as dash
+
+A -> page : opens the list
+page --> list : scope all
+loop each search, filter or page (A2)
+  list -> ws : scope, search, filter, page, perpage
+  ws -> rows : page(...)
+  rows -> dash : counts and rows
+  rows --> ws : rows, total, counts
+  ws --> list : one page
+  alt some
+    list --> A : the rows
+  else A1 none
+    list --> A : clear the search and the filters
+  end
+end
+
+@enduml
