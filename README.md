@@ -17,7 +17,7 @@
 
 Multiple dashboards (`local_multidash`) replaces the single Moodle dashboard with as many dashboards as a site needs. Administrators design dashboards and give them to everyone, to roles, to cohorts or to individual users; people who are allowed to can also make dashboards of their own. Whoever gets more than one changes between them, and the one they choose can be kept for the next time.
 
-![The dashboard Study, with two sections of blocks and the Change dashboard button](https://raw.githubusercontent.com/didactika/moodle-local_multidash/main/docs/_assets/view.webp)
+![The dashboard Study, with two sections of blocks and the Change dashboard button](https://raw.githubusercontent.com/didactika/moodle-local_multidash/MOODLE_405_STABLE/docs/_assets/en/view.png)
 
 The full documentation, in English and Spanish, with annotated screenshots and the technical documentation, is at **[docs.didactika.org](https://docs.didactika.org/en/plugins/local-multidash/)**.
 
@@ -107,7 +107,7 @@ Every capability is checked in the system context.
 - PHP follows the [Moodle coding style](https://moodledev.io/general/development/policies/codingstyle); the lists and edit mode are React components in `js/esm/src`, built with the tooling of Moodle 5.3 into `js/esm/build`, which is committed.
 - The styles are nested SCSS in `scss/` and `styles.scss`, compiled to `styles.css` with `node tools/build-styles.mjs <path to a Moodle 5.3 checkout>`; `--check` fails when `styles.css` is out of date. They restyle the classes of Bootstrap and Moodle with the variables of the theme only, scoped to the screens of the plugin.
 - Each dashboard is a block page of type `my-index` with the subpage `mdash-<id>`, in the system context for the dashboards of the site and in the user context for the ones of a person, with one region for each column of each section, named `md-<section>-<column>` (for example `md-main-a`). A block whose region the page does not have is shown in the block drawer when the drawer is on, and in the first column otherwise.
-- The documentation is kept in the oldest line, `MOODLE_405_STABLE`; this branch holds only what differs for Moodle 5.3 (`docs/docs.json`, the installation page and the screenshots of Moodle 5.3 in `docs/_assets`); it is published on [docs.didactika.org](https://docs.didactika.org/en/plugins/local-multidash/) and left out of the release ZIP.
+- The documentation is kept in the oldest line, `MOODLE_405_STABLE`; this branch holds only what differs for Moodle 5.3 (`docs/docs.json` and the installation page); it is published on [docs.didactika.org](https://docs.didactika.org/en/plugins/local-multidash/) and left out of the release ZIP.
 - Tests: `vendor/bin/phpunit --testsuite local_multidash_testsuite`, `vendor/bin/behat --tags=@local_multidash` and, for the React components, `npx jest public/local/multidash` from the root of Moodle.
 
 ## Troubleshooting
