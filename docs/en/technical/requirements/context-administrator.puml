@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+title Context - Administrator
+
+state "SITE_LIST_SHOWN" as SITE_LIST_SHOWN
+state "STATUS_CHANGED" as STATUS_CHANGED
+state "AUDIENCE_CHOSEN" as AUDIENCE_CHOSEN
+
+[*] -down-> SITE_LIST_SHOWN : openSiteDashboards
+SITE_LIST_SHOWN -down-> AUDIENCE_CHOSEN : chooseAudience
+AUDIENCE_CHOSEN -right-> STATUS_CHANGED : changeDashboardStatus
+SITE_LIST_SHOWN -down-> STATUS_CHANGED : changeDashboardStatus
+STATUS_CHANGED -up-> SITE_LIST_SHOWN : openSiteDashboards
+STATUS_CHANGED -down-> [*]
+AUDIENCE_CHOSEN -down-> [*]
+
+@enduml

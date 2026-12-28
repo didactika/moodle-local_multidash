@@ -2,20 +2,21 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "addAudienceTypes" as addAudienceTypes {
-  state "Hook" as Hook
-  state "Registered" as Registered
-
-  [*] --> Hook : System needs the kinds of audience
-  Hook --> Registered : Integration adds a valid kind
-  Hook --> Hook : System leaves out an invalid kind
-  Registered --> [*] : System uses the kind
-
-  note on link
-    Integration: adds a kind
-    System: checks and uses it
-  end note
+  state "Gathering the kinds" as GatheringKinds
+  state valid <<choice>>
+  state "Kind offered" as KindOffered
+  state "Kind left out" as KindLeftOut
+  [*] -down[bold]-> GatheringKinds : System: asks for the kinds
+  GatheringKinds -down[bold]-> valid : Integration: gives its kind
+  valid -down[bold]-> KindOffered : [valid name]
+  valid -down[dashed]-> KindLeftOut : error: [not valid or taken] A1
+  KindOffered -right[dashed]-> KindLeftOut : [its plugin was removed] A2
+  KindOffered -down[bold]-> [*]
+  KindLeftOut -down-> [*]
 }
 
 @enduml

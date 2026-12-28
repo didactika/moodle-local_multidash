@@ -1,13 +1,13 @@
 ---
 id: UC-008
 name: makeOwnDashboard
-title: Make a dashboard of one's own
+title: Make a personal copy of a dashboard
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Make a dashboard of one's own — analysis realization
+# UC-008 Make a personal copy of a dashboard — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,11 +19,20 @@ Requirements: [README](../../../requirements/use-cases/makeOwnDashboard/README.m
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Dashboard menu | boundary | Offers **Make my own copy** and **My dashboards**. |
-| My dashboards | boundary | The list of the personal dashboards. |
-| Dashboard manager | control | Duplicates for an owner. |
-| Resolver | control | Keeps the copy as the choice. |
-| Dashboard | entity | The personal dashboard, with its owner. |
+| MakeOwnDashboardView | boundary | The menu of the dashboard and the page of the copy. |
+| DashboardController | control | Reads and changes dashboards, after checking who asks. |
+| BlockController | control | Copies, moves and deletes the blocks of a dashboard. |
+| ChoiceController | control | Finds the dashboards of a person and keeps what they choose. |
+| Dashboard | entity | A page of blocks, of the site or personal. |
+| Block | entity | A block placed in a column or in the block drawer. |
+| Choice | entity | What a person chose: the dashboard in use, whether it is kept and the folded sections. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `DashboardController` checks that the dashboard is available before `createCopy`. |
+| A2 | The view does not send `chooseDashboard`. |
 
 ## Collaboration
 
@@ -31,4 +40,4 @@ Requirements: [README](../../../requirements/use-cases/makeOwnDashboard/README.m
 
 ## Notes
 
-The blocks of a personal dashboard live in the user context of its owner, so the privacy API and the deletion of the user reach them.
+The copy does not follow the original: later changes to the dashboard of the site are not seen in it.

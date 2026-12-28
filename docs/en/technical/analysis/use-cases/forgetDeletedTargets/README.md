@@ -19,10 +19,18 @@ Requirements: [README](../../../requirements/use-cases/forgetDeletedTargets/READ
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Observer | control | Listens to the events of Moodle. |
-| Assignment store | control | Deletes the rules of a target. |
-| Dashboard manager | control | Deletes the personal dashboards of a user. |
-| Audience rule | entity | The rules that named the target. |
+| MoodleEvents | boundary | The announcements of Moodle that the plugin listens to. |
+| AudienceRuleController | control | Reads and replaces the rules of a dashboard. |
+| DashboardController | control | Reads and changes dashboards, after checking who asks. |
+| AudienceRule | entity | One target that may see a dashboard of the site. |
+| Dashboard | entity | A page of blocks, of the site or personal. |
+| Choice | entity | What a person chose: the dashboard in use, whether it is kept and the folded sections. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | The boundary also sends `deleteOwned` to `DashboardController`. |
 
 ## Collaboration
 
@@ -30,4 +38,4 @@ Requirements: [README](../../../requirements/use-cases/forgetDeletedTargets/READ
 
 ## Notes
 
-Moodle already deletes the user preferences of a deleted user.
+The blocks of the personal dashboards are deleted by Moodle with everything else of the person.

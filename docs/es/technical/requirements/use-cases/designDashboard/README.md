@@ -10,6 +10,8 @@ sourceOfTruth: code
 requirement: RF-006
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-006 Diseñar un panel
@@ -28,11 +30,13 @@ extends:
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-006 |
-| Entidades del dominio | Dashboard, Design |
+| Entidades del dominio | Dashboard, Design, Layout |
 
 ## Contexto
 
-En el modo edición, **Diseño** abre un panel lateral en la página; en una pantalla ancha la página le deja sitio, como a los cajones de Moodle. El panel muestra la mayoría de las opciones a medida que se eligen; no se guarda nada hasta **Guardar cambios**.
+En el modo edición, **Diseño** abre un panel al lado de la página. La mayoría de las opciones se ven en el panel a medida que se eligen; no se guarda nada hasta **Guardar cambios**.
+
+Cómo se hace: [Diseñar un panel](page:guides/managers/design).
 
 ## Precondiciones
 
@@ -49,16 +53,17 @@ En el modo edición, **Diseño** abre un panel lateral en la página; en una pan
 | Paso | Actor | Sistema |
 | --- | --- | --- |
 | 1 | Selecciona **Diseño**. | Abre el panel lateral con el diseño actual. |
-| 2 | Cambia el título, la descripción, la anchura de la página, el cajón de bloques, el marco de los bloques, el espaciado o el color. | Muestra el cambio en el panel, o indica que se verá una vez guardado. |
-| 3 | Selecciona **Guardar cambios**. | Guarda el diseño mediante el servicio web (RN-014). |
-| 4 |  | Cierra el panel lateral; recarga la página si cambiaron el cajón o el título. |
+| 2 | Cambia las opciones. | Muestra cada cambio en el panel, o indica que se verá al guardar. |
+| 3 | Selecciona **Guardar cambios**. | Comprueba y guarda el diseño (RN-014), y cierra el panel lateral. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
 | A1 | 2 | El editor selecciona **Color personalizado**. | Abre el selector de color del navegador y muestra el color elegido. | Paso 2 |
-| A2 | 3 | El editor selecciona **Cancelar**. | Deja el panel como estaba. | Fin |
+| A2 | 2 | El editor selecciona **Cancelar**. | Muestra el panel como estaba. | Fin |
+| A3 | 3 | El cambio no se puede guardar. | Lo indica y deja abierto el panel lateral. | Paso 2 |
+| A4 | 3 | Cambió el título o el cajón de bloques. | Vuelve a cargar la página. | Fin |
 
 ## Reglas de negocio
 
@@ -75,3 +80,13 @@ Fuente de verdad del comportamiento: [specification.puml](./specification.puml)
 ## Prototipos
 
 ![Prototipos](./wireframes.svg)
+
+| Campo | Va a |
+| --- | --- |
+| Página | `Layout.width` |
+| Cajón de bloques | `Layout.drawer` |
+| Mostrar el nombre como título de la página | `Design.showtitle` |
+| Mostrar la descripción | `Design.showdescription` |
+| Bloques | `Design.surface` |
+| Espacio entre bloques | `Design.density` |
+| Color | `Design.accent` |

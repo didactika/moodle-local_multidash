@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+hide empty members
+hide circle
+skinparam linetype polyline
+top to bottom direction
+
+class Dashboard
+class Layout
+class Block
+class AudienceRule
+class Choice
+class Section
+class AudienceType
+
+Dashboard "1" *-down- "1" Layout
+Dashboard "1" *-down- "0..*" Block
+Dashboard "1" o-down- "0..*" AudienceRule
+Dashboard "0..1" -down- "0..*" Choice
+Layout "1" *-down- "1..12" Section
+AudienceRule "0..*" -down- "1" AudienceType
+
+legend
+  Not drawn: Design, ExchangeFile, Settings
+end legend
+
+@enduml

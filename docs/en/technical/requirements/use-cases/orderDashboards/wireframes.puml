@@ -1,10 +1,11 @@
 @startsalt
-{
+{+
   <b>Site dashboards</b>
-  [Import] | [Export all] | [+ New dashboard]
-  {# . | Name | Layout | Blocks | Who can see it | Status | .
-  (::) | Moodle dashboard | Edited in Moodle | 0 | Everyone | Enabled | [...]
-  (::) | Study | 2 sections | 4 | Student | Enabled | [...]
-  (::) | Teaching | 3 sections | 6 | Teacher | Enabled | [...] }
+  {#
+    Order | Name | Status
+    :: | Student space | Enabled
+    :: | Teacher space | Enabled
+    :: | Moodle dashboard | Enabled
+  }
 }
 @endsalt

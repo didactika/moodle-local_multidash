@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Change dashboard</b>
+  --
+  (X) Student space
+  () Teacher space
+  --
+  [X] Remember my choice
+}
+@endsalt

@@ -1,0 +1,62 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Administración" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary OrderDashboardsView
+    boundary ReviewAllDashboardsView
+    boundary CreateDashboardView
+    boundary EditDashboardDetailsView
+    boundary DuplicateDashboardView
+    boundary DeleteDashboardView
+    boundary ChangeDashboardStatusView
+    boundary OpenSiteDashboardsView
+    boundary PreviewDashboardView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control DashboardController
+    control BlockController
+    control ChoiceController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity Dashboard
+    entity AudienceRule
+    entity Block
+    entity Choice
+    entity Layout
+  }
+}
+
+OrderDashboardsView -down-> DashboardController
+DashboardController -down-> Dashboard
+ReviewAllDashboardsView -down-> DashboardController
+DashboardController -down-> AudienceRule
+CreateDashboardView -down-> DashboardController
+DashboardController -right-> BlockController
+BlockController -down-> Block
+CreateDashboardView -down-> ChoiceController
+ChoiceController -down-> Choice
+EditDashboardDetailsView -down-> DashboardController
+DuplicateDashboardView -down-> DashboardController
+DeleteDashboardView -down-> DashboardController
+DashboardController -right-> ChoiceController
+ChangeDashboardStatusView -down-> DashboardController
+OpenSiteDashboardsView -down-> DashboardController
+PreviewDashboardView -down-> DashboardController
+DashboardController -down-> Layout
+DashboardController -down-> Block
+OrderDashboardsView -[hidden]down- DuplicateDashboardView
+ReviewAllDashboardsView -[hidden]down- DeleteDashboardView
+CreateDashboardView -[hidden]down- ChangeDashboardStatusView
+EditDashboardDetailsView -[hidden]down- OpenSiteDashboardsView
+DuplicateDashboardView -[hidden]down- PreviewDashboardView
+
+legend
+  No dibujadas: las clases de otros paquetes
+end legend
+
+@enduml

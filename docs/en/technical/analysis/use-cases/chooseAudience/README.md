@@ -19,11 +19,20 @@ Requirements: [README](../../../requirements/use-cases/chooseAudience/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Audience dialog | boundary | One field per kind of audience. |
-| Audience form | control | Reads the rules and saves the ones chosen. |
-| Audience types | control | Draw their own field and name their targets. |
-| Assignment store | control | Writes the rules. |
-| Audience rule | entity | A kind and a target. |
+| ChooseAudienceView | boundary | The dialog with one field for each kind of audience. |
+| AudienceRuleController | control | Reads and replaces the rules of a dashboard. |
+| AudienceTypeController | control | Gathers the kinds of audience of Moodle and of other plugins. |
+| Dashboard | entity | A page of blocks, of the site or personal. |
+| AudienceRule | entity | One target that may see a dashboard of the site. |
+| AudienceType | entity | A kind of audience and the way it matches people. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | The view opens before leaving and leaves once `AudienceRuleController` says that somebody sees the dashboard. |
+| A2 | `AudienceRuleController` replaces the rules with none. |
+| A3 | The view closes without sending anything. |
 
 ## Collaboration
 
@@ -31,4 +40,4 @@ Requirements: [README](../../../requirements/use-cases/chooseAudience/README.md)
 
 ## Notes
 
-The rules are a set per dashboard (unique kind and target), so saving replaces them as a whole.
+The rules are replaced as a whole and not changed one by one, so the dialog always shows everything that is kept.

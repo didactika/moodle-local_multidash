@@ -3,22 +3,31 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Administrator" as actor
-participant "list.js" as js
+actor "Editor" as A
+participant "list.js" as list
 participant "move_dashboard" as ws
 participant "manager" as manager
-participant "get_dashboards" as get
+participant "store" as store
 database "local_multidash_dash" as dash
 
-actor -> js : drops a row two places up
-js -> ws : id, direction = -2
-ws -> manager : move(dashboard, -2)
-manager -> dash : renumber sortorder in its list
-ws --> js : the first page of the list
-alt the list shows another page
-  js -> get : the page on screen
-  get --> js : rows of the page, total, counts
+opt A2 searched or filtered
+  list -> list : handles disabled
 end
-js --> actor : the page in the new order
+alt dragged
+  A -> list : drags a row
+else A1 keyboard
+  A -> list : arrow key
+end
+list -> ws : id, places
+ws -> manager : move(dashboard, places)
+manager -> store : move(id, places)
+store -> dash : sortorder
+alt saved
+  ws --> list : first page of the list
+  list --> A : the new order
+else A3 not saved
+  ws --> list : error
+  list --> A : message and the order as it was
+end
 
 @enduml

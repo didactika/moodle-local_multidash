@@ -1,8 +1,8 @@
 ---
 id: UC-004
 name: orderDashboards
-title: Ordenar, activar y desactivar los paneles
-actor: Administrator
+title: Ordenar los paneles
+actor: Editor
 package: Administration
 status: draft
 origin: code
@@ -10,9 +10,11 @@ sourceOfTruth: code
 requirement: RF-004
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-004 Ordenar, activar y desactivar los paneles
+# UC-004 Ordenar los paneles
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -22,9 +24,9 @@ extends:
 
 | Campo | Valor |
 | --- | --- |
-| Actor | Administrador |
+| Actor | Editor |
 | Paquete | Administración |
-| Objetivo | Decidir qué panel se encuentra primero y cuáles se ven. |
+| Objetivo | Decidir qué panel encuentra primero cada persona. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-004 |
@@ -32,40 +34,42 @@ extends:
 
 ## Contexto
 
-El orden de **Paneles del sitio** es el orden de **Cambiar de panel**, y una persona que puede ver varios empieza por el primero. Un administrador arrastra filas, o las mueve con las teclas de flecha, y las activa o desactiva.
+El orden de **Paneles del sitio** decide qué panel encuentra una persona antes de elegir uno. En **Mis paneles** decide el orden en que el dueño ve los suyos.
+
+Cómo se hace: [Gestionar la lista de paneles](page:guides/managers/manage-the-list).
 
 ## Precondiciones
 
-- El administrador tiene `local/multidash:managesite`.
-- Para ordenar, no hay ninguna búsqueda ni ningún filtro aplicados.
+- El editor puede cambiar el panel; **Panel de Moodle** se ordena con `local/multidash:managesite`.
+- La lista no está acotada por una búsqueda ni por un filtro.
 
 ## Postcondiciones
 
-- Éxito: el nuevo orden o estado queda guardado y la lista se dibuja de nuevo.
-- Fallo: la lista queda como estaba y se muestra un error.
+- Éxito: el panel está en su nuevo lugar.
+- Fallo: el orden queda como estaba.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Arrastra una fila por su asa, o pulsa sobre ella la tecla de flecha arriba o abajo. | Calcula cuántos lugares se mueve. |
-| 2 |  | Guarda el movimiento mediante el servicio web. |
-| 3 |  | Responde con la lista en su nuevo orden y la dibuja. |
+| 1 | Arrastra el asa de una fila a otro lugar. | Muestra la fila en su nuevo lugar. |
+| 2 |  | Guarda el orden y dibuja de nuevo la lista. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | Hay una búsqueda o un filtro aplicados. | Las asas están desactivadas. | Fin |
-| A2 | 1 | El administrador selecciona **Desactivar** o **Activar** en **Más acciones**. | Guarda el estado; un panel desactivado no lo ve nadie (RN-001). | Fin |
-| A3 | 2 | El servidor lo rechaza. | Muestra el error y conserva la lista. | Paso 1 |
+| A1 | 1 | El editor usa las flechas arriba y abajo sobre el asa. | Mueve la fila un lugar. | Paso 2 |
+| A2 | 1 | La lista está buscada o filtrada. | Desactiva las asas. | Fin |
+| A3 | 2 | El cambio no se puede guardar. | Lo indica y dibuja la lista como estaba. | Paso 1 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-001 | Una persona ve los paneles del sitio que están activados y a cuya audiencia pertenece, **Panel de Moodle** mientras esté activado, y sus propios paneles: primero los del sitio, en el orden de la lista, y después los suyos. |
+| RN-002 | El panel que encuentra una persona es el elegido en esta sesión; si no, el recordado, cuando el sitio y la persona recuerdan la elección y sigue disponible; si no, el primero. Sin `local/multidash:switch` siempre es el primero. |
 | RN-006 | **Panel de Moodle** nunca se elimina, se copia, se exporta, recibe una audiencia ni lo edita el plugin; se ordena, se activa y se desactiva como los demás. |
+| RN-007 | Un panel personal solo lo cambia su dueño. Quien tiene `local/multidash:viewothers` lo ve y lo previsualiza, y solo lo elimina si además tiene `local/multidash:managesite`. |
 
 ## Especificación
 

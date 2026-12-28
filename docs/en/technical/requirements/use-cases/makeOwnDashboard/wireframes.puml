@@ -1,8 +1,9 @@
 @startsalt
-{
-  {<b>Study (copy)</b> | . | [Change dashboard v] }
-  {+ This is your own copy: "Study (copy)". Change it as you like. }
-  {+ Welcome }
-  {+ Course overview | Timeline }
+{+
+  <b>Student space</b> | . | [Change dashboard v]
+  . | . | {+ Dashboard options
+  <b>Make my own copy</b>
+  Manage
+  My dashboards }
 }
 @endsalt

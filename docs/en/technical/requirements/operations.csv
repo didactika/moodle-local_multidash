@@ -1,0 +1,53 @@
+entity,operation,use_case,reason
+Dashboard,list,openSiteDashboards;openOwnDashboards;reviewAllDashboards,
+Dashboard,open,openDashboard;previewDashboard,
+Dashboard,create,createDashboard;makeOwnDashboard;duplicateDashboard;importDashboards,
+Dashboard,edit,editDashboardDetails;changeDashboardStatus;orderDashboards,
+Dashboard,delete,deleteDashboard;forgetDeletedTargets,
+Dashboard,relate AudienceRule,chooseAudience,
+Dashboard,unrelate AudienceRule,chooseAudience;forgetDeletedTargets,
+Layout,list,,"Each dashboard has exactly one, seen when it is opened"
+Layout,open,openDashboard,
+Layout,create,createDashboard,
+Layout,edit,arrangeSections;designDashboard,
+Layout,delete,deleteDashboard,
+Section,list,openDashboard,
+Section,open,foldSection,
+Section,create,arrangeSections,
+Section,edit,arrangeSections,
+Section,delete,arrangeSections,
+Design,list,,Each dashboard has exactly one
+Design,open,openDashboard,
+Design,create,createDashboard,
+Design,edit,designDashboard,
+Design,delete,deleteDashboard,
+Block,list,openDashboard,
+Block,open,openDashboard,
+Block,create,createDashboard;makeOwnDashboard;duplicateDashboard;importDashboards,"One by one, blocks are added with the block tools of Moodle"
+Block,edit,arrangeSections,Their settings are changed with the block tools of Moodle
+Block,delete,deleteDashboard,"One by one, blocks are removed with the block tools of Moodle"
+AudienceRule,list,openSiteDashboards;reviewAllDashboards,
+AudienceRule,open,chooseAudience,
+AudienceRule,create,chooseAudience;importDashboards,
+AudienceRule,edit,,The rules of a dashboard are replaced as a whole
+AudienceRule,delete,chooseAudience;forgetDeletedTargets,
+AudienceType,list,chooseAudience,
+AudienceType,open,,It has no page; it is a field of the audience dialog
+AudienceType,create,addAudienceTypes,
+AudienceType,edit,,It is part of the code of its plugin
+AudienceType,delete,,It goes when its plugin is removed
+Choice,list,,Each person has only theirs
+Choice,open,openDashboard,
+Choice,create,switchDashboard,
+Choice,edit,rememberChoice;foldSection,
+Choice,delete,rememberChoice;deleteDashboard,
+ExchangeFile,list,,The site does not keep the files
+ExchangeFile,open,importDashboards,
+ExchangeFile,create,exportDashboards,
+ExchangeFile,edit,,It is written once and read once
+ExchangeFile,delete,,The site does not keep the files
+Settings,list,,"There are three, on one page of the site administration"
+Settings,open,,With the settings page of Moodle
+Settings,create,,They exist from the installation
+Settings,edit,,With the settings page of Moodle
+Settings,delete,,They go with the plugin

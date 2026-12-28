@@ -19,17 +19,21 @@ Diseño: [README](../../../design/use-cases/arrangeSections/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `save_sections` | servicio web | `classes/external/save_sections.php` | sí |
-| `layout`, `section` | clases | `classes/dashboard/layout.php`, `classes/dashboard/section.php` | sí |
-| `block_pages::relocate` | método | `classes/dashboard/block_pages.php` | sí |
-| `edit_tools` | renderable | `classes/output/edit_tools.php` | sí |
-| Modo edición | AMD | `amd/src/edit.js`, `amd/src/local/edit/sections.js` | sí |
-| Plantillas | Mustache | `templates/edit/*.mustache` | sí |
+| `save_sections::execute` | servicio web | `classes/external/save_sections.php:57` | sí |
+| `manager::set_sections` | método | `classes/dashboard/manager.php:122` | sí |
+| `layout::relocations` | método | `classes/dashboard/layout.php:209` | sí |
+| `section::clean_widths` | método | `classes/dashboard/section.php:118` | sí |
+| `block_pages::relocate` | método | `classes/dashboard/block_pages.php:212` | sí |
+| `keepSections` | módulo AMD | `amd/src/edit.js:374` | sí |
+| `local/edit/sections` | módulo AMD | `amd/src/local/edit/sections.js` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Valores predeterminados, depuración, regiones, reubicaciones, etiqueta | RN-004, RN-005 | `tests/dashboard/layout_test.php` |
-| Fijar las secciones mueve los bloques | flujo principal, RN-005 | `tests/manager_test.php` |
-| Las secciones se dividen y se añaden en el panel sin salir de él | flujo principal | `tests/behat/dashboards.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Las secciones se dividen y se añaden sobre el panel | flujo principal | `tests/behat/dashboards.feature:117` | pasa |
+| Cambiar las secciones mueve los bloques | RN-005, A2 | `tests/manager_test.php:89` | pasa |
+| Las anchuras y las secciones se corrigen | RN-004 | `tests/dashboard/layout_test.php:48` | pasa |
+| Adónde van los bloques de una región que desaparece | RN-005 | `tests/dashboard/layout_test.php:91` | pasa |
+| Las columnas vacías se mantienen cuando se pide | A6 | `tests/dashboard/layout_test.php:139` | pasa |
+| Sin prueba automática | A1, A3, A4, A5 |  | sin ejecutar |

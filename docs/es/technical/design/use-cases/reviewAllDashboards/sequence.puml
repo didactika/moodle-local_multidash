@@ -3,24 +3,26 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Auditor" as actor
-participant "list.js" as js
-participant "get_dashboards" as get
-participant "dashboard_list" as list
-participant "delete_dashboard" as del
+actor "Auditor" as A
+participant "report.php" as page
+participant "list.js" as list
+participant "get_dashboards" as ws
+participant "dashboard_list" as rows
 database "local_multidash_dash" as dash
 
-actor -> js : opens All dashboards
-js -> get : scope = all, search, filter, page, perpage
-get -> list : page(...)
-list -> dash : count the matches, read one page
-get --> js : rows of the page, total, counts
-actor -> js : Delete, confirms
-js -> del : id, scope = all
-del --> js : the first page of the list
-alt the list shows another page
-  js -> get : the page on screen
-  get --> js : rows of the page, total, counts
+A -> page : abre la lista
+page --> list : scope all
+loop cada búsqueda, filtro o página (A2)
+  list -> ws : scope, search, filter, page, perpage
+  ws -> rows : page(...)
+  rows -> dash : recuentos y filas
+  rows --> ws : filas, total, recuentos
+  ws --> list : una página
+  alt alguno
+    list --> A : las filas
+  else A1 ninguno
+    list --> A : borrar la búsqueda y los filtros
+  end
 end
 
 @enduml

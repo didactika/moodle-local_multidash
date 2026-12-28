@@ -19,11 +19,13 @@ Análisis: [README](../../../analysis/use-cases/openDashboard/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `hook_callbacks::after_config` | callback de gancho | `classes/hook_callbacks.php:43` |
-| `resolver::available` | servicio | `classes/audience/resolver.php:56` |
-| `resolver::current` | servicio | `classes/audience/resolver.php:125` |
+| `hook_callbacks::after_config` | gancho | `classes/hook_callbacks.php:43` |
+| `hook_callbacks::before_http_headers` | gancho | `classes/hook_callbacks.php:76` |
+| `hook_callbacks::extend_default_homepage` | gancho | `classes/hook_callbacks.php:129` |
+| `view.php` | página | `view.php:75` |
+| `resolver::available` | método | `classes/audience/resolver.php:56` |
+| `resolver::current` | método | `classes/audience/resolver.php:125` |
 | `view_page` | renderable | `classes/output/view_page.php:46` |
-| `view.php` | página | `view.php` |
 
 ## Secuencia
 
@@ -33,13 +35,13 @@ Análisis: [README](../../../analysis/use-cases/openDashboard/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `GET /local/multidash/view.php` | `id` (opcional), `choose`, `edit`, `remember` | la página del panel | sin sesión iniciada, panel no disponible |
+| `resolver::current(int $userid)` | id de la persona | `?dashboard` | ninguno; `null` cuando no hay ninguno disponible |
+| `view.php?id=` | id de un panel | la página | aviso `error_notavailable` y redirección |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_multidash_dash` | lectura |
-| `local_multidash_assign` | lectura |
+| `local_multidash_dash`, `local_multidash_assign` | lectura |
 | `user_preferences` | lectura |
-| `block_instances`, `block_positions` | lectura |
+| `block_instances`, `block_positions` | lectura, por los bloques de Moodle |

@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>¿Eliminar el panel?</b>
+  --
+  Se eliminarán «Espacio del estudiante» y sus bloques.
+  No se puede deshacer.
+  --
+  {[Eliminar] | [Cancelar] }
+}
+@endsalt

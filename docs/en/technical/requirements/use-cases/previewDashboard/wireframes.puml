@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>My week</b>
+  {+ (i) Preview: this is how the dashboard looks.
+  It is not one of the dashboards you use. }
+  { {+ Timeline } | {+ Calendar } }
+}
+@endsalt

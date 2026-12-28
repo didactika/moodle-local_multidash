@@ -1,11 +1,16 @@
 @startsalt
-{
-  <b>Who can see it</b>
+{+
+  <b>Who can see "Student space"</b>
+  --
+  () Everyone who can use dashboards
+  (X) Only the people I choose
+  {
+    Roles | ^Student^
+    Cohorts | ^First year^
+    People | ^None chosen^
+  }
   Whoever matches any of these sees the dashboard.
-  [ ] Everyone
-  Roles   | {[x Student] | "Search" }
-  Cohorts | "Search"
-  People  | "Search"
-  [Cancel] | [Save changes]
+  --
+  {[Cancel] | [Save changes] }
 }
 @endsalt

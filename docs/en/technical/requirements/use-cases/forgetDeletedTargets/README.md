@@ -10,6 +10,8 @@ sourceOfTruth: code
 requirement: RF-012
 includes:
 extends:
+entryPoints:
+interface: api
 ---
 
 # UC-012 Forget deleted roles, cohorts and people
@@ -24,41 +26,43 @@ extends:
 | --- | --- |
 | Actor | System |
 | Package | Audience |
-| Goal | Keep the audiences and personal dashboards clean when Moodle deletes what they point to. |
+| Goal | Keep no rule or personal dashboard of someone or something that no longer exists. |
 | Type | Secondary, essential |
 | Level | Subfunction |
 | Requirement | RF-012 |
-| Domain entities | Audience rule, Dashboard |
+| Domain entities | AudienceRule, Dashboard, Choice |
 
 ## Context
 
-Moodle fires an event when it deletes a role, a cohort or a user. The observer of the plugin removes what pointed to it.
+Moodle announces that a role, a cohort or a person was deleted. The plugin removes what pointed to it, without anyone asking.
 
 ## Preconditions
 
-- Moodle deletes a role, a cohort or a user.
+- Moodle deleted a role, a cohort or a person.
 
 ## Postconditions
 
-- Success: no rule names the deleted target; a deleted user has no personal dashboards left.
-- Failure: the event is logged by Moodle and nothing else changes.
+- Success: no rule names what was deleted.
+- Failure: the rules that are left match nobody (RN-003).
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Deletes a role, a cohort or a user. | Receives the event. |
-| 2 |  | Deletes the rules of that kind that name the target (RN-012). |
-| 3 |  | For a user, deletes their personal dashboards with their blocks. |
+| 1 | Announces that something was deleted. | Deletes the rules that name it (RN-012). |
 
 ## Alternative flows
 
-None.
+| ID | Starts at step | Condition | Behaviour | Ends |
+| --- | --- | --- | --- | --- |
+| A1 | 1 | A person was deleted. | Also deletes their personal dashboards and the choices that pointed to them (RN-009). | End |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
+| RN-003 | A person matches an audience when they match any of its rules. A role counts wherever it is assigned: system, category or course. A rule of a kind no plugin offers matches nobody. |
+| RN-009 | Deleting a dashboard deletes its blocks, its audience and the choices that point to it. |
 | RN-012 | When Moodle deletes a role, a cohort or a user, the rules that name it are deleted; a deleted user also loses their personal dashboards. |
 
 ## Specification
@@ -66,7 +70,3 @@ None.
 Behaviour source of truth: [specification.puml](./specification.puml)
 
 ![Specification](./specification.svg)
-
-## Wireframes
-
-![Wireframes](./wireframes.svg)

@@ -1,13 +1,13 @@
 ---
 id: UC-008
 name: makeOwnDashboard
-title: Hacerse un panel propio
+title: Hacer una copia personal de un panel
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Hacerse un panel propio — implementación
+# UC-008 Hacer una copia personal de un panel — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,15 @@ Diseño: [README](../../../design/use-cases/makeOwnDashboard/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| Página de copia | página | `copy.php` | sí |
-| Mis paneles | página | `mine.php` | sí |
-| `manager::duplicate` | método | `classes/dashboard/manager.php` | sí |
-| `access::can_manage_own` | método | `classes/access.php` | sí |
+| `copy.php` | página | `copy.php:49` | sí |
+| `manager::duplicate` | método | `classes/dashboard/manager.php:169` | sí |
+| `block_pages::copy` | método | `classes/dashboard/block_pages.php:40` | sí |
+| `resolver::choose` | método | `classes/audience/resolver.php:145` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Duplicar | flujo principal | `tests/manager_test.php` |
-| Una persona solo cambia los suyos | A3, RN-007 | `tests/external/dashboards_test.php` |
-| Una persona se hace su propia copia de un panel con un bloque de texto y la abre | flujo principal | `tests/behat/dashboards.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Una persona hace su propia copia de un panel y la abre | flujo principal | `tests/behat/dashboards.feature:77` | pasa |
+| Duplicar copia el diseño, la disposición y los bloques | RN-008 | `tests/manager_test.php:157` | pasa |
+| Sin prueba automática | A1, A2 |  | sin ejecutar |

@@ -4,14 +4,18 @@
 skinparam linetype polyline
 left to right direction
 
-actor "System" as A_System
+actor "Sistema" as A_System
 
 rectangle "local_multidash" {
-  package "Audience" {
-    usecase "Forget deleted roles, cohorts and people" as UC_forgetDeletedTargets
+  package "Audiencia" {
+    usecase "Olvidar los roles, cohortes y personas eliminados" as UC_forgetDeletedTargets
   }
 }
 
 A_System --> UC_forgetDeletedTargets
+
+legend
+  No dibujados: 21 casos de uso de otros actores
+end legend
 
 @enduml

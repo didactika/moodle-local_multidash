@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Delete dashboard?</b>
+  --
+  "Student space" and its blocks will be deleted.
+  This cannot be undone.
+  --
+  {[Delete] | [Cancel] }
+}
+@endsalt

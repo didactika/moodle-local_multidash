@@ -7,31 +7,36 @@ sourceOfTruth: code
 
 # Mapa del código
 
-| Ruta | Qué contiene | Casos de uso |
-| --- | --- | --- |
-| `view.php` | Un panel, su menú, el modo edición y la vista previa. | UC-001, UC-002, UC-005, UC-006 |
-| `manage.php`, `mine.php`, `report.php` | Las tres listas. | UC-003, UC-004, UC-008, UC-011 |
-| `edit.php` | El formulario de un panel nuevo. | UC-003, UC-008 |
-| `copy.php` | Hacer mi propia copia. | UC-008 |
-| `export.php` | La descarga de un fichero de paneles. | UC-009 |
-| `settings.php` | La categoría, las páginas y los ajustes del plugin. | UC-001 |
-| `classes/dashboard/` | `dashboard`, `layout`, `section`, `style`, `store`, `manager`, `block_pages`. | UC-003 a UC-008 |
-| `classes/audience/` | `resolver`, `audience`, `assignment_store` y los tipos de `type/`. | UC-001, UC-002, UC-007, UC-013 |
-| `classes/exchange/` | `exporter` e `importer`. | UC-009, UC-010 |
-| `classes/external/` | Las nueve funciones de servicio web y `list_result`. | UC-004 a UC-006, UC-010, UC-011 |
-| `classes/form/` | `dashboard_form`, `details_form`, `audience_form`, `import_form`. | UC-003, UC-007, UC-010 |
-| `classes/output/` | `view_page`, `edit_tools`, `manage_page`, `dashboard_list`, `page_text`. | UC-001, UC-004, UC-005, UC-011 |
-| `classes/hook/audience_types.php` | El gancho para otros plugins. | UC-013 |
-| `classes/hook_callbacks.php` | Las respuestas a los ganchos de Moodle. | UC-001 |
-| `classes/observer.php` | Las respuestas a las eliminaciones de Moodle. | UC-012 |
-| `classes/access.php`, `classes/preferences.php` | Quién puede hacer qué, y lo que conserva cada persona. | todos |
-| `classes/privacy/provider.php` | La API de privacidad. | UC-012 |
-| `amd/src/repository.js` | Todas las llamadas a servicios web de las páginas. | todos |
-| `amd/src/selectors.js` | Los elementos que buscan los scripts, por página. | todos |
-| `amd/src/list.js`, `amd/src/local/list/` | Las listas y el diálogo de importación. | UC-004, UC-010, UC-011 |
-| `amd/src/edit.js`, `amd/src/local/edit/` | El modo edición: secciones, columnas y el panel de diseño. | UC-005, UC-006 |
-| `amd/src/fold.js`, `amd/src/switcher.js` | El plegado de las secciones y **Recordar mi elección** de **Cambiar de panel**. | UC-001, UC-002 |
-| `amd/src/local/common/` | Arrastre y teclas, menús, diálogos, tablas, información emergente, textos. | todos |
-| `templates/` | Plantillas Mustache de `view`, `edit` y `list`. | todos |
-| `db/` | `install.xml`, `access.php`, `services.php`, `hooks.php`, `events.php`. | todos |
-| `tests/` | Pruebas PHPUnit y la característica de Behat. | todos |
+| Elemento del modelo | Tipo | Ubicación en el código | Verificado |
+| --- | --- | --- | --- |
+| Dashboard | entidad | `classes/dashboard/dashboard.php:30` | sí |
+| Layout | entidad | `classes/dashboard/layout.php:30` | sí |
+| Section | entidad | `classes/dashboard/section.php:29` | sí |
+| Design | entidad | `classes/dashboard/style.php:29` | sí |
+| Block | entidad | `classes/dashboard/block_pages.php:29` | sí |
+| AudienceRule | entidad | `classes/audience/audience.php:29` | sí |
+| AudienceType | entidad | `classes/audience/type/audience_type.php:35` | sí |
+| Choice | entidad | `classes/preferences.php:33` | sí |
+| ExchangeFile | entidad | `classes/exchange/exporter.php:36` | sí |
+| Settings | entidad | `settings.php:45` | sí |
+| DashboardController | clase | `classes/dashboard/manager.php:34` | sí |
+| ChoiceController | clase | `classes/audience/resolver.php:36` | sí |
+| LayoutController | clase | `classes/dashboard/manager.php:122` | sí |
+| BlockController | clase | `classes/dashboard/block_pages.php:29` | sí |
+| DesignController | clase | `classes/dashboard/style.php:50` | sí |
+| AudienceRuleController | clase | `classes/audience/assignment_store.php:27` | sí |
+| AudienceTypeController | clase | `classes/audience/type/registry.php:29` | sí |
+| ExchangeFileController | clase | `classes/exchange/importer.php:44` | sí |
+| Comprobación de permisos | clase | `classes/access.php:28` | sí |
+| Página de un panel | clase | `classes/output/view_page.php:46` | sí |
+| Página de una lista | clase | `classes/output/manage_page.php:34` | sí |
+| Filas de una lista | clase | `classes/output/dashboard_list.php:35` | sí |
+| Herramientas del modo edición | clase | `classes/output/edit_tools.php:33` | sí |
+| Datos personales | clase | `classes/privacy/provider.php:42` | sí |
+| `local_multidash_dash` | tabla | `db/install.xml:7` | sí |
+| `local_multidash_assign` | tabla | `db/install.xml:38` | sí |
+| Listas, en el navegador | módulo | `amd/src/list.js:59` | sí |
+| Modo edición, en el navegador | módulo | `amd/src/edit.js:184` | sí |
+| Menú, en el navegador | módulo | `amd/src/switcher.js:71` | sí |
+| Plegado, en el navegador | módulo | `amd/src/fold.js:38` | sí |
+| Llamadas al servidor | módulo | `amd/src/repository.js:44` | sí |

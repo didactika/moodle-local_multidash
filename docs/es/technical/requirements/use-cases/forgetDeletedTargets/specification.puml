@@ -2,19 +2,20 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "forgetDeletedTargets" as forgetDeletedTargets {
-  state "Event" as Event
-  state "Clean" as Clean
-
-  [*] --> Event : Moodle deletes a role, cohort or user
-  Event --> Clean : System deletes the rules that name it
-  Clean --> [*] : System deletes the personal dashboards of a deleted user
-
-  note on link
-    System: deletes a target
-    System: forgets it
-  end note
+  state "Algo eliminado" as SomethingDeleted
+  state kind <<choice>>
+  state "Reglas olvidadas" as RulesForgotten
+  state "Paneles personales olvidados" as DashboardsForgotten
+  [*] -down[bold]-> SomethingDeleted : Sistema: se eliminó un rol, una cohorte o una persona
+  SomethingDeleted -down[bold]-> kind : Sistema: elimina las reglas que lo nombran
+  kind -down[bold]-> RulesForgotten : [rol o cohorte]
+  kind -down[dashed]-> DashboardsForgotten : [persona] A1
+  RulesForgotten -down[bold]-> [*]
+  DashboardsForgotten -down-> [*]
 }
 
 @enduml

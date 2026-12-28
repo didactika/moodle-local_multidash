@@ -1,0 +1,53 @@
+entity,operation,use_case,reason
+Dashboard,list,openSiteDashboards;openOwnDashboards;reviewAllDashboards,
+Dashboard,open,openDashboard;previewDashboard,
+Dashboard,create,createDashboard;makeOwnDashboard;duplicateDashboard;importDashboards,
+Dashboard,edit,editDashboardDetails;changeDashboardStatus;orderDashboards,
+Dashboard,delete,deleteDashboard;forgetDeletedTargets,
+Dashboard,relate AudienceRule,chooseAudience,
+Dashboard,unrelate AudienceRule,chooseAudience;forgetDeletedTargets,
+Layout,list,,"Cada panel tiene exactamente una, que se ve al abrirlo"
+Layout,open,openDashboard,
+Layout,create,createDashboard,
+Layout,edit,arrangeSections;designDashboard,
+Layout,delete,deleteDashboard,
+Section,list,openDashboard,
+Section,open,foldSection,
+Section,create,arrangeSections,
+Section,edit,arrangeSections,
+Section,delete,arrangeSections,
+Design,list,,Cada panel tiene exactamente uno
+Design,open,openDashboard,
+Design,create,createDashboard,
+Design,edit,designDashboard,
+Design,delete,deleteDashboard,
+Block,list,openDashboard,
+Block,open,openDashboard,
+Block,create,createDashboard;makeOwnDashboard;duplicateDashboard;importDashboards,"De uno en uno, los bloques se añaden con las herramientas de bloques de Moodle"
+Block,edit,arrangeSections,Su configuración se cambia con las herramientas de bloques de Moodle
+Block,delete,deleteDashboard,"De uno en uno, los bloques se quitan con las herramientas de bloques de Moodle"
+AudienceRule,list,openSiteDashboards;reviewAllDashboards,
+AudienceRule,open,chooseAudience,
+AudienceRule,create,chooseAudience;importDashboards,
+AudienceRule,edit,,Las reglas de un panel se sustituyen en conjunto
+AudienceRule,delete,chooseAudience;forgetDeletedTargets,
+AudienceType,list,chooseAudience,
+AudienceType,open,,No tiene página; es un campo del diálogo de audiencia
+AudienceType,create,addAudienceTypes,
+AudienceType,edit,,Es parte del código de su plugin
+AudienceType,delete,,Desaparece cuando se desinstala su plugin
+Choice,list,,Cada persona solo tiene la suya
+Choice,open,openDashboard,
+Choice,create,switchDashboard,
+Choice,edit,rememberChoice;foldSection,
+Choice,delete,rememberChoice;deleteDashboard,
+ExchangeFile,list,,El sitio no guarda los ficheros
+ExchangeFile,open,importDashboards,
+ExchangeFile,create,exportDashboards,
+ExchangeFile,edit,,Se escribe una vez y se lee una vez
+ExchangeFile,delete,,El sitio no guarda los ficheros
+Settings,list,,"Son tres, en una página de la administración del sitio"
+Settings,open,,Con la página de ajustes de Moodle
+Settings,create,,Existen desde la instalación
+Settings,edit,,Con la página de ajustes de Moodle
+Settings,delete,,Se eliminan con el plugin

@@ -19,12 +19,22 @@ Requirements: [README](../../../requirements/use-cases/openDashboard/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Dashboard page | boundary | Draws a dashboard and its menu. |
-| Dashboard hook | control | Sends `/my/` to the dashboard of the person. |
-| Resolver | control | Finds the dashboards a person can see and the one they find. |
-| Audience types | control | Say which rules a person matches. |
-| Dashboard | entity | The dashboard drawn. |
-| Audience rule | entity | Who can see a dashboard. |
+| OpenDashboardView | boundary | The page of the dashboard, with its sections, blocks and menu. |
+| ChoiceController | control | Finds the dashboards of a person and keeps what they choose. |
+| DashboardController | control | Reads and changes dashboards, after checking who asks. |
+| Dashboard | entity | A page of blocks, of the site or personal. |
+| Layout | entity | Sections, page width and block drawer of a dashboard. |
+| AudienceRule | entity | One target that may see a dashboard of the site. |
+| Choice | entity | What a person chose: the dashboard in use, whether it is kept and the folded sections. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `ChoiceController` finds nothing and the view leaves the standard Dashboard. |
+| A2 | `Settings` says that the site keeps the standard Dashboard. |
+| A3 | `Choice` gives the folded sections to the view. |
+| A4 | `ChoiceController` checks that the dashboard asked for is available and answers with the current one. |
 
 ## Collaboration
 
@@ -32,4 +42,4 @@ Requirements: [README](../../../requirements/use-cases/openDashboard/README.md)
 
 ## Notes
 
-Every kind of audience adds one condition to the same query, so the dashboards of a person are read at once, whatever the number of kinds.
+Which dashboard a person finds is decided in one place, `ChoiceController`, whether they come from Dashboard, from the start page or from an old address.

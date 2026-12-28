@@ -19,13 +19,10 @@ Análisis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `view.php?id=…&choose=1` | página | `view.php` |
-| `resolver::choose` | servicio | `classes/audience/resolver.php:145` |
-| `resolver::remember` | servicio | `classes/audience/resolver.php:168` |
-| `preferences::remembers` | servicio | `classes/preferences.php:61` |
-| `view_page::menu_html` | renderable | `classes/output/view_page.php:228` |
-| `local_multidash_set_remember` | servicio web | `classes/external/set_remember.php` |
-| `local_multidash/switcher` | módulo AMD | `amd/src/switcher.js` |
+| `view.php` | página | `view.php:41` |
+| `view_page` (menú) | renderable | `classes/output/view_page.php:350` |
+| `resolver::choose` | método | `classes/audience/resolver.php:145` |
+| `resolver::is_available` | método | `classes/audience/resolver.php:115` |
 
 ## Secuencia
 
@@ -35,13 +32,12 @@ Análisis: [README](../../../analysis/use-cases/switchDashboard/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `GET /local/multidash/view.php?id&choose=1&sesskey` | el id del panel | el panel elegido | sesskey no válida, panel no disponible |
-| `local_multidash_set_remember(remember)` | si se recuerda la elección | `{remember}`, sin salir de la página | el sitio no recuerda, sin `view` |
-| `GET /local/multidash/view.php?remember=0|1&sesskey` | si se recuerda la elección, sin JavaScript | el mismo panel | sesskey no válida |
+| `view.php?id=&choose=1&sesskey=` | id de un panel disponible | el panel | clave de sesión no válida; falta `local/multidash:switch` |
+| `resolver::choose(int $userid, dashboard $dashboard)` | persona y panel | `void` | `error_notavailable` |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `user_preferences` | escritura (`local_multidash_current`, `local_multidash_remember`) |
-| `$SESSION` | escritura (elección de la sesión) |
+| caché de sesión `current` | actualización |
+| `user_preferences` (`local_multidash_current`) | actualización, cuando las elecciones se conservan |

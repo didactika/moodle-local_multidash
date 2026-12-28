@@ -2,21 +2,20 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "designDashboard" as designDashboard {
-  state "Panel" as Panel
-  state "Saved" as Saved
-
-  [*] --> Panel : Editor selects Design
-  Panel --> Panel : System previews each change
-  Panel --> Saved : System saves the design
-  Panel --> [*] : Editor cancels
-  Saved --> [*] : System draws the dashboard with it
-
-  note on link
-    Editor: chooses the design
-    System: previews and saves it
-  end note
+  state "Choosing the design" as ChoosingDesign
+  state "Saving the design" as SavingDesign
+  state saved <<choice>>
+  [*] -down[bold]-> ChoosingDesign : Editor: selects Design
+  ChoosingDesign -down[bold]-> SavingDesign : Editor: saves the changes
+  ChoosingDesign -right[dotted]-> [*] : cancel A2
+  SavingDesign -down[bold]-> saved : System: checks and saves the design
+  saved -down[bold]-> [*] : [saved]\npage loaded again when needed (A4)
+  saved -left[dashed]-> ChoosingDesign : error: [not saved] A3
+  ChoosingDesign -up[dashed]-> ChoosingDesign : Editor: picks a custom colour A1
 }
 
 @enduml

@@ -19,10 +19,11 @@ Análisis: [README](../../../analysis/use-cases/chooseAudience/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `audience_form` | formulario dinámico | `classes/form/audience_form.php:38` |
-| `manager::assign` | servicio | `classes/dashboard/manager.php:132` |
-| `assignment_store::set` | repositorio | `classes/audience/assignment_store.php:53` |
-| `registry::types` | registro | `classes/audience/type/registry.php:38` |
+| `audience_form::process_dynamic_submission` | formulario | `classes/form/audience_form.php:109` |
+| `manager::assign` | método | `classes/dashboard/manager.php:132` |
+| `assignment_store::set` | método | `classes/audience/assignment_store.php:53` |
+| `registry::types` | método | `classes/audience/type/registry.php:38` |
+| `showModalForm` | módulo AMD | `amd/src/local/common/modalform.js:59` |
 
 ## Secuencia
 
@@ -32,10 +33,10 @@ Análisis: [README](../../../analysis/use-cases/chooseAudience/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `core_form_dynamic_form(\local_multidash\form\audience_form)` | el id y los destinos de cada tipo | la audiencia | sin capacidad, no es un panel del sitio |
+| `audience_form` | `id`, `everyone`, destinos de cada tipo | `nobody` | falta `local/multidash:assign`; no es un panel del sitio |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_multidash_assign` | eliminación, inserción |
+| `local_multidash_assign` | eliminación y creación |

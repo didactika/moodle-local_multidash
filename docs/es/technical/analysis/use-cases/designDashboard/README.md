@@ -19,10 +19,20 @@ Requisitos: [README](../../../requirements/use-cases/designDashboard/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Panel de diseño | frontera | Las opciones y su vista previa. |
-| Colores del tema | control | Enumera los colores que define el tema y calcula lo que dibuja un color, para el color personalizado y su check. |
-| Estilo | control | Comprueba cada valor. |
-| Panel | entidad | Conserva el diseño. |
+| DesignDashboardView | frontera | El panel lateral con las opciones y el panel que las muestra. |
+| DesignController | control | Comprueba cada valor del diseño. |
+| Dashboard | entidad | Una página de bloques, del sitio o personal. |
+| Design | entidad | Título, marco, espaciado y color de un panel. |
+| Layout | entidad | Secciones, anchura de la página y cajón de bloques de un panel. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | La vista da a `Design` un color que se mantiene igual. |
+| A2 | La vista vuelve a dibujar el diseño guardado; no se envía nada. |
+| A3 | La vista conserva lo elegido para intentarlo de nuevo. |
+| A4 | La vista vuelve a cargar el panel con el diseño guardado. |
 
 ## Colaboración
 
@@ -30,4 +40,4 @@ Requisitos: [README](../../../requirements/use-cases/designDashboard/README.md)
 
 ## Notas
 
-Los colores se leen de las propiedades personalizadas del tema en la página, de modo que el diseño sigue al tema. Un color personalizado, elegido con el selector de color del navegador, no cambia con el tema.
+El título y el cajón de bloques pertenecen a la página que rodea al panel; por eso no se muestran hasta que se guardan.

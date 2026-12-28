@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Site dashboards</b>
+  {#
+    Name | Status | More actions
+    Student space | Enabled | [<b>Duplicate</b>]
+    Student space (copy) | Disabled | [Duplicate]
+  }
+}
+@endsalt

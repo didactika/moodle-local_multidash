@@ -3,18 +3,26 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "User" as actor
-participant "copy.php" as copy
+actor "User" as A
+participant "copy.php" as page
+participant "resolver" as resolver
 participant "manager" as manager
 participant "block_pages" as blocks
-participant "resolver" as resolver
-database "local_multidash_dash" as dash
+database "Moodle database" as db
 
-actor -> copy : Make my own copy (id, sesskey)
-copy -> manager : duplicate(dashboard, userid)
-manager -> dash : insert, owner = user, enabled
-manager -> blocks : copy(from, to) in the user context
-copy -> resolver : choose(userid, copy)
-copy --> actor : redirect to the copy with a notice
+A -> page : id, sesskey
+page -> resolver : is_available(dashboard, userid)
+alt available
+  page -> manager : duplicate(dashboard, userid)
+  manager -> db : new dashboard, enabled
+  manager -> blocks : copy(dashboard, copy)
+  blocks -> db : copies of the blocks
+  opt may change between dashboards (if not, A2)
+    page -> resolver : choose(userid, copy)
+  end
+  page --> A : the copy, with a notice
+else A1 not available
+  page --> A : error
+end
 
 @enduml

@@ -1,20 +1,32 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "Administrator" as Administrator <<actor>>
-class "Audience dialog" as Audiencedialog <<boundary>>
-class "Audience form" as Audienceform <<control>>
-class "Audience types" as Audiencetypes <<control>>
-class "Assignment store" as Assignmentstore <<control>>
-class "Audience rule" as Audiencerule <<entity>>
+actor "Administrador" as actor1
 
-Administrator --> Audiencedialog : 1: chooses
-Audiencedialog --> Audienceform : 2: submit
-Audienceform --> Audiencetypes : 3: add_picker, target_names
-Audienceform --> Assignmentstore : 4: set(dashboard, audience)
-Assignmentstore --> Audiencerule : 5: replaces
+package "Audiencia" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ChooseAudienceView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "AudienceRuleController" as AudienceRuleController
+    control "AudienceTypeController" as AudienceTypeController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+    entity "AudienceRule" as AudienceRule
+    entity "AudienceType" as AudienceType
+  }
+}
+
+actor1 -down-> view : 1: elige y guarda
+view -down-> AudienceTypeController : 2: listTypes()
+AudienceTypeController -down-> AudienceType : 3: describeTargets()
+view -down-> AudienceRuleController : 4: replaceRules(dashboard, rules)
+AudienceRuleController -down-> AudienceRule : 5: replaceAll(rules)
+AudienceRuleController -down-> Dashboard : 6: checkSite()
 
 @enduml

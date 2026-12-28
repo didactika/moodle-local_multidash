@@ -20,10 +20,11 @@ Analysis: [README](../../../analysis/use-cases/arrangeSections/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `save_sections::execute` | web service | `classes/external/save_sections.php:57` |
-| `manager::set_sections` | service | `classes/dashboard/manager.php:122` |
-| `layout::relocations` | value object | `classes/dashboard/layout.php:209` |
-| `block_pages::relocate` | service | `classes/dashboard/block_pages.php:212` |
-| `edit.js`, `local/edit/sections.js` | AMD | `amd/src/edit.js`, `amd/src/local/edit/sections.js` |
+| `manager::set_sections` | method | `classes/dashboard/manager.php:122` |
+| `layout::relocations` | method | `classes/dashboard/layout.php:209` |
+| `section::clean_widths` | method | `classes/dashboard/section.php:118` |
+| `block_pages::relocate` | method | `classes/dashboard/block_pages.php:212` |
+| `keepSections` | AMD module | `amd/src/edit.js:374` |
 
 ## Sequence
 
@@ -33,11 +34,11 @@ Analysis: [README](../../../analysis/use-cases/arrangeSections/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_multidash_save_sections(id, sections)` | the id and `{id, widths}` from top to bottom | the sections as kept | no capability, Moodle dashboard |
+| `local_multidash_save_sections` | `id`, `sections` (`id`, `widths`, `keepgaps`) | the sections as kept | no capability; **Moodle dashboard** |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_dash` | update (sections) |
-| `block_instances`, `block_positions` | update (region of moved blocks) |
+| `local_multidash_dash` | update (`sections`) |
+| `block_instances`, `block_positions` | update (region of the moved blocks) |

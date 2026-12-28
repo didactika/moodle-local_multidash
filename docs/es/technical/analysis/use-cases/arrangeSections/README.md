@@ -19,12 +19,23 @@ Requisitos: [README](../../../requirements/use-cases/arrangeSections/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Herramientas de edición | frontera | Asas, menú Columnas, Añadir una sección y las líneas entre columnas. |
-| Controlador de edición | control | Construye las nuevas secciones y llama al servicio. |
-| Disposición | control | Depura las secciones e indica adónde van los bloques. |
-| Páginas de bloques | control | Mueve los bloques. |
-| Sección | entidad | Una fila de columnas. |
-| Bloque | entidad | Un bloque del panel. |
+| ArrangeSectionsView | frontera | El panel en modo edición, con las herramientas de cada sección. |
+| LayoutController | control | Corrige las secciones e indica adónde van los bloques. |
+| BlockController | control | Copia, mueve y elimina los bloques de un panel. |
+| Layout | entidad | Secciones, anchura de la página y cajón de bloques de un panel. |
+| Section | entidad | Una fila de 1 a 4 columnas. |
+| Block | entidad | Un bloque colocado en una columna o en el cajón de bloques. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | La vista desactiva **Añadir una sección**. |
+| A2 | La vista pide confirmación y envía `saveSections` sin la sección; `BlockController` mueve sus bloques. |
+| A3 | La vista desactiva el botón para quitar. |
+| A4 | La vista muestra de nuevo las secciones que conserva `Layout`. |
+| A5 | La vista envía `saveSections` como al arrastrar. |
+| A6 | La vista envía `saveSections` con `keepgaps` de la `Section`. |
 
 ## Colaboración
 
@@ -32,4 +43,4 @@ Requisitos: [README](../../../requirements/use-cases/arrangeSections/README.md)
 
 ## Notas
 
-La región de una columna se llama `md-<section>-<a|b|c|d>`, de modo que una sección conserva sus bloques cuando se mueve; solo las regiones que desaparecen hacen que se muevan bloques.
+Una región lleva el nombre del id de su sección y de su columna, de modo que una sección conserva sus bloques al moverse; solo las regiones que desaparecen hacen que se muevan bloques.

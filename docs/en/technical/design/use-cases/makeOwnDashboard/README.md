@@ -1,13 +1,13 @@
 ---
 id: UC-008
 name: makeOwnDashboard
-title: Make a dashboard of one's own
+title: Make a personal copy of a dashboard
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Make a dashboard of one's own — design realization
+# UC-008 Make a personal copy of a dashboard — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,10 @@ Analysis: [README](../../../analysis/use-cases/makeOwnDashboard/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `copy.php` | page | `copy.php` |
-| `manager::duplicate` | service | `classes/dashboard/manager.php:169` |
-| `resolver::choose` | service | `classes/audience/resolver.php:145` |
-| `mine.php` | page | `mine.php` |
+| `copy.php` | page | `copy.php:49` |
+| `manager::duplicate` | method | `classes/dashboard/manager.php:169` |
+| `block_pages::copy` | method | `classes/dashboard/block_pages.php:40` |
+| `resolver::choose` | method | `classes/audience/resolver.php:145` |
 
 ## Sequence
 
@@ -32,12 +32,12 @@ Analysis: [README](../../../analysis/use-cases/makeOwnDashboard/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `GET /local/multidash/copy.php?id&sesskey` | the id of the dashboard | the copy, opened | no capability, Moodle dashboard, not available |
+| `copy.php?id=&sesskey=` | id of the dashboard | redirect to the copy | `error_notavailable`; no `local/multidash:manageown` |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_dash` | insert |
-| `block_instances`, `block_positions` | insert |
-| `user_preferences` | write (choice) |
+| `local_multidash_dash` | create |
+| `block_instances`, `block_positions` | create |
+| session cache `current` | update |

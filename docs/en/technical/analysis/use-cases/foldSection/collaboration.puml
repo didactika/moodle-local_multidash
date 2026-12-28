@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "User" as actor1
+
+package "Dashboards" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "FoldSectionView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ChoiceController" as ChoiceController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Section" as Section
+    entity "Choice" as Choice
+  }
+}
+
+actor1 -down-> view : 1: selects the line of a section
+view -down-> ChoiceController : 2: foldSection(dashboard, section)
+ChoiceController -down-> Section : 3: checkExists()
+ChoiceController -down-> Choice : 4: updateCollapsed(sections)
+
+@enduml

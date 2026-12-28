@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "editDashboardDetails" as editDashboardDetails {
+  state "Dialog open" as DialogOpen
+  state valid <<choice>>
+  state "Details saved" as DetailsSaved
+  [*] -down[bold]-> DialogOpen : Editor: selects Name and description
+  DialogOpen -down[bold]-> valid : Editor: saves the changes
+  DialogOpen -right[dotted]-> [*] : close A2
+  valid -left[dashed]-> DialogOpen : error: [no name] A1
+  valid -down[bold]-> DetailsSaved : [valid]
+  DetailsSaved -down[bold]-> [*] : System: shows them on the dashboard
+}
+
+@enduml

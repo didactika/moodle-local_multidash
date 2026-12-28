@@ -1,16 +1,32 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "Moodle" as Moodle <<actor>>
-class "Observer" as Observer <<control>>
-class "Assignment store" as Assignmentstore <<control>>
-class "Dashboard manager" as Dashboardmanager <<control>>
+actor "Sistema" as actor1
 
-Moodle --> Observer : 1: role_deleted / cohort_deleted / user_deleted
-Observer --> Assignmentstore : 2: delete_target(type, id)
-Observer --> Dashboardmanager : 3: delete_owned_by(user)
+package "Audiencia" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "MoodleEvents" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "AudienceRuleController" as AudienceRuleController
+    control "DashboardController" as DashboardController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "AudienceRule" as AudienceRule
+    entity "Dashboard" as Dashboard
+    entity "Choice" as Choice
+  }
+}
+
+actor1 -down-> view : 1: anuncia una eliminación
+view -down-> AudienceRuleController : 2: forgetTarget(type, id)
+AudienceRuleController -down-> AudienceRule : 3: deleteByTarget(type, id)
+view -down-> DashboardController : 4: deleteOwned(person)
+DashboardController -down-> Dashboard : 5: deleteByOwner(person)
+DashboardController -down-> Choice : 6: forgetDashboard(dashboard)
 
 @enduml

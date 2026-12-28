@@ -1,18 +1,28 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "Auditor" as Auditor <<actor>>
-class "Report" as Report <<boundary>>
-class "List services" as Listservices <<control>>
-class "Dashboard manager" as Dashboardmanager <<control>>
-class "Dashboard" as Dashboard <<entity>>
+actor "Auditor" as actor1
 
-Auditor --> Report : 1: opens
-Report --> Listservices : 2: get_dashboards(all)
-Report --> Dashboardmanager : 3: delete(id)
-Dashboardmanager --> Dashboard : 4: deletes
+package "Administration" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ReviewAllDashboardsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DashboardController" as DashboardController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+    entity "AudienceRule" as AudienceRule
+  }
+}
+
+actor1 -down-> view : 1: opens, searches or filters
+view -down-> DashboardController : 2: listDashboards(search, filter, page)
+DashboardController -down-> Dashboard : 3: findMatching(search, filter)
+DashboardController -down-> AudienceRule : 4: listRules(dashboards)
 
 @enduml

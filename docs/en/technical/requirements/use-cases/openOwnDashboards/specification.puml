@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openOwnDashboards" as openOwnDashboards {
+  state "Finding my dashboards" as FindingOwn
+  state some <<choice>>
+  state "List open" as ListOpen
+  state "Empty list" as EmptyList
+  [*] -down[bold]-> FindingOwn : User: selects My dashboards
+  FindingOwn -down[bold]-> some : System: reads the dashboards of the person
+  some -down[bold]-> ListOpen : [some]
+  some -down[dashed]-> EmptyList : [none] A1
+  ListOpen -left[dashed]-> ListOpen : [none matches the search] A2
+  ListOpen -down[bold]-> [*]
+  EmptyList -down-> [*]
+}
+
+@enduml

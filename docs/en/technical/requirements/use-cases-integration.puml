@@ -14,4 +14,8 @@ rectangle "local_multidash" {
 
 A_Integration --> UC_addAudienceTypes
 
+legend
+  Not drawn: 21 use cases of other actors
+end legend
+
 @enduml

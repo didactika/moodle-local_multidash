@@ -19,10 +19,21 @@ Requirements: [README](../../../requirements/use-cases/exportDashboards/README.m
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| List of dashboards | boundary | The export buttons. |
-| Exporter | control | Writes the file. |
-| Audience types | control | Describe each target. |
-| Exchange file | entity | The JSON file. |
+| ExportDashboardsView | boundary | The list, with **Export all** and **Export**. |
+| ExchangeFileController | control | Writes and reads the exchange file. |
+| AudienceTypeController | control | Gathers the kinds of audience of Moodle and of other plugins. |
+| Dashboard | entity | A page of blocks, of the site or personal. |
+| Block | entity | A block placed in a column or in the block drawer. |
+| AudienceRule | entity | One target that may see a dashboard of the site. |
+| ExchangeFile | entity | The file that carries dashboards between sites. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `ExchangeFileController` finds nothing to write and the view says so. |
+| A2 | `readSettings` says that the block has files; `ExchangeFile` notes it. |
+| A3 | `nameTarget` answers nothing and the rule is not written. |
 
 ## Collaboration
 
@@ -30,4 +41,4 @@ Requirements: [README](../../../requirements/use-cases/exportDashboards/README.m
 
 ## Notes
 
-The format carries a version, so a newer file is refused by an older plugin.
+Each kind of audience decides how its targets are named outside the site, so a kind added by another plugin also travels.

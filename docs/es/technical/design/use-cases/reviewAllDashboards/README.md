@@ -19,10 +19,11 @@ Análisis: [README](../../../analysis/use-cases/reviewAllDashboards/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `report.php` | página | `report.php` |
+| `report.php` | página | `report.php:39` |
 | `get_dashboards::execute` | servicio web | `classes/external/get_dashboards.php:62` |
-| `dashboard_list` | constructor | `classes/output/dashboard_list.php` |
-| `delete_dashboard::execute` | servicio web | `classes/external/delete_dashboard.php:55` |
+| `dashboard_list::page` | método | `classes/output/dashboard_list.php:63` |
+| `store::matching` | método | `classes/dashboard/store.php:109` |
+| `follow` | módulo AMD | `amd/src/list.js:260` |
 
 ## Secuencia
 
@@ -32,12 +33,10 @@ Análisis: [README](../../../analysis/use-cases/reviewAllDashboards/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `local_multidash_get_dashboards(scope, search, filter, page, perpage)` | `all`, las palabras buscadas, `site` u `own`, la página y su tamaño | las filas de la página, cuántas coinciden, cuántas coinciden con cada filtro y la lista | sin capacidad |
-| `local_multidash_delete_dashboard(id, scope)` | el id, `all` | la primera página de la lista | sin capacidad, Panel de Moodle |
+| `local_multidash_get_dashboards` | `scope` = `all`, `search`, `filter`, `page`, `perpage` | `rows`, `total`, `page`, `counts`, `exportable` | falta `local/multidash:viewothers` |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_multidash_dash` | lectura, eliminación |
-| `block_instances` | eliminación |
+| `local_multidash_dash`, `local_multidash_assign`, `user` | lectura |

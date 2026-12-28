@@ -19,13 +19,16 @@ Design: [README](../../../design/use-cases/exportDashboards/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| Export page | page | `export.php` | yes |
-| `exporter` | class | `classes/exchange/exporter.php` | yes |
-| `export_target` | methods | `classes/audience/type/` | yes |
+| `export.php` | page | `export.php:57` | yes |
+| `access::can_export` | method | `classes/access.php:187` | yes |
+| `exporter::export` | method | `classes/exchange/exporter.php:49` | yes |
+| `exporter::filename` | method | `classes/exchange/exporter.php:90` | yes |
+| `audience_type::export_target` | method | `classes/audience/type/audience_type.php:112` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Round trip | main flow | `tests/exchange/exchange_test.php` |
-| Own dashboards leave the audience out | main flow | `tests/exchange/exchange_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| Exported dashboards are imported the same | main flow | `tests/exchange/exchange_test.php:85` | passing |
+| The standard dashboard is protected | RN-006 | `tests/manager_test.php:119` | passing |
+| No automated test | A1, A2, A3 |  | not run |

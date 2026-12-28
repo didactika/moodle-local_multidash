@@ -7,9 +7,11 @@ package: Administration
 status: draft
 origin: code
 sourceOfTruth: code
-requirement: RF-011
+requirement: RF-011, RF-017
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-011 Revisar todos los paneles
@@ -24,15 +26,17 @@ extends:
 | --- | --- |
 | Actor | Auditor |
 | Paquete | Administración |
-| Objetivo | Ver, previsualizar y eliminar cualquier panel, incluidos los personales. |
-| Tipo | Secundario, esencial |
+| Objetivo | Saber qué paneles existen en el sitio, incluidos los personales. |
+| Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
-| Requisito | RF-011 |
-| Entidades del dominio | Dashboard |
+| Requisito | RF-011, RF-017 |
+| Entidades del dominio | Dashboard, AudienceRule |
 
 ## Contexto
 
-**Todos los paneles** es un informe de todos los paneles del sitio y de todos los paneles personales, con su dueño, para quien tiene `local/multidash:viewothers`.
+**Todos los paneles** enumera los paneles del sitio y los personales, con su dueño, sus bloques, su audiencia, su estado y su último cambio.
+
+Cómo se hace: [Revisar todos los paneles](page:guides/managers/all-dashboards).
 
 ## Precondiciones
 
@@ -40,29 +44,28 @@ extends:
 
 ## Postcondiciones
 
-- Éxito: el auditor ha visto, previsualizado o eliminado los paneles.
-- Fallo: no cambia nada.
+- Éxito: el auditor ve los paneles que busca.
+- Fallo: la lista no se muestra.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre **Todos los paneles**. | Enumera todos los paneles, con filtros por tipo, dueño, disposición, bloques, audiencia, estado y último cambio. |
-| 2 | Filtra por **Del sitio** o **Personales**, o busca por nombre o dueño. | Acota la lista. |
-| 3 | Selecciona **Vista previa**. | Muestra el panel con un aviso, sin cambiar la elección del auditor. |
+| 1 | Abre **Todos los paneles**. | Muestra la primera página de la lista, con el número de paneles de cada tipo. |
+| 2 | Busca por nombre o dueño, o filtra por **Del sitio** o **Personales**. | Muestra los paneles que coinciden. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 3 | El auditor, que también tiene `local/multidash:managesite`, selecciona **Eliminar** y confirma. | Elimina el panel, personal o del sitio (RN-007, RN-009). | Fin |
+| A1 | 2 | Ningún panel coincide. | Lo indica y ofrece borrar la búsqueda y los filtros. | Paso 2 |
+| A2 | 1 | La lista tiene más de una página. | Muestra las páginas, y la página elegida. | Paso 2 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
 | RN-007 | Un panel personal solo lo cambia su dueño. Quien tiene `local/multidash:viewothers` lo ve y lo previsualiza, y solo lo elimina si además tiene `local/multidash:managesite`. |
-| RN-009 | Eliminar un panel elimina sus bloques, su audiencia y las elecciones recordadas que apuntan a él. |
 
 ## Especificación
 
@@ -73,3 +76,7 @@ Fuente de verdad del comportamiento: [specification.puml](./specification.puml)
 ## Prototipos
 
 ![Prototipos](./wireframes.svg)
+
+| Campo | Va a |
+| --- | --- |
+| Buscar por nombre o dueño | `Dashboard.name` |

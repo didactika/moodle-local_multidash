@@ -2,21 +2,21 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "makeOwnDashboard" as makeOwnDashboard {
-  state "Shown" as Shown
-  state "Copy" as Copy
-  state "Editing" as Editing
-
-  [*] --> Shown : User opens a dashboard
-  Shown --> Copy : User selects Make my own copy
-  Copy --> Editing : System opens the copy as the current dashboard
-  Editing --> [*] : User selects Done
-
-  note on link
-    User: copies a dashboard
-    System: creates and opens their own one
-  end note
+  state "Dashboard open" as DashboardOpen
+  state allowed <<choice>>
+  state "Copying" as Copying
+  state "Copy open" as CopyOpen
+  [*] -down[bold]-> DashboardOpen
+  DashboardOpen -down[bold]-> allowed : User: selects Make my own copy
+  allowed -down[bold]-> Copying : [available]
+  allowed -right[dashed]-> [*] : error: [not available] A1
+  Copying -down[bold]-> CopyOpen : System: copies the dashboard and puts it in use
+  Copying -right[dashed]-> CopyOpen : [may not change between dashboards] A2
+  CopyOpen -down[bold]-> [*]
 }
 
 @enduml

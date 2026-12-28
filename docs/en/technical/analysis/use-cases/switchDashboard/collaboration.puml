@@ -1,18 +1,28 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "User" as User <<actor>>
-class "Dashboard menu" as Dashboardmenu <<boundary>>
-class "Resolver" as Resolver <<control>>
-class "Preferences" as Preferences <<control>>
-class "Choice" as Choice <<entity>>
+actor "User" as actor1
 
-User --> Dashboardmenu : 1: picks a dashboard
-Dashboardmenu --> Resolver : 2: choose(user, dashboard)
-Resolver --> Preferences : 3: remembers(user)
-Resolver --> Choice : 4: keeps
+package "Dashboards" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "SwitchDashboardView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ChoiceController" as ChoiceController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+    entity "Choice" as Choice
+  }
+}
+
+actor1 -down-> view : 1: selects a dashboard
+view -down-> ChoiceController : 2: chooseDashboard(dashboard)
+ChoiceController -down-> Dashboard : 3: checkAvailable(person)
+ChoiceController -down-> Choice : 4: keepCurrent(dashboard)
 
 @enduml

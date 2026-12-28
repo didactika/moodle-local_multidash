@@ -19,22 +19,18 @@ Design: [README](../../../design/use-cases/switchDashboard/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `resolver::choose` | method | `classes/audience/resolver.php` | yes |
-| `resolver::remember` | method | `classes/audience/resolver.php` | yes |
-| `set_remember` | web service | `classes/external/set_remember.php` | yes |
-| Check **Remember my choice** | AMD module | `amd/src/switcher.js` | yes |
-| `preferences` | class | `classes/preferences.php` | yes |
-| `view_page::menu_html` | method | `classes/output/view_page.php` | yes |
-| Menu | Mustache | `templates/view/switcher.mustache` | yes |
-| Dashboard page | page | `view.php` | yes |
+| `view.php` | page | `view.php:41` | yes |
+| `view_page` (menu) | renderable | `classes/output/view_page.php:350` | yes |
+| `resolver::choose` | method | `classes/audience/resolver.php:145` | yes |
+| `resolver::is_available` | method | `classes/audience/resolver.php:115` | yes |
+| `templates/view/switcher` | template | `templates/view/switcher.mustache` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| The current dashboard follows the choice | main flow | `tests/resolver_test.php` |
-| The choice is remembered only when allowed | A2, RN-002 | `tests/resolver_test.php` |
-| Without switch, the first one | RN-002 | `tests/resolver_test.php` |
-| The switch keeps or forgets the dashboard in use; nothing to turn when the site does not remember; needs `view` | A2 | `tests/external/set_remember_test.php` |
-| A person keeps the one they choose | main flow | `tests/behat/dashboards.feature` |
-| A person who gets one dashboard has nothing to change to | precondition | `tests/behat/dashboards.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| A person goes to the first dashboard they get and keeps the one they choose | main flow | `tests/behat/dashboards.feature:31` | passing |
+| A person who gets one dashboard has nothing to change to | precondition | `tests/behat/dashboards.feature:42` | passing |
+| The dashboard in use follows the choice | RN-002 | `tests/resolver_test.php:82` | passing |
+| The choice is kept only when allowed | RN-002 | `tests/resolver_test.php:109` | passing |
+| No automated test | A1, A2 |  | not run |

@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Editor" as actor1
+
+package "Administration" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "DuplicateDashboardView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DashboardController" as DashboardController
+    control "BlockController" as BlockController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+    entity "Block" as Block
+  }
+}
+
+actor1 -down-> view : 1: selects Duplicate
+view -down-> DashboardController : 2: duplicateDashboard(dashboard)
+DashboardController -down-> Dashboard : 3: createCopy()
+DashboardController -right-> BlockController : 4: copyBlocks(from, to)
+BlockController -down-> Block : 5: createCopy()
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "openSiteDashboards" as openSiteDashboards {
+  state "Lista abierta" as ListOpen
+  state matches <<choice>>
+  state "Resultados mostrados" as ResultsShown
+  state "Nada encontrado" as NothingFound
+  state "Lista vacía" as EmptyList
+  [*] -down[bold]-> ListOpen : Administrador: abre Paneles del sitio
+  ListOpen -left[dashed]-> EmptyList : [aún no hay paneles] A3
+  EmptyList -down-> [*]
+  ListOpen -down[bold]-> matches : Administrador: busca, filtra o cambia de página (A2)
+  matches -down[bold]-> ResultsShown : [alguno]
+  matches -right[dashed]-> NothingFound : [ninguno] A1
+  NothingFound -up[dashed]-> ListOpen : Administrador: borra la búsqueda A1
+  ResultsShown -down[bold]-> [*]
+}
+
+@enduml

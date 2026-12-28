@@ -1,18 +1,20 @@
 ---
 id: UC-011
 name: reviewAllDashboards
-title: Review every dashboard
+title: Review all dashboards
 actor: Auditor
 package: Administration
 status: draft
 origin: code
 sourceOfTruth: code
-requirement: RF-011
+requirement: RF-011, RF-017
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-011 Review every dashboard
+# UC-011 Review all dashboards
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -24,45 +26,46 @@ extends:
 | --- | --- |
 | Actor | Auditor |
 | Package | Administration |
-| Goal | See, preview and delete any dashboard, personal ones included. |
-| Type | Secondary, essential |
+| Goal | Know which dashboards exist on the site, personal ones included. |
+| Type | Primary, essential |
 | Level | User goal |
-| Requirement | RF-011 |
-| Domain entities | Dashboard |
+| Requirement | RF-011, RF-017 |
+| Domain entities | Dashboard, AudienceRule |
 
 ## Context
 
-**All dashboards** is a report of every dashboard of the site and every personal dashboard, with its owner, for whoever holds `local/multidash:viewothers`.
+**All dashboards** lists the dashboards of the site and the personal ones, with their owner, blocks, audience, status and last change.
+
+How it is done: [Review all dashboards](page:guides/managers/all-dashboards).
 
 ## Preconditions
 
-- The auditor holds `local/multidash:viewothers`.
+- The auditor has `local/multidash:viewothers`.
 
 ## Postconditions
 
-- Success: the auditor has seen, previewed or deleted the dashboards.
-- Failure: nothing changes.
+- Success: the auditor sees the dashboards they look for.
+- Failure: the list is not shown.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens **All dashboards**. | Lists every dashboard with kind filters, owner, layout, blocks, audience, status and last change. |
-| 2 | Filters by **Site** or **Personal**, or searches by name or owner. | Narrows the list. |
-| 3 | Selects **Preview**. | Shows the dashboard with a notice, without changing the choice of the auditor. |
+| 1 | Opens **All dashboards**. | Shows the first page of the list, with the number of dashboards of each kind. |
+| 2 | Searches by name or owner, or filters by **Site** or **Personal**. | Shows the dashboards that match. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 3 | The auditor, who also holds `local/multidash:managesite`, selects **Delete** and confirms. | Deletes the dashboard, personal or of the site (RN-007, RN-009). | End |
+| A1 | 2 | No dashboard matches. | Says so and offers to clear the search and the filters. | Step 2 |
+| A2 | 1 | The list has more than one page. | Shows the pages, and the page chosen. | Step 2 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
 | RN-007 | A personal dashboard is changed only by its owner. Whoever has `local/multidash:viewothers` sees and previews it, and deletes it only if they also have `local/multidash:managesite`. |
-| RN-009 | Deleting a dashboard deletes its blocks, its audience and the remembered choices that point to it. |
 
 ## Specification
 
@@ -73,3 +76,7 @@ Behaviour source of truth: [specification.puml](./specification.puml)
 ## Wireframes
 
 ![Wireframes](./wireframes.svg)
+
+| Field | Goes to |
+| --- | --- |
+| Search by name or owner | `Dashboard.name` |

@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+title Context - Auditor
+
+state "REPORT_SHOWN" as REPORT_SHOWN
+state "PREVIEW_SHOWN" as PREVIEW_SHOWN
+
+[*] -down-> REPORT_SHOWN : reviewAllDashboards
+REPORT_SHOWN -down-> PREVIEW_SHOWN : previewDashboard
+PREVIEW_SHOWN -up-> REPORT_SHOWN : reviewAllDashboards
+REPORT_SHOWN --> REPORT_SHOWN : deleteDashboard
+REPORT_SHOWN -down-> [*]
+
+@enduml

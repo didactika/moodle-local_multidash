@@ -1,0 +1,49 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 50
+skinparam ranksep 60
+top to bottom direction
+
+package "exchange" {
+  class exporter {
+    +export(dashboards): array
+    +filename(dashboards): string
+  }
+  class importer {
+    +{static} from_draft(draftid, scope): importer
+    +plan(): array
+    +import(include, replacements, enable): array
+  }
+}
+package "external" {
+  class import_dashboards {
+    +{static} execute(...): array
+  }
+}
+package "form" {
+  class import_form
+}
+package "dashboard" as ns_dashboard {
+  class manager
+  class block_pages
+}
+package "audience<U+005C>type" as ns_type {
+  class registry
+  abstract class audience_type
+}
+
+import_form -down-> importer
+import_dashboards -down-> importer
+importer -down-> manager
+importer -down-> block_pages
+importer -down-> registry
+exporter -down-> registry
+registry -down-> audience_type
+
+legend
+  Not drawn: dashboard, layout, assignment_store
+end legend
+
+@enduml

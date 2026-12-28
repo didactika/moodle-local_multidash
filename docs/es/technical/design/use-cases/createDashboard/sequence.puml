@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as A
+participant "edit.php" as page
+participant "dashboard_form" as form
+participant "manager" as manager
+participant "block_pages" as blocks
+database "Base de datos de Moodle" as db
+
+A -> page : scope
+page -> form : muestra el formulario
+A -> form : nombre, descripción, estado
+alt válido
+  form --> page : data
+  page -> manager : create(data, ownerid)
+  manager -> db : panel nuevo
+  manager -> blocks : add_welcome(), copy_standard()
+  blocks -> db : bloques
+  opt A3 personal
+    page -> page : resolver::choose()
+  end
+  page --> A : el panel en modo edición
+else A1 sin nombre
+  form --> A : pide el nombre
+else A2 cancela
+  page --> A : la lista
+end
+
+@enduml

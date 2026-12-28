@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Auditor" as A
+participant "view.php" as page
+participant "resolver" as resolver
+participant "access" as access
+participant "view_page" as view
+
+A -> page : id
+page -> resolver : is_available(dashboard, userid)
+resolver --> page : no
+page -> access : can_preview(dashboard)
+alt may preview it
+  page -> view : sections and blocks
+  page --> A : the dashboard, with a notice
+else A1 not available
+  page --> A : own dashboard, with a warning
+end
+
+@enduml

@@ -3,24 +3,37 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Administrator" as actor
-participant "list/importer.js" as js
+actor "Editor" as A
+participant "importer.js" as dialog
 participant "import_form" as form
-participant "importer" as importer
 participant "import_dashboards" as ws
+participant "importer" as importer
 participant "manager" as manager
-database "local_multidash_*\nblock_instances" as tables
 
-actor -> js : Read the file
-js -> form : process_dynamic_submission(draftid)
-form -> importer : from_draft(), plan()
-importer --> js : dashboards, warnings, missing targets
-actor -> js : choices, Import
-js -> ws : scope, draftid, include, replacements, enable
-ws -> importer : import(...)
-importer -> manager : create, assign
-manager -> tables : dashboards, rules, blocks
-ws --> js : created names and the list
-js --> actor : Result
+A -> dialog : elige un fichero
+dialog -> form : fichero de borrador, scope
+form -> importer : plan()
+opt A1 fichero rechazado
+  form --> A : motivo
+end
+importer --> dialog : paneles, destinos, avisos (A5)
+opt A4 otro fichero
+  A -> dialog : vuelve al primer paso
+end
+A -> dialog : elige e importa
+dialog -> ws : scope, draftid, include, replacements, enable
+ws -> importer : import(include, replacements, enable)
+alt válido
+  loop cada panel
+    importer -> manager : create(data, ownerid)
+    importer -> importer : añade sus bloques
+    opt puede elegir quién lo ve (si no, A3)
+      importer -> manager : assign(dashboard, audience)
+    end
+  end
+  ws --> dialog : creados y primera página
+else A2 sustitución no válida
+  ws --> dialog : error
+end
 
 @enduml

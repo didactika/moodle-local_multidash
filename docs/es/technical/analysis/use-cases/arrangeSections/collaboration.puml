@@ -1,20 +1,32 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "Editor" as Editor <<actor>>
-class "Edit tools" as Edittools <<boundary>>
-class "Edit controller" as Editcontroller <<control>>
-class "Layout" as Layout <<control>>
-class "Block pages" as Blockpages <<control>>
-class "Block" as Block <<entity>>
+actor "Editor" as actor1
 
-Editor --> Edittools : 1: changes the layout
-Edittools --> Editcontroller : 2: new sections
-Editcontroller --> Layout : 3: from_data, relocations
-Editcontroller --> Blockpages : 4: relocate(moves)
-Blockpages --> Block : 5: new region
+package "Disposición" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ArrangeSectionsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "LayoutController" as LayoutController
+    control "BlockController" as BlockController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Layout" as Layout
+    entity "Section" as Section
+    entity "Block" as Block
+  }
+}
+
+actor1 -down-> view : 1: cambia la disposición
+view -down-> LayoutController : 2: saveSections(sections)
+LayoutController -down-> Section : 3: correctWidths()
+LayoutController -down-> Layout : 4: updateSections(sections)
+LayoutController -right-> BlockController : 5: relocateBlocks(moves)
+BlockController -down-> Block : 6: updateRegion(region)
 
 @enduml

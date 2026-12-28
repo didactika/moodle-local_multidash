@@ -1,13 +1,13 @@
 ---
 id: UC-004
 name: orderDashboards
-title: Order, enable and disable the dashboards
+title: Order the dashboards
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-004 Order, enable and disable the dashboards — design realization
+# UC-004 Order the dashboards — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -20,10 +20,11 @@ Analysis: [README](../../../analysis/use-cases/orderDashboards/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `move_dashboard::execute` | web service | `classes/external/move_dashboard.php:54` |
-| `set_enabled::execute` | web service | `classes/external/set_enabled.php:54` |
-| `manager::move` | service | `classes/dashboard/manager.php:157` |
-| `store::move` | repository | `classes/dashboard/store.php:291` |
-| `local/common/dragsort.js` | AMD | `amd/src/local/common/dragsort.js` |
+| `manager::move` | method | `classes/dashboard/manager.php:157` |
+| `store::move` | method | `classes/dashboard/store.php:291` |
+| `access::require_order` | method | `classes/access.php:267` |
+| `drag` | AMD module | `amd/src/list.js:324` |
+| `startDrag` | AMD module | `amd/src/local/common/dragsort.js:66` |
 
 ## Sequence
 
@@ -33,11 +34,10 @@ Analysis: [README](../../../analysis/use-cases/orderDashboards/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_multidash_move_dashboard(id, direction)` | the id and the places | the first page of the list | no capability |
-| `local_multidash_set_enabled(id, enabled)` | the id and the status | the first page of the list | no capability |
+| `local_multidash_move_dashboard` | `id`, `places` | first page of its list | no capability; not the owner |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_dash` | update (sortorder, enabled) |
+| `local_multidash_dash` | update (`sortorder`) |

@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as A
+participant "edit.js" as tools
+participant "details_form" as form
+participant "manager" as manager
+participant "store" as store
+database "local_multidash_dash" as dash
+
+A -> tools : Name and description
+tools -> form : id
+form --> A : dialog with the current ones
+alt saves
+  A -> form : name, description
+  opt A1 no name
+    form --> A : asks for the name
+  end
+  form -> manager : update(dashboard, data)
+  manager -> store : update(id, data)
+  store -> dash : name, description
+  form --> tools : name, description
+  tools --> A : the new ones on the dashboard
+else A2 closes
+  A -> form : closes the dialog
+end
+
+@enduml

@@ -1,18 +1,26 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "Administrator" as Administrator <<actor>>
-class "List of dashboards" as Listofdashboards <<boundary>>
-class "List services" as Listservices <<control>>
-class "Dashboard manager" as Dashboardmanager <<control>>
-class "Dashboard" as Dashboard <<entity>>
+actor "Editor" as actor1
 
-Administrator --> Listofdashboards : 1: drags a row
-Listofdashboards --> Listservices : 2: move(id, places)
-Listservices --> Dashboardmanager : 3: move / set_enabled
-Dashboardmanager --> Dashboard : 4: sortorder, enabled
+package "Administración" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OrderDashboardsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DashboardController" as DashboardController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+  }
+}
+
+actor1 -down-> view : 1: mueve una fila
+view -down-> DashboardController : 2: moveDashboard(dashboard, places)
+DashboardController -down-> Dashboard : 3: updateOrder(places)
 
 @enduml

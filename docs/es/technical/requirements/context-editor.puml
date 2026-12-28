@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+title Contexto - Editor
+
+state "PANELES_EN_LISTA" as DASHBOARDS_LISTED
+state "PANEL_EN_EDICION" as DASHBOARD_BEING_EDITED
+state "DISEÑO_ELEGIDO" as DESIGN_CHOSEN
+state "DATOS_CAMBIADOS" as DETAILS_CHANGED
+state "COPIA_EN_LISTA" as COPY_LISTED
+state "FICHERO_LISTO" as FILE_READY
+state "PANEL_ELIMINADO" as DASHBOARD_DELETED
+
+[*] -down-> DASHBOARDS_LISTED
+DASHBOARDS_LISTED --> DASHBOARDS_LISTED : orderDashboards
+DASHBOARDS_LISTED -down-> DASHBOARD_BEING_EDITED : createDashboard
+DASHBOARD_BEING_EDITED --> DASHBOARD_BEING_EDITED : arrangeSections
+DASHBOARD_BEING_EDITED -down-> DESIGN_CHOSEN : designDashboard
+DASHBOARD_BEING_EDITED -down-> DETAILS_CHANGED : editDashboardDetails
+DASHBOARDS_LISTED -down-> COPY_LISTED : duplicateDashboard
+DASHBOARDS_LISTED -down-> DASHBOARD_DELETED : deleteDashboard
+DASHBOARDS_LISTED -down-> FILE_READY : exportDashboards
+FILE_READY -up-> DASHBOARDS_LISTED : importDashboards
+DESIGN_CHOSEN -down-> [*]
+DETAILS_CHANGED -down-> [*]
+COPY_LISTED -down-> [*]
+DASHBOARD_DELETED -down-> [*]
+
+@enduml

@@ -1,7 +1,7 @@
 ---
 id: UC-008
 name: makeOwnDashboard
-title: Make a dashboard of one's own
+title: Make a personal copy of a dashboard
 actor: User
 package: Dashboards
 status: draft
@@ -10,9 +10,11 @@ sourceOfTruth: code
 requirement: RF-008
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-008 Make a dashboard of one's own
+# UC-008 Make a personal copy of a dashboard
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -24,47 +26,47 @@ extends:
 | --- | --- |
 | Actor | User |
 | Package | Dashboards |
-| Goal | Copy a dashboard or start a new one that only oneself sees. |
+| Goal | Start a dashboard of one's own from one the person already uses. |
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-008 |
-| Domain entities | Dashboard, Block |
+| Domain entities | Dashboard, Block, Choice |
 
 ## Context
 
-A person allowed to make their own dashboards selects **Make my own copy** in **Change dashboard**, or **New dashboard** in **My dashboards**. Their dashboards are listed after those of the site.
+**Make my own copy**, in the menu of a dashboard of the site, copies it with its layout, design and blocks. Only the person who makes the copy sees it and changes it.
+
+How it is done: [Make your own dashboards](page:guides/your-own-dashboards).
 
 ## Preconditions
 
-- The person holds `local/multidash:manageown` and `local/multidash:view`.
+- The person has `local/multidash:manageown`.
+- The dashboard is one the person can see and is not **Moodle dashboard** (RN-006).
 
 ## Postconditions
 
-- Success: a personal dashboard exists, enabled, and is the current one.
+- Success: the copy exists, is enabled and is open (RN-008).
 - Failure: nothing is created.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Selects **Make my own copy** on a dashboard. | Copies it with its blocks as a personal dashboard of the person (RN-008). |
-| 2 |  | Makes the copy the current dashboard and opens it with a notice. |
-| 3 | Changes it in edit mode. | Saves as in [UC-005](../arrangeSections/README.md) and [UC-006](../designDashboard/README.md). |
+| 1 | Selects **Make my own copy**. | Copies the dashboard and its blocks for the person (RN-008). |
+| 2 |  | Makes the copy the dashboard in use and opens it, saying its name. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | The person selects **New dashboard** in **My dashboards**. | Creates a personal dashboard from the blocks of the default Dashboard and opens it in edit mode. | Step 3 |
-| A2 | 1 | The person is on **Moodle dashboard**. | **Make my own copy** is not offered (RN-006). | End |
-| A3 | 3 | The person orders, duplicates, exports or deletes in **My dashboards**. | Does it on their own dashboards only (RN-007). | End |
+| A1 | 1 | The dashboard is no longer available, or is **Moodle dashboard**. | Says that the dashboard is not one the person can see and copies nothing. | End |
+| A2 | 2 | The person may not change between dashboards. | Opens the copy without making it the one in use. | End |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
 | RN-006 | **Moodle dashboard** is never deleted, copied, exported, given an audience or edited by the plugin; it is ordered, enabled and disabled like the others. |
-| RN-007 | A personal dashboard is changed only by its owner. Whoever has `local/multidash:viewothers` sees and previews it, and deletes it only if they also have `local/multidash:managesite`. |
 | RN-008 | A copy of a dashboard of the site goes to the end of the list, disabled and without audience; a personal copy is enabled. |
 
 ## Specification

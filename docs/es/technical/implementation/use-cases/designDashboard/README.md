@@ -19,17 +19,18 @@ Diseño: [README](../../../design/use-cases/designDashboard/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `save_design` | servicio web | `classes/external/save_design.php` | sí |
-| `style` | clase | `classes/dashboard/style.php` | sí |
-| Panel de diseño | AMD | `amd/src/local/edit/design.js` | sí |
-| Colores del tema | AMD | `amd/src/local/edit/themecolours.js` | sí |
-| Estilos del diseño | SCSS | `scss/_dashboard.scss` | sí |
+| `save_design::execute` | servicio web | `classes/external/save_design.php:69` | sí |
+| `style::clean` | método | `classes/dashboard/style.php:50` | sí |
+| `style::colour` | método | `classes/dashboard/style.php:79` | sí |
+| `manager::update` | método | `classes/dashboard/manager.php:101` | sí |
+| `keepDesign` | módulo AMD | `amd/src/edit.js:581` | sí |
+| `local/edit/design` | módulo AMD | `amd/src/local/edit/design.js` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Clase de anchura | flujo principal | `tests/output/view_page_test.php` |
-| Ida y vuelta del diseño en un fichero | RN-014 | `tests/exchange/exchange_test.php` |
-| Un color es un color con nombre, `var:--name` o `#rrggbb`, y lo que dibuja la página | RN-014 | `tests/dashboard/style_test.php` |
-| El administrador crea un panel, lo edita y deja que todos lo vean | flujo principal | `tests/behat/dashboards.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Qué colores se aceptan | RN-014, A1 | `tests/dashboard/style_test.php:33` | pasa |
+| Cómo se escribe un color en la página | RN-014 | `tests/dashboard/style_test.php:47` | pasa |
+| La anchura de la página de un panel | flujo principal | `tests/output/view_page_test.php:146` | pasa |
+| Sin prueba automática | A2, A3, A4 |  | sin ejecutar |

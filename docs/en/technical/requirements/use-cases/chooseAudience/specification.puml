@@ -2,20 +2,23 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 60
+top to bottom direction
 
 state "chooseAudience" as chooseAudience {
-  state "Dialog" as Dialog
-  state "Saved" as Saved
-
-  [*] --> Dialog : Administrator selects Who can see it
-  Dialog --> Saved : System replaces the rules
-  Dialog --> [*] : Administrator cancels
-  Saved --> [*] : System shows the audience in the list
-
-  note on link
-    Administrator: chooses who
-    System: replaces the rules
-  end note
+  state "Choosing people" as ChoosingPeople
+  state "Saving the rules" as SavingRules
+  state chosen <<choice>>
+  state "Audience set" as AudienceSet
+  state "Nobody sees it" as NobodySees
+  [*] -down[bold]-> ChoosingPeople : Administrator: selects Who can see it\nor finishes editing (A1)
+  ChoosingPeople -down[bold]-> SavingRules : Administrator: saves the changes
+  ChoosingPeople -right[dotted]-> [*] : close A3
+  SavingRules -down[bold]-> chosen : System: replaces the rules
+  chosen -down[bold]-> AudienceSet : [somebody]
+  chosen -down[dashed]-> NobodySees : [nothing chosen] A2
+  AudienceSet -down[bold]-> [*]
+  NobodySees -down-> [*]
 }
 
 @enduml

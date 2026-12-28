@@ -19,10 +19,11 @@ Analysis: [README](../../../analysis/use-cases/chooseAudience/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `audience_form` | dynamic form | `classes/form/audience_form.php:38` |
-| `manager::assign` | service | `classes/dashboard/manager.php:132` |
-| `assignment_store::set` | repository | `classes/audience/assignment_store.php:53` |
-| `registry::types` | registry | `classes/audience/type/registry.php:38` |
+| `audience_form::process_dynamic_submission` | form | `classes/form/audience_form.php:109` |
+| `manager::assign` | method | `classes/dashboard/manager.php:132` |
+| `assignment_store::set` | method | `classes/audience/assignment_store.php:53` |
+| `registry::types` | method | `classes/audience/type/registry.php:38` |
+| `showModalForm` | AMD module | `amd/src/local/common/modalform.js:59` |
 
 ## Sequence
 
@@ -32,10 +33,10 @@ Analysis: [README](../../../analysis/use-cases/chooseAudience/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `core_form_dynamic_form(\local_multidash\form\audience_form)` | the id and the targets of each kind | the audience | no capability, not a dashboard of the site |
+| `audience_form` | `id`, `everyone`, targets of each kind | `nobody` | no `local/multidash:assign`; not a dashboard of the site |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_assign` | delete, insert |
+| `local_multidash_assign` | delete and create |

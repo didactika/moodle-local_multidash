@@ -1,13 +1,16 @@
 @startsalt
-{
-  {<b>Study</b> | . | [Change dashboard v] }
-  {^ . | {
-    <b>YOUR DASHBOARDS</b>
-    Moodle dashboard
-    <b>Study</b>
-    Scholarships
-    Campus
-    [X] Remember my choice
-  } }
+{+
+  <b>Cambiar de panel</b>
+  --
+  Del sitio
+  (X) Espacio del estudiante
+  () Panel de Moodle
+  Míos
+  () Mi semana
+  --
+  [X] Recordar mi elección
+  --
+  Hacer mi propia copia
+  Mis paneles
 }
 @endsalt

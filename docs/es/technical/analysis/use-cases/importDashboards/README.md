@@ -19,12 +19,24 @@ Requisitos: [README](../../../requirements/use-cases/importDashboards/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Diálogo de importación | frontera | Los tres pasos. |
-| Formulario de importación | control | Recibe el fichero en un área de borrador. |
-| Importador | control | Comprueba, planifica y crea. |
-| Tipos de audiencia | control | Buscan destinos y ofrecen sustituciones. |
-| Gestor de paneles | control | Crea paneles y bloques. |
-| Fichero de intercambio | entidad | El fichero leído. |
+| ImportDashboardsView | frontera | El diálogo con sus tres pasos. |
+| ExchangeFileController | control | Escribe y lee el fichero de intercambio. |
+| AudienceTypeController | control | Reúne los tipos de audiencia propios y los de otros plugins. |
+| DashboardController | control | Lee y cambia los paneles tras comprobar quién lo pide. |
+| ExchangeFile | entidad | El fichero que lleva paneles entre sitios. |
+| Dashboard | entidad | Una página de bloques, del sitio o personal. |
+| Block | entidad | Un bloque colocado en una columna o en el cajón de bloques. |
+| AudienceRule | entidad | Un destino que puede ver un panel del sitio. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `ExchangeFileController` rechaza el fichero en `reviewFile`; la vista se queda en el primer paso. |
+| A2 | `importDashboards` compara cada sustitución con las opciones de `AudienceTypeController` y no crea nada. |
+| A3 | `ExchangeFileController` no da reglas a `DashboardController`. |
+| A4 | La vista olvida el fichero leído. |
+| A5 | `reviewFile` responde con un aviso por cada bloque que se deja fuera. |
 
 ## Colaboración
 
@@ -32,4 +44,4 @@ Requisitos: [README](../../../requirements/use-cases/importDashboards/README.md)
 
 ## Notas
 
-La revisión solo lee: todo se crea en una sola transacción una vez que el administrador lo confirma.
+El fichero se lee dos veces, para la revisión y para la importación, de modo que lo que se crea se comprueba siempre con el sitio tal como está en ese momento.

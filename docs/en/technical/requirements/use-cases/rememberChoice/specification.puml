@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "rememberChoice" as rememberChoice {
+  state "Menu open" as MenuOpen
+  state "Saving the check" as SavingCheck
+  state saved <<choice>>
+  state "Choice kept" as ChoiceKept
+  state "Choice forgotten" as ChoiceForgotten
+  [*] -down[bold]-> MenuOpen
+  MenuOpen -down[bold]-> SavingCheck : User: selects Remember my choice
+  SavingCheck -down[bold]-> saved : System: keeps or forgets the dashboard
+  saved -down[bold]-> ChoiceKept : [turned on]
+  saved -down[dashed]-> ChoiceForgotten : [turned off] A1
+  saved -left[dashed]-> MenuOpen : error: [not saved] A2
+  ChoiceKept -down[bold]-> [*]
+  ChoiceForgotten -down-> [*]
+}
+
+@enduml

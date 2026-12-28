@@ -1,0 +1,43 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 90
+top to bottom direction
+
+package "Intercambio" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary ExportDashboardsView
+    boundary ImportDashboardsView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ExchangeFileController
+    control AudienceTypeController
+    control DashboardController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity Dashboard
+    entity Block
+    entity AudienceRule
+    entity ExchangeFile
+  }
+}
+
+ExportDashboardsView -down-> ExchangeFileController
+ExchangeFileController -down-> Dashboard
+ExchangeFileController -down-> Block
+ExchangeFileController -down-> AudienceRule
+ExchangeFileController -right-> AudienceTypeController
+ExchangeFileController -down-> ExchangeFile
+ImportDashboardsView -down-> ExchangeFileController
+ExchangeFileController -right-> DashboardController
+DashboardController -down-> Dashboard
+DashboardController -down-> Block
+DashboardController -down-> AudienceRule
+
+
+legend
+  No dibujadas: las clases de otros paquetes
+end legend
+
+@enduml

@@ -20,10 +20,11 @@ Análisis: [README](../../../analysis/use-cases/arrangeSections/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `save_sections::execute` | servicio web | `classes/external/save_sections.php:57` |
-| `manager::set_sections` | servicio | `classes/dashboard/manager.php:122` |
-| `layout::relocations` | objeto de valor | `classes/dashboard/layout.php:209` |
-| `block_pages::relocate` | servicio | `classes/dashboard/block_pages.php:212` |
-| `edit.js`, `local/edit/sections.js` | AMD | `amd/src/edit.js`, `amd/src/local/edit/sections.js` |
+| `manager::set_sections` | método | `classes/dashboard/manager.php:122` |
+| `layout::relocations` | método | `classes/dashboard/layout.php:209` |
+| `section::clean_widths` | método | `classes/dashboard/section.php:118` |
+| `block_pages::relocate` | método | `classes/dashboard/block_pages.php:212` |
+| `keepSections` | módulo AMD | `amd/src/edit.js:374` |
 
 ## Secuencia
 
@@ -33,11 +34,11 @@ Análisis: [README](../../../analysis/use-cases/arrangeSections/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `local_multidash_save_sections(id, sections)` | el id y `{id, widths}` de arriba abajo | las secciones tal como se guardaron | sin capacidad, Panel de Moodle |
+| `local_multidash_save_sections` | `id`, `sections` (`id`, `widths`, `keepgaps`) | las secciones tal como quedan | falta la capacidad; **Panel de Moodle** |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_multidash_dash` | actualización (sections) |
+| `local_multidash_dash` | actualización (`sections`) |
 | `block_instances`, `block_positions` | actualización (región de los bloques movidos) |

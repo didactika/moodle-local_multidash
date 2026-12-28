@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Student space</b>
+  --
+  v Section 1
+  { {+ Timeline } | {+ Calendar } }
+  --
+  > Section 2
+  --
+}
+@endsalt

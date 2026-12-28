@@ -19,17 +19,21 @@ Design: [README](../../../design/use-cases/arrangeSections/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `save_sections` | web service | `classes/external/save_sections.php` | yes |
-| `layout`, `section` | classes | `classes/dashboard/layout.php`, `classes/dashboard/section.php` | yes |
-| `block_pages::relocate` | method | `classes/dashboard/block_pages.php` | yes |
-| `edit_tools` | renderable | `classes/output/edit_tools.php` | yes |
-| Edit mode | AMD | `amd/src/edit.js`, `amd/src/local/edit/sections.js` | yes |
-| Templates | Mustache | `templates/edit/*.mustache` | yes |
+| `save_sections::execute` | web service | `classes/external/save_sections.php:57` | yes |
+| `manager::set_sections` | method | `classes/dashboard/manager.php:122` | yes |
+| `layout::relocations` | method | `classes/dashboard/layout.php:209` | yes |
+| `section::clean_widths` | method | `classes/dashboard/section.php:118` | yes |
+| `block_pages::relocate` | method | `classes/dashboard/block_pages.php:212` | yes |
+| `keepSections` | AMD module | `amd/src/edit.js:374` | yes |
+| `local/edit/sections` | AMD module | `amd/src/local/edit/sections.js` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Defaults, cleaning, regions, relocations, label | RN-004, RN-005 | `tests/dashboard/layout_test.php` |
-| Set sections moves blocks | main flow, RN-005 | `tests/manager_test.php` |
-| The sections are split and added on the dashboard without leaving it | main flow | `tests/behat/dashboards.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| The sections are split and added on the dashboard | main flow | `tests/behat/dashboards.feature:117` | passing |
+| Changing the sections moves the blocks | RN-005, A2 | `tests/manager_test.php:89` | passing |
+| Widths and sections are corrected | RN-004 | `tests/dashboard/layout_test.php:48` | passing |
+| Where the blocks of a region that is gone go | RN-005 | `tests/dashboard/layout_test.php:91` | passing |
+| Empty columns are kept when asked | A6 | `tests/dashboard/layout_test.php:139` | passing |
+| No automated test | A1, A3, A4, A5 |  | not run |

@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+title Context - Integration
+
+state "PLUGIN_INSTALLED" as PLUGIN_INSTALLED
+state "KIND_OFFERED" as KIND_OFFERED
+
+[*] -down-> PLUGIN_INSTALLED
+PLUGIN_INSTALLED -down-> KIND_OFFERED : addAudienceTypes
+KIND_OFFERED -down-> [*]
+
+@enduml

@@ -1,0 +1,12 @@
+@startsalt
+{+
+  { <b>Site dashboards</b> | . | [Import] | [Export all] | [New dashboard] }
+  { Search dashboards | "          " | [Enabled 5] | [Disabled 1] }
+  {#
+    Order | Name | Layout | Who can see it | Status
+    :: | Student space | 2 sections | Student | Enabled
+    :: | Moodle dashboard | Edited in Moodle | Everyone | Enabled
+  }
+  { Rows per page: 12 | Page 1 of 1 }
+}
+@endsalt

@@ -3,17 +3,26 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Editor" as actor
+actor "Editor" as A
 participant "export.php" as page
+participant "access" as access
 participant "exporter" as exporter
-participant "audience type" as type
-database "local_multidash_dash\nblock_instances" as tables
+participant "audience_type" as type
+database "Base de datos de Moodle" as db
 
-actor -> page : Export all (scope, sesskey)
-page -> exporter : export(dashboards of the list)
-exporter -> tables : fields, layout, design, blocks
-exporter -> type : export_target(id) for each rule
-exporter --> page : {format, version, exported, dashboards}
-page --> actor : dashboards-20261209.json
+A -> page : id o scope, sesskey
+page -> access : can_export(dashboard)
+alt alguno se puede exportar
+  page -> exporter : export(dashboards)
+  loop cada panel
+    exporter -> db : bloques (A2 anota los ficheros), reglas
+    exporter -> type : export_target(id)
+    type --> exporter : nombre del destino, o null (A3)
+  end
+  exporter --> page : formato, versión, paneles
+  page --> A : fichero JSON
+else A1 ninguno
+  page --> A : error
+end
 
 @enduml

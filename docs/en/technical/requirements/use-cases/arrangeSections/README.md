@@ -10,6 +10,8 @@ sourceOfTruth: code
 requirement: RF-005
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-005 Arrange sections and columns
@@ -28,15 +30,17 @@ extends:
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-005 |
-| Domain entities | Layout, Section, Block |
+| Domain entities | Dashboard, Layout, Section, Block |
 
 ## Context
 
-In edit mode each section has a handle, a **Columns** menu and a remove button; between sections there is **Add a section**; between two columns there is a line to drag. Every change is saved at once, and the blocks follow the columns.
+In edit mode each section has a handle, a menu **Columns** and a button to remove it. Between two sections there is **Add a section**, and between two columns a line to drag. Every change is saved at once, and the blocks follow the columns.
+
+How it is done: [Arrange sections and columns](page:guides/managers/arrange-sections).
 
 ## Preconditions
 
-- The editor may change the dashboard: `local/multidash:managesite` for a dashboard of the site, or its owner with `local/multidash:manageown`.
+- The editor may change the dashboard.
 - Edit mode is on.
 
 ## Postconditions
@@ -48,19 +52,20 @@ In edit mode each section has a handle, a **Columns** menu and a remove button; 
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Selects **Add a section** and a split, or another split in **Columns**, or drags a line or a section. | Builds the new list of sections. |
-| 2 |  | Saves it through the web service, which cleans it (RN-004). |
+| 1 | Adds a section, chooses other columns, or drags a line or a section. | Shows the change on the dashboard. |
+| 2 |  | Corrects the sections (RN-004) and saves them. |
 | 3 |  | Moves the blocks of the columns and sections that are gone (RN-005). |
-| 4 |  | Draws the sections again, keeping the focus. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | The dashboard already has 12 sections. | **Add a section** is disabled. | End |
-| A2 | 1 | The editor removes a section and confirms. | Says where its blocks go and removes it. | Step 2 |
-| A3 | 1 | The dashboard has one section. | Remove is disabled. | End |
-| A4 | 2 | The server refuses. | Shows the error and draws the layout as it was. | Step 1 |
+| A1 | 1 | The dashboard already has 12 sections. | Disables **Add a section**. | End |
+| A2 | 1 | The editor removes a section. | Says where its blocks go and asks to confirm when it has any; then removes it. | Step 2 |
+| A3 | 1 | The dashboard has one section. | Disables the button to remove it. | End |
+| A4 | 2 | The change cannot be saved. | Says so and shows the layout as it was. | Step 1 |
+| A5 | 1 | The editor uses the arrow keys on the handle of a section or on the line between two columns. | Moves the section one place or the line one unit of the grid. | Step 2 |
+| A6 | 1 | The editor turns **Keep empty columns** on or off. | Keeps the space of the empty columns, or shares it among the others. | Step 2 |
 
 ## Business rules
 

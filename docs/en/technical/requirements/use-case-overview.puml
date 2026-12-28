@@ -12,43 +12,21 @@ actor "System" as A_System
 actor "User" as A_User
 
 rectangle "local_multidash" {
-  package "Dashboards" {
-    usecase "Open the dashboard" as UC_openDashboard
-    usecase "Change dashboard" as UC_switchDashboard
-    usecase "Make a dashboard of one's own" as UC_makeOwnDashboard
-  }
-  package "Administration" {
-    usecase "Create, change and delete a dashboard of the site" as UC_manageDashboards
-    usecase "Order, enable and disable the dashboards" as UC_orderDashboards
-    usecase "Review every dashboard" as UC_reviewAllDashboards
-  }
-  package "Layout" {
-    usecase "Arrange sections and columns" as UC_arrangeSections
-    usecase "Design a dashboard" as UC_designDashboard
-  }
-  package "Audience" {
-    usecase "Choose who sees a dashboard" as UC_chooseAudience
-    usecase "Forget deleted roles, cohorts and people" as UC_forgetDeletedTargets
-    usecase "Add kinds of audience" as UC_addAudienceTypes
-  }
-  package "Exchange" {
-    usecase "Export dashboards" as UC_exportDashboards
-    usecase "Import dashboards" as UC_importDashboards
-  }
+  rectangle "Dashboards\n6 use cases" as P_Dashboards
+  rectangle "Administration\n9 use cases" as P_Administration
+  rectangle "Layout\n2 use cases" as P_Layout
+  rectangle "Audience\n3 use cases" as P_Audience
+  rectangle "Exchange\n2 use cases" as P_Exchange
 }
 
-A_User --> UC_openDashboard
-A_User --> UC_switchDashboard
-A_Administrator --> UC_manageDashboards
-A_Administrator --> UC_orderDashboards
-A_Editor --> UC_arrangeSections
-A_Editor --> UC_designDashboard
-A_Administrator --> UC_chooseAudience
-A_User --> UC_makeOwnDashboard
-A_Editor --> UC_exportDashboards
-A_Administrator --> UC_importDashboards
-A_Auditor --> UC_reviewAllDashboards
-A_System --> UC_forgetDeletedTargets
-A_Integration --> UC_addAudienceTypes
+A_User --> P_Dashboards
+A_Editor --> P_Administration
+A_Editor --> P_Layout
+A_Administrator --> P_Audience
+A_Editor --> P_Exchange
+A_Auditor --> P_Administration
+A_System --> P_Audience
+A_Integration --> P_Audience
+A_Administrator --> P_Administration
 
 @enduml

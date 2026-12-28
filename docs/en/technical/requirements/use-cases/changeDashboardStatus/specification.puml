@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 60
+top to bottom direction
+
+state "changeDashboardStatus" as changeDashboardStatus {
+  state "List open" as ListOpen
+  state "Changing the status" as ChangingStatus
+  state saved <<choice>>
+  [*] -down[bold]-> ListOpen
+  ListOpen -down[bold]-> ChangingStatus : Administrator: selects Enable or Disable
+  ListOpen -right[dashed]-> ChangingStatus : Moodle dashboard A1
+  ChangingStatus -down[bold]-> saved : System: changes the status
+  saved -down[bold]-> [*] : [saved]
+  saved -left[dashed]-> ListOpen : error: [not saved] A2
+}
+
+@enduml

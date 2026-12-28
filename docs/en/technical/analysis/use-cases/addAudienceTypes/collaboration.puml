@@ -1,16 +1,26 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-class "Integration" as Integration <<actor>>
-class "Hook" as Hook <<boundary>>
-class "Registry" as Registry <<control>>
-class "Audience type" as Audiencetype <<entity>>
+actor "Integration" as actor1
 
-Integration --> Hook : 1: add(type)
-Registry --> Hook : 2: dispatch
-Registry --> Audiencetype : 3: keeps by name
+package "Audience" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "AudienceTypesApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "AudienceTypeController" as AudienceTypeController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "AudienceType" as AudienceType
+  }
+}
+
+actor1 -down-> view : 1: gives its kind
+view -down-> AudienceTypeController : 2: addType(type)
+AudienceTypeController -down-> AudienceType : 3: checkName()
 
 @enduml

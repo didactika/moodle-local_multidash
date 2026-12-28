@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Nombre y descripción de «Espacio del estudiante»</b>
+  {
+    Nombre * | "Espacio del estudiante      "
+    Descripción | {SI
+      Lo que necesita para sus cursos
+      .
+    }
+  }
+  --
+  {[Cancelar] | [Guardar cambios] }
+}
+@endsalt

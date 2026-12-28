@@ -19,12 +19,14 @@ Design: [README](../../../design/use-cases/forgetDeletedTargets/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `observer` | class | `classes/observer.php` | yes |
-| Events | definition | `db/events.php` | yes |
+| `observer::role_deleted` | observer | `classes/observer.php:36` | yes |
+| `observer::cohort_deleted` | observer | `classes/observer.php:45` | yes |
+| `observer::user_deleted` | observer | `classes/observer.php:54` | yes |
+| `assignment_store::delete_target` | method | `classes/audience/assignment_store.php:96` | yes |
+| `manager::delete_owned_by` | method | `classes/dashboard/manager.php:218` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Observers | main flow | `tests/manager_test.php` |
-| Privacy: delete for a user | main flow | `tests/privacy/provider_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| Deleted roles, cohorts and people are forgotten | main flow, A1 | `tests/manager_test.php:238` | passing |

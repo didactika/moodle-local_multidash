@@ -1,13 +1,13 @@
 ---
 id: UC-012
 name: forgetDeletedTargets
-title: Olvidar los roles, las cohortes y las personas eliminados
+title: Olvidar los roles, cohortes y personas eliminados
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-012 Olvidar los roles, las cohortes y las personas eliminados — implementación
+# UC-012 Olvidar los roles, cohortes y personas eliminados — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,12 +19,14 @@ Diseño: [README](../../../design/use-cases/forgetDeletedTargets/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `observer` | clase | `classes/observer.php` | sí |
-| Eventos | definición | `db/events.php` | sí |
+| `observer::role_deleted` | observador | `classes/observer.php:36` | sí |
+| `observer::cohort_deleted` | observador | `classes/observer.php:45` | sí |
+| `observer::user_deleted` | observador | `classes/observer.php:54` | sí |
+| `assignment_store::delete_target` | método | `classes/audience/assignment_store.php:96` | sí |
+| `manager::delete_owned_by` | método | `classes/dashboard/manager.php:218` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Observadores | flujo principal | `tests/manager_test.php` |
-| Privacidad: eliminar para un usuario | flujo principal | `tests/privacy/provider_test.php` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Los roles, cohortes y personas eliminados se olvidan | flujo principal, A1 | `tests/manager_test.php:238` | pasa |

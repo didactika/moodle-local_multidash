@@ -2,7 +2,7 @@
 id: UC-010
 name: importDashboards
 title: Importar paneles
-actor: Administrator
+actor: Editor
 package: Exchange
 status: draft
 origin: code
@@ -10,6 +10,8 @@ sourceOfTruth: code
 requirement: RF-010
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-010 Importar paneles
@@ -22,33 +24,35 @@ extends:
 
 | Campo | Valor |
 | --- | --- |
-| Actor | Administrador |
+| Actor | Editor |
 | Paquete | Intercambio |
 | Objetivo | Crear paneles a partir de un fichero tras revisar lo que le falta a este sitio. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-010 |
-| Entidades del dominio | Exchange file, Dashboard, Block, Audience rule |
+| Entidades del dominio | ExchangeFile, Dashboard, Block, AudienceRule |
 
 ## Contexto
 
-**Importar** abre un diálogo en tres pasos: **Fichero**, **Revisión**, **Resultado**. La revisión enumera los paneles del fichero, los avisos y los destinos que este sitio no tiene.
+**Importar** abre un diálogo con tres pasos: **Fichero**, **Revisión** y **Resultado**. La revisión enumera los paneles del fichero, los avisos y los destinos que este sitio no tiene.
+
+Cómo se hace: [Importar y exportar paneles](page:guides/managers/import-and-export).
 
 ## Precondiciones
 
-- El administrador tiene `local/multidash:import`, y `local/multidash:managesite` para **Paneles del sitio** o `local/multidash:manageown` para **Mis paneles**.
+- El editor tiene `local/multidash:import`, y `local/multidash:managesite` para **Paneles del sitio** o `local/multidash:manageown` para **Mis paneles**.
 
 ## Postcondiciones
 
 - Éxito: los paneles elegidos existen, con sus bloques, al final de la lista.
-- Fallo: no se crea nada y el paso indica por qué.
+- Fallo: no se crea nada y se muestra el motivo.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Elige un fichero y selecciona **Leer el fichero**. | Comprueba el fichero (RN-010) y planifica la importación. |
-| 2 |  | Muestra los paneles, los avisos y **No encontrados en este sitio** (RN-011). |
+| 1 | Elige un fichero y selecciona **Leer el fichero**. | Comprueba el fichero (RN-010) y busca sus destinos en este sitio (RN-011). |
+| 2 |  | Muestra los paneles, los avisos y **No encontrados en este sitio**. |
 | 3 | Elige los paneles, las sustituciones y **Activar los paneles ahora**, y selecciona **Importar**. | Crea los paneles, sus bloques y sus reglas. |
 | 4 |  | Muestra el resultado y dibuja de nuevo la lista. |
 
@@ -56,17 +60,18 @@ extends:
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | El fichero no es válido, es demasiado grande, no contiene ningún panel o contiene más de 50, o es más reciente. | Indica por qué y se queda en el primer paso. | Paso 1 |
-| A2 | 3 | Una sustitución no es una de las opciones de su tipo. | Rechaza la importación. | Paso 3 |
-| A3 | 3 | El administrador no puede elegir quién ve los paneles, o importa en **Mis paneles**. | Crea los paneles sin audiencia. | Paso 4 |
-| A4 | 2 | El administrador selecciona **Elegir otro fichero**. | Vuelve al primer paso. | Paso 1 |
+| A1 | 1 | El fichero no es de paneles, es demasiado grande, es más reciente, o contiene ninguno o más de 50. | Indica por qué y se queda en el primer paso. | Paso 1 |
+| A2 | 3 | Una sustitución no es una de las opciones de su tipo. | No crea nada y lo indica. | Paso 3 |
+| A3 | 3 | El editor no puede elegir quién ve los paneles, o importa en **Mis paneles**. | Crea los paneles sin la audiencia del fichero. | Paso 4 |
+| A4 | 2 | El editor selecciona **Elegir otro fichero**. | Vuelve al primer paso. | Paso 1 |
+| A5 | 2 | Un bloque no está instalado, o el editor no puede añadirlo. | Avisa de que el bloque se deja fuera. | Paso 3 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-010 | Un fichero de importación contiene de 1 a 50 paneles, hasta 4 MB y 100 bloques por panel, y una versión de formato que no es más reciente que el plugin. No se crea nada antes de la revisión. |
-| RN-011 | Al importar, los roles se buscan por nombre corto, las cohortes por ID o nombre y las personas por nombre de usuario. Un destino que no se encuentra se sustituye por una de las opciones de su tipo o se omite. |
+| RN-010 | Un fichero de importación contiene de 1 a 50 paneles, hasta 4 MB, y una versión de formato que no es más reciente que el plugin; de cada panel se leen los 100 primeros bloques. No se crea nada antes de la revisión. |
+| RN-011 | Al importar, los roles se buscan por nombre corto, las cohortes por ID o nombre y las personas por nombre de usuario. Un destino que no se encuentra se sustituye por una de las opciones de su tipo o se deja fuera. |
 
 ## Especificación
 
@@ -77,3 +82,9 @@ Fuente de verdad del comportamiento: [specification.puml](./specification.puml)
 ## Prototipos
 
 ![Prototipos](./wireframes.svg)
+
+| Campo | Va a |
+| --- | --- |
+| Fichero | `ExchangeFile.dashboards` |
+| Activar los paneles ahora | `Dashboard.enabled` |
+| Cohorte «Primer curso» | `AudienceRule.targetid` |

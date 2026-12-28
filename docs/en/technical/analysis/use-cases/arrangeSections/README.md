@@ -19,12 +19,23 @@ Requirements: [README](../../../requirements/use-cases/arrangeSections/README.md
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Edit tools | boundary | Handles, Columns menu, Add a section and the lines between columns. |
-| Edit controller | control | Builds the new sections and calls the service. |
-| Layout | control | Cleans the sections and says where blocks go. |
-| Block pages | control | Moves the blocks. |
-| Section | entity | A row of columns. |
-| Block | entity | A block of the dashboard. |
+| ArrangeSectionsView | boundary | The dashboard in edit mode, with the tools of each section. |
+| LayoutController | control | Corrects the sections and says where the blocks go. |
+| BlockController | control | Copies, moves and deletes the blocks of a dashboard. |
+| Layout | entity | Sections, page width and block drawer of a dashboard. |
+| Section | entity | A row of 1 to 4 columns. |
+| Block | entity | A block placed in a column or in the block drawer. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | The view disables **Add a section**. |
+| A2 | The view asks to confirm and sends `saveSections` without the section; `BlockController` moves its blocks. |
+| A3 | The view disables the button to remove. |
+| A4 | The view shows again the sections that `Layout` keeps. |
+| A5 | The view sends `saveSections` as when dragging. |
+| A6 | The view sends `saveSections` with `keepgaps` of the `Section`. |
 
 ## Collaboration
 
@@ -32,4 +43,4 @@ Requirements: [README](../../../requirements/use-cases/arrangeSections/README.md
 
 ## Notes
 
-A region of a column is called `md-<section>-<a|b|c|d>`, so a section keeps its blocks when it moves; only regions that disappear make blocks move.
+A region is named after the id of its section and its column, so a section keeps its blocks when it moves; only regions that disappear make blocks move.

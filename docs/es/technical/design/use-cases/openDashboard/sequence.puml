@@ -3,23 +3,31 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "User" as actor
-participant "/my/index.php" as my
+actor "Usuario" as A
 participant "hook_callbacks" as hook
+participant "view.php" as page
 participant "resolver" as resolver
-database "local_multidash_dash\nlocal_multidash_assign" as tables
-participant "view.php" as view
-participant "view_page" as page
+participant "view_page" as view
+database "local_multidash_dash" as dash
 
-actor -> my : opens Dashboard
-my -> hook : after_config
+A -> hook : abre el Área personal
 hook -> resolver : current(userid)
-resolver -> tables : enabled dashboards whose rules match, and own ones
-tables --> resolver : dashboards in order
-resolver --> hook : the dashboard to find
-hook --> actor : redirect to view.php
-actor -> view : GET
-view -> page : export_for_template()
-page --> actor : sections, columns, blocks and menu
+resolver -> dash : activados y con audiencia, o propios
+dash --> resolver : paneles
+resolver --> hook : dashboard
+alt hay un panel al que ir
+  hook --> A : redirección al panel
+  A -> page : id
+  opt A4 no disponible
+    page --> A : panel actual, con un aviso
+  end
+  page -> view : secciones, bloques, menú
+  opt A3 las secciones se pueden plegar
+    view -> view : folded()
+  end
+  view --> A : el panel
+else A1 ninguno, o Panel de Moodle / A2 ajuste desactivado
+  hook --> A : el Área personal estándar
+end
 
 @enduml

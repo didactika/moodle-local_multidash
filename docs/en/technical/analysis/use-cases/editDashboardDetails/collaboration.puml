@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+actor "Editor" as actor1
+
+package "Administration" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "EditDashboardDetailsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DashboardController" as DashboardController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Dashboard" as Dashboard
+  }
+}
+
+actor1 -down-> view : 1: changes the name or the description
+view -down-> DashboardController : 2: updateDetails(name, description)
+DashboardController -down-> Dashboard : 3: update(name, description)
+
+@enduml

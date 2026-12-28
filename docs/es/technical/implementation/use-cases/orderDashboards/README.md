@@ -1,13 +1,13 @@
 ---
 id: UC-004
 name: orderDashboards
-title: Ordenar, activar y desactivar los paneles
+title: Ordenar los paneles
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-004 Ordenar, activar y desactivar los paneles — implementación
+# UC-004 Ordenar los paneles — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,17 +19,19 @@ Diseño: [README](../../../design/use-cases/orderDashboards/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `move_dashboard`, `set_enabled` | servicios web | `classes/external/` | sí |
-| `list_result` | clase | `classes/external/list_result.php` | sí |
-| `manager::move`, `manager::set_enabled` | métodos | `classes/dashboard/manager.php` | sí |
-| Arrastre y teclas | AMD | `amd/src/local/common/dragsort.js` | sí |
-| Lista | AMD | `amd/src/list.js`, `amd/src/local/list/view.js` | sí |
+| `move_dashboard::execute` | servicio web | `classes/external/move_dashboard.php:54` | sí |
+| `manager::move` | método | `classes/dashboard/manager.php:157` | sí |
+| `store::move` | método | `classes/dashboard/store.php:291` | sí |
+| `access::require_order` | método | `classes/access.php:267` | sí |
+| `drag` | módulo AMD | `amd/src/list.js:324` | sí |
+| `startDrag` | módulo AMD | `amd/src/local/common/dragsort.js:66` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Mover | flujo principal | `tests/manager_test.php` |
-| Un gestor cambia la lista del sitio | flujo principal, A2 | `tests/external/dashboards_test.php` |
-| La lista del sitio necesita `managesite` | precondición | `tests/external/dashboards_test.php` |
-| El administrador ordena, desactiva y elimina paneles desde la lista | flujo principal, A2 | `tests/behat/dashboards.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| El administrador ordena, desactiva y elimina paneles desde la lista | flujo principal, A1 | `tests/behat/dashboards.feature:58` | pasa |
+| Mover cambia el orden | flujo principal | `tests/manager_test.php:217` | pasa |
+| Una persona cambia solo los suyos | RN-007 | `tests/external/dashboards_test.php:82` | pasa |
+| Una persona no puede cambiar los paneles de otras | RN-007 | `tests/external/dashboards_test.php:105` | pasa |
+| Sin prueba automática | A2, A3 |  | sin ejecutar |

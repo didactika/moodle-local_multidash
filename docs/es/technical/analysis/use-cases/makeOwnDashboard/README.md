@@ -1,13 +1,13 @@
 ---
 id: UC-008
 name: makeOwnDashboard
-title: Hacerse un panel propio
+title: Hacer una copia personal de un panel
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Hacerse un panel propio — realización del análisis
+# UC-008 Hacer una copia personal de un panel — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,11 +19,20 @@ Requisitos: [README](../../../requirements/use-cases/makeOwnDashboard/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Menú del panel | frontera | Ofrece **Hacer mi propia copia** y **Mis paneles**. |
-| Mis paneles | frontera | La lista de los paneles personales. |
-| Gestor de paneles | control | Duplica para un dueño. |
-| Resolvedor | control | Conserva la copia como la elección. |
-| Panel | entidad | El panel personal, con su dueño. |
+| MakeOwnDashboardView | frontera | El menú del panel y la página de la copia. |
+| DashboardController | control | Lee y cambia los paneles tras comprobar quién lo pide. |
+| BlockController | control | Copia, mueve y elimina los bloques de un panel. |
+| ChoiceController | control | Encuentra los paneles de una persona y conserva lo que elige. |
+| Dashboard | entidad | Una página de bloques, del sitio o personal. |
+| Block | entidad | Un bloque colocado en una columna o en el cajón de bloques. |
+| Choice | entidad | Lo que eligió una persona: el panel en uso, si se conserva y las secciones plegadas. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `DashboardController` comprueba que el panel esté disponible antes de `createCopy`. |
+| A2 | La vista no envía `chooseDashboard`. |
 
 ## Colaboración
 
@@ -31,4 +40,4 @@ Requisitos: [README](../../../requirements/use-cases/makeOwnDashboard/README.md)
 
 ## Notas
 
-Los bloques de un panel personal viven en el contexto de usuario de su dueño, de modo que la API de privacidad y la eliminación del usuario los alcanzan.
+La copia no sigue al original: los cambios posteriores del panel del sitio no se ven en ella.

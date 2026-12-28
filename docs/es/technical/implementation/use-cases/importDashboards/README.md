@@ -19,19 +19,26 @@ Diseño: [README](../../../design/use-cases/importDashboards/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `importer` | clase | `classes/exchange/importer.php` | sí |
-| `import_form` | formulario dinámico | `classes/form/import_form.php` | sí |
-| `import_dashboards` | servicio web | `classes/external/import_dashboards.php` | sí |
-| Diálogo de importación | AMD | `amd/src/local/list/importer.js` | sí |
-| Plantillas | Mustache | `templates/list/import_*.mustache` | sí |
+| `import_form::process_dynamic_submission` | formulario | `classes/form/import_form.php:100` | sí |
+| `import_dashboards::execute` | servicio web | `classes/external/import_dashboards.php:67` | sí |
+| `importer::plan` | método | `classes/exchange/importer.php:142` | sí |
+| `importer::import` | método | `classes/exchange/importer.php:213` | sí |
+| `audience_type::find_target` | método | `classes/audience/type/audience_type.php:122` | sí |
+| `startImport` | módulo AMD | `amd/src/local/list/importer.js:219` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Ida y vuelta | flujo principal | `tests/exchange/exchange_test.php` |
-| Lo que falta se sustituye o se omite | RN-011 | `tests/exchange/exchange_test.php` |
-| Una sustitución debe ser una de las opciones | A2 | `tests/exchange/exchange_test.php` |
-| Solo se crean los paneles elegidos | flujo principal | `tests/exchange/exchange_test.php` |
-| Ficheros rechazados | A1, RN-010 | `tests/exchange/exchange_test.php` |
-| El administrador importa paneles desde un fichero por pasos | flujo principal | `tests/behat/dashboards.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| El administrador importa paneles desde un fichero por pasos | flujo principal | `tests/behat/dashboards.feature:133` | pasa |
+| Los paneles exportados se importan iguales | flujo principal | `tests/exchange/exchange_test.php:85` | pasa |
+| Acepta un fichero de paneles | flujo principal | `tests/form/import_form_test.php:77` | pasa |
+| Ficheros que se rechazan | A1, RN-010 | `tests/exchange/exchange_test.php:266` | pasa |
+| Pide el fichero cuando no se eligió ninguno | A1 | `tests/form/import_form_test.php:60` | pasa |
+| Avisa cuando el fichero no es de paneles | A1 | `tests/form/import_form_test.php:67` | pasa |
+| Una sustitución debe ser una de las opciones | A2 | `tests/exchange/exchange_test.php:168` | pasa |
+| Los paneles personales dejan fuera la audiencia | A3 | `tests/exchange/exchange_test.php:183` | pasa |
+| Los bloques siguen las reglas de Añadir un bloque | A5 | `tests/exchange/exchange_test.php:212` | pasa |
+| Los destinos que faltan se sustituyen o se dejan fuera | RN-011 | `tests/exchange/exchange_test.php:130` | pasa |
+| Solo se crean los paneles elegidos | flujo principal | `tests/exchange/exchange_test.php:247` | pasa |
+| Sin prueba automática | A4 |  | sin ejecutar |

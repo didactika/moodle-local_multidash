@@ -1,13 +1,13 @@
 ---
 id: UC-012
 name: forgetDeletedTargets
-title: Olvidar los roles, las cohortes y las personas eliminados
+title: Olvidar los roles, cohortes y personas eliminados
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-012 Olvidar los roles, las cohortes y las personas eliminados — realización del análisis
+# UC-012 Olvidar los roles, cohortes y personas eliminados — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,18 @@ Requisitos: [README](../../../requirements/use-cases/forgetDeletedTargets/README
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Observador | control | Escucha los eventos de Moodle. |
-| Almacén de asignaciones | control | Elimina las reglas de un destino. |
-| Gestor de paneles | control | Elimina los paneles personales de un usuario. |
-| Regla de audiencia | entidad | Las reglas que nombraban el destino. |
+| MoodleEvents | frontera | Los anuncios de Moodle que escucha el plugin. |
+| AudienceRuleController | control | Lee y sustituye las reglas de un panel. |
+| DashboardController | control | Lee y cambia los paneles tras comprobar quién lo pide. |
+| AudienceRule | entidad | Un destino que puede ver un panel del sitio. |
+| Dashboard | entidad | Una página de bloques, del sitio o personal. |
+| Choice | entidad | Lo que eligió una persona: el panel en uso, si se conserva y las secciones plegadas. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | La frontera envía además `deleteOwned` a `DashboardController`. |
 
 ## Colaboración
 
@@ -30,4 +38,4 @@ Requisitos: [README](../../../requirements/use-cases/forgetDeletedTargets/README
 
 ## Notas
 
-Moodle ya elimina las preferencias de usuario de un usuario eliminado.
+Los bloques de los paneles personales los elimina Moodle con todo lo demás de la persona.
