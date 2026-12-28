@@ -22,7 +22,7 @@ Diseño: [README](../../../design/use-cases/rememberChoice/README.md)
 | `set_remember::execute` | servicio web | `classes/external/set_remember.php:53` | sí |
 | `resolver::remember` | método | `classes/audience/resolver.php:168` | sí |
 | `preferences::site_remembers` | método | `classes/preferences.php:51` | sí |
-| `Switcher` (`turn`) | componente de React | `js/esm/src/Switcher.tsx:51` | sí |
+| `Switcher` (`turn`) | componente de React | `js/esm/src/Switcher.tsx:37` | sí |
 
 ## Pruebas
 

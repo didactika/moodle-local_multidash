@@ -9,6 +9,7 @@ participant "audience_form" as form
 participant "registry" as registry
 participant "manager" as manager
 database "local_multidash_assign" as assign
+participant "Moodle log" as log
 
 opt A1 nobody sees it and editing ends
   list -> list : asks before leaving
@@ -22,6 +23,7 @@ alt saves
   A -> form : everyone, or targets (A2 none)
   form -> manager : assign(dashboard, audience)
   manager -> assign : replaces the rows
+  manager -> log : dashboard_updated
   form --> list : nobody
   list --> A : the new audience
 else A3 closes

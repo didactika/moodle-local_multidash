@@ -19,15 +19,17 @@ Design: [README](../../../design/use-cases/foldSection/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `FoldSections` | React component | `js/esm/src/FoldSections.tsx:28` | yes |
+| `FoldSections` | React component | `js/esm/src/FoldSections.tsx:29` | yes |
 | `preferences::collapsible` | method | `classes/preferences.php:70` | yes |
 | `preferences::collapsed` | method | `classes/preferences.php:81` | yes |
 | `preferences::clean_collapsed` | method | `classes/preferences.php:143` | yes |
+| `report` | function | `js/esm/src/engine/report.ts:24` | yes |
 
 ## Tests
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
 | The folded sections follow the setting | main flow | `tests/resolver_test.php:151` | passing |
-| Only the chosen section is folded | main flow | `js/esm/tests/FoldSections.test.tsx:29` | passing |
-| It is opened again and forgotten | A1 | `js/esm/tests/FoldSections.test.tsx:40` | passing |
+| Only the chosen section is folded | main flow | `js/esm/tests/FoldSections.test.tsx:31` | passing |
+| It is opened again and forgotten | A1 | `js/esm/tests/FoldSections.test.tsx:42` | passing |
+| It stays as it was left and says why when it cannot be kept | A2 | `js/esm/tests/FoldSections.test.tsx:52` | passing |

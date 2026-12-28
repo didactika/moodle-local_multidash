@@ -12,7 +12,7 @@ sourceOfTruth: code
 | Proyecto | `local_multidash` |
 | Idioma de la documentación | Inglés y español |
 | Sentido | código -> documentación |
-| Versión | 1.0.0 (`version.php:31`) |
+| Versión | 1.1.0 (`version.php:31`) |
 
 ## Objetivo del proyecto
 

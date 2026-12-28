@@ -32,4 +32,5 @@ Diseño: [README](../../../design/use-cases/reviewAllDashboards/README.md)
 | Todos los paneles se buscan, se filtran y se paginan | flujo principal, A2 | `tests/external/dashboards_test.php:248` | pasa |
 | Cada fila cuenta sus bloques | flujo principal | `tests/external/dashboards_test.php:381` | pasa |
 | Se pide la página que indica la dirección | A2 | `js/esm/tests/Dashboards.test.tsx:99` | pasa |
+| Primero los paneles del sitio y después los personales, del más reciente al más antiguo | flujo principal | `tests/external/dashboards_test.php:410` | pasa |
 | Sin prueba automática | A1 |  | sin ejecutar |

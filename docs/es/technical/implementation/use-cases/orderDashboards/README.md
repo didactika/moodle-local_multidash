@@ -20,9 +20,9 @@ Diseño: [README](../../../design/use-cases/orderDashboards/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `move_dashboard::execute` | servicio web | `classes/external/move_dashboard.php:54` | sí |
-| `manager::move` | método | `classes/dashboard/manager.php:157` | sí |
-| `store::move` | método | `classes/dashboard/store.php:291` | sí |
-| `access::require_order` | método | `classes/access.php:267` | sí |
+| `manager::move` | método | `classes/dashboard/manager.php:166` | sí |
+| `store::move` | método | `classes/dashboard/store.php:292` | sí |
+| `access::require_order` | método | `classes/access.php:282` | sí |
 | `Dashboards` | componente de React | `js/esm/src/Dashboards.tsx:183` | sí |
 | `startDrag` | función | `js/esm/src/engine/dragsort.ts:58` | sí |
 

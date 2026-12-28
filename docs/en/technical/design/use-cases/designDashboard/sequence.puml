@@ -9,6 +9,7 @@ participant "save_design" as ws
 participant "style" as style
 participant "manager" as manager
 database "local_multidash_dash" as dash
+participant "Moodle log" as log
 
 A -> tools : selects Design
 loop each option
@@ -20,6 +21,7 @@ alt saves
   ws -> style : clean(property, value)
   ws -> manager : update(dashboard, design)
   manager -> dash : design
+  manager -> log : dashboard_updated
   ws --> tools : design as kept
   opt A4 title or block drawer changed
     tools -> tools : loads the page again

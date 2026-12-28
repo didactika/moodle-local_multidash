@@ -21,9 +21,10 @@ Analysis: [README](../../../analysis/use-cases/editDashboardDetails/README.md)
 | --- | --- | --- |
 | `details_form::process_dynamic_submission` | form | `classes/form/details_form.php:93` |
 | `details_form::validation` | method | `classes/form/details_form.php:64` |
-| `manager::update` | method | `classes/dashboard/manager.php:101` |
-| `store::update` | method | `classes/dashboard/store.php:265` |
+| `manager::update` | method | `classes/dashboard/manager.php:108` |
+| `store::update` | method | `classes/dashboard/store.php:266` |
 | `showModalForm` | function | `js/esm/src/engine/modalform.ts:63` |
+| `dashboard_updated` | event | `classes/event/dashboard_updated.php:26` |
 
 ## Sequence
 
@@ -39,4 +40,5 @@ Analysis: [README](../../../analysis/use-cases/editDashboardDetails/README.md)
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_multidash_dash` | update (`name`, `description`) |
+| `local_multidash_dash` | update (`name`, `description`, `descriptionformat`) |
+| Log of the site | create (`dashboard_updated`) |

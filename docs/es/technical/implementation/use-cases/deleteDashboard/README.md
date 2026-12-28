@@ -20,11 +20,12 @@ Diseño: [README](../../../design/use-cases/deleteDashboard/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `delete_dashboard::execute` | servicio web | `classes/external/delete_dashboard.php:55` | sí |
-| `access::require_delete` | método | `classes/access.php:279` | sí |
-| `manager::delete` | método | `classes/dashboard/manager.php:199` | sí |
+| `access::require_delete` | método | `classes/access.php:294` | sí |
+| `manager::delete` | método | `classes/dashboard/manager.php:209` | sí |
 | `block_pages::delete_all` | método | `classes/dashboard/block_pages.php:230` | sí |
 | `resolver::forget` | método | `classes/audience/resolver.php:209` | sí |
 | `Dashboards` | componente de React | `js/esm/src/Dashboards.tsx:43` | sí |
+| `dashboard_deleted` | evento | `classes/event/dashboard_deleted.php:26` | sí |
 
 ## Pruebas
 
@@ -37,4 +38,5 @@ Diseño: [README](../../../design/use-cases/deleteDashboard/README.md)
 | El panel estándar está protegido | RN-006 | `tests/manager_test.php:120` | pasa |
 | Cada cambio responde con la lista a la que pertenece | flujo principal | `tests/external/dashboards_test.php:225` | pasa |
 | Un cambio que falla se avisa y la lista queda como estaba | A2 | `js/esm/tests/Dashboards.test.tsx:194` | pasa |
+| El registro del sitio recibe cada cambio | RN-018 | `tests/manager_test.php:238` | pasa |
 | Sin prueba automática | A1 |  | sin ejecutar |

@@ -19,10 +19,11 @@ Analysis: [README](../../../analysis/use-cases/foldSection/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `FoldSections` | React component | `js/esm/src/FoldSections.tsx:28` |
+| `FoldSections` | React component | `js/esm/src/FoldSections.tsx:29` |
 | `preferences::collapsible` | method | `classes/preferences.php:70` |
 | `preferences::collapsed` | method | `classes/preferences.php:81` |
 | `preferences::clean_collapsed` | method | `classes/preferences.php:143` |
+| `report` | function | `js/esm/src/engine/report.ts:24` |
 
 ## Sequence
 
@@ -32,7 +33,7 @@ Analysis: [README](../../../analysis/use-cases/foldSection/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| preference `local_multidash_collapsed` | folded sections by dashboard, as JSON | the value as kept | a value that cannot be read is left out |
+| preference `local_multidash_collapsed` | folded sections by dashboard, as JSON | the value as kept | a value that cannot be read is left out; a call that fails is shown to the person |
 
 ## Data touched
 

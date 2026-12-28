@@ -21,10 +21,12 @@ Análisis: [README](../../../analysis/use-cases/importDashboards/README.md)
 | --- | --- | --- |
 | `import_form::process_dynamic_submission` | formulario | `classes/form/import_form.php:100` |
 | `import_dashboards::execute` | servicio web | `classes/external/import_dashboards.php:67` |
-| `importer::plan` | método | `classes/exchange/importer.php:142` |
-| `importer::import` | método | `classes/exchange/importer.php:213` |
+| `importer::plan` | método | `classes/exchange/importer.php:143` |
+| `importer::import` | método | `classes/exchange/importer.php:215` |
 | `audience_type::find_target` | método | `classes/audience/type/audience_type.php:122` |
 | `ImportReview` | componente de React | `js/esm/src/components/dashboards/ImportReview.tsx:51` |
+| `dashboard_created` | evento | `classes/event/dashboard_created.php:26` |
+| `dashboard_updated` | evento | `classes/event/dashboard_updated.php:26` |
 
 ## Secuencia
 
@@ -44,3 +46,4 @@ Análisis: [README](../../../analysis/use-cases/importDashboards/README.md)
 | `local_multidash_dash`, `local_multidash_assign` | creación |
 | `block_instances`, `block_positions` | creación |
 | ficheros de borrador de la persona | lectura |
+| Registro del sitio | creación (`dashboard_created`, `dashboard_updated`) |

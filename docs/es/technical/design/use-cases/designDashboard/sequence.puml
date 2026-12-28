@@ -9,6 +9,7 @@ participant "save_design" as ws
 participant "style" as style
 participant "manager" as manager
 database "local_multidash_dash" as dash
+participant "Registro de Moodle" as log
 
 A -> tools : selecciona Diseño
 loop cada opción
@@ -20,6 +21,7 @@ alt guarda
   ws -> style : clean(property, value)
   ws -> manager : update(dashboard, design)
   manager -> dash : diseño
+  manager -> log : dashboard_updated
   ws --> tools : diseño guardado
   opt A4 cambió el título o el cajón
     tools -> tools : recarga la página

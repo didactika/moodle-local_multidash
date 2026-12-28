@@ -20,9 +20,10 @@ Design: [README](../../../design/use-cases/changeDashboardStatus/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `set_enabled::execute` | web service | `classes/external/set_enabled.php:54` | yes |
-| `access::can_toggle` | method | `classes/access.php:240` | yes |
-| `manager::set_enabled` | method | `classes/dashboard/manager.php:147` | yes |
+| `access::can_toggle` | method | `classes/access.php:255` | yes |
+| `manager::set_enabled` | method | `classes/dashboard/manager.php:156` | yes |
 | `Dashboards` | React component | `js/esm/src/Dashboards.tsx:43` | yes |
+| `dashboard_updated` | event | `classes/event/dashboard_updated.php:26` | yes |
 
 ## Tests
 
@@ -33,3 +34,4 @@ Design: [README](../../../design/use-cases/changeDashboardStatus/README.md)
 | The standard dashboard is protected | A1 | `tests/manager_test.php:120` | passing |
 | A personal dashboard is always enabled | RN-017 | `tests/external/dashboards_test.php:202` | passing |
 | A change that fails is said and the list stays as it was | A2 | `js/esm/tests/Dashboards.test.tsx:194` | passing |
+| The log of the site is told of each change | RN-018 | `tests/manager_test.php:238` | passing |

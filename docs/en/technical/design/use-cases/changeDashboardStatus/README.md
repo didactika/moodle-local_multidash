@@ -20,9 +20,10 @@ Analysis: [README](../../../analysis/use-cases/changeDashboardStatus/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `set_enabled::execute` | web service | `classes/external/set_enabled.php:54` |
-| `access::can_toggle` | method | `classes/access.php:240` |
-| `manager::set_enabled` | method | `classes/dashboard/manager.php:147` |
+| `access::can_toggle` | method | `classes/access.php:255` |
+| `manager::set_enabled` | method | `classes/dashboard/manager.php:156` |
 | `Dashboards` | React component | `js/esm/src/Dashboards.tsx:43` |
+| `dashboard_updated` | event | `classes/event/dashboard_updated.php:26` |
 
 ## Sequence
 
@@ -39,3 +40,4 @@ Analysis: [README](../../../analysis/use-cases/changeDashboardStatus/README.md)
 | Table or entity | Operation |
 | --- | --- |
 | `local_multidash_dash` | update (`enabled`) |
+| Log of the site | create (`dashboard_updated`) |
