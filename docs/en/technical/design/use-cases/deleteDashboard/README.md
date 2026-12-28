@@ -1,0 +1,45 @@
+---
+id: UC-017
+name: deleteDashboard
+title: Delete a dashboard
+status: draft
+origin: code
+sourceOfTruth: code
+---
+
+# UC-017 Delete a dashboard — design realization
+
+| Overview | Requirements | Analysis | Design | Implementation | Tests |
+| --- | --- | --- | --- | --- | --- |
+| [Use cases](../../../requirements/use-case-overview.svg) | [Requirements](../../../requirements/use-cases/deleteDashboard/README.md) | [Analysis](../../../analysis/use-cases/deleteDashboard/README.md) | **Design** | [Implementation](../../../implementation/use-cases/deleteDashboard/README.md) | [Tests](../../../implementation/use-cases/deleteDashboard/README.md#tests) |
+
+Analysis: [README](../../../analysis/use-cases/deleteDashboard/README.md)
+
+## Elements
+
+| Design element | Kind | Code target |
+| --- | --- | --- |
+| `delete_dashboard::execute` | web service | `classes/external/delete_dashboard.php:55` |
+| `access::require_delete` | method | `classes/access.php:279` |
+| `manager::delete` | method | `classes/dashboard/manager.php:199` |
+| `block_pages::delete_all` | method | `classes/dashboard/block_pages.php:230` |
+| `resolver::forget` | method | `classes/audience/resolver.php:209` |
+| `Dashboards` | React component | `js/esm/src/Dashboards.tsx:43` |
+
+## Sequence
+
+![Sequence](./sequence.svg)
+
+## Contracts
+
+| Operation | Input | Output | Errors |
+| --- | --- | --- | --- |
+| `local_multidash_delete_dashboard` | `id`, `scope` | first page of the list asked for | no capability; **Moodle dashboard** |
+
+## Data touched
+
+| Table or entity | Operation |
+| --- | --- |
+| `local_multidash_dash`, `local_multidash_assign` | delete |
+| `block_instances`, `block_positions` | delete |
+| `user_preferences` | delete (`local_multidash_current`) |

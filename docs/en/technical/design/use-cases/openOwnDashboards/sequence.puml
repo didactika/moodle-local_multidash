@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "User" as A
+participant "mine.php" as page
+participant "Dashboards" as list
+participant "get_dashboards" as ws
+participant "dashboard_list" as rows
+database "local_multidash_dash" as dash
+
+A -> page : My dashboards
+page --> list : scope own
+list -> ws : scope, search, page, perpage
+ws -> rows : page(own, userid, ...)
+rows -> dash : the ones of the person
+ws --> list : one page
+alt some
+  list --> A : the rows
+else A1 none
+  list --> A : New dashboard
+end
+opt A2 none matches
+  list --> A : clear the search
+end
+
+@enduml

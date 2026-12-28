@@ -1,0 +1,48 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 50
+skinparam ranksep 70
+top to bottom direction
+
+package "Navegador" {
+  component "Componentes de React\njs/esm/src" as front
+}
+package "local_multidash" {
+  component "Páginas\nview, manage, mine, report,\nedit, copy, export" as pages
+  component "Servicios web\nclasses/external" as ws
+  component "Formularios\nclasses/form" as forms
+  component "Ganchos y observador" as callbacks
+  component "Intercambio\nclasses/exchange" as exchange
+  component "Paneles\nclasses/dashboard" as dashboards
+  component "Audiencia\nclasses/audience" as audience
+  interface "audience_types" as hook
+}
+package "Moodle" {
+  component "Ganchos y eventos" as events
+  component "Bloques" as blocks
+  component "Preferencias de usuario" as prefs
+  database "Base de datos" as db
+}
+component "Otro plugin" as other
+
+front -down-> ws
+front -down-> forms
+pages -down-> dashboards
+pages -down-> exchange
+ws -down-> exchange
+ws -down-> dashboards
+forms -down-> dashboards
+callbacks -down-> audience
+events -up-> callbacks
+exchange -down-> dashboards
+exchange -down-> audience
+dashboards -right-> audience
+dashboards -down-> blocks
+dashboards -down-> db
+audience -down-> prefs
+audience -down-> db
+hook -up- audience : ofrece
+other -up-> hook : añade tipos
+
+@enduml

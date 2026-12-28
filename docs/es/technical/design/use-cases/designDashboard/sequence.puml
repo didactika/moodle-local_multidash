@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as A
+participant "EditTools" as tools
+participant "save_design" as ws
+participant "style" as style
+participant "manager" as manager
+database "local_multidash_dash" as dash
+
+A -> tools : selecciona Diseño
+loop cada opción
+  A -> tools : la cambia (A1 color personalizado)
+  tools --> A : se ve en el panel
+end
+alt guarda
+  tools -> ws : id, design
+  ws -> style : clean(property, value)
+  ws -> manager : update(dashboard, design)
+  manager -> dash : diseño
+  ws --> tools : diseño guardado
+  opt A4 cambió el título o el cajón
+    tools -> tools : recarga la página
+  end
+  opt A3 sin guardar
+    tools --> A : mensaje; el panel lateral sigue abierto
+  end
+else A2 cancela
+  tools --> A : el diseño como estaba
+end
+
+@enduml

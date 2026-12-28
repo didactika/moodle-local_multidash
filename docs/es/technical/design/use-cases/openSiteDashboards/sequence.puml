@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Administrador" as A
+participant "manage.php" as page
+participant "Dashboards" as list
+participant "get_dashboards" as ws
+participant "dashboard_list" as rows
+database "local_multidash_dash" as dash
+
+A -> page : abre la lista
+page --> list : scope site
+loop cada búsqueda, filtro o página (A2)
+  list -> ws : scope, search, filter, page, perpage
+  ws -> rows : page(...)
+  rows -> dash : recuentos y filas
+  rows --> ws : filas, total, recuentos
+  ws --> list : una página
+  alt alguno
+    list --> A : las filas
+  else A1 ninguno
+    list --> A : borrar la búsqueda y los filtros
+  else A3 aún no hay paneles
+    list --> A : Nuevo panel
+  end
+end
+
+@enduml

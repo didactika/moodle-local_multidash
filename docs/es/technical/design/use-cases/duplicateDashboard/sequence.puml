@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as A
+participant "Dashboards" as list
+participant "duplicate_dashboard" as ws
+participant "manager" as manager
+participant "block_pages" as blocks
+database "Base de datos de Moodle" as db
+
+A -> list : Duplicar
+list -> ws : id
+ws -> manager : duplicate(dashboard, ownerid)
+manager -> db : copia, desactivada en el sitio
+manager -> blocks : copy(dashboard, copy)
+blocks -> db : copias de los bloques
+alt copiado
+  ws --> list : primera página de su lista
+  list --> A : la copia en la lista
+else A1 sin copiar
+  ws --> list : error
+  list --> A : mensaje
+end
+
+@enduml

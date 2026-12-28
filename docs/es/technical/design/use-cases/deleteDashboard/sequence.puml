@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor o Auditor" as A
+participant "Dashboards" as list
+participant "delete_dashboard" as ws
+participant "access" as access
+participant "manager" as manager
+database "Base de datos de Moodle" as db
+
+A -> list : Eliminar
+list --> A : pide confirmación
+alt confirma
+  A -> list : confirma
+  list -> ws : id, scope
+  ws -> access : require_delete(dashboard)
+  ws -> manager : delete(dashboard)
+  manager -> db : bloques, reglas, elecciones, panel
+  ws --> list : primera página de la lista
+  opt A2 sin eliminar
+    ws --> list : error
+    list --> A : mensaje
+  end
+else A1 cancela
+  A -> list : cierra la pregunta
+end
+
+@enduml

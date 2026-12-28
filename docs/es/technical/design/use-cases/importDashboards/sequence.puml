@@ -1,0 +1,39 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+
+actor "Editor" as A
+participant "ImportReview" as dialog
+participant "import_form" as form
+participant "import_dashboards" as ws
+participant "importer" as importer
+participant "manager" as manager
+
+A -> dialog : elige un fichero
+dialog -> form : fichero de borrador, scope
+form -> importer : plan()
+opt A1 fichero rechazado
+  form --> A : motivo
+end
+importer --> dialog : paneles, destinos, avisos (A5)
+opt A4 otro fichero
+  A -> dialog : vuelve al primer paso
+end
+A -> dialog : elige e importa
+dialog -> ws : scope, draftid, include, replacements, enable
+ws -> importer : import(include, replacements, enable)
+alt válido
+  loop cada panel
+    importer -> manager : create(data, ownerid)
+    importer -> importer : añade sus bloques
+    opt puede elegir quién lo ve (si no, A3)
+      importer -> manager : assign(dashboard, audience)
+    end
+  end
+  ws --> dialog : creados y primera página
+else A2 sustitución no válida
+  ws --> dialog : error
+end
+
+@enduml
