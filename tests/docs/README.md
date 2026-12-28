@@ -4,7 +4,7 @@ One recipe per capture. Each runs in English and in Spanish and writes to `docs/
 
 ## Site
 
-A local Moodle 4.5 to 5.2 with the plugin installed from a checkout of the repository (the release ZIP carries English only), the English and Spanish language packs and the theme Boost. Recipes point at `http://localhost:8405`; pass `--base-url` for another one. The import recipes upload a file, so the **Upload a file** repository has to be on, as it is by default.
+A local Moodle 4.5 to 5.2 with the plugin installed from a checkout of the repository (the release ZIP carries English only), the English and Spanish language packs and the theme Boost. Recipes point at `http://localhost:8405`; another one can be given when they run. The import recipes upload a file, so the **Upload a file** repository has to be on, as it is by default.
 
 ## Environment
 
@@ -42,10 +42,6 @@ The script also moves the Moodle dashboard to the end of the list. The import ca
 
 ## Capture
 
-From the root of the repository, with both variables set:
+Run the recipes from the root of the repository, with both variables set and the `before` commands allowed.
 
-```bash
-docthedral capture --run-hooks
-```
-
-Some recipes change the data, so every recipe starts from the example data: `_defaults.json` runs `data/seed.mjs` before each recipe and language, and `folded` runs it with `--fold`. Without `--run-hooks` nothing is restored. Run `seed.php --remove` when you finish.
+Some recipes change the data, so every recipe starts from the example data: `_defaults.json` runs `data/seed.mjs` before each recipe and language, and `folded` runs it with `--fold`. Without them nothing is restored. Run `seed.php --remove` when you finish.
