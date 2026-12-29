@@ -89,6 +89,10 @@ class list_result {
                 'canassign' => new external_value(PARAM_BOOL, 'Whether the person may choose who can see it'),
                 'viewurl' => new external_value(PARAM_URL, 'Where it is shown'),
                 'editurl' => new external_value(PARAM_URL, 'Where it is changed, empty when the person may not'),
+                'others' => new external_value(PARAM_BOOL, 'Whether it is the personal dashboard of someone else, in the list ' .
+                    'of every dashboard'),
+                'notifiable' => new external_value(PARAM_BOOL, 'Whether its owner can be told that it is deleted'),
+                'people' => new external_value(PARAM_BOOL, 'Whether its export holds data of people'),
             ]), 'The dashboards of the page, in their order'),
             'total' => new external_value(PARAM_INT, 'How many dashboards match the search and the filter'),
             'page' => new external_value(PARAM_INT, 'The page of the rows, counted from 0'),
@@ -97,6 +101,7 @@ class list_result {
                 'count' => new external_value(PARAM_INT, 'How many dashboards match the search with that filter'),
             ]), 'How many dashboards match each filter'),
             'exportable' => new external_value(PARAM_BOOL, 'Whether the list has a dashboard the person may download'),
+            'exportpeople' => new external_value(PARAM_BOOL, 'Whether the export of the whole list holds data of people'),
             'scope' => new external_value(PARAM_ALPHA, 'The list of the page: site, own or all'),
         ]);
     }

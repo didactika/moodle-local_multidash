@@ -13,6 +13,10 @@ database "Moodle database" as db
 A -> page : id or scope, sesskey
 page -> access : can_export(dashboard)
 alt some may be exported
+  opt A4 holds data of people, not confirmed
+    page --> A : asks to continue
+    A -> page : confirm=1
+  end
   page -> exporter : export(dashboards)
   loop each dashboard
     exporter -> db : blocks (A2 notes the files), rules

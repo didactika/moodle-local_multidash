@@ -30,6 +30,7 @@
 import Templates from 'core/templates';
 import Notification from 'core/notification';
 import ModalDeleteCancel from 'core/modal_delete_cancel';
+import ModalSaveCancel from 'core/modal_save_cancel';
 import ModalEvents from 'core/modal_events';
 import {add as addToast} from 'core/toast';
 import {createText, escape} from './local/common/text';
@@ -75,6 +76,7 @@ export const init = async(selector) => {
     let total = 0;
     let counts = {};
     let exportable = false;
+    let exportpeople = false;
     let searchTimer = 0;
     let searchDone = null;
     let state = parseState(window.location.search, perpage, props.perpageoptions);
@@ -147,6 +149,7 @@ export const init = async(selector) => {
         state.page = result.page;
         counts = Object.fromEntries(result.counts.map((item) => [item.filter, item.count]));
         exportable = result.exportable;
+        exportpeople = result.exportpeople;
     };
 
     /**
@@ -306,12 +309,58 @@ export const init = async(selector) => {
         const modal = await ModalDeleteCancel.create({
             title: `<span class="d-inline-flex align-items-center gap-2"><span class="icon-box text-danger">${
                 text('pix:i/risk_xss')}</span><span>${text('delete_title')}</span></span>`,
-            // The name is the text people typed, so it is escaped before it goes into the HTML of the dialog.
-            body: `<p class="mb-0">${text(row.site ? 'delete_confirm' : 'delete_confirm_own', escape(row.name))}</p>`,
+            // The name is the text people typed, so it is escaped before it goes into the HTML of the dialog. The window of
+            // the dashboard of someone else is drawn by a template, which escapes what it is given.
+            body: row.others
+                ? (await Templates.renderForPromise('local_multidash/list/delete_body', View.deleteBody(row, text))).html
+                : `<p class="mb-0">${text(row.site ? 'delete_confirm' : 'delete_confirm_own', escape(row.name))}</p>`,
             removeOnClose: true,
         });
         modal.getRoot()[0].classList.add('lmd');
-        modal.getRoot().on(ModalEvents.delete, () => run(Repository.deleteDashboard(row.id, scope), text('toast_deleted')));
+        modal.getRoot().on(ModalEvents.delete, () => {
+            const notify = modal.getRoot()[0].querySelector(Selectors.list.notifyOwner)?.checked ?? false;
+            run(Repository.deleteDashboard(row.id, scope, notify).then((answer) => {
+                if (answer.noticefailed) {
+                    addToast(text('toast_notice_failed'), {type: 'warning'});
+                }
+                return answer;
+            }), text('toast_deleted'));
+        });
+        modal.show();
+    };
+
+    /**
+     * Ask before following a link of export whose file would hold data of people.
+     *
+     * @param {Event} event The click.
+     * @param {HTMLElement} link What was clicked, which is a link of export of every dashboard or of one row, or something else.
+     * @param {Object|undefined} row The row of what was clicked, when it is in one.
+     */
+    const guardExport = (event, link, row) => {
+        const {action} = link.dataset;
+        if ((action === 'export' && exportpeople) || (action === 'export-row' && row?.people)) {
+            event.preventDefault();
+            confirmExport(link.href, link.closest('[data-menu]')?.querySelector('[data-menu-toggle]') ?? link);
+        }
+    };
+
+    /**
+     * Say which data of people a download holds, and download it if the person still wants it.
+     *
+     * @param {string} url Where the file is downloaded.
+     * @param {HTMLElement} returnElement What has the focus back once the window closes.
+     */
+    const confirmExport = async(url, returnElement) => {
+        const modal = await ModalSaveCancel.create({
+            title: `<span class="d-inline-flex align-items-center gap-2"><span class="icon-box text-info">${
+                text('pix:i/export')}</span><span>${text('export_people_title')}</span></span>`,
+            body: `<p class="mb-0">${text('export_people_confirm')}</p>`,
+            removeOnClose: true,
+            returnElement,
+        });
+        modal.setSaveButtonText(text('export_people_continue'));
+        modal.getRoot()[0].classList.add('lmd');
+        modal.getRoot().on(ModalEvents.save, () => window.location.assign(`${url}&confirm=1`));
         modal.show();
     };
 
@@ -373,6 +422,7 @@ export const init = async(selector) => {
             return;
         }
         const row = rowOf(target);
+        guardExport(event, target, row);
         switch (target.dataset.action) {
             case 'clear-search':
                 dropSearch();

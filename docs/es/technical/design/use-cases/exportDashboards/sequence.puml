@@ -13,6 +13,10 @@ database "Base de datos de Moodle" as db
 A -> page : id o scope, sesskey
 page -> access : can_export(dashboard)
 alt alguno se puede exportar
+  opt A4 lleva datos de personas, sin confirmar
+    page --> A : pide continuar
+    A -> page : confirm=1
+  end
   page -> exporter : export(dashboards)
   loop cada panel
     exporter -> db : bloques (A2 anota los ficheros), reglas

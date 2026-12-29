@@ -93,6 +93,8 @@ class team extends audience_type {
 | `find_target()` | No | The id of the target an exported key stands for on this site, or `null` |
 | `replacement_choices()` | No | The targets that can replace one this site does not have, when importing |
 
+The warning shown before an export covers only the people given by name with **People**. What another kind writes with `export_target()` is not covered, even when it identifies people: if it does, tell the people who export.
+
 ## 2. Register it
 
 In `db/hooks.php` of your plugin:

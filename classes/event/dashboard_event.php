@@ -33,13 +33,14 @@ abstract class dashboard_event extends \core\event\base {
      * The event of a dashboard.
      *
      * @param dashboard $dashboard The dashboard.
+     * @param array $other What else the event keeps about what happened.
      * @return static
      */
-    public static function for_dashboard(dashboard $dashboard): static {
+    public static function for_dashboard(dashboard $dashboard, array $other = []): static {
         $data = [
             'context' => \context_system::instance(),
             'objectid' => $dashboard->id,
-            'other' => ['name' => $dashboard->name],
+            'other' => ['name' => $dashboard->name] + $other,
         ];
         if (!$dashboard->is_site()) {
             $data['relateduserid'] = $dashboard->ownerid;

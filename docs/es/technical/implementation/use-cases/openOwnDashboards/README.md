@@ -22,7 +22,7 @@ Diseño: [README](../../../design/use-cases/openOwnDashboards/README.md)
 | `mine.php` | página | `mine.php:42` | sí |
 | `get_dashboards::execute` | servicio web | `classes/external/get_dashboards.php:62` | sí |
 | `store::matching` | método | `classes/dashboard/store.php:109` | sí |
-| `follow` | módulo AMD | `amd/src/list.js:260` | sí |
+| `follow` | módulo AMD | `amd/src/list.js:263` | sí |
 
 ## Pruebas
 

@@ -129,6 +129,32 @@ Feature: Several dashboards for each person
     And "[data-name='md-main-c']" "css_element" should be visible
     And I should see "Section 2"
 
+  @javascript
+  Scenario: Deleting the personal dashboard of someone else offers to tell its owner
+    Given I change viewport size to "1366x1200"
+    And the following "local_multidash > dashboards" exist:
+      | name    | owner    |
+      | My week | student1 |
+    And I log in as "admin"
+    When I navigate to "Appearance > Multiple dashboards > All dashboards" in site administration
+    And I click on "Delete: My week" "button"
+    Then I should see "a personal dashboard of Ana Student" in the "Delete dashboard?" "dialogue"
+    And the field "Notify Ana Student" matches value "1"
+    When I click on "Delete" "button" in the "Delete dashboard?" "dialogue"
+    Then I should not see "My week" in the "[data-region='dashboards']" "css_element"
+
+  @javascript
+  Scenario: Exporting a dashboard given to someone by name asks first
+    Given I change viewport size to "1366x1200"
+    And the following "local_multidash > dashboards" exist:
+      | name     | users    |
+      | Tutoring | student1 |
+    And I log in as "admin"
+    When I navigate to "Appearance > Multiple dashboards > Site dashboards" in site administration
+    And I click on "Export all" "link"
+    Then I should see "username and full name" in the "Download personal data?" "dialogue"
+    And I click on "Cancel" "button" in the "Download personal data?" "dialogue"
+
   @javascript @_file_upload
   Scenario: The administrator imports dashboards from a file in steps
     Given I log in as "admin"

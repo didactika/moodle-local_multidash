@@ -30,4 +30,8 @@ The plugin implements the Privacy API of Moodle. An export holds the person's ow
 
 ## What leaves the site
 
-Nothing: the plugin sends no data to other services. An export file, which a person with permission downloads, holds dashboard names, descriptions, block settings and, for dashboards of the site, the roles, cohorts and usernames of the audience.
+Nothing: the plugin sends no data to other services. An export file, which a person with permission downloads, holds dashboard names, descriptions, block settings and, for dashboards of the site, the roles and cohorts of the audience and the username and full name of each person given a dashboard by name. The person is asked to confirm before downloading a file that holds data of people.
+
+## Notifications
+
+When someone deletes the personal dashboard of another person and asks to tell them, Moodle's messaging sends the owner a notification that names the dashboard and who deleted it. The log of the site records whether it was sent.

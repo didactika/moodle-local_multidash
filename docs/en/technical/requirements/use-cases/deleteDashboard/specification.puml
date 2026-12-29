@@ -17,6 +17,7 @@ state "deleteDashboard" as deleteDashboard {
   Deleting -down[bold]-> deleted : System: deletes\nall of the\ndashboard
   deleted -down[bold]-> [*] : [deleted]
   deleted -up[dashed]-> ListOpen : error: [not deleted] A2
+  deleted -right[dashed]-> [*] : [deleted, notice not sent] A3
 }
 
 @enduml

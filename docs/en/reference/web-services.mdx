@@ -22,17 +22,19 @@ Every action of the lists and of edit mode, and the check **Remember my choice**
 
 | Function | Parameters |
 |---|---|
-| `get_dashboards` | `scope`: `site`, `own` or `all`. For `all` only, which the server pages: `search` (found in the name, the description or the name of the owner), `filter` (`site`, `own` or empty), `page` (from 0) and `perpage` (12, 24, 48 or 96) |
+| `get_dashboards` | `scope`: `site`, `own` or `all`. `search` (found in the name, the description or, for `all`, the name of the owner), `filter` (`enabled` or `disabled` for `site`, `site` or `own` for `all`, or empty), `page` (from 0) and `perpage` (12, 24, 48 or 96), all optional |
 | `set_enabled` | `id`, `enabled` |
 | `move_dashboard` | `id`, `direction`: negative to move up, positive to move down |
 | `duplicate_dashboard` | `id` |
-| `delete_dashboard` | `id`, `scope`: the list to answer with |
+| `delete_dashboard` | `id`, `scope`: the list to answer with, `notify` (optional, false): tell the owner, which applies only to the personal dashboard of someone else whose account is neither deleted nor suspended. The answer also has `noticefailed`, true when the notice was to be sent and could not |
 | `save_sections` | `id`, `sections`: a list of `{id, widths}` from top to bottom; `id` empty for a new section |
 | `save_design` | `id`, `showtitle`, `showdescription`, `width`, `drawer`, `surface`, `density`, `accent` (values as in the [file format](page:reference/file-format)) |
 | `import_dashboards` | `scope`: `site` or `own`; `draftid`; `include`: the places in the file of the dashboards to create; `replacements`: a list of `{ref, id}`, where `id` 0 leaves the target out; `enable` |
 | `set_remember` | `remember` |
 
-The write functions that change a list answer with the list as it is after the change, so the page draws it again without another call. Every answer has `rows`, `total`, `page` and `counts`. The lists `site` and `own` come whole, with `page` 0 and no `counts`; the list `all` comes a page at a time, with `total` the dashboards that match and `counts` how many match each filter (`site`, `own`, and empty for both). `set_remember` answers with `remember`, whether the dashboard chosen opens again next time.
+The write functions that change a list answer with the list as it is after the change, so the page draws it again without another call. Every answer has `rows`, `total`, `page` and `counts`. Every list comes a page at a time, with `total` the dashboards that match and `counts` how many match each filter of the list (the empty one is every dashboard). `set_remember` answers with `remember`, whether the dashboard chosen opens again next time.
+
+Each row says whether it is the personal dashboard of someone else (`others`), whether its owner can be told of a deletion (`notifiable`) and whether its export holds data of people (`people`); `exportpeople` says the same of the export of the whole list.
 
 ## Example
 

@@ -21,9 +21,9 @@ Análisis: [README](../../../analysis/use-cases/reviewAllDashboards/README.md)
 | --- | --- | --- |
 | `report.php` | página | `report.php:39` |
 | `get_dashboards::execute` | servicio web | `classes/external/get_dashboards.php:62` |
-| `dashboard_list::page` | método | `classes/output/dashboard_list.php:63` |
+| `dashboard_list::page` | método | `classes/output/dashboard_list.php:64` |
 | `store::matching` | método | `classes/dashboard/store.php:109` |
-| `follow` | módulo AMD | `amd/src/list.js:260` |
+| `follow` | módulo AMD | `amd/src/list.js:263` |
 
 ## Secuencia
 

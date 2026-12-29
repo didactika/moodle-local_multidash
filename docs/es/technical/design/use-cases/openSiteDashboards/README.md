@@ -21,9 +21,9 @@ Análisis: [README](../../../analysis/use-cases/openSiteDashboards/README.md)
 | --- | --- | --- |
 | `manage.php` | página | `manage.php:39` |
 | `get_dashboards::execute` | servicio web | `classes/external/get_dashboards.php:62` |
-| `dashboard_list::page` | método | `classes/output/dashboard_list.php:63` |
+| `dashboard_list::page` | método | `classes/output/dashboard_list.php:64` |
 | `store::matching` | método | `classes/dashboard/store.php:109` |
-| `fetchPage` | módulo AMD | `amd/src/list.js:138` |
+| `fetchPage` | módulo AMD | `amd/src/list.js:140` |
 | `local/list/listing` | módulo AMD | `amd/src/local/list/listing.js:49` |
 
 ## Secuencia

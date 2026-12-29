@@ -19,12 +19,15 @@ Design: [README](../../../design/use-cases/deleteDashboard/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `delete_dashboard::execute` | web service | `classes/external/delete_dashboard.php:55` | yes |
+| `delete_dashboard::execute` | web service | `classes/external/delete_dashboard.php:58` | yes |
 | `access::require_delete` | method | `classes/access.php:294` | yes |
-| `manager::delete` | method | `classes/dashboard/manager.php:209` | yes |
+| `manager::delete` | method | `classes/dashboard/manager.php:211` | yes |
 | `block_pages::delete_all` | method | `classes/dashboard/block_pages.php:230` | yes |
 | `resolver::forget` | method | `classes/audience/resolver.php:209` | yes |
-| `follow` | AMD module | `amd/src/list.js:260` | yes |
+| `deletion_notice::send` | method | `classes/dashboard/deletion_notice.php:36` | yes |
+| `dashboarddeleted` | message provider | `db/messages.php:28` | yes |
+| `follow` | AMD module | `amd/src/list.js:263` | yes |
+| `remove` | AMD module | `amd/src/list.js:308` | yes |
 | `dashboard_deleted` | event | `classes/event/dashboard_deleted.php:26` | yes |
 
 ## Tests
@@ -38,4 +41,10 @@ Design: [README](../../../design/use-cases/deleteDashboard/README.md)
 | The standard dashboard is protected | RN-006 | `tests/manager_test.php:119` | passing |
 | Each change answers with the list it belongs to | main flow | `tests/external/dashboards_test.php:224` | passing |
 | The log of the site is told of each change | RN-018 | `tests/manager_test.php:237` | passing |
+| The owner is told | RN-020 | `tests/dashboard/deletion_notice_test.php:63` | passing |
+| A notice that cannot be sent is said and the deletion stands | A3 | `tests/dashboard/deletion_notice_test.php:89` | passing |
+| There is nobody to tell | RN-020 | `tests/dashboard/deletion_notice_test.php:110` | passing |
+| Asking for the notice needs the capability to delete | RN-007 | `tests/dashboard/deletion_notice_test.php:140` | passing |
+| The list says who can be told | main flow | `tests/dashboard/deletion_notice_test.php:158` | passing |
+| Deleting the personal dashboard of someone else offers to tell its owner | main flow | `tests/behat/dashboards.feature:133` | passing |
 | No automated test | A1, A2 |  | not run |

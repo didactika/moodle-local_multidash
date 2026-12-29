@@ -12,7 +12,7 @@ sourceOfTruth: code
 | Proyecto | `local_multidash` |
 | Idioma de la documentación | Inglés y español |
 | Sentido | código -> documentación |
-| Versión | 1.1.0 (`version.php:31`) |
+| Versión | 1.2.0 (`version.php:31`) |
 
 ## Objetivo del proyecto
 
@@ -26,5 +26,4 @@ Dentro del alcance: lo que indica la [visión](../requirements/vision.md), en Mo
 
 | ID | Supuesto | Debe confirmarlo |
 | --- | --- | --- |
-| S-001 | Las prioridades del catálogo, leídas del código y del registro de cambios (Q-004). | El responsable del producto |
-| S-002 | La exposición de los riesgos, estimada a partir del código. | El responsable del producto |
+| S-002 | La exposición de los riesgos. | El responsable del producto |

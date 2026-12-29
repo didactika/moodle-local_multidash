@@ -1,0 +1,33 @@
+{
+  "name": "export-personal-data",
+  "path": "/local/multidash/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[data-action=export]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show .modal-footer .btn-primary"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    ".modal.show .modal-content"
+  ],
+  "callouts": [
+    {
+      "selector": ".modal.show .modal-footer .btn-primary",
+      "side": "right"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}

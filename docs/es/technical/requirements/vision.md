@@ -25,8 +25,6 @@ Moodle tiene una sola Área personal. El administrador organiza sus bloques para
 - Los paneles pasan de un sitio a otro con un fichero.
 - Desinstalar el plugin deja Moodle como estaba, con su propia Área personal.
 
-Aún no se sabe cómo se mide el éxito: Q-001.
-
 ## Fuera del alcance
 
 - Nuevos tipos de bloque: los paneles usan los instalados en el sitio.

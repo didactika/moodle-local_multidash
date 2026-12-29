@@ -192,6 +192,21 @@ export const pager = (at, perpage, total, text, options) => {
 };
 
 /**
+ * What the window that deletes the personal dashboard of someone else says, with the switch that tells its owner when the
+ * owner can be told.
+ *
+ * @param {Object} row The dashboard.
+ * @param {function} text The texts of the page.
+ * @returns {Object}
+ */
+export const deleteBody = (row, text) => ({
+    message: text('delete_confirm_other', {owner: row.owner, name: row.name}),
+    notify: row.notifiable
+        ? {id: `lmd-notify-${row.id}`, label: text('delete_notify', row.owner), help: text('delete_notify_help')}
+        : null,
+});
+
+/**
  * What a list says when it has nothing to show.
  *
  * @param {string} scope The list.

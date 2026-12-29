@@ -38,6 +38,7 @@ export default {
         clearFilters: '[data-region="filters"] [data-action="clearfilters"]',
         exportAll: '[data-action="export"]',
         importButton: '[data-action="import"]',
+        notifyOwner: '[data-region="notify-owner"]',
         actionable: '[data-action], [data-filter]',
     },
     /** The dialog that imports dashboards. */

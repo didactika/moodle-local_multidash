@@ -23,7 +23,7 @@ Analysis: [README](../../../analysis/use-cases/orderDashboards/README.md)
 | `manager::move` | method | `classes/dashboard/manager.php:166` |
 | `store::move` | method | `classes/dashboard/store.php:292` |
 | `access::require_order` | method | `classes/access.php:282` |
-| `drag` | AMD module | `amd/src/list.js:324` |
+| `drag` | AMD module | `amd/src/list.js:373` |
 | `startDrag` | AMD module | `amd/src/local/common/dragsort.js:66` |
 
 ## Sequence

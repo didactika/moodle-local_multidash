@@ -25,8 +25,6 @@ Moodle has one Dashboard. The administrator arranges its blocks for everyone, an
 - Dashboards move from one site to another with a file.
 - Removing the plugin leaves Moodle as it was, with its own Dashboard.
 
-How success is measured is not known yet: Q-001.
-
 ## Out of scope
 
 - New kinds of block: the dashboards use those installed on the site.

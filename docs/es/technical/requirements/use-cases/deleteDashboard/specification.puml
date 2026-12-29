@@ -17,6 +17,7 @@ state "deleteDashboard" as deleteDashboard {
   Deleting -down[bold]-> deleted : Sistema: elimina todo lo del panel
   deleted -down[bold]-> [*] : [eliminado]
   deleted -up[dashed]-> ListOpen : error: [sin eliminar] A2
+  deleted -right[dashed]-> [*] : [eliminado, aviso sin enviar] A3
 }
 
 @enduml

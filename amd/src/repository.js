@@ -74,9 +74,10 @@ export const duplicateDashboard = (id) => call('local_multidash_duplicate_dashbo
  *
  * @param {number} id Id of the dashboard.
  * @param {string} scope The list it is deleted from.
- * @returns {Promise<Object>} The first page of the list.
+ * @param {boolean} notify Whether the owner of the personal dashboard of someone else is told.
+ * @returns {Promise<Object>} The first page of the list, and noticefailed, whether the notice could not be sent.
  */
-export const deleteDashboard = (id, scope) => call('local_multidash_delete_dashboard', {id, scope});
+export const deleteDashboard = (id, scope, notify) => call('local_multidash_delete_dashboard', {id, scope, notify});
 
 /**
  * Create the dashboards of a file that was uploaded and reviewed.

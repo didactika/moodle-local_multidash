@@ -21,9 +21,9 @@ Design: [README](../../../design/use-cases/openSiteDashboards/README.md)
 | --- | --- | --- | --- |
 | `manage.php` | page | `manage.php:39` | yes |
 | `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` | yes |
-| `dashboard_list::page` | method | `classes/output/dashboard_list.php:63` | yes |
+| `dashboard_list::page` | method | `classes/output/dashboard_list.php:64` | yes |
 | `store::matching` | method | `classes/dashboard/store.php:109` | yes |
-| `fetchPage` | AMD module | `amd/src/list.js:138` | yes |
+| `fetchPage` | AMD module | `amd/src/list.js:140` | yes |
 | `local/list/listing` | AMD module | `amd/src/local/list/listing.js:49` | yes |
 
 ## Tests
