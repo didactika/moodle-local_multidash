@@ -100,6 +100,42 @@ class assignment_store {
     }
 
     /**
+     * Which of some dashboards are given to someone by name: a person who is not deleted, read in one query.
+     *
+     * @param int[] $dashboardids Ids of the dashboards.
+     * @return int[] Ids of the dashboards given to a person.
+     */
+    public function with_people(array $dashboardids): array {
+        global $DB;
+
+        if (!$dashboardids) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal($dashboardids, SQL_PARAMS_NAMED);
+        $sql = 'SELECT DISTINCT a.dashboardid
+                  FROM {' . self::TABLE . '} a
+                  JOIN {user} u ON u.id = a.targetid AND u.deleted = 0
+                 WHERE a.targettype = :byuser AND a.dashboardid ' . $insql;
+        return array_map('intval', $DB->get_fieldset_sql($sql, $params + ['byuser' => type\user::NAME]));
+    }
+
+    /**
+     * Whether any dashboard of the site but the one of Moodle is given to someone by name.
+     *
+     * @return bool
+     */
+    public function site_has_people(): bool {
+        global $DB;
+
+        $sql = 'SELECT 1
+                  FROM {' . self::TABLE . '} a
+                  JOIN {user} u ON u.id = a.targetid AND u.deleted = 0
+                  JOIN {local_multidash_dash} d ON d.id = a.dashboardid AND d.ownerid IS NULL AND d.standard = 0
+                 WHERE a.targettype = :byuser';
+        return $DB->record_exists_sql($sql, ['byuser' => type\user::NAME]);
+    }
+
+    /**
      * Who can see each of some dashboards, in one read.
      *
      * @param int[] $dashboardids Ids of the dashboards.

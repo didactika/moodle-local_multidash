@@ -51,6 +51,12 @@ export interface DashboardRow {
     canDuplicate: boolean;
     viewUrl: string;
     editUrl: string;
+    /** Whether it is the personal dashboard of someone else, in the list of every dashboard. */
+    others: boolean;
+    /** Whether its owner can be told that it is deleted. */
+    notifiable: boolean;
+    /** Whether its export holds data of people. */
+    people: boolean;
 }
 
 /** A row as the server writes it. */
@@ -75,6 +81,9 @@ export interface ServerRow {
     canduplicate: boolean;
     viewurl: string;
     editurl: string;
+    others: boolean;
+    notifiable: boolean;
+    people: boolean;
 }
 
 /** What the server gives the list of dashboards. */
@@ -101,6 +110,10 @@ export interface ServerPage {
     counts: Record<string, number>;
     /** Whether the list has a dashboard the person may download. */
     exportable: boolean;
+    /** Whether the download of the whole list holds data of people. */
+    exportPeople: boolean;
+    /** Whether a notice asked for with a deletion could not be sent. */
+    noticeFailed?: boolean;
     /** The list of the page. */
     scope: Scope;
 }

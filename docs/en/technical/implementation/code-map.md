@@ -40,4 +40,4 @@ sourceOfTruth: code
 | Edit mode, in the browser | component | `js/esm/src/EditTools.tsx:102` | yes |
 | Menu, in the browser | component | `js/esm/src/Switcher.tsx:72` | yes |
 | Folding, in the browser | component | `js/esm/src/FoldSections.tsx:29` | yes |
-| Calls to the server | component | `js/esm/src/repository.ts:60` | yes |
+| Calls to the server | component | `js/esm/src/repository.ts:64` | yes |

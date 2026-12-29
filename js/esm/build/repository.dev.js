@@ -20,6 +20,8 @@ const toPage = /* @__PURE__ */ __name((result) => ({
   page: result.page,
   counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count])),
   exportable: result.exportable,
+  exportPeople: result.exportpeople,
+  noticeFailed: result.noticefailed,
   scope: result.scope
 }), "toPage");
 const change = /* @__PURE__ */ __name(async (methodname, args) => toPage(await fetchOne({ methodname, args })), "change");
@@ -30,7 +32,7 @@ const getPage = /* @__PURE__ */ __name(async (scope, listing) => toPage(await fe
 const setEnabled = /* @__PURE__ */ __name((id, enabled) => change("local_multidash_set_enabled", { id, enabled }), "setEnabled");
 const moveDashboard = /* @__PURE__ */ __name((id, places) => change("local_multidash_move_dashboard", { id, direction: places }), "moveDashboard");
 const duplicateDashboard = /* @__PURE__ */ __name((id) => change("local_multidash_duplicate_dashboard", { id }), "duplicateDashboard");
-const deleteDashboard = /* @__PURE__ */ __name((id, scope) => change("local_multidash_delete_dashboard", { id, scope }), "deleteDashboard");
+const deleteDashboard = /* @__PURE__ */ __name((id, scope, notify) => change("local_multidash_delete_dashboard", { id, scope, notify }), "deleteDashboard");
 const saveSections = /* @__PURE__ */ __name(async (id, sections) => {
   const result = await fetchOne({ methodname: "local_multidash_save_sections", args: {
     id,

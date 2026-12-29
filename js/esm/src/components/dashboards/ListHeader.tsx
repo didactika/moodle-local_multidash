@@ -19,7 +19,7 @@ import {Icon} from '../common/ui';
  * whether dashboards can be imported, the button of the import and what it does, whether a change is on its way and the texts.
  * @returns The head.
  */
-const ListHeader = ({scope, urls, exportUrl, canImport, importButton, busy, onImport, text}: {
+const ListHeader = ({scope, urls, exportUrl, canImport, importButton, busy, onImport, onExport, text}: {
     scope: Scope;
     urls: DashboardsProps['urls'];
     exportUrl: string;
@@ -27,6 +27,8 @@ const ListHeader = ({scope, urls, exportUrl, canImport, importButton, busy, onIm
     importButton: RefObject<HTMLButtonElement | null>;
     busy: boolean;
     onImport: () => void;
+    /** Ask before the download; without it the link downloads at once. */
+    onExport?: () => void;
     text: Text;
 }) => <header data-region="page-header" className="d-flex flex-column gap-3 pb-3 border-bottom">
     <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
@@ -44,7 +46,13 @@ const ListHeader = ({scope, urls, exportUrl, canImport, importButton, busy, onIm
                 ref={importButton} disabled={busy} onClick={onImport}>
                 <span className="text-success"><Icon name="i/import" text={text} /></span> {text('action_import')}
             </button>}
-            {exportUrl && <a className="btn btn-outline-secondary" data-action="export" href={exportUrl}>
+            {exportUrl && <a className="btn btn-outline-secondary" data-action="export" href={exportUrl}
+                onClick={onExport && ((event) => {
+                    event.preventDefault();
+                    // The link keeps the focus, so it has it back when the window closes.
+                    event.currentTarget.focus();
+                    onExport();
+                })}>
                 <span className="text-info"><Icon name="i/export" text={text} /></span> {text('action_export_all')}
             </a>}
             {urls.create && <a className="btn btn-primary" href={urls.create}>

@@ -17,7 +17,7 @@
 namespace local_multidash\event;
 
 /**
- * A dashboard was removed, with its owner or on its own.
+ * A dashboard was removed, with its owner or on its own. other['notified'] says whether its owner was sent a notice.
  *
  * @package    local_multidash
  * @copyright  2026 Didactika.org

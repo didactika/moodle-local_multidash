@@ -205,8 +205,10 @@ class manager {
      * Remove a dashboard, with its blocks, with who got it and with the choice of whoever was using it.
      *
      * @param dashboard $dashboard The dashboard.
+     * @param bool $notify Whether the owner of a personal dashboard of someone else is told.
+     * @return bool|null Whether the notice was sent; null when none was asked for or there is nobody to tell.
      */
-    public function delete(dashboard $dashboard): void {
+    public function delete(dashboard $dashboard, bool $notify = false): ?bool {
         global $DB;
 
         if ($dashboard->is_standard()) {
@@ -218,7 +220,9 @@ class manager {
         $this->resolver->forget($dashboard->id);
         $this->store->delete($dashboard->id);
         $transaction->allow_commit();
-        $this->record(dashboard_deleted::class, $dashboard);
+        $sent = $notify ? (new deletion_notice())->send($dashboard) : null;
+        $this->record(dashboard_deleted::class, $dashboard, ['notified' => $sent === true]);
+        return $sent;
     }
 
     /**
@@ -231,7 +235,7 @@ class manager {
         foreach ($this->store->owned_by($userid) as $dashboard) {
             $this->resolver->forget($dashboard->id);
             $this->store->delete($dashboard->id);
-            $this->record(dashboard_deleted::class, $dashboard);
+            $this->record(dashboard_deleted::class, $dashboard, ['notified' => false]);
         }
     }
 
@@ -240,8 +244,9 @@ class manager {
      *
      * @param string $event The class of the event, one of the dashboard events of the plugin.
      * @param dashboard $dashboard The dashboard.
+     * @param array $other What else the event keeps about what happened.
      */
-    private function record(string $event, dashboard $dashboard): void {
-        $event::for_dashboard($dashboard)->trigger();
+    private function record(string $event, dashboard $dashboard, array $other = []): void {
+        $event::for_dashboard($dashboard, $other)->trigger();
     }
 }

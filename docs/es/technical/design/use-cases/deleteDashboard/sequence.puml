@@ -12,14 +12,17 @@ database "Base de datos de Moodle" as db
 participant "Registro de Moodle" as log
 
 A -> list : Eliminar
-list --> A : pide confirmación
+list --> A : pide confirmación; ofrece avisar al propietario
 alt confirma
   A -> list : confirma
-  list -> ws : id, scope
+  list -> ws : id, scope, notify
   ws -> access : require_delete(dashboard)
-  ws -> manager : delete(dashboard)
+  ws -> manager : delete(dashboard, notify)
   manager -> db : bloques, reglas, elecciones, panel
   manager -> log : dashboard_deleted
+  opt notify, panel personal de otra persona
+    manager -> db : notificación al propietario (A3 no se puede enviar)
+  end
   ws --> list : primera página de la lista
   opt A2 sin eliminar
     ws --> list : error

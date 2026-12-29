@@ -21,6 +21,8 @@ interface PageAnswer {
     page: number;
     counts: {filter: string; count: number}[];
     exportable: boolean;
+    exportpeople: boolean;
+    noticefailed?: boolean;
     scope: Scope;
 }
 
@@ -36,6 +38,8 @@ const toPage = (result: PageAnswer): ServerPage => ({
     page: result.page,
     counts: Object.fromEntries(result.counts.map((item) => [item.filter, item.count])),
     exportable: result.exportable,
+    exportPeople: result.exportpeople,
+    noticeFailed: result.noticefailed,
     scope: result.scope,
 });
 
@@ -95,10 +99,12 @@ export const duplicateDashboard = (id: number): Promise<ServerPage> => change('l
  * Delete a dashboard, with its blocks.
  *
  * @param id Id of the dashboard.
- * @returns The first page of its list.
+ * @param scope The list it is deleted from.
+ * @param notify Whether the owner of the personal dashboard of someone else is told.
+ * @returns The first page of its list, which says whether the notice could not be sent.
  */
-export const deleteDashboard = (id: number, scope: Scope): Promise<ServerPage> =>
-    change('local_multidash_delete_dashboard', {id, scope});
+export const deleteDashboard = (id: number, scope: Scope, notify: boolean): Promise<ServerPage> =>
+    change('local_multidash_delete_dashboard', {id, scope, notify});
 
 /**
  * Keep the sections of a dashboard. The blocks of a column or a section that is gone move to one that is left.

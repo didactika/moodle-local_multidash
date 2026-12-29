@@ -58,7 +58,8 @@ class dashboard_list {
      * @param int $page The page asked for, counted from 0; one past the last gives the last.
      * @param int $perpage One of PAGE_SIZES; any other size gives the first one.
      * @return array rows, total (how many match), page (the page given), counts (how many match each filter, the empty one
-     *     being every dashboard) and exportable (whether the list has a dashboard the person may download).
+     *     being every dashboard), exportable (whether the list has a dashboard the person may download) and exportpeople
+     *     (whether that download holds data of people).
      */
     public function page(string $scope, int $userid, string $search, string $filter, int $page, int $perpage): array {
         $store = new store();
@@ -69,15 +70,17 @@ class dashboard_list {
         $total = $counts[$filter];
         $page = min(max(0, $page), max(0, (int) ceil($total / $perpage) - 1));
         $dashboards = $total === 0 ? [] : $store->matching($scope, $userid, $search, $filter, $page * $perpage, $perpage);
+        $exportable = $this->exportable($scope, $userid);
         return [
-            'rows' => $this->build($dashboards, $scope),
+            'rows' => $this->build($dashboards, $scope, $userid),
             'total' => $total,
             'page' => $page,
             'counts' => array_map(
                 static fn(string $name): array => ['filter' => $name, 'count' => $counts[$name]],
                 ['', ...$filters]
             ),
-            'exportable' => $this->exportable($scope, $userid),
+            'exportable' => $exportable,
+            'exportpeople' => $exportable && $scope === access::SCOPE_SITE && (new assignment_store())->site_has_people(),
         ];
     }
 
@@ -106,24 +109,33 @@ class dashboard_list {
      *
      * @param dashboard[] $dashboards The dashboards, in the order of the list.
      * @param string $scope One of the scopes of {@see access}.
+     * @param int $userid Id of the person who asks.
      * @return array[]
      */
-    private function build(array $dashboards, string $scope): array {
+    private function build(array $dashboards, string $scope, int $userid): array {
         $ids = array_values(array_map(static fn(dashboard $dashboard): int => $dashboard->id, $dashboards));
-        $audiences = $scope === access::SCOPE_OWN ? [] : (new assignment_store())->for_dashboards($ids);
+        $assignments = new assignment_store();
+        $audiences = $scope === access::SCOPE_OWN ? [] : $assignments->for_dashboards($ids);
+        $people = $scope === access::SCOPE_SITE ? array_flip($assignments->with_people($ids)) : [];
         $names = $this->names($audiences);
         $owners = $scope === access::SCOPE_ALL ? $this->owners($dashboards) : [];
         $counts = (new block_pages())->counts($dashboards);
 
         $rows = [];
         foreach ($dashboards as $dashboard) {
+            $owner = $owners[$dashboard->ownerid] ?? null;
+            $others = $owner !== null && $dashboard->ownerid !== $userid;
             $rows[] = $this->row(
                 $dashboard,
                 $audiences[$dashboard->id] ?? new audience(),
                 $names,
-                $owners[$dashboard->ownerid] ?? '',
+                $owner['name'] ?? '',
                 $counts[$dashboard->subpage()] ?? 0
-            );
+            ) + [
+                'others' => $others,
+                'notifiable' => $others && !$owner['suspended'],
+                'people' => isset($people[$dashboard->id]),
+            ];
         }
         return $rows;
     }
@@ -204,14 +216,27 @@ class dashboard_list {
     }
 
     /**
-     * What the owners of some dashboards are called.
+     * The people some dashboards belong to, read once for every row; the deleted ones are left out.
      *
      * @param dashboard[] $dashboards The dashboards.
-     * @return string[] Name by id of the person.
+     * @return array[] Name and whether the account is suspended, by id of the person.
      */
     private function owners(array $dashboards): array {
+        global $DB;
+
         $ids = array_filter(array_map(static fn(dashboard $dashboard): ?int => $dashboard->ownerid, $dashboards));
-        return $ids ? (new \local_multidash\audience\type\user())->target_names(array_values(array_unique($ids))) : [];
+        if (!$ids) {
+            return [];
+        }
+        $fields = \core_user\fields::for_name()->get_sql('', false, '', '', false)->selects;
+        $owners = [];
+        $ids = array_values(array_unique($ids));
+        foreach ($DB->get_records_list('user', 'id', $ids, '', 'id, deleted, suspended, ' . $fields) as $person) {
+            if (!$person->deleted) {
+                $owners[(int) $person->id] = ['name' => fullname($person), 'suspended' => (bool) $person->suspended];
+            }
+        }
+        return $owners;
     }
 
     /**

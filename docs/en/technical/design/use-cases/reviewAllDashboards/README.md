@@ -21,7 +21,7 @@ Analysis: [README](../../../analysis/use-cases/reviewAllDashboards/README.md)
 | --- | --- | --- |
 | `report.php` | page | `report.php:40` |
 | `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` |
-| `dashboard_list::page` | method | `classes/output/dashboard_list.php:63` |
+| `dashboard_list::page` | method | `classes/output/dashboard_list.php:64` |
 | `store::matching` | method | `classes/dashboard/store.php:109` |
 | `Dashboards` | React component | `js/esm/src/Dashboards.tsx:43` |
 

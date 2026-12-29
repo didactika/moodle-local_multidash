@@ -33,5 +33,5 @@ Diseño: [README](../../../design/use-cases/changeDashboardStatus/README.md)
 | Quien gestiona cambia la lista del sitio | flujo principal | `tests/external/dashboards_test.php:53` | pasa |
 | El panel estándar está protegido | A1 | `tests/manager_test.php:120` | pasa |
 | Un panel personal está siempre activado | RN-017 | `tests/external/dashboards_test.php:202` | pasa |
-| Un cambio que falla se avisa y la lista queda como estaba | A2 | `js/esm/tests/Dashboards.test.tsx:194` | pasa |
+| Un cambio que falla se avisa y la lista queda como estaba | A2 | `js/esm/tests/Dashboards.test.tsx:224` | pasa |
 | El registro del sitio recibe cada cambio | RN-018 | `tests/manager_test.php:238` | pasa |

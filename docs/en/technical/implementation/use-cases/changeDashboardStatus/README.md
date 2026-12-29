@@ -33,5 +33,5 @@ Design: [README](../../../design/use-cases/changeDashboardStatus/README.md)
 | A manager changes the list of the site | main flow | `tests/external/dashboards_test.php:53` | passing |
 | The standard dashboard is protected | A1 | `tests/manager_test.php:120` | passing |
 | A personal dashboard is always enabled | RN-017 | `tests/external/dashboards_test.php:202` | passing |
-| A change that fails is said and the list stays as it was | A2 | `js/esm/tests/Dashboards.test.tsx:194` | passing |
+| A change that fails is said and the list stays as it was | A2 | `js/esm/tests/Dashboards.test.tsx:224` | passing |
 | The log of the site is told of each change | RN-018 | `tests/manager_test.php:238` | passing |
