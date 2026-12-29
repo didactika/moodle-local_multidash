@@ -32,7 +32,7 @@ Diseño: [README](../../../design/use-cases/importDashboards/README.md)
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| El administrador importa paneles desde un fichero por pasos | flujo principal | `tests/behat/dashboards.feature:133` | pasa |
+| El administrador importa paneles desde un fichero por pasos | flujo principal | `tests/behat/dashboards.feature:159` | pasa |
 | Los paneles exportados se importan iguales | flujo principal | `tests/exchange/exchange_test.php:85` | pasa |
 | Acepta un fichero de paneles | flujo principal | `tests/form/import_form_test.php:77` | pasa |
 | Ficheros que se rechazan | A1, RN-010 | `tests/exchange/exchange_test.php:350` | pasa |

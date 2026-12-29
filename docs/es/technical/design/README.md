@@ -11,8 +11,8 @@ sourceOfTruth: code
 
 Varios paneles es un plugin local de Moodle con tres capas:
 
-- **Puntos de entrada**: las páginas (`view.php`, `manage.php`, `mine.php`, `report.php`, `edit.php`, `copy.php`, `export.php`), nueve funciones de servicio web, tres formularios dinámicos, las funciones de tres ganchos, tres observadores de eventos, y los módulos AMD de las listas y del modo edición.
-- **Servicios**: `dashboard\manager` cambia los paneles; `dashboard\block_pages` se ocupa de sus bloques; `audience\resolver` decide quién ve qué; `exchange\exporter` y `exchange\importer` llevan paneles entre sitios; `audience\type\*` definen los tipos de audiencia; `access` reúne todas las comprobaciones de permisos; `event\dashboard_*` son lo que se escribe en el registro del sitio.
+- **Puntos de entrada**: las páginas (`view.php`, `manage.php`, `mine.php`, `report.php`, `edit.php`, `copy.php`, `export.php`), nueve funciones de servicio web, tres formularios dinámicos, las funciones de tres ganchos, tres observadores de eventos, un proveedor de mensajes, y los módulos AMD de las listas y del modo edición.
+- **Servicios**: `dashboard\manager` cambia los paneles; `dashboard\block_pages` se ocupa de sus bloques; `dashboard\deletion_notice` avisa al propietario de un panel eliminado; `audience\resolver` decide quién ve qué; `exchange\exporter` y `exchange\importer` llevan paneles entre sitios; `audience\type\*` definen los tipos de audiencia; `access` reúne todas las comprobaciones de permisos; `event\dashboard_*` son lo que se escribe en el registro del sitio.
 - **Persistencia**: dos tablas, `local_multidash_dash` y `local_multidash_assign`, una caché de sesión, y las instancias de bloques y las preferencias de usuario de Moodle.
 
 Tres decisiones dan forma al diseño: los bloques son los de Moodle (DEC-001), una región lleva el nombre de su sección (DEC-002) y cada tipo de audiencia es una condición de una única consulta (DEC-003). Sus razones están en el [registro de decisiones](../quality/decision-log.md).

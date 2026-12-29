@@ -18,6 +18,14 @@ when you cut that release, and start a fresh "## [Unreleased]" above it.
 
 ## [Unreleased]
 
+## [1.2.0-m405] - 2026-12-29
+
+### Added
+
+- When someone deletes the personal dashboard of another person, a switch in the window, on to start with, sends the owner a notification that names the dashboard and who deleted it. People choose how they get it in their notification preferences.
+- Before downloading a file of dashboards that holds usernames and full names, a window says so and asks to continue.
+- The `local_multidash_delete_dashboard` web service takes an optional `notify` parameter, and its answer says whether the notice could not be sent.
+
 ## [1.1.0-m405] - 2026-12-28
 
 ### Added

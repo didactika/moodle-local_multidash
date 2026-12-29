@@ -30,4 +30,8 @@ El plugin implementa la API de privacidad de Moodle. Una exportación contiene l
 
 ## Qué sale del sitio
 
-Nada: el plugin no envía datos a otros servicios. Un fichero de exportación, que descarga una persona con permiso, contiene nombres y descripciones de paneles, ajustes de bloques y, en los paneles del sitio, los roles, cohortes y nombres de usuario de la audiencia.
+Nada: el plugin no envía datos a otros servicios. Un fichero de exportación, que descarga una persona con permiso, contiene nombres y descripciones de paneles, ajustes de bloques y, en los paneles del sitio, los roles y cohortes de la audiencia y el nombre de usuario y el nombre completo de cada persona a la que se asigna un panel por su nombre. Se pide confirmación antes de descargar un fichero con datos de personas.
+
+## Notificaciones
+
+Cuando alguien elimina el panel personal de otra persona y pide avisarla, la mensajería de Moodle envía al dueño una notificación que nombra el panel y a quien lo eliminó. El registro del sitio anota si se envió.

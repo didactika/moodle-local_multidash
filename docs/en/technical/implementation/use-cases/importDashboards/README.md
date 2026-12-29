@@ -32,7 +32,7 @@ Design: [README](../../../design/use-cases/importDashboards/README.md)
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| The administrator imports dashboards from a file in steps | main flow | `tests/behat/dashboards.feature:133` | passing |
+| The administrator imports dashboards from a file in steps | main flow | `tests/behat/dashboards.feature:159` | passing |
 | Exported dashboards are imported the same | main flow | `tests/exchange/exchange_test.php:85` | passing |
 | Accepts a file of dashboards | main flow | `tests/form/import_form_test.php:77` | passing |
 | Files that are refused | A1, RN-010 | `tests/exchange/exchange_test.php:350` | passing |

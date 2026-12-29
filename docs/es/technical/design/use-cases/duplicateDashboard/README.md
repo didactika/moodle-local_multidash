@@ -22,7 +22,7 @@ Análisis: [README](../../../analysis/use-cases/duplicateDashboard/README.md)
 | `duplicate_dashboard::execute` | servicio web | `classes/external/duplicate_dashboard.php:52` |
 | `manager::duplicate` | método | `classes/dashboard/manager.php:178` |
 | `block_pages::copy` | método | `classes/dashboard/block_pages.php:40` |
-| `follow` | módulo AMD | `amd/src/list.js:260` |
+| `follow` | módulo AMD | `amd/src/list.js:263` |
 | `dashboard_created` | evento | `classes/event/dashboard_created.php:26` |
 
 ## Secuencia

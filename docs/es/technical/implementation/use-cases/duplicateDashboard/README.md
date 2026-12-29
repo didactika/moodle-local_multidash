@@ -22,7 +22,7 @@ Diseño: [README](../../../design/use-cases/duplicateDashboard/README.md)
 | `duplicate_dashboard::execute` | servicio web | `classes/external/duplicate_dashboard.php:52` | sí |
 | `manager::duplicate` | método | `classes/dashboard/manager.php:178` | sí |
 | `block_pages::copy` | método | `classes/dashboard/block_pages.php:40` | sí |
-| `follow` | módulo AMD | `amd/src/list.js:260` | sí |
+| `follow` | módulo AMD | `amd/src/list.js:263` | sí |
 | `dashboard_created` | evento | `classes/event/dashboard_created.php:26` | sí |
 
 ## Pruebas

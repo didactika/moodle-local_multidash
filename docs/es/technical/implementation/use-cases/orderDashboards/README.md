@@ -23,7 +23,7 @@ Diseño: [README](../../../design/use-cases/orderDashboards/README.md)
 | `manager::move` | método | `classes/dashboard/manager.php:166` | sí |
 | `store::move` | método | `classes/dashboard/store.php:292` | sí |
 | `access::require_order` | método | `classes/access.php:282` | sí |
-| `drag` | módulo AMD | `amd/src/list.js:324` | sí |
+| `drag` | módulo AMD | `amd/src/list.js:373` | sí |
 | `startDrag` | módulo AMD | `amd/src/local/common/dragsort.js:66` | sí |
 
 ## Pruebas

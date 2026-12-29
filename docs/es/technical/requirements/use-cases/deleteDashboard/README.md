@@ -51,8 +51,8 @@ Cómo se hace: [Gestionar la lista de paneles](page:guides/managers/manage-the-l
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Selecciona **Eliminar**. | Pide confirmación, con el nombre del panel. |
-| 2 | Confirma. | Elimina el panel, sus bloques, sus reglas y las elecciones que apuntan a él (RN-009). |
+| 1 | Selecciona **Eliminar**. | Pide confirmación, con el nombre del panel. En un panel personal de otra persona dice además de quién es y ofrece **Avisar a {propietario}**, activado de entrada (RN-020). |
+| 2 | Confirma. | Elimina el panel, sus bloques, sus reglas y las elecciones que apuntan a él (RN-009) y, si se pidió el aviso, avisa después al propietario. |
 | 3 |  | Dibuja de nuevo la lista. |
 
 ## Flujos alternativos
@@ -61,6 +61,7 @@ Cómo se hace: [Gestionar la lista de paneles](page:guides/managers/manage-the-l
 | --- | --- | --- | --- | --- |
 | A1 | 2 | La persona cancela. | No elimina nada. | Fin |
 | A2 | 2 | El panel no se puede eliminar. | Lo indica y deja la lista como estaba. | Fin |
+| A3 | 2 | El aviso no se puede enviar. | Mantiene la eliminación y dice que no se pudo enviar el aviso. | Fin |
 
 ## Reglas de negocio
 
@@ -70,6 +71,7 @@ Cómo se hace: [Gestionar la lista de paneles](page:guides/managers/manage-the-l
 | RN-007 | Un panel personal solo lo cambia su dueño. Quien tiene `local/multidash:viewothers` lo ve y lo previsualiza, y solo lo elimina si además tiene `local/multidash:managesite`. |
 | RN-009 | Eliminar un panel elimina sus bloques, su audiencia y las elecciones que apuntan a él. |
 | RN-018 | Crear, cambiar y eliminar un panel, del sitio o personal, se escribe en el registro del sitio, con quién lo hizo. Moverlo en su lista no. |
+| RN-020 | Quien elimina el panel personal de otra persona puede avisarla. No se avisa de un panel del sitio ni de uno propio, ni se avisa a una cuenta eliminada o suspendida. |
 
 ## Especificación
 

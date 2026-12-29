@@ -34,6 +34,7 @@ Requisitos: [README](../../../requirements/use-cases/deleteDashboard/README.md)
 | --- | --- |
 | A1 | La vista cierra la pregunta; no se envía `deleteDashboard`. |
 | A2 | `DashboardController` lo conserva todo y la vista lo indica. |
+| A3 | `DashboardController` mantiene la eliminación; no se avisa al propietario y la vista lo indica. |
 
 ## Colaboración
 

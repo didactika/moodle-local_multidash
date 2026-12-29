@@ -19,8 +19,11 @@ Analysis: [README](../../../analysis/use-cases/exportDashboards/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `export.php` | page | `export.php:57` |
+| `export.php` | page | `export.php:83` |
 | `access::can_export` | method | `classes/access.php:202` |
+| `assignment_store::with_people` | method | `classes/audience/assignment_store.php:108` |
+| `assignment_store::site_has_people` | method | `classes/audience/assignment_store.php:127` |
+| `guardExport` | AMD module | `amd/src/list.js:339` |
 | `exporter::export` | method | `classes/exchange/exporter.php:49` |
 | `exporter::filename` | method | `classes/exchange/exporter.php:90` |
 | `audience_type::export_target` | method | `classes/audience/type/audience_type.php:112` |
@@ -33,7 +36,7 @@ Analysis: [README](../../../analysis/use-cases/exportDashboards/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `export.php?id=&sesskey=`, `export.php?scope=&sesskey=` | one dashboard, or the list `site` or `own` | a JSON file | `error_notavailable` |
+| `export.php?id=&sesskey=`, `export.php?scope=&sesskey=`, with `confirm=1` once accepted | one dashboard, or the list `site` or `own` | a JSON file, or the question when it holds data of people and `confirm` is not set | `error_notavailable` |
 
 ## Data touched
 

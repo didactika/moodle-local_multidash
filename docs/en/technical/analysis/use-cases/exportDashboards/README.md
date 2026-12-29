@@ -34,6 +34,7 @@ Requirements: [README](../../../requirements/use-cases/exportDashboards/README.m
 | A1 | `ExchangeFileController` finds nothing to write and the view says so. |
 | A2 | `readSettings` says that the block has files; `ExchangeFile` notes it. |
 | A3 | `nameTarget` answers nothing and the rule is not written. |
+| A4 | `ExchangeFileController` finds people in the audience; the view asks before the file is written. |
 
 ## Collaboration
 

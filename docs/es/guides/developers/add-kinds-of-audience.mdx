@@ -93,6 +93,8 @@ class team extends audience_type {
 | `find_target()` | No | El id del destinatario al que corresponde una clave exportada en este sitio, o `null` |
 | `replacement_choices()` | No | Los destinatarios que pueden reemplazar a uno que este sitio no tiene, al importar |
 
+El aviso previo a una exportación solo cubre a las personas asignadas por nombre con **Personas**. Lo que otro tipo escribe con `export_target()` no queda cubierto, aunque identifique a personas: si lo hace, avisa a quienes exportan.
+
 ## 2. Registrarlo
 
 En `db/hooks.php` de su plugin:

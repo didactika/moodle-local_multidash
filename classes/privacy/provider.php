@@ -67,6 +67,7 @@ class provider implements
         $collection->add_user_preference(resolver::PREFERENCE, 'privacy:metadata:preference:current');
         $collection->add_user_preference(preferences::REMEMBER, 'privacy:metadata:preference:remember');
         $collection->add_user_preference(preferences::COLLAPSED, 'privacy:metadata:preference:collapsed');
+        $collection->add_subsystem_link('core_message', [], 'privacy:metadata:core_message');
         return $collection;
     }
 

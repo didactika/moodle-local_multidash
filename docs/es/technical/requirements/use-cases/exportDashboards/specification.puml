@@ -9,10 +9,14 @@ state "exportDashboards" as exportDashboards {
   state "Lista abierta" as ListOpen
   state allowed <<choice>>
   state "Escribiendo el fichero" as WritingFile
+  state "Preguntando si continuar" as Asking
   state "Fichero listo" as FileReady
   [*] -down[bold]-> ListOpen
   ListOpen -down[bold]-> allowed : Editor: selecciona Exportar
   allowed -down[bold]-> WritingFile : [alguno se puede exportar]
+  allowed -down[bold]-> Asking : [lleva datos de personas] A4
+  Asking -down[bold]-> WritingFile : Editor: continúa
+  Asking -right[dotted]-> [*] : cancelar A4
   allowed -right[dashed]-> [*] : error: [ninguno] A1
   WritingFile -down[bold]-> FileReady : Sistema: escribe los paneles
   FileReady -down[bold]-> [*] : Editor: guarda el fichero

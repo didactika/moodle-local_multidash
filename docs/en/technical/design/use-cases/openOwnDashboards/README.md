@@ -22,7 +22,7 @@ Analysis: [README](../../../analysis/use-cases/openOwnDashboards/README.md)
 | `mine.php` | page | `mine.php:42` |
 | `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` |
 | `store::matching` | method | `classes/dashboard/store.php:109` |
-| `follow` | AMD module | `amd/src/list.js:260` |
+| `follow` | AMD module | `amd/src/list.js:263` |
 
 ## Sequence
 

@@ -62,6 +62,7 @@ How it is done: [Import and export dashboards](page:guides/managers/import-and-e
 | A1 | 1 | None of the dashboards may be exported. | Says that the dashboard is not available. | End |
 | A2 | 2 | A block has files, such as images. | Notes that it had them; the files do not travel. | Step 3 |
 | A3 | 2 | A target cannot be named on another site. | Leaves its rule out. | Step 3 |
+| A4 | 1 | The file would hold the usernames and full names of people. | Says which data it holds and asks to continue; on cancelling there is no file (RN-021). | Step 2 |
 
 ## Business rules
 
@@ -69,6 +70,7 @@ How it is done: [Import and export dashboards](page:guides/managers/import-and-e
 | --- | --- |
 | RN-006 | **Moodle dashboard** is never deleted, copied, exported, given an audience or edited by the plugin; it is ordered, enabled and disabled like the others. |
 | RN-011 | On import, roles are found by short name, cohorts by ID or name, people by username. A target that is not found is replaced by one of the choices of its kind or left out. |
+| RN-021 | A file that holds the usernames and full names of people is downloaded only after asking. |
 
 ## Specification
 

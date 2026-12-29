@@ -34,6 +34,7 @@ Requirements: [README](../../../requirements/use-cases/deleteDashboard/README.md
 | --- | --- |
 | A1 | The view closes the question; `deleteDashboard` is not sent. |
 | A2 | `DashboardController` keeps everything and the view says so. |
+| A3 | `DashboardController` keeps the deletion; the owner is not told and the view says so. |
 
 ## Collaboration
 

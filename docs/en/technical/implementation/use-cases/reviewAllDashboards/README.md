@@ -21,9 +21,9 @@ Design: [README](../../../design/use-cases/reviewAllDashboards/README.md)
 | --- | --- | --- | --- |
 | `report.php` | page | `report.php:39` | yes |
 | `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` | yes |
-| `dashboard_list::page` | method | `classes/output/dashboard_list.php:63` | yes |
+| `dashboard_list::page` | method | `classes/output/dashboard_list.php:64` | yes |
 | `store::matching` | method | `classes/dashboard/store.php:109` | yes |
-| `follow` | AMD module | `amd/src/list.js:260` | yes |
+| `follow` | AMD module | `amd/src/list.js:263` | yes |
 
 ## Tests
 

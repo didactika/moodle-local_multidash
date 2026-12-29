@@ -22,7 +22,7 @@ Analysis: [README](../../../analysis/use-cases/changeDashboardStatus/README.md)
 | `set_enabled::execute` | web service | `classes/external/set_enabled.php:54` |
 | `access::can_toggle` | method | `classes/access.php:255` |
 | `manager::set_enabled` | method | `classes/dashboard/manager.php:156` |
-| `follow` | AMD module | `amd/src/list.js:260` |
+| `follow` | AMD module | `amd/src/list.js:263` |
 | `dashboard_updated` | event | `classes/event/dashboard_updated.php:26` |
 
 ## Sequence

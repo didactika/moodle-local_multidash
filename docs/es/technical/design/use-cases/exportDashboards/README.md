@@ -19,8 +19,11 @@ Análisis: [README](../../../analysis/use-cases/exportDashboards/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `export.php` | página | `export.php:57` |
+| `export.php` | página | `export.php:83` |
 | `access::can_export` | método | `classes/access.php:202` |
+| `assignment_store::with_people` | método | `classes/audience/assignment_store.php:108` |
+| `assignment_store::site_has_people` | método | `classes/audience/assignment_store.php:127` |
+| `guardExport` | módulo AMD | `amd/src/list.js:339` |
 | `exporter::export` | método | `classes/exchange/exporter.php:49` |
 | `exporter::filename` | método | `classes/exchange/exporter.php:90` |
 | `audience_type::export_target` | método | `classes/audience/type/audience_type.php:112` |
@@ -33,7 +36,7 @@ Análisis: [README](../../../analysis/use-cases/exportDashboards/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `export.php?id=&sesskey=`, `export.php?scope=&sesskey=` | un panel, o la lista `site` u `own` | un fichero JSON | `error_notavailable` |
+| `export.php?id=&sesskey=`, `export.php?scope=&sesskey=`, con `confirm=1` una vez aceptado | un panel, o la lista `site` u `own` | un fichero JSON, o la pregunta si lleva datos de personas y falta `confirm` | `error_notavailable` |
 
 ## Datos que toca
 

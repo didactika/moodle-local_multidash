@@ -36,7 +36,7 @@ sourceOfTruth: code
 | Personal data | class | `classes/privacy/provider.php:42` | yes |
 | `local_multidash_dash` | table | `db/install.xml:7` | yes |
 | `local_multidash_assign` | table | `db/install.xml:38` | yes |
-| Lists, in the browser | module | `amd/src/list.js:59` | yes |
+| Lists, in the browser | module | `amd/src/list.js:60` | yes |
 | Edit mode, in the browser | module | `amd/src/edit.js:184` | yes |
 | Menu, in the browser | module | `amd/src/switcher.js:71` | yes |
 | Folding, in the browser | module | `amd/src/fold.js:39` | yes |

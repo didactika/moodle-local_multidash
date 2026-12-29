@@ -1,0 +1,37 @@
+{
+  "name": "delete-dashboard",
+  "path": "/local/multidash/report.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "tr:has(a:text-is(\"My week\")) [data-action=delete]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show [data-region=notify-owner]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    ".modal.show .modal-content"
+  ],
+  "callouts": [
+    {
+      "selector": ".modal.show .modal-body .form-check",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show .modal-footer .btn-danger",
+      "side": "right"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}

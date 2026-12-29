@@ -62,6 +62,7 @@ Cómo se hace: [Importar y exportar paneles](page:guides/managers/import-and-exp
 | A1 | 1 | Ninguno de los paneles se puede exportar. | Indica que el panel no está disponible. | Fin |
 | A2 | 2 | Un bloque tiene ficheros, como imágenes. | Anota que los tenía; los ficheros no viajan. | Paso 3 |
 | A3 | 2 | Un destino no se puede nombrar en otro sitio. | Deja fuera su regla. | Paso 3 |
+| A4 | 1 | El fichero llevaría los nombres de usuario y los nombres completos de personas. | Dice qué datos lleva y pide continuar; al cancelar no hay fichero (RN-021). | Paso 2 |
 
 ## Reglas de negocio
 
@@ -69,6 +70,7 @@ Cómo se hace: [Importar y exportar paneles](page:guides/managers/import-and-exp
 | --- | --- |
 | RN-006 | **Panel de Moodle** nunca se elimina, se copia, se exporta, recibe una audiencia ni lo edita el plugin; se ordena, se activa y se desactiva como los demás. |
 | RN-011 | Al importar, los roles se buscan por nombre corto, las cohortes por ID o nombre y las personas por nombre de usuario. Un destino que no se encuentra se sustituye por una de las opciones de su tipo o se deja fuera. |
+| RN-021 | Un fichero que lleva nombres de usuario y nombres completos de personas solo se descarga tras preguntar. |
 
 ## Especificación
 

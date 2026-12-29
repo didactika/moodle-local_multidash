@@ -34,6 +34,7 @@ Requisitos: [README](../../../requirements/use-cases/exportDashboards/README.md)
 | A1 | `ExchangeFileController` no encuentra nada que escribir y la vista lo indica. |
 | A2 | `readSettings` indica que el bloque tiene ficheros; `ExchangeFile` lo anota. |
 | A3 | `nameTarget` no responde nada y la regla no se escribe. |
+| A4 | `ExchangeFileController` encuentra personas en la audiencia; la vista pregunta antes de escribir el fichero. |
 
 ## Colaboración
 
