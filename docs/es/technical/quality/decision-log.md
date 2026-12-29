@@ -18,7 +18,7 @@ sourceOfTruth: code
 | DEC-005 | 2026-12-11 | La dirección de un panel no disponible lleva al actual, con un aviso. | Un marcador antiguo no termina en una página de error. |
 | DEC-006 | 2026-12-14 | Quien pierde `local/multidash:manageown` deja de encontrar sus paneles personales, que se conservan. | Solo los tiene quien puede gestionarlos; vuelven con la capacidad. |
 | DEC-007 | 2026-12-14 | Una columna sin bloques cede su espacio a las demás, salvo que su sección mantenga las columnas vacías. | Con las columnas vacías mantenidas, la sección se ve igual con o sin sus bloques; es una opción y de partida está desactivada. |
-| DEC-008 | 2026-12-15 | Un color también puede ser personalizado, y entonces no sigue al tema. | El motivo no está escrito: Q-008. |
+| DEC-008 | 2026-12-15 | Un color también puede ser personalizado, y entonces no sigue al tema. | Un color personalizado no cambia cuando cambia el tema. |
 | DEC-009 | 2026-12-16 | Las listas se buscan, se filtran y se paginan en el servidor. | Siguen siendo rápidas con muchos paneles. |
 | DEC-010 | 2026-12-28 | Crear, cambiar y eliminar un panel son eventos de Moodle, todos en el contexto de sistema; moverlo en su lista no lo es. | Las capacidades del plugin son de todo el sitio, y un panel sobrevive al contexto de su dueño. |
 
