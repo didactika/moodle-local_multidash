@@ -23,7 +23,7 @@ Analysis: [README](../../../analysis/use-cases/orderDashboards/README.md)
 | `manager::move` | method | `classes/dashboard/manager.php:166` |
 | `store::move` | method | `classes/dashboard/store.php:292` |
 | `access::require_order` | method | `classes/access.php:282` |
-| `Dashboards` | React component | `js/esm/src/Dashboards.tsx:183` |
+| `Dashboards` | React component | `js/esm/src/Dashboards.tsx:187` |
 | `startDrag` | function | `js/esm/src/engine/dragsort.ts:58` |
 
 ## Sequence

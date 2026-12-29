@@ -14,7 +14,7 @@
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useId, useMemo, useRef, useState} from 'react';
 import type {PointerEvent as ReactPointerEvent} from 'react';
 import {flushSync} from 'react-dom';
 import {createRoot} from 'react-dom/client';
@@ -38,7 +38,7 @@ import type {DashboardRow, DashboardsProps, ImportUpload, ServerPage} from './ty
 const SEARCH_DELAY = 300;
 
 /** What the list shows until the server answers for the first time. */
-const NOTHING: Omit<ServerPage, 'scope'> = {rows: [], page: 0, total: 0, counts: {}, exportable: false};
+const NOTHING: Omit<ServerPage, 'scope'> = {rows: [], page: 0, total: 0, counts: {}, exportable: false, exportPeople: false};
 
 const Dashboards = (props: DashboardsProps) => {
     const {scope, urls, perPageOptions} = props;
@@ -46,6 +46,10 @@ const Dashboards = (props: DashboardsProps) => {
     const list = useListState(perPageOptions[0], perPageOptions);
     const [busy, setBusy] = useState(false);
     const [removing, setRemoving] = useState<DashboardRow | null>(null);
+    const [notify, setNotify] = useState(true);
+    // The address of a download that waits to be confirmed, since its file holds data of people.
+    const [exporting, setExporting] = useState('');
+    const notifyId = useId();
     const [order, setOrder] = useState<number[] | null>(null);
     const [dragging, setDragging] = useState<number | null>(null);
     const [upload, setUpload] = useState<ImportUpload | null>(null);
@@ -252,7 +256,11 @@ const Dashboards = (props: DashboardsProps) => {
         move: (row: DashboardRow, places: number) => run(moveDashboard(row.id, places)),
         drag: (row: DashboardRow, event: ReactPointerEvent<HTMLButtonElement>) => drag(row, event),
         duplicate: (row: DashboardRow) => run(duplicateDashboard(row.id), text('toast_duplicated')),
-        remove: (row: DashboardRow) => setRemoving(row),
+        remove: (row: DashboardRow) => {
+            setNotify(true);
+            setRemoving(row);
+        },
+        confirmExport: (row: DashboardRow) => setExporting(exportUrl(row)),
         audience: (row: DashboardRow, button: HTMLElement) => void showModalForm({
             formClass: 'local_multidash\\form\\audience_form',
             args: {id: row.id},
@@ -265,7 +273,8 @@ const Dashboards = (props: DashboardsProps) => {
     return <ErrorBoundary strings={props.strings}>
         <div className="lmd d-grid gap-3" data-region="dashboards" data-scope={scope}>
             <ListHeader scope={scope} urls={urls} exportUrl={exportable ? exportUrl() : ''} canImport={props.canImport}
-                importButton={importButton} busy={busy} onImport={chooseFile} text={text} />
+                importButton={importButton} busy={busy} onImport={chooseFile}
+                onExport={page.exportPeople ? () => setExporting(exportUrl()) : undefined} text={text} />
 
             <div className="d-grid gap-3" data-region="list">
                 <ListFilters scope={scope} filters={FILTERS[scope]} status={list.state.status} counts={page.counts} search={typed}
@@ -310,10 +319,38 @@ const Dashboards = (props: DashboardsProps) => {
                     <button type="button" className="btn btn-danger" data-action="confirm-delete" onClick={() => {
                         const row = removing;
                         setRemoving(null);
-                        void run(deleteDashboard(row.id, scope), text('toast_deleted'));
+                        const deletion = deleteDashboard(row.id, scope, row.notifiable && notify).then((answer) => {
+                            if (answer.noticeFailed) {
+                                void addToast(text('toast_notice_failed'), {type: 'warning'});
+                            }
+                            return answer;
+                        });
+                        void run(deletion, text('toast_deleted'));
                     }}>{text('core_delete')}</button>
                 </>}>
-                <p className="mb-0">{text(removing.site ? 'delete_confirm' : 'delete_confirm_own', removing.name)}</p>
+                <p className="mb-0">{removing.others
+                    ? text('delete_confirm_other', {owner: removing.owner, name: removing.name})
+                    : text(removing.site ? 'delete_confirm' : 'delete_confirm_own', removing.name)}</p>
+                {removing.notifiable && <div className="form-check form-switch mb-0 mt-3">
+                    <input className="form-check-input" type="checkbox" role="switch" id={notifyId}
+                        aria-describedby={`${notifyId}-help`} checked={notify}
+                        onChange={(event) => setNotify(event.target.checked)} />
+                    <label className="form-check-label" htmlFor={notifyId}>{text('delete_notify', removing.owner)}</label>
+                    <div className="small text-muted" id={`${notifyId}-help`}>{text('delete_notify_help')}</div>
+                </div>}
+            </Dialog>}
+
+            {exporting && <Dialog title={text('export_people_title')} icon="i/export" tone="info"
+                onClose={() => setExporting('')} text={text} footer={<>
+                    <button type="button" className="btn btn-secondary" onClick={() => setExporting('')}>
+                        {text('core_cancel')}
+                    </button>
+                    <button type="button" className="btn btn-primary" data-action="confirm-export" onClick={() => {
+                        setExporting('');
+                        window.location.assign(`${exporting}&confirm=1`);
+                    }}>{text('export_people_continue')}</button>
+                </>}>
+                <p className="mb-0">{text('export_people_confirm')}</p>
             </Dialog>}
         </div>
     </ErrorBoundary>;

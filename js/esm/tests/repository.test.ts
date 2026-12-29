@@ -38,7 +38,7 @@ describe('the lists', () => {
         ['set_enabled', () => setEnabled(4, false), {id: 4, enabled: false}],
         ['move_dashboard', () => moveDashboard(4, -2), {id: 4, direction: -2}],
         ['duplicate_dashboard', () => duplicateDashboard(4), {id: 4}],
-        ['delete_dashboard', () => deleteDashboard(4, 'all'), {id: 4, scope: 'all'}],
+        ['delete_dashboard', () => deleteDashboard(4, 'all', true), {id: 4, scope: 'all', notify: true}],
     ])('%s answers with the first page of the list', async(name, call, args) => {
         const page = await call();
 

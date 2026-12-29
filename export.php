@@ -23,6 +23,7 @@
  */
 
 use local_multidash\access;
+use local_multidash\audience\assignment_store;
 use local_multidash\dashboard\dashboard;
 use local_multidash\dashboard\store;
 use local_multidash\exchange\exporter;
@@ -32,6 +33,7 @@ require_once($CFG->libdir . '/filelib.php');
 
 $id = optional_param('id', 0, PARAM_INT);
 $scope = access::clean_scope(optional_param('scope', access::SCOPE_SITE, PARAM_ALPHA));
+$confirm = optional_param('confirm', false, PARAM_BOOL);
 
 require_login(null, false);
 require_sesskey();
@@ -50,6 +52,30 @@ if ($id) {
 $dashboards = array_values(array_filter($dashboards, [access::class, 'can_export']));
 if (!$dashboards) {
     throw new moodle_exception('error_notavailable', 'local_multidash');
+}
+
+$sitedashboards = array_filter($dashboards, static fn(dashboard $dashboard): bool => $dashboard->is_site());
+$people = (new assignment_store())->with_people(array_values(array_map(
+    static fn(dashboard $dashboard): int => $dashboard->id,
+    $sitedashboards
+)));
+if ($people && !$confirm) {
+    $params = $id ? ['id' => $id] : ['scope' => $scope];
+    $title = get_string('export_people_title', 'local_multidash');
+    $PAGE->set_context($context);
+    $PAGE->set_url(new moodle_url('/local/multidash/export.php', $params));
+    $PAGE->set_pagelayout('standard');
+    $PAGE->set_title($title);
+    $PAGE->set_heading(get_string('pluginname', 'local_multidash'));
+    echo $OUTPUT->header();
+    echo $OUTPUT->confirm(
+        get_string('export_people_confirm', 'local_multidash'),
+        new moodle_url('/local/multidash/export.php', $params + ['confirm' => 1, 'sesskey' => sesskey()]),
+        new moodle_url('/local/multidash/manage.php'),
+        ['confirmtitle' => $title, 'continuestr' => get_string('export_people_continue', 'local_multidash')]
+    );
+    echo $OUTPUT->footer();
+    exit;
 }
 
 $exporter = new exporter();

@@ -33,5 +33,5 @@ Design: [README](../../../design/use-cases/duplicateDashboard/README.md)
 | A manager changes the list of the site | main flow | `tests/external/dashboards_test.php:53` | passing |
 | A person changes only their own | RN-007 | `tests/external/dashboards_test.php:83` | passing |
 | The standard dashboard is protected | RN-006 | `tests/manager_test.php:120` | passing |
-| A change that fails is said and the list stays as it was | A1 | `js/esm/tests/Dashboards.test.tsx:194` | passing |
+| A change that fails is said and the list stays as it was | A1 | `js/esm/tests/Dashboards.test.tsx:224` | passing |
 | The log of the site is told of each change | RN-018 | `tests/manager_test.php:238` | passing |

@@ -37,6 +37,9 @@ export const serverRow = (id: number, name: string, changes: Partial<ServerRow> 
     canassign: true,
     cantoggle: true,
     canduplicate: true,
+    others: false,
+    notifiable: false,
+    people: false,
     viewurl: `https://example.com/view.php?id=${id}`,
     editurl: `https://example.com/edit.php?id=${id}`,
     ...changes,
@@ -56,5 +59,6 @@ export const serverPage = (rows: ServerRow[], scope: Scope = 'site', total = row
     page: 0,
     counts: [{filter: '', count: total}, {filter: 'enabled', count: total}, {filter: 'disabled', count: 0}],
     exportable: true,
+    exportpeople: false,
     scope,
 });

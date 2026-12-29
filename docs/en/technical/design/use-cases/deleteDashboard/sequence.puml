@@ -12,14 +12,17 @@ database "Moodle database" as db
 participant "Moodle log" as log
 
 A -> list : Delete
-list --> A : asks to confirm
+list --> A : asks to confirm; offers to tell the owner
 alt confirms
   A -> list : confirms
-  list -> ws : id, scope
+  list -> ws : id, scope, notify
   ws -> access : require_delete(dashboard)
-  ws -> manager : delete(dashboard)
+  ws -> manager : delete(dashboard, notify)
   manager -> db : blocks, rules, choices, dashboard
   manager -> log : dashboard_deleted
+  opt notify, someone else's personal dashboard
+    manager -> db : notification to the owner (A3 cannot be sent)
+  end
   ws --> list : first page of the list
   opt A2 not deleted
     ws --> list : error

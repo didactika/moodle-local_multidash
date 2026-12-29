@@ -28,7 +28,8 @@ const STRINGS = {
     'filter_name_site': 'Search', 'filter_name_all': 'Search', 'filter_enabled': 'Enabled', 'filters_reset': 'Clear',
     'action_disable': 'Disable', 'action_delete': 'Delete', 'core_delete': 'Yes, delete', 'row_more': 'More',
     'core_all': 'All', 'action_export_all': 'Export', 'no_dashboards_filtered': 'Nothing found', 'toast_error': 'It failed',
-    'toast_disabled': 'Disabled',
+    'toast_disabled': 'Disabled', 'delete_confirm_other': '{name} of {owner} is deleted', 'delete_notify': 'Notify {n}',
+    'toast_notice_failed': 'Not told', 'export_people_title': 'Personal data', 'export_people_continue': 'Download',
 };
 
 const methods = (): string[] => mockFetchOne.mock.calls.map(([call]: [Call]) => call.methodname.replace('local_multidash_', ''));
@@ -189,6 +190,35 @@ describe('Dashboards', () => {
 
         expect(screen.getByText('Study')).toBeInTheDocument();
         expect(screen.queryByText('Campus')).not.toBeInTheDocument();
+    });
+
+    it('tells the owner of a dashboard of someone else unless the switch is turned off', async() => {
+        const theirs = serverRow(9, 'Mine', {site: false, owner: 'Ana Student', others: true, notifiable: true});
+        mockFetchOne.mockImplementation(({methodname}: Call) => Promise.resolve(
+            {...serverPage([theirs], 'all'), noticefailed: methodname.endsWith('delete_dashboard')}));
+        show('all');
+        await screen.findByText('Mine');
+
+        fireEvent.click(screen.getByRole('button', {name: 'Delete: Mine'}));
+        expect(screen.getByText('Mine of Ana Student is deleted')).toBeInTheDocument();
+        expect(screen.getByRole('switch', {name: 'Notify Ana Student'})).toBeChecked();
+        fireEvent.click(screen.getByRole('button', {name: 'Yes, delete'}));
+
+        await waitFor(() => expect(toast).toHaveBeenCalledWith('Not told', {type: 'warning'}));
+        const call = mockFetchOne.mock.calls.find(([sent]: [Call]) => sent.methodname.endsWith('delete_dashboard'));
+        expect(call?.[0].args).toEqual({id: 9, scope: 'all', notify: true});
+    });
+
+    it('asks before downloading a file that holds data of people', async() => {
+        mockFetchOne.mockResolvedValue({...serverPage([STUDY]), exportpeople: true});
+        show();
+        await screen.findByText('Study');
+
+        const followed = fireEvent.click(screen.getByRole('link', {name: /Export/}));
+
+        expect(followed).toBe(false);
+        expect(screen.getByRole('dialog', {name: 'Personal data'})).toBeInTheDocument();
+        expect(screen.getByRole('button', {name: 'Download'})).toBeInTheDocument();
     });
 
     it('says that a change failed and stays as it was', async() => {

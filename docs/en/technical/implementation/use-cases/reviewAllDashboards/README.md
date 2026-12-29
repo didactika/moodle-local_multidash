@@ -21,7 +21,7 @@ Design: [README](../../../design/use-cases/reviewAllDashboards/README.md)
 | --- | --- | --- | --- |
 | `report.php` | page | `report.php:40` | yes |
 | `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` | yes |
-| `dashboard_list::page` | method | `classes/output/dashboard_list.php:63` | yes |
+| `dashboard_list::page` | method | `classes/output/dashboard_list.php:64` | yes |
 | `store::matching` | method | `classes/dashboard/store.php:109` | yes |
 | `Dashboards` | React component | `js/esm/src/Dashboards.tsx:43` | yes |
 
@@ -31,6 +31,6 @@ Design: [README](../../../design/use-cases/reviewAllDashboards/README.md)
 | --- | --- | --- | --- |
 | Every dashboard is searched, filtered and paged | main flow, A2 | `tests/external/dashboards_test.php:248` | passing |
 | Each row counts its blocks | main flow | `tests/external/dashboards_test.php:381` | passing |
-| The page named in the address is asked for | A2 | `js/esm/tests/Dashboards.test.tsx:99` | passing |
+| The page named in the address is asked for | A2 | `js/esm/tests/Dashboards.test.tsx:100` | passing |
 | The dashboards of the site come first, then the personal ones, newest first | main flow | `tests/external/dashboards_test.php:410` | passing |
 | No automated test | A1 |  | not run |

@@ -33,5 +33,5 @@ Diseño: [README](../../../design/use-cases/duplicateDashboard/README.md)
 | Quien gestiona cambia la lista del sitio | flujo principal | `tests/external/dashboards_test.php:53` | pasa |
 | Una persona cambia solo los suyos | RN-007 | `tests/external/dashboards_test.php:83` | pasa |
 | El panel estándar está protegido | RN-006 | `tests/manager_test.php:120` | pasa |
-| Un cambio que falla se avisa y la lista queda como estaba | A1 | `js/esm/tests/Dashboards.test.tsx:194` | pasa |
+| Un cambio que falla se avisa y la lista queda como estaba | A1 | `js/esm/tests/Dashboards.test.tsx:224` | pasa |
 | El registro del sitio recibe cada cambio | RN-018 | `tests/manager_test.php:238` | pasa |

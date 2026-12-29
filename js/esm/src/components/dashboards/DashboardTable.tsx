@@ -30,6 +30,8 @@ export interface RowActions {
     audience: (row: DashboardRow, button: HTMLElement) => void;
     /** Where the dashboard is downloaded as a file, or nothing when the person may not. */
     exportUrl: (row: DashboardRow) => string;
+    /** Ask before the download of a dashboard whose file holds data of people. */
+    confirmExport: (row: DashboardRow) => void;
 }
 
 /**
@@ -236,7 +238,13 @@ const DashboardTable = ({rows, scope, sortable, dragging, busy, actions, caption
                                     {text('action_duplicate')}
                                 </button>}
                                 {actions.exportUrl(row) !== '' && <a className="dropdown-item" href={actions.exportUrl(row)}
-                                    data-action="export-row" onClick={close}>
+                                    data-action="export-row" onClick={(event) => {
+                                        close();
+                                        if (row.people) {
+                                            event.preventDefault();
+                                            actions.confirmExport(row);
+                                        }
+                                    }}>
                                     <span className="icon-box p-1 text-primary"><Icon name="t/download" text={text} /></span>{' '}
                                     {text('action_export')}
                                 </a>}

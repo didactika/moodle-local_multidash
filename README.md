@@ -33,7 +33,7 @@ The full documentation, in English and Spanish, with annotated screenshots and t
 - **Design**: whether the name and the description show, the width of the page (whole, narrower or a custom share), Moodle's block drawer, how blocks are framed, spacing and a colour, one of the theme or a custom one.
 - **Moodle dashboard**: the dashboard of Moodle itself is one more row of the list. It is edited in Moodle, can be ordered, enabled and disabled, and is never deleted.
 - **Import and export**: one dashboard or a whole list goes to a JSON file with its blocks, design and audience, and comes back in steps, reviewing what the site lacks.
-- **All dashboards**: a report of every dashboard, personal ones included, to preview or delete them.
+- **All dashboards**: a report of every dashboard, personal ones included, to preview or delete them. Whoever deletes the personal dashboard of someone else can send the owner a notification.
 - **Start page**: opening **Dashboard** takes each person to the dashboard they use, and the dashboards can be the start page of the site.
 - **Clean-up**: deleting a role, a cohort or a person takes them out of every audience, and a deleted person loses the dashboards they made.
 
@@ -99,7 +99,7 @@ Every capability is checked in the system context.
 
 ### Privacy and backup
 
-- **Privacy:** the plugin stores the dashboards each person made, the dashboards a person was given by name, who last changed each dashboard, and each person's choices: the dashboard they use, whether it is remembered and the sections they folded. The Privacy API exports and deletes this data. Creating, changing and deleting a dashboard is also written to the log of the site, with who did it.
+- **Privacy:** the plugin stores the dashboards each person made, the dashboards a person was given by name, who last changed each dashboard, and each person's choices: the dashboard they use, whether it is remembered and the sections they folded. The Privacy API exports and deletes this data. Creating, changing and deleting a dashboard is also written to the log of the site, with who did it. A person whose personal dashboard someone else deletes can be sent a notification. An export file holds the username and full name of the people given a dashboard by name, and the person downloading it is asked to confirm first.
 - **Backup:** dashboards belong to the site or to a person, not to a course, so they are not part of course backups. Use **Export** and **Import** to copy them to another site.
 
 ## Development

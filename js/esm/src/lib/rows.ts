@@ -37,4 +37,7 @@ export const toRows = (rows: ServerRow[]): DashboardRow[] => rows.map((row) => (
     canDuplicate: row.canduplicate,
     viewUrl: row.viewurl,
     editUrl: row.editurl,
+    others: row.others,
+    notifiable: row.notifiable,
+    people: row.people,
 }));

@@ -42,6 +42,8 @@ class delete_dashboard extends external_api {
             'id' => new external_value(PARAM_INT, 'Id of the dashboard'),
             'scope' => new external_value(PARAM_ALPHA, 'The list to answer with: site, own or all; the list of the dashboard ' .
                 'when empty', VALUE_DEFAULT, ''),
+            'notify' => new external_value(PARAM_BOOL, 'Whether the owner is told, which applies only to the personal ' .
+                'dashboard of someone else', VALUE_DEFAULT, false),
         ]);
     }
 
@@ -50,20 +52,21 @@ class delete_dashboard extends external_api {
      *
      * @param int $id Id of the dashboard.
      * @param string $scope The list to answer with.
-     * @return array The rows of the list.
+     * @param bool $notify Whether the owner of a personal dashboard of someone else is told.
+     * @return array The rows of the list, and whether a notice that was asked for could not be sent.
      */
-    public static function execute(int $id, string $scope = ''): array {
-        ['id' => $id, 'scope' => $scope] = self::validate_parameters(self::execute_parameters(), ['id' => $id,
-            'scope' => $scope]);
+    public static function execute(int $id, string $scope = '', bool $notify = false): array {
+        ['id' => $id, 'scope' => $scope, 'notify' => $notify] = self::validate_parameters(self::execute_parameters(), [
+            'id' => $id, 'scope' => $scope, 'notify' => $notify]);
         $context = \context_system::instance();
         self::validate_context($context);
         $dashboard = (new store())->get($id);
         require_capability(access::deleting_capability($dashboard), $context);
         access::require_delete($dashboard);
         $answer = access::clean_scope($scope) === access::SCOPE_ALL ? access::SCOPE_ALL : access::scope_of($dashboard);
-        manager::instance()->delete($dashboard);
+        $sent = manager::instance()->delete($dashboard, $notify);
 
-        return list_result::for_scope($answer);
+        return list_result::for_scope($answer) + ['noticefailed' => $sent === false];
     }
 
     /**
@@ -72,6 +75,9 @@ class delete_dashboard extends external_api {
      * @return external_single_structure
      */
     public static function execute_returns(): external_single_structure {
-        return list_result::structure();
+        $structure = list_result::structure();
+        $structure->keys['noticefailed'] = new external_value(PARAM_BOOL, 'Whether the owner was to be told and the notice ' .
+            'could not be sent');
+        return $structure;
     }
 }

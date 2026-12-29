@@ -21,7 +21,7 @@ Analysis: [README](../../../analysis/use-cases/openSiteDashboards/README.md)
 | --- | --- | --- |
 | `manage.php` | page | `manage.php:40` |
 | `get_dashboards::execute` | web service | `classes/external/get_dashboards.php:62` |
-| `dashboard_list::page` | method | `classes/output/dashboard_list.php:63` |
+| `dashboard_list::page` | method | `classes/output/dashboard_list.php:64` |
 | `store::matching` | method | `classes/dashboard/store.php:109` |
 | `Dashboards` | React component | `js/esm/src/Dashboards.tsx:43` |
 | `lib/listing` | module | `js/esm/src/lib/listing.ts:37` |

@@ -23,7 +23,7 @@ Diseño: [README](../../../design/use-cases/orderDashboards/README.md)
 | `manager::move` | método | `classes/dashboard/manager.php:166` | sí |
 | `store::move` | método | `classes/dashboard/store.php:292` | sí |
 | `access::require_order` | método | `classes/access.php:282` | sí |
-| `Dashboards` | componente de React | `js/esm/src/Dashboards.tsx:183` | sí |
+| `Dashboards` | componente de React | `js/esm/src/Dashboards.tsx:187` | sí |
 | `startDrag` | función | `js/esm/src/engine/dragsort.ts:58` | sí |
 
 ## Pruebas
@@ -34,5 +34,5 @@ Diseño: [README](../../../design/use-cases/orderDashboards/README.md)
 | Mover cambia el orden | flujo principal | `tests/manager_test.php:218` | pasa |
 | Una persona cambia solo los suyos | RN-007 | `tests/external/dashboards_test.php:83` | pasa |
 | Una persona no puede cambiar los paneles de otras | RN-007 | `tests/external/dashboards_test.php:106` | pasa |
-| Un cambio que falla se avisa y la lista queda como estaba | A3 | `js/esm/tests/Dashboards.test.tsx:194` | pasa |
+| Un cambio que falla se avisa y la lista queda como estaba | A3 | `js/esm/tests/Dashboards.test.tsx:224` | pasa |
 | Sin prueba automática | A2 |  | sin ejecutar |
